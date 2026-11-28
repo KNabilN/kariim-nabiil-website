@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import karimMark from "@/assets/brand/karim-mark.png";
 
 interface KNMarkProps {
   className?: string;
@@ -6,23 +7,20 @@ interface KNMarkProps {
 }
 
 const sizes = {
-  sm: "h-8 w-8 text-xs",
-  md: "h-10 w-10 text-sm",
-  lg: "h-14 w-14 text-base",
+  sm: "h-8 w-8",
+  md: "h-10 w-10",
+  lg: "h-14 w-14",
 };
 
-/** Brand monogram. */
+/** Brand mark — Karim portrait avatar. */
 export function KNMark({ className, size = "md" }: KNMarkProps) {
   return (
-    <span
-      className={cn(
-        "relative inline-flex items-center justify-center rounded-md border border-primary/20 bg-primary text-primary-foreground font-bold tracking-tight",
-        sizes[size],
-        className,
-      )}
+    <img
+      src={karimMark}
+      alt=""
       aria-hidden
-    >
-      KN
-    </span>
+      className={cn("inline-block object-contain", sizes[size], className)}
+      draggable={false}
+    />
   );
 }

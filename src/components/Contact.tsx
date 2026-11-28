@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Mail, Instagram, Linkedin, ArrowRight, MessageCircle } from "lucide-react";
 import TikTokIcon from "@/components/brand/TikTokIcon";
+import XIcon from "@/components/brand/XIcon";
 import { getBrand } from "@/lib/brand";
 import {
   buildGenericContactWhatsAppMessage,
@@ -47,6 +48,15 @@ const Contact = () => {
               aria-label="LinkedIn"
             >
               <Linkedin className="w-5 h-5" />
+            </a>
+            <a
+              href={brand.x}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-12 h-12 rounded-xl glass flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all duration-300"
+              aria-label="X"
+            >
+              <XIcon className="w-5 h-5" />
             </a>
             <a
               href={brand.tiktok}

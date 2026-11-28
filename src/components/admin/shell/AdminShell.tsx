@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageCircleQuestion,
   MessageSquare,
   Quote,
   Star,
@@ -55,6 +56,7 @@ const navGroups = [
     items: [
       { to: "/admin/lms/courses", icon: GraduationCap, labelKey: "navPaidCourses" as const },
       { to: "/admin/lms/content", icon: BookOpen, labelKey: "navContent" as const },
+      { to: "/admin/lms/questions", icon: MessageCircleQuestion, labelKey: "navQuestions" as const },
       { to: "/admin/lms/students", icon: Users, labelKey: "navStudents" as const },
       { to: "/admin/lms/payments", icon: CreditCard, labelKey: "navPayments" as const },
     ],

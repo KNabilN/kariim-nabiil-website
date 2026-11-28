@@ -7,6 +7,7 @@ const brandBase = {
   phone: "+201132680858",
   youtube: "https://www.youtube.com/@kariimnabiil",
   linkedin: "https://www.linkedin.com/in/kariim-nabiil/",
+  x: "https://x.com/Kariim_Nabiil",
   tiktok: "https://www.tiktok.com/@kariimnabiil",
   instagram: "https://www.instagram.com/kariim_nabiil/",
   coursePath: "/courses/agentic-ai-engineering",

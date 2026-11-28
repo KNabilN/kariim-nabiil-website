@@ -4,6 +4,7 @@ import AdminShell from "@/components/admin/shell/AdminShell";
 import OverviewPage from "@/pages/admin/OverviewPage";
 import LeadsPage from "@/pages/admin/LeadsPage";
 import FeedbackPage from "@/pages/admin/FeedbackPage";
+import QuestionsPage from "@/pages/admin/QuestionsPage";
 import {
   AdminBrandCmsPage,
   AdminCatalogCmsPage,
@@ -37,8 +38,10 @@ export default function Admin() {
             <Route path="brand" element={<AdminBrandCmsPage />} />
             <Route path="leads" element={<LeadsPage />} />
             <Route path="feedback" element={<FeedbackPage />} />
+            <Route path="questions" element={<Navigate to="/admin/lms/questions" replace />} />
             <Route path="lms/courses" element={<AdminPaidCoursesPage />} />
             <Route path="lms/content" element={<AdminContentPage />} />
+            <Route path="lms/questions" element={<QuestionsPage />} />
             <Route path="lms/students" element={<AdminStudentsPage />} />
             <Route path="lms/payments" element={<AdminPaymentsPage userId={session.user.id} />} />
             <Route path="employees" element={<AdminEmployeesPage session={session} />} />

@@ -25,6 +25,7 @@ export function defaultBrandCms() {
     },
     youtube: BRAND.youtube as string,
     linkedin: BRAND.linkedin as string,
+    x: BRAND.x as string,
     tiktok: BRAND.tiktok as string,
     instagram: BRAND.instagram as string,
     whatsappUrl: BRAND.whatsappUrl as string,

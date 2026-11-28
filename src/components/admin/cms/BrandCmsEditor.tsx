@@ -78,6 +78,10 @@ export default function BrandCmsEditor() {
             <Input className="mt-1" value={draft.linkedin} onChange={(e) => setDraft({ ...draft, linkedin: e.target.value })} />
           </div>
           <div>
+            <Label>X</Label>
+            <Input className="mt-1" value={draft.x} onChange={(e) => setDraft({ ...draft, x: e.target.value })} />
+          </div>
+          <div>
             <Label>TikTok</Label>
             <Input className="mt-1" value={draft.tiktok} onChange={(e) => setDraft({ ...draft, tiktok: e.target.value })} />
           </div>

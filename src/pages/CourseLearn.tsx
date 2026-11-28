@@ -7,6 +7,7 @@ import LessonViewer from "@/components/course/LessonViewer";
 import CertificateActions from "@/components/course/CertificateActions";
 import { type CertificateView } from "@/components/course/CompletionCertificate";
 import CourseFeedbackDialog, { type FeedbackStage } from "@/components/course/CourseFeedbackDialog";
+import AskQuestionSheet, { type QuestionScope } from "@/components/course/AskQuestionSheet";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -69,6 +70,8 @@ const CourseLearn = () => {
   const [submittedFeedbackStages, setSubmittedFeedbackStages] = useState<Set<FeedbackStage>>(new Set());
   const [feedbackPrompt, setFeedbackPrompt] = useState<FeedbackStage | null>(null);
   const [pendingCertificate, setPendingCertificate] = useState<CertificateView | null>(null);
+  const [askQuestionOpen, setAskQuestionOpen] = useState(false);
+  const [askQuestionScope, setAskQuestionScope] = useState<QuestionScope>("lesson");
 
   const handleAccess = useCallback((session: StudentSession) => {
     setStudent(session);
@@ -628,6 +631,15 @@ const CourseLearn = () => {
               onNext={goNext}
               onToggleComplete={() => void toggleComplete()}
               onOpenOutline={() => setCurriculumOpen(true)}
+              isLastLesson={!hasNext}
+              onAskQuestion={() => {
+                setAskQuestionScope("lesson");
+                setAskQuestionOpen(true);
+              }}
+              onAskGeneralQuestion={() => {
+                setAskQuestionScope("general");
+                setAskQuestionOpen(true);
+              }}
             />
           )}
 
@@ -679,6 +691,21 @@ const CourseLearn = () => {
           courseTitle={currentCourse?.course_title || "Course"}
           onClose={handleFeedbackClose}
           onSubmitted={handleFeedbackSubmitted}
+        />
+      )}
+
+      {student && courseId && activeLesson && (
+        <AskQuestionSheet
+          open={askQuestionOpen}
+          onOpenChange={setAskQuestionOpen}
+          defaultScope={askQuestionScope}
+          studentId={student.id}
+          studentName={student.fullName.trim() || student.email}
+          studentEmail={student.email}
+          courseId={courseId}
+          courseTitle={currentCourse?.course_title || "Course"}
+          lessonId={activeLesson.id}
+          lessonTitle={activeLesson.title}
         />
       )}
     </div>

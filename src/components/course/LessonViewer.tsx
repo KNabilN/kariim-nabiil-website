@@ -10,9 +10,11 @@ import {
   FileText,
   ListVideo,
   Loader2,
+  MessageCircleQuestion,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/hooks/use-toast";
+import { useLanguage } from "@/i18n/LanguageProvider";
 import { extractGoogleDriveFileId, getVideoEmbedUrl } from "@/lib/videoUrl";
 import { cn } from "@/lib/utils";
 
@@ -44,6 +46,9 @@ interface LessonViewerProps {
   onNext: () => void;
   onToggleComplete: () => void;
   onOpenOutline?: () => void;
+  onAskQuestion?: () => void;
+  isLastLesson?: boolean;
+  onAskGeneralQuestion?: () => void;
 }
 
 function extractStoragePath(fileUrl: string): string | null {
@@ -76,7 +81,12 @@ const LessonViewer = ({
   onNext,
   onToggleComplete,
   onOpenOutline,
+  onAskQuestion,
+  isLastLesson,
+  onAskGeneralQuestion,
 }: LessonViewerProps) => {
+  const { t } = useLanguage();
+  const askCopy = t.course.askQuestion;
   const [resources, setResources] = useState<Resource[]>([]);
   const [loading, setLoading] = useState(true);
   const [downloading, setDownloading] = useState<string | null>(null);
@@ -213,6 +223,21 @@ const LessonViewer = ({
             </span>
           )}
         </div>
+        {(onAskQuestion || (isLastLesson && onAskGeneralQuestion)) && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {onAskQuestion && (
+              <Button type="button" variant="outline" size="sm" onClick={onAskQuestion}>
+                <MessageCircleQuestion className="h-4 w-4" />
+                {askCopy.cta}
+              </Button>
+            )}
+            {isLastLesson && onAskGeneralQuestion && (
+              <Button type="button" variant="ghost" size="sm" onClick={onAskGeneralQuestion}>
+                {askCopy.ctaGeneral}
+              </Button>
+            )}
+          </div>
+        )}
         {description && (
           <div className="mt-2">
             <p

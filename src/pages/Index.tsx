@@ -4,14 +4,15 @@ import { ArrowRight, Instagram, Linkedin, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PresenceGallery from "@/components/brand/PresenceGallery";
 import TikTokIcon from "@/components/brand/TikTokIcon";
+import XIcon from "@/components/brand/XIcon";
 import CourseCard from "@/components/course-marketplace/CourseCard";
 import LeadCaptureForm from "@/components/leads/LeadCaptureForm";
-import { portraits } from "@/data/gallery";
 import { useCmsBrand, useCmsCatalog, useCmsCv, useCmsHome } from "@/hooks/useSiteCms";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { getBrand } from "@/lib/brand";
 import { getCv } from "@/data/cv";
 import { getCatalogCourses } from "@/data/courses";
+import karimMark from "@/assets/brand/karim-mark.png";
 import nasaSpaceApps from "@/assets/gallery/nasa-space-apps.jpg";
 import webSummit from "@/assets/gallery/web-summit-qatar.jpg";
 import arabYouthAward from "@/assets/gallery/arab-youth-award.jpg";
@@ -66,6 +67,15 @@ export default function Index() {
                 className="inline-flex h-12 w-12 items-center justify-center rounded-md border border-white/30 text-white transition-colors hover:bg-white/10"
               >
                 <Linkedin className="h-5 w-5" />
+              </a>
+              <a
+                href={brand.x}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X"
+                className="inline-flex h-12 w-12 items-center justify-center rounded-md border border-white/30 text-white transition-colors hover:bg-white/10"
+              >
+                <XIcon className="h-5 w-5" />
               </a>
               <a
                 href={brand.tiktok}
@@ -177,16 +187,13 @@ export default function Index() {
       </section>
 
       <section className="section-shell">
-        <div className="section-container flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
-          <div className="mx-auto shrink-0 text-center sm:mx-0 sm:text-start">
+        <div className="section-container flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
+          <div className="mx-auto shrink-0 sm:mx-0 sm:pt-1">
             <img
-              src={portraits.suit}
+              src={karimMark}
               alt={brand.fullName}
-              className="mx-auto h-36 w-36 rounded-full border border-border object-cover object-top shadow-sm sm:mx-0"
+              className="mx-auto h-40 w-40 object-contain sm:mx-0 md:h-44 md:w-44"
             />
-            <p className="mt-2 text-xs font-semibold text-primary">
-              {locale === "ar" ? "تمثيل دولي، روسيا" : "International representation, Russia"}
-            </p>
           </div>
           <div className="min-w-0 flex-1 text-center sm:text-start">
             <p className="eyebrow justify-center sm:justify-start">{t.home.instructorEyebrow}</p>
@@ -228,6 +235,15 @@ export default function Index() {
                 className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-[#FF0000] transition-colors hover:bg-secondary"
               >
                 <Youtube className="h-4 w-4" />
+              </a>
+              <a
+                href={brand.x}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:bg-secondary"
+              >
+                <XIcon className="h-4 w-4" />
               </a>
               <a
                 href={brand.tiktok}

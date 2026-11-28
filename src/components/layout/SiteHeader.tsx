@@ -12,6 +12,7 @@ const links = [
   { key: "about", to: "/about" },
   { key: "courses", to: "/courses" },
   { key: "projects", to: "/projects" },
+  { key: "podcasts", to: "/podcasts" },
   { key: "contact", to: "/contact" },
 ] as const;
 

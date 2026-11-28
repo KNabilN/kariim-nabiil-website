@@ -249,6 +249,70 @@ export type Database = {
           },
         ]
       }
+      course_questions: {
+        Row: {
+          id: string
+          student_id: string
+          course_id: string
+          lesson_id: string | null
+          student_name: string
+          student_email: string
+          course_title: string
+          lesson_title: string | null
+          question: string
+          status: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          student_id: string
+          course_id: string
+          lesson_id?: string | null
+          student_name: string
+          student_email: string
+          course_title: string
+          lesson_title?: string | null
+          question: string
+          status?: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          student_id?: string
+          course_id?: string
+          lesson_id?: string | null
+          student_name?: string
+          student_email?: string
+          course_title?: string
+          lesson_title?: string | null
+          question?: string
+          status?: string
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_questions_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "paid_courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "course_questions_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "course_lessons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "course_questions_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "course_students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       course_student_access: {
         Row: {
           course_id: string

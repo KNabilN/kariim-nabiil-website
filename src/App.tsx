@@ -11,6 +11,7 @@ import About from "./pages/About";
 import Courses from "./pages/Courses";
 import CourseAgentic from "./pages/CourseAgentic";
 import ProjectsPage from "./pages/ProjectsPage";
+import PodcastsPage from "./pages/PodcastsPage";
 import Contact from "./pages/Contact";
 import Enroll from "./pages/Enroll";
 import LeadThanks from "./pages/LeadThanks";
@@ -48,6 +49,7 @@ const App = () => (
                 <Route path="/courses" element={<Courses />} />
                 <Route path="/courses/agentic-ai-engineering" element={<CourseAgentic />} />
                 <Route path="/projects" element={<ProjectsPage />} />
+                <Route path="/podcasts" element={<PodcastsPage />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/enroll" element={<Enroll />} />
                 <Route path="/thanks" element={<LeadThanks />} />

@@ -39,6 +39,7 @@ export function useCmsBrand(locale: Locale) {
         phone: base.phone,
         youtube: remote.youtube || base.youtube,
         linkedin: remote.linkedin || base.linkedin,
+        x: remote.x || base.x,
         tiktok: remote.tiktok || base.tiktok,
         instagram: remote.instagram || base.instagram,
         whatsappUrl: base.whatsappUrl,
