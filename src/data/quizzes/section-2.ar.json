@@ -1,0 +1,1847 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "section-2-programming-v1",
+  "language": "ar-EG",
+  "direction": "rtl",
+  "courseTitle": "Agentic Engineering",
+  "sectionNumber": "2",
+  "sectionTitle": "Programming Basics",
+  "purpose": "formative_learning",
+  "lessons": [
+    {
+      "quizId": "s2-programming-basics",
+      "lessonId": null,
+      "title": "Programming Basics",
+      "kind": "formative",
+      "sourceVideoFilename": "1 - Programming Basics.mp4",
+      "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+      "questions": [
+        {
+          "id": "s2-1-01",
+          "type": "single_choice",
+          "prompt": "ليه بنخزن قيمة في variable؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "عشان نشغل API",
+              "feedback": "الـAPI وسيلة اتصال، مش وظيفة المتغير."
+            },
+            {
+              "id": "b",
+              "text": "عشان نكرر الكود",
+              "feedback": "التكرار وظيفة loops."
+            },
+            {
+              "id": "c",
+              "text": "عشان نثبت نوع كل قيمة يدويًا",
+              "feedback": "Python تستنتج النوع من القيمة عادة."
+            },
+            {
+              "id": "d",
+              "text": "عشان نرجع نستخدمها باسم واضح",
+              "feedback": "المتغير اسم مرتبط بقيمة يمكن استخدامها لاحقًا."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "المتغير اسم مرتبط بقيمة يمكن استخدامها لاحقًا.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 284,
+            "endSeconds": 385,
+            "displayRange": "04:44–06:25",
+            "buttonLabel": "راجع النقطة دي عند 04:44–04:44"
+          }
+        },
+        {
+          "id": "s2-1-02",
+          "type": "single_choice",
+          "prompt": "أي قيمة من دول Boolean في Python؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "1.5",
+              "feedback": "ده float."
+            },
+            {
+              "id": "b",
+              "text": "[True]",
+              "feedback": "دي list تحتوي Boolean وليست Boolean نفسها."
+            },
+            {
+              "id": "c",
+              "text": "True",
+              "feedback": "True وFalse قيم منطقية بحرف أول كبير."
+            },
+            {
+              "id": "d",
+              "text": "\"True\"",
+              "feedback": "دي string بسبب علامات التنصيص."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "True وFalse قيم منطقية بحرف أول كبير.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 387,
+            "endSeconds": 553,
+            "displayRange": "06:27–09:13",
+            "buttonLabel": "راجع النقطة دي عند 06:27–06:27"
+          }
+        },
+        {
+          "id": "s2-1-03",
+          "type": "single_choice",
+          "prompt": "لو عايز تخزن أسماء عدة أشخاص بالترتيب، تستخدم إيه؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "API key",
+              "feedback": "مفتاح وصول وليس بنية بيانات."
+            },
+            {
+              "id": "b",
+              "text": "list",
+              "feedback": "الـlist مجموعة عناصر مرتبة وقد تحتوي قوائم أخرى."
+            },
+            {
+              "id": "c",
+              "text": "boolean",
+              "feedback": "قيمة منطقية واحدة."
+            },
+            {
+              "id": "d",
+              "text": "float",
+              "feedback": "رقم عشري."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "الـlist مجموعة عناصر مرتبة وقد تحتوي قوائم أخرى.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 563,
+            "endSeconds": 648,
+            "displayRange": "09:23–10:48",
+            "buttonLabel": "راجع النقطة دي عند 09:23–09:23"
+          }
+        },
+        {
+          "id": "s2-1-04",
+          "type": "single_choice",
+          "prompt": "إيه ميزة dictionary لبيانات شخص؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "ربط كل قيمة بمفتاح زي name وage",
+              "feedback": "المفاتيح بتوضح معنى القيم بدل الاعتماد على ترتيبها فقط."
+            },
+            {
+              "id": "b",
+              "text": "كل القيم لازم أرقام",
+              "feedback": "القيم قد تكون أنواعًا مختلفة."
+            },
+            {
+              "id": "c",
+              "text": "مفيش مفاتيح",
+              "feedback": "ده عكس فكرة dictionary."
+            },
+            {
+              "id": "d",
+              "text": "بتشغل الكود تلقائيًا",
+              "feedback": "هي بنية بيانات وليست تنفيذًا."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "المفاتيح بتوضح معنى القيم بدل الاعتماد على ترتيبها فقط.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 746,
+            "endSeconds": 883,
+            "displayRange": "12:26–14:43",
+            "buttonLabel": "راجع النقطة دي عند 12:26–12:26"
+          }
+        },
+        {
+          "id": "s2-1-05",
+          "type": "single_choice",
+          "prompt": "tools = [\"calculator\", \"screen\", \"laptop\"]؛ إيه tools[1]؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "calculator",
+              "feedback": "ده index 0."
+            },
+            {
+              "id": "b",
+              "text": "laptop",
+              "feedback": "ده index 2."
+            },
+            {
+              "id": "c",
+              "text": "خطأ",
+              "feedback": "index 1 موجود."
+            },
+            {
+              "id": "d",
+              "text": "screen",
+              "feedback": "العد يبدأ من صفر."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "العد يبدأ من صفر.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 1261,
+            "endSeconds": 1323,
+            "displayRange": "21:01–22:03",
+            "buttonLabel": "راجع النقطة دي عند 21:01–21:01"
+          }
+        },
+        {
+          "id": "s2-1-06",
+          "type": "single_choice",
+          "prompt": "أي تعبير يختبر إن temperature تساوي 30؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "temperature > 30",
+              "feedback": "دي أكبر من فقط."
+            },
+            {
+              "id": "b",
+              "text": "temperature != 30",
+              "feedback": "دي عدم المساواة."
+            },
+            {
+              "id": "c",
+              "text": "temperature == 30",
+              "feedback": "علامتا المساواة للمقارنة."
+            },
+            {
+              "id": "d",
+              "text": "temperature = 30",
+              "feedback": "دي عملية إسناد."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "علامتا المساواة للمقارنة.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 1437,
+            "endSeconds": 1491,
+            "displayRange": "23:57–24:51",
+            "buttonLabel": "راجع النقطة دي عند 23:57–23:57"
+          }
+        },
+        {
+          "id": "s2-1-07",
+          "type": "single_choice",
+          "prompt": "لو عندك أكثر من شرط بديل بعد if، تستخدم إيه؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "print",
+              "feedback": "عرض ناتج."
+            },
+            {
+              "id": "b",
+              "text": "elif",
+              "feedback": "elif يختبر شرطًا بديلًا إذا لم يتحقق السابق."
+            },
+            {
+              "id": "c",
+              "text": "def",
+              "feedback": "تعريف function."
+            },
+            {
+              "id": "d",
+              "text": "import",
+              "feedback": "استيراد مكتبة."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "elif يختبر شرطًا بديلًا إذا لم يتحقق السابق.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 1576,
+            "endSeconds": 1687,
+            "displayRange": "26:16–28:07",
+            "buttonLabel": "راجع النقطة دي عند 26:16–26:16"
+          }
+        },
+        {
+          "id": "s2-1-08",
+          "type": "single_choice",
+          "prompt": "إيه القيم اللي بيمر عليها for i in range(3)؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "0, 1, 2",
+              "feedback": "range(3) يبدأ من صفر ولا يشمل 3."
+            },
+            {
+              "id": "b",
+              "text": "1, 2, 3",
+              "feedback": "البداية الافتراضية صفر."
+            },
+            {
+              "id": "c",
+              "text": "0, 1, 2, 3",
+              "feedback": "الحد النهائي غير مشمول."
+            },
+            {
+              "id": "d",
+              "text": "3 فقط",
+              "feedback": "range ينتج تسلسلًا."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "range(3) يبدأ من صفر ولا يشمل 3.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 1961,
+            "endSeconds": 2019,
+            "displayRange": "32:41–33:39",
+            "buttonLabel": "راجع النقطة دي عند 32:41–32:41"
+          }
+        },
+        {
+          "id": "s2-1-09",
+          "type": "single_choice",
+          "prompt": "while x < 5 مع x = 0؛ لو x لا تتغير إيه المشكلة؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "الحلقة تنفذ مرة واحدة",
+              "feedback": "لا يوجد ما يجعل الشرط خطأ."
+            },
+            {
+              "id": "b",
+              "text": "x تزيد تلقائيًا",
+              "feedback": "while لا تزيد المتغير تلقائيًا."
+            },
+            {
+              "id": "c",
+              "text": "تتحول إلى for",
+              "feedback": "نوع الحلقة لا يتغير."
+            },
+            {
+              "id": "d",
+              "text": "الشرط يظل صحيحًا وقد تستمر الحلقة بلا نهاية",
+              "feedback": "لازم يتغير الشرط أو يحدث خروج من الحلقة."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "لازم يتغير الشرط أو يحدث خروج من الحلقة.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 2149,
+            "endSeconds": 2221,
+            "displayRange": "35:49–37:01",
+            "buttonLabel": "راجع النقطة دي عند 35:49–35:49"
+          }
+        },
+        {
+          "id": "s2-1-10",
+          "type": "single_choice",
+          "prompt": "بعد تعريف function باستخدام def، إزاي تشغلها؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تستخدم import دائمًا",
+              "feedback": "الدالة المحلية لا تحتاج import."
+            },
+            {
+              "id": "b",
+              "text": "تعيد تعريفها كل مرة",
+              "feedback": "يمكن استدعاء التعريف الموجود."
+            },
+            {
+              "id": "c",
+              "text": "تنادي عليها باسمها مع الأقواس",
+              "feedback": "صح. بتنادي على الـfunction باسمها وبعده أقواس؛ تعريفها بـdef لوحده مش بيشغّل جسمها."
+            },
+            {
+              "id": "d",
+              "text": "تكتب اسمها فقط",
+              "feedback": "ده يشير للدالة بدون استدعاء."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "بعد تعريف الـfunction بـdef، بتشغّلها عن طريق اسمها وبعده أقواس؛ كتابة الاسم لوحده بتشير للـfunction من غير ما تستدعيها.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 2319,
+            "endSeconds": 2395,
+            "displayRange": "38:39–39:55",
+            "buttonLabel": "راجع النقطة دي عند 38:39–38:39"
+          }
+        },
+        {
+          "id": "s2-1-11",
+          "type": "single_choice",
+          "prompt": "لو الكود ممكن يرفع exception، إيه التركيب اللي يساعدك تتعامل معها؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "print فقط",
+              "feedback": "الطباعة لا تلتقط الاستثناء."
+            },
+            {
+              "id": "b",
+              "text": "try / except",
+              "feedback": "يسمح بمعالجة الاستثناء المتوقع بدل تركه يوقف المسار دون معالجة."
+            },
+            {
+              "id": "c",
+              "text": "list",
+              "feedback": "بنية بيانات."
+            },
+            {
+              "id": "d",
+              "text": "class فقط",
+              "feedback": "تعريف class لا يعالج الاستثناء تلقائيًا."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "يسمح بمعالجة الاستثناء المتوقع بدل تركه يوقف المسار دون معالجة.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 2551,
+            "endSeconds": 2682.84,
+            "displayRange": "42:31–44:42",
+            "buttonLabel": "راجع النقطة دي عند 42:31–42:31"
+          }
+        },
+        {
+          "id": "s2-1-12",
+          "type": "single_choice",
+          "prompt": "إيه الفرق بين class وinstance؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "class نموذج وinstance كائن مبني عليه",
+              "feedback": "زي نموذج بيانات الطالب وكل طالب كائن مستقل."
+            },
+            {
+              "id": "b",
+              "text": "الاتنين نفس الكائن دائمًا",
+              "feedback": "النموذج يمكن إنشاء عدة كائنات منه."
+            },
+            {
+              "id": "c",
+              "text": "instance مكتبة خارجية",
+              "feedback": "هو كائن من class."
+            },
+            {
+              "id": "d",
+              "text": "class مجرد رقم",
+              "feedback": "هو تعريف لبنية وسلوك."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "زي نموذج بيانات الطالب وكل طالب كائن مستقل.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 2709,
+            "endSeconds": 2986,
+            "displayRange": "45:09–49:46",
+            "buttonLabel": "راجع النقطة دي عند 45:09–45:09"
+          }
+        }
+      ],
+      "lessonNumber": "2.2",
+      "displayTitle": "2.2 Programming Basics",
+      "sectionNumber": "2",
+      "sectionTitle": "Programming Basics",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s2-api",
+      "lessonId": null,
+      "title": "API",
+      "kind": "formative",
+      "sourceVideoFilename": "2 - API.mp4",
+      "sourceSrtFilename": "2 - API.mp4.srt",
+      "questions": [
+        {
+          "id": "s2-2-01",
+          "type": "single_choice",
+          "prompt": "ليه تطبيق مطعم يستخدم API للخرائط؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "عشان يمتلك كود جوجل",
+              "feedback": "استخدام الواجهة لا يمنح الكود الداخلي."
+            },
+            {
+              "id": "b",
+              "text": "عشان يلغي السيرفر",
+              "feedback": "الخدمة قد تعمل على سيرفر خارجي."
+            },
+            {
+              "id": "c",
+              "text": "عشان كل الخدمات مجانية",
+              "feedback": "الأسعار تختلف حسب الخدمة."
+            },
+            {
+              "id": "d",
+              "text": "يستفيد من خدمة موجودة دون بناء الخرائط من الصفر",
+              "feedback": "API يسمح للتطبيقات بالتواصل وفق واجهة محددة."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "API يسمح للتطبيقات بالتواصل وفق واجهة محددة.",
+          "review": {
+            "sourceVideoFilename": "2 - API.mp4",
+            "sourceSrtFilename": "2 - API.mp4.srt",
+            "startSeconds": 27,
+            "endSeconds": 201,
+            "displayRange": "00:27–03:21",
+            "buttonLabel": "راجع النقطة دي عند 00:27–00:27"
+          }
+        },
+        {
+          "id": "s2-2-02",
+          "type": "single_choice",
+          "prompt": "قبل إرسال request لخدمة جديدة، تراجع إيه؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "اسم ملف Python فقط",
+              "feedback": "لا يوضح واجهة الخدمة."
+            },
+            {
+              "id": "b",
+              "text": "أي URL عشوائي",
+              "feedback": "لازم تستخدم العنوان الصحيح."
+            },
+            {
+              "id": "c",
+              "text": "API documentation",
+              "feedback": "التوثيق يوضح العناوين وطريقة الطلب والبيانات."
+            },
+            {
+              "id": "d",
+              "text": "لون واجهة الموقع",
+              "feedback": "لا يحدد عقد API."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "التوثيق يوضح العناوين وطريقة الطلب والبيانات.",
+          "review": {
+            "sourceVideoFilename": "2 - API.mp4",
+            "sourceSrtFilename": "2 - API.mp4.srt",
+            "startSeconds": 360,
+            "endSeconds": 480.84,
+            "displayRange": "06:00–08:00",
+            "buttonLabel": "راجع النقطة دي عند 06:00–06:00"
+          }
+        },
+        {
+          "id": "s2-2-03",
+          "type": "single_choice",
+          "prompt": "في مثال بيانات المنيو، أي method تجيب بيانات؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "DELETE",
+              "feedback": "يستخدم للحذف."
+            },
+            {
+              "id": "b",
+              "text": "GET",
+              "feedback": "GET مخصص لاسترجاع البيانات في المثال."
+            },
+            {
+              "id": "c",
+              "text": "POST",
+              "feedback": "يستخدم للإرسال أو الإنشاء في المثال."
+            },
+            {
+              "id": "d",
+              "text": "PUT",
+              "feedback": "يستخدم للتعديل أو الاستبدال."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "GET مخصص لاسترجاع البيانات في المثال.",
+          "review": {
+            "sourceVideoFilename": "2 - API.mp4",
+            "sourceSrtFilename": "2 - API.mp4.srt",
+            "startSeconds": 480.84,
+            "endSeconds": 553.84,
+            "displayRange": "08:00–09:13",
+            "buttonLabel": "راجع النقطة دي عند 08:00–08:00"
+          }
+        },
+        {
+          "id": "s2-2-04",
+          "type": "single_choice",
+          "prompt": "لو مطلوب حذف عنصر من المنيو حسب الواجهة الموضحة، تختار؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "DELETE",
+              "feedback": "DELETE يطلب حذف المورد."
+            },
+            {
+              "id": "b",
+              "text": "GET",
+              "feedback": "يقرأ المورد."
+            },
+            {
+              "id": "c",
+              "text": "POST",
+              "feedback": "يرسل بيانات للمعالجة أو الإنشاء."
+            },
+            {
+              "id": "d",
+              "text": "PUT",
+              "feedback": "يعدل أو يستبدل المورد."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "DELETE يطلب حذف المورد.",
+          "review": {
+            "sourceVideoFilename": "2 - API.mp4",
+            "sourceSrtFilename": "2 - API.mp4.srt",
+            "startSeconds": 480.84,
+            "endSeconds": 553.84,
+            "displayRange": "08:00–09:13",
+            "buttonLabel": "راجع النقطة دي عند 08:00–08:00"
+          }
+        },
+        {
+          "id": "s2-2-05",
+          "type": "single_choice",
+          "prompt": "فين تحط category=phones كفلتر لو التوثيق طالب query parameter؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "في اسم المكتبة",
+              "feedback": "اسم المكتبة ليس parameter."
+            },
+            {
+              "id": "b",
+              "text": "في status code",
+              "feedback": "ده جزء من الرد."
+            },
+            {
+              "id": "c",
+              "text": "في اسم method",
+              "feedback": "الـmethod يحدد نوع العملية."
+            },
+            {
+              "id": "d",
+              "text": "في query string بعد ?",
+              "feedback": "الـquery parameters جزء من URL وتستخدم مثلًا للفلاتر."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "الـquery parameters جزء من URL وتستخدم مثلًا للفلاتر.",
+          "review": {
+            "sourceVideoFilename": "2 - API.mp4",
+            "sourceSrtFilename": "2 - API.mp4.srt",
+            "startSeconds": 653.84,
+            "endSeconds": 715.84,
+            "displayRange": "10:53–11:55",
+            "buttonLabel": "راجع النقطة دي عند 10:53–10:53"
+          }
+        },
+        {
+          "id": "s2-2-06",
+          "type": "single_choice",
+          "prompt": "لو التوثيق طالب API key في Authorization header، تحطه فين؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "في اسم النموذج",
+              "feedback": "اسم النموذج ليس مفتاحًا."
+            },
+            {
+              "id": "b",
+              "text": "في URL رغم أن التوثيق يطلب header",
+              "feedback": "اتبع المكان المحدد في التوثيق."
+            },
+            {
+              "id": "c",
+              "text": "Request headers",
+              "feedback": "الهيدر يحمل بيانات الاعتماد حسب عقد الخدمة."
+            },
+            {
+              "id": "d",
+              "text": "في نص الرد",
+              "feedback": "الرد يأتي بعد الطلب."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "الهيدر يحمل بيانات الاعتماد حسب عقد الخدمة.",
+          "review": {
+            "sourceVideoFilename": "2 - API.mp4",
+            "sourceSrtFilename": "2 - API.mp4.srt",
+            "startSeconds": 715.84,
+            "endSeconds": 769.84,
+            "displayRange": "11:55–12:49",
+            "buttonLabel": "راجع النقطة دي عند 11:55–11:55"
+          }
+        },
+        {
+          "id": "s2-2-07",
+          "type": "single_choice",
+          "prompt": "فين تحط JSON data المطلوبة لإنشاء سجل عبر POST حسب المثال؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "اسم السيرفر",
+              "feedback": "العنوان يحدد الوجهة."
+            },
+            {
+              "id": "b",
+              "text": "Request body",
+              "feedback": "الـbody يحمل البيانات المرسلة."
+            },
+            {
+              "id": "c",
+              "text": "Status code",
+              "feedback": "ده حالة الرد."
+            },
+            {
+              "id": "d",
+              "text": "HTTP method name",
+              "feedback": "ده نوع العملية فقط."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "الـbody يحمل البيانات المرسلة.",
+          "review": {
+            "sourceVideoFilename": "2 - API.mp4",
+            "sourceSrtFilename": "2 - API.mp4.srt",
+            "startSeconds": 822.84,
+            "endSeconds": 856.84,
+            "displayRange": "13:42–14:16",
+            "buttonLabel": "راجع النقطة دي عند 13:42–13:42"
+          }
+        },
+        {
+          "id": "s2-2-08",
+          "type": "single_choice",
+          "prompt": "ظهور HTTP 404 غالبًا يعني إيه؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "المورد المطلوب غير موجود",
+              "feedback": "404 يشير إلى عدم العثور على المورد."
+            },
+            {
+              "id": "b",
+              "text": "نجاح الطلب",
+              "feedback": "404 ليس حالة نجاح."
+            },
+            {
+              "id": "c",
+              "text": "تم تدريب النموذج",
+              "feedback": "لا علاقة له بالتدريب."
+            },
+            {
+              "id": "d",
+              "text": "لازم تغيّر لغة البرمجة",
+              "feedback": "راجع المورد والعنوان أولًا."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "404 يشير إلى عدم العثور على المورد.",
+          "review": {
+            "sourceVideoFilename": "2 - API.mp4",
+            "sourceSrtFilename": "2 - API.mp4.srt",
+            "startSeconds": 777.84,
+            "endSeconds": 807.84,
+            "displayRange": "12:57–13:27",
+            "buttonLabel": "راجع النقطة دي عند 12:57–12:57"
+          }
+        },
+        {
+          "id": "s2-2-09",
+          "type": "single_choice",
+          "prompt": "لو مفيش integration جاهز لخدمة في n8n، تستخدم إيه وفق الدرس؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تحذف الخدمة",
+              "feedback": "عدم وجود node جاهز لا يمنع API."
+            },
+            {
+              "id": "b",
+              "text": "تكتب عنوان عشوائي",
+              "feedback": "لازم endpoint موثق."
+            },
+            {
+              "id": "c",
+              "text": "تستغني عن بيانات الاعتماد",
+              "feedback": "قد تكون مطلوبة."
+            },
+            {
+              "id": "d",
+              "text": "HTTP Request node",
+              "feedback": "يمكن تكوين طلب عام من توثيق الخدمة."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "يمكن تكوين طلب عام من توثيق الخدمة.",
+          "review": {
+            "sourceVideoFilename": "2 - API.mp4",
+            "sourceSrtFilename": "2 - API.mp4.srt",
+            "startSeconds": 1251.84,
+            "endSeconds": 1358.84,
+            "displayRange": "20:51–22:38",
+            "buttonLabel": "راجع النقطة دي عند 20:51–20:51"
+          }
+        }
+      ],
+      "lessonNumber": "2.3",
+      "displayTitle": "2.3 API",
+      "sectionNumber": "2",
+      "sectionTitle": "Programming Basics",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s2-environment",
+      "lessonId": null,
+      "title": "Environment",
+      "kind": "formative",
+      "sourceVideoFilename": "3 - Environment.mp4",
+      "sourceSrtFilename": "3 - Environment.mp4.srt",
+      "questions": [
+        {
+          "id": "s2-3-01",
+          "type": "single_choice",
+          "prompt": "إيه وظيفة Cursor في الدرس؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "LLM API key",
+              "feedback": "المفتاح بيانات اعتماد."
+            },
+            {
+              "id": "b",
+              "text": "ملف PDF",
+              "feedback": "مش مستند PDF."
+            },
+            {
+              "id": "c",
+              "text": "قاعدة بيانات",
+              "feedback": "ليس قاعدة بيانات."
+            },
+            {
+              "id": "d",
+              "text": "IDE لكتابة وإدارة الكود",
+              "feedback": "هو بيئة تطوير تساعد في كتابة الكود."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "هو بيئة تطوير تساعد في كتابة الكود.",
+          "review": {
+            "sourceVideoFilename": "3 - Environment.mp4",
+            "sourceSrtFilename": "3 - Environment.mp4.srt",
+            "startSeconds": 26,
+            "endSeconds": 99,
+            "displayRange": "00:26–01:39",
+            "buttonLabel": "راجع النقطة دي عند 00:26–00:26"
+          }
+        },
+        {
+          "id": "s2-3-02",
+          "type": "single_choice",
+          "prompt": "ليه نستخدم virtual environment؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "لإلغاء Python",
+              "feedback": "ما زلنا نحتاج Python."
+            },
+            {
+              "id": "b",
+              "text": "لرفع الملفات للإنترنت",
+              "feedback": "العزل لا يعني رفع الملفات."
+            },
+            {
+              "id": "c",
+              "text": "لعزل اعتماديات بيئة Python للمشروع",
+              "feedback": "العزل يقلل تعارض الحزم؛ ليس حاجز أمان كاملًا."
+            },
+            {
+              "id": "d",
+              "text": "لعزل أي كود ضار تمامًا",
+              "feedback": "البيئة الافتراضية ليست sandbox أمنيًا."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "العزل يقلل تعارض الحزم؛ ليس حاجز أمان كاملًا.",
+          "review": {
+            "sourceVideoFilename": "3 - Environment.mp4",
+            "sourceSrtFilename": "3 - Environment.mp4.srt",
+            "startSeconds": 235,
+            "endSeconds": 374.2,
+            "displayRange": "03:55–06:14",
+            "buttonLabel": "راجع النقطة دي عند 03:55–03:55"
+          }
+        },
+        {
+          "id": "s2-3-03",
+          "type": "single_choice",
+          "prompt": "أي أمر يتحقق من وجود uv ويعرض الإصدار؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "print(uv)",
+              "feedback": "ليس أمر تحقق في الترمينال."
+            },
+            {
+              "id": "b",
+              "text": "uv --version",
+              "feedback": "يعرض إصدار الأداة إذا كانت متاحة."
+            },
+            {
+              "id": "c",
+              "text": "uv run first.py",
+              "feedback": "يشغل ملفًا."
+            },
+            {
+              "id": "d",
+              "text": "uv sync",
+              "feedback": "يزامن الاعتماديات."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "يعرض إصدار الأداة إذا كانت متاحة.",
+          "review": {
+            "sourceVideoFilename": "3 - Environment.mp4",
+            "sourceSrtFilename": "3 - Environment.mp4.srt",
+            "startSeconds": 324.2,
+            "endSeconds": 342.2,
+            "displayRange": "05:24–05:42",
+            "buttonLabel": "راجع النقطة دي عند 05:24–05:24"
+          }
+        },
+        {
+          "id": "s2-3-04",
+          "type": "single_choice",
+          "prompt": "إيه وظيفة uv sync في المشروع؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "مزامنة اعتماديات المشروع وتجهيز البيئة",
+              "feedback": "يجهز بيئة المشروع وفق إعداداته."
+            },
+            {
+              "id": "b",
+              "text": "توليد API key",
+              "feedback": "لا يصدر مفاتيح."
+            },
+            {
+              "id": "c",
+              "text": "رفع CV",
+              "feedback": "لا يرفع ملفات."
+            },
+            {
+              "id": "d",
+              "text": "إرسال HTTP request للنموذج",
+              "feedback": "ليس استدعاء LLM."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "يجهز بيئة المشروع وفق إعداداته.",
+          "review": {
+            "sourceVideoFilename": "3 - Environment.mp4",
+            "sourceSrtFilename": "3 - Environment.mp4.srt",
+            "startSeconds": 366.2,
+            "endSeconds": 402.2,
+            "displayRange": "06:06–06:42",
+            "buttonLabel": "راجع النقطة دي عند 06:06–06:06"
+          }
+        },
+        {
+          "id": "s2-3-05",
+          "type": "single_choice",
+          "prompt": "بعد حفظ first.py، إزاي تشغله زي الدرس؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "uv add first.py",
+              "feedback": "add لإضافة الاعتماديات."
+            },
+            {
+              "id": "b",
+              "text": "first.pdf",
+              "feedback": "ده ليس أمر تشغيل Python."
+            },
+            {
+              "id": "c",
+              "text": "uv --version",
+              "feedback": "يعرض الإصدار فقط."
+            },
+            {
+              "id": "d",
+              "text": "uv run first.py",
+              "feedback": "يشغل السكربت داخل بيئة المشروع."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "يشغل السكربت داخل بيئة المشروع.",
+          "review": {
+            "sourceVideoFilename": "3 - Environment.mp4",
+            "sourceSrtFilename": "3 - Environment.mp4.srt",
+            "startSeconds": 570.2,
+            "endSeconds": 604.2,
+            "displayRange": "09:30–10:04",
+            "buttonLabel": "راجع النقطة دي عند 09:30–09:30"
+          }
+        }
+      ],
+      "lessonNumber": "2.4",
+      "displayTitle": "2.4 Environment",
+      "sectionNumber": "2",
+      "sectionTitle": "Programming Basics",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s2-google-colab",
+      "lessonId": null,
+      "title": "Google Colab",
+      "kind": "formative",
+      "sourceVideoFilename": "6 - Google Colab.mp4",
+      "sourceSrtFilename": "6 - Google Colab Lec.mp4.srt",
+      "questions": [
+        {
+          "id": "s2-6-01",
+          "type": "single_choice",
+          "prompt": "ليه اتقدم Google Colab كبديل في الدرس؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "لأنه لا يحتاج أي مكتبات",
+              "feedback": "قد تحتاج تثبيت مكتبات."
+            },
+            {
+              "id": "b",
+              "text": "لأنه يلغي API key",
+              "feedback": "الخدمات قد تحتاج مفتاحًا."
+            },
+            {
+              "id": "c",
+              "text": "لأنه يحول كل notebook إلى production",
+              "feedback": "الدرس يفرّق بين التجربة والنشر."
+            },
+            {
+              "id": "d",
+              "text": "بيئة سحابية تقلل مشاكل الإعداد المحلي",
+              "feedback": "يمكن تجربة الكود في notebook على السحابة."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "يمكن تجربة الكود في notebook على السحابة.",
+          "review": {
+            "sourceVideoFilename": "6 - Google Colab.mp4",
+            "sourceSrtFilename": "6 - Google Colab Lec.mp4.srt",
+            "startSeconds": 49.2,
+            "endSeconds": 134.1,
+            "displayRange": "00:49–02:14",
+            "buttonLabel": "راجع النقطة دي عند 00:49–00:49"
+          }
+        },
+        {
+          "id": "s2-6-02",
+          "type": "single_choice",
+          "prompt": "فين تخزن المفتاح في Colab حسب الدرس؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "في اسم notebook",
+              "feedback": "الاسم ليس مخزن أسرار."
+            },
+            {
+              "id": "b",
+              "text": "داخل نص السؤال",
+              "feedback": "قد يرسل السر للنموذج."
+            },
+            {
+              "id": "c",
+              "text": "Secrets مع منح notebook الوصول",
+              "feedback": "تستخدم مخزن الأسرار بدل وضع المفتاح في خلية مشتركة."
+            },
+            {
+              "id": "d",
+              "text": "داخل print",
+              "feedback": "قد يكشف المفتاح."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "تستخدم مخزن الأسرار بدل وضع المفتاح في خلية مشتركة.",
+          "review": {
+            "sourceVideoFilename": "6 - Google Colab.mp4",
+            "sourceSrtFilename": "6 - Google Colab Lec.mp4.srt",
+            "startSeconds": 191.08,
+            "endSeconds": 281.08,
+            "displayRange": "03:11–04:41",
+            "buttonLabel": "راجع النقطة دي عند 03:11–03:11"
+          }
+        },
+        {
+          "id": "s2-6-03",
+          "type": "single_choice",
+          "prompt": "أي طريقة استخدمها الدرس لقراءة secret في Colab؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "PdfReader",
+              "feedback": "لقراءة PDF."
+            },
+            {
+              "id": "b",
+              "text": "userdata.get(\"OPENAI_API_KEY\")",
+              "feedback": "بعد from google.colab import userdata وبالاسم الصحيح."
+            },
+            {
+              "id": "c",
+              "text": "print(\"OPENAI_API_KEY\")",
+              "feedback": "يطبع الاسم فقط."
+            },
+            {
+              "id": "d",
+              "text": "uv --version",
+              "feedback": "يفحص uv."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "بعد from google.colab import userdata وبالاسم الصحيح.",
+          "review": {
+            "sourceVideoFilename": "6 - Google Colab.mp4",
+            "sourceSrtFilename": "6 - Google Colab Lec.mp4.srt",
+            "startSeconds": 251.08,
+            "endSeconds": 311.08,
+            "displayRange": "04:11–05:11",
+            "buttonLabel": "راجع النقطة دي عند 04:11–04:11"
+          }
+        },
+        {
+          "id": "s2-6-04",
+          "type": "single_choice",
+          "prompt": "لو مكتبة pypdf غير موجودة في Colab، إيه طريقة التثبيت المعروضة؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "!pip install pypdf",
+              "feedback": "علامة ! تشغل أمر shell في notebook."
+            },
+            {
+              "id": "b",
+              "text": "import فقط مهما كانت الحزمة غائبة",
+              "feedback": "الاستيراد لا يثبت الحزمة."
+            },
+            {
+              "id": "c",
+              "text": "تغيير اسم CV",
+              "feedback": "لا يثبت المكتبة."
+            },
+            {
+              "id": "d",
+              "text": "إلغاء الـAPI key",
+              "feedback": "لا يحل مشكلة الحزمة."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "علامة ! تشغل أمر shell في notebook.",
+          "review": {
+            "sourceVideoFilename": "6 - Google Colab.mp4",
+            "sourceSrtFilename": "6 - Google Colab Lec.mp4.srt",
+            "startSeconds": 311.08,
+            "endSeconds": 401.08,
+            "displayRange": "05:11–06:41",
+            "buttonLabel": "راجع النقطة دي عند 05:11–05:11"
+          }
+        },
+        {
+          "id": "s2-6-05",
+          "type": "single_choice",
+          "prompt": "لو الكود لا يجد mycv.pdf في Colab، تبدأ بإيه؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تغيير model فقط",
+              "feedback": "المشكلة في الملف قبل النموذج."
+            },
+            {
+              "id": "b",
+              "text": "إظهار المفتاح",
+              "feedback": "لا يساعد في العثور على الملف."
+            },
+            {
+              "id": "c",
+              "text": "حذف كود القراءة",
+              "feedback": "الملف مطلوب للتطبيق."
+            },
+            {
+              "id": "d",
+              "text": "ارفع الملف للبيئة وراجع الاسم والمسار",
+              "feedback": "لازم الملف يكون متاحًا في المسار الذي يقرأه الكود."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "لازم الملف يكون متاحًا في المسار الذي يقرأه الكود.",
+          "review": {
+            "sourceVideoFilename": "6 - Google Colab.mp4",
+            "sourceSrtFilename": "6 - Google Colab Lec.mp4.srt",
+            "startSeconds": 371.08,
+            "endSeconds": 433.58,
+            "displayRange": "06:11–07:13",
+            "buttonLabel": "راجع النقطة دي عند 06:11–06:11"
+          }
+        }
+      ],
+      "lessonNumber": "2.5",
+      "displayTitle": "2.5 Google Colab",
+      "sectionNumber": "2",
+      "sectionTitle": "Programming Basics",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s2-first-genai-app",
+      "lessonId": null,
+      "title": "Your First GenAI Application",
+      "kind": "formative",
+      "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+      "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+      "questions": [
+        {
+          "id": "s2-4-01",
+          "type": "single_choice",
+          "prompt": "إيه الفرق بين goal وscenario في Chat with CV؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "الاتنين اسم النموذج",
+              "feedback": "النموذج قرار منفصل."
+            },
+            {
+              "id": "b",
+              "text": "goal هو API key",
+              "feedback": "المفتاح وسيلة وصول."
+            },
+            {
+              "id": "c",
+              "text": "scenario هو السعر فقط",
+              "feedback": "السعر جزء من اختيار النموذج."
+            },
+            {
+              "id": "d",
+              "text": "goal النتيجة المطلوبة وscenario خطوات الوصول لها",
+              "feedback": "الهدف الإجابة عن CV والسيناريو يحدد القراءة والسؤال والرد."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "الهدف الإجابة عن CV والسيناريو يحدد القراءة والسؤال والرد.",
+          "review": {
+            "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+            "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+            "startSeconds": 72,
+            "endSeconds": 222,
+            "displayRange": "01:12–03:42",
+            "buttonLabel": "راجع النقطة دي عند 01:12–01:12"
+          }
+        },
+        {
+          "id": "s2-4-02",
+          "type": "single_choice",
+          "prompt": "لو التطبيق يقرأ نص CV ويجيب عنه، تختار الموديل بناءً على إيه؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "دعم الفيديو فقط",
+              "feedback": "المهمة نصية."
+            },
+            {
+              "id": "b",
+              "text": "الاسم الأقصر",
+              "feedback": "لا يحدد الجودة."
+            },
+            {
+              "id": "c",
+              "text": "دعم النص والسياق والتكلفة وجودة التجربة",
+              "feedback": "اختيار النموذج يعتمد على متطلبات المهمة."
+            },
+            {
+              "id": "d",
+              "text": "أغلى موديل دائمًا",
+              "feedback": "التكلفة لا تضمن الملاءمة."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "اختيار النموذج يعتمد على متطلبات المهمة.",
+          "review": {
+            "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+            "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+            "startSeconds": 222,
+            "endSeconds": 298,
+            "displayRange": "03:42–04:58",
+            "buttonLabel": "راجع النقطة دي عند 03:42–03:42"
+          }
+        },
+        {
+          "id": "s2-4-03",
+          "type": "single_choice",
+          "prompt": "إيه أفضل تعامل مع API key؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "طباعته كاملًا للتجربة",
+              "feedback": "قد يتسرب عبر المخرجات."
+            },
+            {
+              "id": "b",
+              "text": "حفظه بسرية وعدم مشاركته",
+              "feedback": "المفتاح يشبه كلمة مرور للوصول للخدمة."
+            },
+            {
+              "id": "c",
+              "text": "نشره في الكود",
+              "feedback": "قد يسمح باستخدام حسابك."
+            },
+            {
+              "id": "d",
+              "text": "إرساله مع سؤال CV",
+              "feedback": "ليس جزءًا من السؤال."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "المفتاح يشبه كلمة مرور للوصول للخدمة.",
+          "review": {
+            "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+            "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+            "startSeconds": 503.86,
+            "endSeconds": 544.86,
+            "displayRange": "08:23–09:04",
+            "buttonLabel": "راجع النقطة دي عند 08:23–08:23"
+          }
+        },
+        {
+          "id": "s2-4-04",
+          "type": "single_choice",
+          "prompt": "في التشغيل المحلي، إيه دور load_dotenv وos.getenv؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تحميل إعدادات .env ثم قراءة قيمة المفتاح",
+              "feedback": "تفصل الإعدادات عن الكود؛ .env ليس تشفيرًا بحد ذاته."
+            },
+            {
+              "id": "b",
+              "text": "تشفير PDF",
+              "feedback": "ليست أدوات تشفير."
+            },
+            {
+              "id": "c",
+              "text": "تدريب LLM",
+              "feedback": "لا علاقة بالتدريب."
+            },
+            {
+              "id": "d",
+              "text": "إرسال prompt",
+              "feedback": "قراءة المفتاح تسبق طلب النموذج."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "تفصل الإعدادات عن الكود؛ .env ليس تشفيرًا بحد ذاته.",
+          "review": {
+            "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+            "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+            "startSeconds": 832.86,
+            "endSeconds": 967.86,
+            "displayRange": "13:52–16:07",
+            "buttonLabel": "راجع النقطة دي عند 13:52–13:52"
+          }
+        },
+        {
+          "id": "s2-4-05",
+          "type": "single_choice",
+          "prompt": "إيه الفرق بين system وuser داخل messages؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "system هو كلمة المرور",
+              "feedback": "ليس بيانات اعتماد."
+            },
+            {
+              "id": "b",
+              "text": "user اسم المكتبة",
+              "feedback": "هو دور رسالة."
+            },
+            {
+              "id": "c",
+              "text": "الاتنين HTTP methods",
+              "feedback": "هما أدوار رسائل."
+            },
+            {
+              "id": "d",
+              "text": "system يحدد الدور والتعليمات وuser يحمل طلب المستخدم",
+              "feedback": "كل رسالة لها role وcontent."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "كل رسالة لها role وcontent.",
+          "review": {
+            "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+            "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+            "startSeconds": 1210.86,
+            "endSeconds": 1348.86,
+            "displayRange": "20:10–22:28",
+            "buttonLabel": "راجع النقطة دي عند 20:10–20:10"
+          }
+        },
+        {
+          "id": "s2-4-06",
+          "type": "single_choice",
+          "prompt": "بعد تجهيز messages وmodel، إيه خطوة إرسالها في المثال؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "print(messages) فقط",
+              "feedback": "يعرض الرسائل دون إرسال."
+            },
+            {
+              "id": "b",
+              "text": "uv sync فقط",
+              "feedback": "يجهز البيئة."
+            },
+            {
+              "id": "c",
+              "text": "client.chat.completions.create(...)",
+              "feedback": "الاستدعاء يرسل النموذج والرسائل للخدمة."
+            },
+            {
+              "id": "d",
+              "text": "PdfReader فقط",
+              "feedback": "يقرأ الملف وليس النموذج."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "الاستدعاء يرسل النموذج والرسائل للخدمة.",
+          "review": {
+            "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+            "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+            "startSeconds": 1479.86,
+            "endSeconds": 1756.86,
+            "displayRange": "24:39–29:16",
+            "buttonLabel": "راجع النقطة دي عند 24:39–24:39"
+          }
+        },
+        {
+          "id": "s2-4-07",
+          "type": "single_choice",
+          "prompt": "في استجابة Chat Completions المعروضة، إزاي تستخرج نص أول إجابة؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "print(model)",
+              "feedback": "يطبع اسم النموذج فقط."
+            },
+            {
+              "id": "b",
+              "text": "response.choices[0].message.content",
+              "feedback": "تصل إلى محتوى الرسالة في أول choice."
+            },
+            {
+              "id": "c",
+              "text": "response[1] دائمًا",
+              "feedback": "لا يطابق بنية المثال."
+            },
+            {
+              "id": "d",
+              "text": "response.api_key",
+              "feedback": "المفتاح ليس نص الإجابة."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "تصل إلى محتوى الرسالة في أول choice.",
+          "review": {
+            "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+            "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+            "startSeconds": 1804.86,
+            "endSeconds": 1852.86,
+            "displayRange": "30:04–30:52",
+            "buttonLabel": "راجع النقطة دي عند 30:04–30:04"
+          }
+        },
+        {
+          "id": "s2-4-08",
+          "type": "single_choice",
+          "prompt": "ليه نستخدم pypdf في التطبيق؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "استخراج النص من صفحات CV PDF",
+              "feedback": "النص المستخرج يدخل في سياق النموذج."
+            },
+            {
+              "id": "b",
+              "text": "إصدار API key",
+              "feedback": "المكتبة لا تصدر مفاتيح."
+            },
+            {
+              "id": "c",
+              "text": "إنشاء موديل جديد",
+              "feedback": "ليست مكتبة تدريب."
+            },
+            {
+              "id": "d",
+              "text": "تشغيل uv",
+              "feedback": "ليست مدير حزم."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "النص المستخرج يدخل في سياق النموذج.",
+          "review": {
+            "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+            "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+            "startSeconds": 1896.86,
+            "endSeconds": 2271.86,
+            "displayRange": "31:36–37:51",
+            "buttonLabel": "راجع النقطة دي عند 31:36–31:36"
+          }
+        },
+        {
+          "id": "s2-4-09",
+          "type": "single_choice",
+          "prompt": "إزاي نخلي المستخدم يسأل أكتر من مرة؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "استدعاء واحد فقط",
+              "feedback": "يتيح سؤالًا واحدًا."
+            },
+            {
+              "id": "b",
+              "text": "إعادة تثبيت المكتبات لكل سؤال",
+              "feedback": "غير مطلوب."
+            },
+            {
+              "id": "c",
+              "text": "طباعة المفتاح كل مرة",
+              "feedback": "غير آمن ولا يكرر منطق المحادثة."
+            },
+            {
+              "id": "d",
+              "text": "حلقة while مع شرط خروج واضح",
+              "feedback": "الحلقة تكرر استقبال السؤال وإرسال الرد حتى الخروج."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "الحلقة تكرر استقبال السؤال وإرسال الرد حتى الخروج.",
+          "review": {
+            "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+            "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+            "startSeconds": 2468.86,
+            "endSeconds": 2670.86,
+            "displayRange": "41:08–44:30",
+            "buttonLabel": "راجع النقطة دي عند 41:08–41:08"
+          }
+        }
+      ],
+      "lessonNumber": "2.6",
+      "displayTitle": "2.6 Your First GenAI Application",
+      "sectionNumber": "2",
+      "sectionTitle": "Programming Basics",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s2-ai-generated-code",
+      "lessonId": null,
+      "title": "AI Generated Code",
+      "kind": "formative",
+      "sourceVideoFilename": "5 - AI Generated Code.mp4",
+      "sourceSrtFilename": "5 - AI Generated Project Code.mp4.srt",
+      "questions": [
+        {
+          "id": "s2-5-01",
+          "type": "single_choice",
+          "prompt": "إيه الفكرة الأساسية من AI Generated Code؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "قبول أي كود دون فهم",
+              "feedback": "الدرس يوضح أهمية فهم المخرجات."
+            },
+            {
+              "id": "b",
+              "text": "حفظ كل سطر",
+              "feedback": "الهدف تطبيق المفاهيم."
+            },
+            {
+              "id": "c",
+              "text": "ترك الهدف للـAI بالكامل",
+              "feedback": "المهندس يحدد السيناريو."
+            },
+            {
+              "id": "d",
+              "text": "تصميم الحل وفهمه ثم توجيه AI لكتابة الكود",
+              "feedback": "التركيز على التفكير الهندسي لا مجرد كتابة الأسطر."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "التركيز على التفكير الهندسي لا مجرد كتابة الأسطر.",
+          "review": {
+            "sourceVideoFilename": "5 - AI Generated Code.mp4",
+            "sourceSrtFilename": "5 - AI Generated Project Code.mp4.srt",
+            "startSeconds": 9,
+            "endSeconds": 64,
+            "displayRange": "00:09–01:04",
+            "buttonLabel": "راجع النقطة دي عند 00:09–00:09"
+          }
+        },
+        {
+          "id": "s2-5-02",
+          "type": "single_choice",
+          "prompt": "أي طلب أفضل لتوليد التطبيق؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "اكتب أي كود",
+              "feedback": "لا يحدد الهدف."
+            },
+            {
+              "id": "b",
+              "text": "اكتب اسم المكتبة فقط",
+              "feedback": "لا يصف التدفق المطلوب."
+            },
+            {
+              "id": "c",
+              "text": "حدد قراءة PDF واستخراج النص والموديل والأسئلة وشكل الرد",
+              "feedback": "وصف السيناريو والمتطلبات يوجه توليد الكود."
+            },
+            {
+              "id": "d",
+              "text": "اعمل حاجة AI",
+              "feedback": "طلب غامض."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "وصف السيناريو والمتطلبات يوجه توليد الكود.",
+          "review": {
+            "sourceVideoFilename": "5 - AI Generated Code.mp4",
+            "sourceSrtFilename": "5 - AI Generated Project Code.mp4.srt",
+            "startSeconds": 66,
+            "endSeconds": 128,
+            "displayRange": "01:06–02:08",
+            "buttonLabel": "راجع النقطة دي عند 01:06–01:06"
+          }
+        },
+        {
+          "id": "s2-5-03",
+          "type": "single_choice",
+          "prompt": "لو AI حط المفتاح داخل الكود واستخدم pip بينما المشروع uv، تعمل إيه؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "احذف كل المكتبات",
+              "feedback": "التطبيق يحتاج اعتماديات."
+            },
+            {
+              "id": "b",
+              "text": "اطلب .env واستخدام uv ومكتبة العميل المناسبة",
+              "feedback": "صحح الكود وفق متطلبات المشروع وأفضل الممارسات."
+            },
+            {
+              "id": "c",
+              "text": "انشر المفتاح",
+              "feedback": "يعرض الاعتماد للخطر."
+            },
+            {
+              "id": "d",
+              "text": "اترك كل شيء كما هو",
+              "feedback": "لا يطابق البيئة المطلوبة."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "صحح الكود وفق متطلبات المشروع وأفضل الممارسات.",
+          "review": {
+            "sourceVideoFilename": "5 - AI Generated Code.mp4",
+            "sourceSrtFilename": "5 - AI Generated Project Code.mp4.srt",
+            "startSeconds": 194,
+            "endSeconds": 259,
+            "displayRange": "03:14–04:19",
+            "buttonLabel": "راجع النقطة دي عند 03:14–03:14"
+          }
+        },
+        {
+          "id": "s2-5-04",
+          "type": "single_choice",
+          "prompt": "ليه الكود يستخدم raise عند غياب المفتاح؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "يرفع استثناء واضح بدل متابعة طلب بلا اعتماد",
+              "feedback": "الاستثناء يوقف المسار ما لم تتم معالجته."
+            },
+            {
+              "id": "b",
+              "text": "يخلق مفتاحًا تلقائيًا",
+              "feedback": "raise لا يصدر مفتاحًا."
+            },
+            {
+              "id": "c",
+              "text": "يخفي الخطأ",
+              "feedback": "يعلن الخطأ."
+            },
+            {
+              "id": "d",
+              "text": "يقرأ PDF",
+              "feedback": "لا علاقة له بقراءة الملف."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "الاستثناء يوقف المسار ما لم تتم معالجته.",
+          "review": {
+            "sourceVideoFilename": "5 - AI Generated Code.mp4",
+            "sourceSrtFilename": "5 - AI Generated Project Code.mp4.srt",
+            "startSeconds": 378,
+            "endSeconds": 446,
+            "displayRange": "06:18–07:26",
+            "buttonLabel": "راجع النقطة دي عند 06:18–06:18"
+          }
+        },
+        {
+          "id": "s2-5-05",
+          "type": "single_choice",
+          "prompt": "لو تستخدم OpenAI SDK مع OpenRouter وفق الدرس، إيه اللي يتحدد؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "مفتاح OpenAI لأي مزود دون تغيير",
+              "feedback": "المفاتيح مرتبطة بالمزود."
+            },
+            {
+              "id": "b",
+              "text": "اسم CV فقط",
+              "feedback": "لا يحدد وجهة الاتصال."
+            },
+            {
+              "id": "c",
+              "text": "درجة الحرارة فقط",
+              "feedback": "لا تحدد المصادقة أو العنوان."
+            },
+            {
+              "id": "d",
+              "text": "base_url ومفتاح المزود ومعرف موديل متوافق",
+              "feedback": "العميل يتصل بعنوان المزود الصحيح مع اعتماداته."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "العميل يتصل بعنوان المزود الصحيح مع اعتماداته.",
+          "review": {
+            "sourceVideoFilename": "5 - AI Generated Code.mp4",
+            "sourceSrtFilename": "5 - AI Generated Project Code.mp4.srt",
+            "startSeconds": 448,
+            "endSeconds": 537,
+            "displayRange": "07:28–08:57",
+            "buttonLabel": "راجع النقطة دي عند 07:28–07:28"
+          }
+        },
+        {
+          "id": "s2-5-06",
+          "type": "single_choice",
+          "prompt": "ليه فصل استخراج PDF في function مفيد؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "عشان تخزن المفتاح علنًا",
+              "feedback": "لا علاقة له بالأسرار."
+            },
+            {
+              "id": "b",
+              "text": "عشان تضمن صحة كل إجابات AI",
+              "feedback": "لا يضمن دقة النموذج."
+            },
+            {
+              "id": "c",
+              "text": "تنظيم الكود وإعادة استخدام خطوة القراءة",
+              "feedback": "الدالة تعزل مسؤولية واضحة يمكن اختبارها."
+            },
+            {
+              "id": "d",
+              "text": "عشان تلغي الحاجة للملف",
+              "feedback": "ما زال الملف مطلوبًا."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "الدالة تعزل مسؤولية واضحة يمكن اختبارها.",
+          "review": {
+            "sourceVideoFilename": "5 - AI Generated Code.mp4",
+            "sourceSrtFilename": "5 - AI Generated Project Code.mp4.srt",
+            "startSeconds": 548,
+            "endSeconds": 612,
+            "displayRange": "09:08–10:12",
+            "buttonLabel": "راجع النقطة دي عند 09:08–09:08"
+          }
+        },
+        {
+          "id": "s2-5-07",
+          "type": "single_choice",
+          "prompt": "لو الرد مش بالشكل المطلوب، تعمل إيه زي الدرس؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "توقف حفظ الكود",
+              "feedback": "لا يساعد في اختبار التعديل."
+            },
+            {
+              "id": "b",
+              "text": "اطلب تعديلًا محددًا ثم اختبر النسخة الجديدة",
+              "feedback": "تحسين المتطلبات والتجربة المتكررة جزء من العمل."
+            },
+            {
+              "id": "c",
+              "text": "تعتبر أي رد صحيح",
+              "feedback": "الشكل والدقة يحتاجان تحققًا."
+            },
+            {
+              "id": "d",
+              "text": "تغير كل المشروع بلا سبب",
+              "feedback": "التعديل المحدد أسهل للمراجعة."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "تحسين المتطلبات والتجربة المتكررة جزء من العمل.",
+          "review": {
+            "sourceVideoFilename": "5 - AI Generated Code.mp4",
+            "sourceSrtFilename": "5 - AI Generated Project Code.mp4.srt",
+            "startSeconds": 697,
+            "endSeconds": 879,
+            "displayRange": "11:37–14:39",
+            "buttonLabel": "راجع النقطة دي عند 11:37–11:37"
+          }
+        }
+      ],
+      "lessonNumber": "2.7",
+      "displayTitle": "2.7 AI Generated Code",
+      "sectionNumber": "2",
+      "sectionTitle": "Programming Basics",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    }
+  ]
+}

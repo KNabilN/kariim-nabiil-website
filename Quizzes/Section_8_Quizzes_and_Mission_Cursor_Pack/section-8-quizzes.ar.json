@@ -1,0 +1,1222 @@
+{
+  "section": 8,
+  "language": "ar",
+  "lessons": [
+    {
+      "number": "8.1",
+      "title": "Pre-processing",
+      "source": "10 Pre Processing.mp4.srt"
+    },
+    {
+      "number": "8.2",
+      "title": "RAG Coding - Part 1",
+      "source": "Indexing.mp4.srt"
+    },
+    {
+      "number": "8.3",
+      "title": "RAG Coding - Part 2",
+      "source": "12 Part 2.mp4.srt"
+    },
+    {
+      "number": "8.4",
+      "title": "RAG Coding - Part 3",
+      "source": "Part 3.mp4.srt"
+    },
+    {
+      "number": "8.5",
+      "title": "RAG Coding - Part 4",
+      "source": "part 4.mp4.srt"
+    }
+  ],
+  "questions": [
+    {
+      "id": "s8-l1-q01",
+      "lessonNumber": "8.1",
+      "question": "قبل ما تعمل Chunking لملف PDF فيه جداول، تبدأ بإيه؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "تجهيز وتنظيف البيانات",
+          "feedback": "الخطوة صفر هي تجهيز البيانات عشان المحتوى يبقى قابل للفهم.",
+          "isCorrect": true
+        },
+        {
+          "id": "2",
+          "text": "زيادة Top K",
+          "feedback": "ده إعداد للاسترجاع مش لاستخراج الجداول.",
+          "isCorrect": false
+        },
+        {
+          "id": "3",
+          "text": "توليد الإجابة",
+          "feedback": "لسه ما جهزتش مصدر الإجابة.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "تغيير Temperature",
+          "feedback": "مش بيعالج تركيب الملف.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "1",
+      "explanation": "الخطوة صفر هي تجهيز البيانات عشان المحتوى يبقى قابل للفهم.",
+      "review": {
+        "source": "10 Pre Processing.mp4.srt",
+        "start": "00:09:24,000",
+        "end": "00:10:14,000",
+        "cueStart": 163,
+        "cueEnd": 180
+      },
+      "lessonTitle": "Pre-processing"
+    },
+    {
+      "id": "s8-l1-q02",
+      "lessonNumber": "8.1",
+      "question": "إيه وظيفة LlamaParse في المثال؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "تحويل الملف لصيغة نصية مناسبة زي Markdown",
+          "feedback": "المحاضرة بتستخدمه لتحليل PDF وتجهيز محتواه.",
+          "isCorrect": true
+        },
+        {
+          "id": "2",
+          "text": "اختيار Top K",
+          "feedback": "ده دور إعداد البحث.",
+          "isCorrect": false
+        },
+        {
+          "id": "3",
+          "text": "تدريب LLM",
+          "feedback": "التحويل مش تدريب.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "إنشاء Embeddings",
+          "feedback": "دي مرحلة منفصلة بعد التقسيم.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "1",
+      "explanation": "المحاضرة بتستخدمه لتحليل PDF وتجهيز محتواه.",
+      "review": {
+        "source": "10 Pre Processing.mp4.srt",
+        "start": "00:10:09,000",
+        "end": "00:10:49,000",
+        "cueStart": 180,
+        "cueEnd": 195
+      },
+      "lessonTitle": "Pre-processing"
+    },
+    {
+      "id": "s8-l1-q03",
+      "lessonNumber": "8.1",
+      "question": "ليه بنفضل Markdown في مثال الجدول؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "بيمنع الهلوسة تمامًا",
+          "feedback": "التنسيق يحسن الفهم لكنه مش ضمان.",
+          "isCorrect": false
+        },
+        {
+          "id": "2",
+          "text": "بيوضح بنية الجدول وعلاقة القيم بالعناوين",
+          "feedback": "التمثيل المنظم بيساعد الموديل يفهم البيانات.",
+          "isCorrect": true
+        },
+        {
+          "id": "3",
+          "text": "بيحذف كل الأرقام",
+          "feedback": "الأرقام جزء من المعلومات المطلوبة.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "بيحول الجدول لمتجه تلقائيًا",
+          "feedback": "الـ embedding خطوة تانية.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "2",
+      "explanation": "التمثيل المنظم بيساعد الموديل يفهم البيانات.",
+      "review": {
+        "source": "10 Pre Processing.mp4.srt",
+        "start": "00:11:44,000",
+        "end": "00:12:57,000",
+        "cueStart": 217,
+        "cueEnd": 242
+      },
+      "lessonTitle": "Pre-processing"
+    },
+    {
+      "id": "s8-l1-q04",
+      "lessonNumber": "8.1",
+      "question": "بعد استخراج Markdown، إيه المراجعة المطلوبة؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "تجاهل الملف الأصلي",
+          "feedback": "الأصل مرجع لمراجعة الاستخراج.",
+          "isCorrect": false
+        },
+        {
+          "id": "2",
+          "text": "افتراض إن كل القيم صحيحة",
+          "feedback": "الاستخراج ممكن يخطئ.",
+          "isCorrect": false
+        },
+        {
+          "id": "3",
+          "text": "التأكد إن المحتوى المستخرج صحيح",
+          "feedback": "تنظيف البيانات وجودتها بيأثروا على أداء RAG.",
+          "isCorrect": true
+        },
+        {
+          "id": "4",
+          "text": "حذف العناوين كلها",
+          "feedback": "العناوين بتوضح السياق.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "3",
+      "explanation": "تنظيف البيانات وجودتها بيأثروا على أداء RAG.",
+      "review": {
+        "source": "10 Pre Processing.mp4.srt",
+        "start": "00:12:57,000",
+        "end": "00:13:25,000",
+        "cueStart": 243,
+        "cueEnd": 249
+      },
+      "lessonTitle": "Pre-processing"
+    },
+    {
+      "id": "s8-l2-q01",
+      "lessonNumber": "8.2",
+      "question": "إيه ناتج مرحلة قراءة PDF في الكود؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "متجهات جاهزة",
+          "feedback": "المتجهات بتتولد بعد التقسيم.",
+          "isCorrect": false
+        },
+        {
+          "id": "2",
+          "text": "نص CV مجمع من الصفحات",
+          "feedback": "الـ PDF reader بيجمع النص قبل تقسيمه.",
+          "isCorrect": true
+        },
+        {
+          "id": "3",
+          "text": "قائمة أسئلة المستخدمين",
+          "feedback": "المدخل هنا ملف مش أسئلة.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "نتيجة البحث النهائية",
+          "feedback": "البحث لسه ما حصلش.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "2",
+      "explanation": "الـ PDF reader بيجمع النص قبل تقسيمه.",
+      "review": {
+        "source": "Indexing.mp4.srt",
+        "start": "00:06:36,720",
+        "end": "00:07:43,720",
+        "cueStart": 95,
+        "cueEnd": 116
+      },
+      "lessonTitle": "RAG Coding - Part 1"
+    },
+    {
+      "id": "s8-l2-q02",
+      "lessonNumber": "8.2",
+      "question": "إيه وظيفة RecursiveCharacterTextSplitter؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "تحويل JSON إلى PDF",
+          "feedback": "مش وظيفته.",
+          "isCorrect": false
+        },
+        {
+          "id": "2",
+          "text": "توليد إجابات",
+          "feedback": "هو أداة تقسيم.",
+          "isCorrect": false
+        },
+        {
+          "id": "3",
+          "text": "تخزين المتجهات",
+          "feedback": "ده دور الفهرس.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "تقسيم النص مع مراعاة الفواصل والحجم والـ overlap",
+          "feedback": "بيحاول يختار حدود مناسبة بدل القطع العشوائي.",
+          "isCorrect": true
+        }
+      ],
+      "correctOptionId": "4",
+      "explanation": "بيحاول يختار حدود مناسبة بدل القطع العشوائي.",
+      "review": {
+        "source": "Indexing.mp4.srt",
+        "start": "00:09:54,020",
+        "end": "00:10:29,020",
+        "cueStart": 173,
+        "cueEnd": 186
+      },
+      "lessonTitle": "RAG Coding - Part 1"
+    },
+    {
+      "id": "s8-l2-q03",
+      "lessonNumber": "8.2",
+      "question": "لو length_function هي len في Python، الحجم بيتقاس بإيه؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "عدد صفحات PDF",
+          "feedback": "القياس على النص.",
+          "isCorrect": false
+        },
+        {
+          "id": "2",
+          "text": "عدد محارف النص",
+          "feedback": "len على string بيحسب المحارف، مش توكنات الموديل.",
+          "isCorrect": true
+        },
+        {
+          "id": "3",
+          "text": "عدد المتجهات",
+          "feedback": "لسه في مرحلة النص.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "عدد توكنات الموديل بالضرورة",
+          "feedback": "len مش tokenizer.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "2",
+      "explanation": "len على string بيحسب المحارف، مش توكنات الموديل.",
+      "review": {
+        "source": "Indexing.mp4.srt",
+        "start": "00:09:54,020",
+        "end": "00:11:01,020",
+        "cueStart": 173,
+        "cueEnd": 200
+      },
+      "lessonTitle": "RAG Coding - Part 1"
+    },
+    {
+      "id": "s8-l2-q04",
+      "lessonNumber": "8.2",
+      "question": "إيه اللي بنمرره إلى split_text؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "Top K",
+          "feedback": "ده للبحث.",
+          "isCorrect": false
+        },
+        {
+          "id": "2",
+          "text": "API key",
+          "feedback": "ده للاعتماد مش التقسيم.",
+          "isCorrect": false
+        },
+        {
+          "id": "3",
+          "text": "النص اللي عايزين نقسمه",
+          "feedback": "الدالة بتطبق إعدادات الـ splitter على CV text.",
+          "isCorrect": true
+        },
+        {
+          "id": "4",
+          "text": "متجه السؤال",
+          "feedback": "ده بيظهر وقت الاسترجاع.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "3",
+      "explanation": "الدالة بتطبق إعدادات الـ splitter على CV text.",
+      "review": {
+        "source": "Indexing.mp4.srt",
+        "start": "00:11:07,020",
+        "end": "00:11:36,020",
+        "cueStart": 202,
+        "cueEnd": 211
+      },
+      "lessonTitle": "RAG Coding - Part 1"
+    },
+    {
+      "id": "s8-l2-q05",
+      "lessonNumber": "8.2",
+      "question": "ليه بنلف على كل Chunk عند إنشاء Embeddings؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "عشان نحذف النصوص",
+          "feedback": "النص مطلوب للاسترجاع.",
+          "isCorrect": false
+        },
+        {
+          "id": "2",
+          "text": "عشان نجمع إجابات الشات",
+          "feedback": "دي مرحلة ingestion.",
+          "isCorrect": false
+        },
+        {
+          "id": "3",
+          "text": "عشان نغير اسم الموديل كل مرة",
+          "feedback": "الموديل لازم يكون متوافق.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "عشان ننشئ متجه لكل قطعة",
+          "feedback": "كل قطعة ليها تمثيل رقمي مستقل.",
+          "isCorrect": true
+        }
+      ],
+      "correctOptionId": "4",
+      "explanation": "كل قطعة ليها تمثيل رقمي مستقل.",
+      "review": {
+        "source": "Indexing.mp4.srt",
+        "start": "00:18:22,300",
+        "end": "00:19:27,300",
+        "cueStart": 340,
+        "cueEnd": 365
+      },
+      "lessonTitle": "RAG Coding - Part 1"
+    },
+    {
+      "id": "s8-l2-q06",
+      "lessonNumber": "8.2",
+      "question": "بعد تجهيز قائمة Embeddings، إيه دور FAISS index؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "كتابة System Prompt",
+          "feedback": "ده مش دور الفهرس.",
+          "isCorrect": false
+        },
+        {
+          "id": "2",
+          "text": "إضافة المتجهات للفهرس عشان نبحث فيها بعدين",
+          "feedback": "الشرح بينشئ index ويضيف له المتجهات.",
+          "isCorrect": true
+        },
+        {
+          "id": "3",
+          "text": "توليد رد المستخدم",
+          "feedback": "ده دور LLM لاحقًا.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "قراءة PDF",
+          "feedback": "القراءة حصلت قبل كده.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "2",
+      "explanation": "الشرح بينشئ index ويضيف له المتجهات.",
+      "review": {
+        "source": "Indexing.mp4.srt",
+        "start": "00:22:13,860",
+        "end": "00:23:43,860",
+        "cueStart": 414,
+        "cueEnd": 426
+      },
+      "lessonTitle": "RAG Coding - Part 1"
+    },
+    {
+      "id": "s8-l3-q01",
+      "lessonNumber": "8.3",
+      "question": "لو Top K = 3، إيه المطلوب من الفهرس؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "تقسيم النص إلى 3 قطع",
+          "feedback": "ده إعداد chunking.",
+          "isCorrect": false
+        },
+        {
+          "id": "2",
+          "text": "توليد 3 إجابات",
+          "feedback": "الاسترجاع بيرجع أدلة.",
+          "isCorrect": false
+        },
+        {
+          "id": "3",
+          "text": "اختيار 3 موديلات",
+          "feedback": "ده مش اختيار موديلات.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "إرجاع أقرب 3 نتائج متاحة للسؤال",
+          "feedback": "Top K بيحدد عدد النتائج المطلوبة.",
+          "isCorrect": true
+        }
+      ],
+      "correctOptionId": "4",
+      "explanation": "Top K بيحدد عدد النتائج المطلوبة.",
+      "review": {
+        "source": "12 Part 2.mp4.srt",
+        "start": "00:02:03,900",
+        "end": "00:03:05,900",
+        "cueStart": 54,
+        "cueEnd": 79
+      },
+      "lessonTitle": "RAG Coding - Part 2"
+    },
+    {
+      "id": "s8-l3-q02",
+      "lessonNumber": "8.3",
+      "question": "قبل البحث عن أقرب المتجهات، نعمل إيه بالـ query؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "نحولها إلى embedding متوافق مع الفهرس",
+          "feedback": "السؤال لازم يتقارن في نفس فضاء التمثيل.",
+          "isCorrect": true
+        },
+        {
+          "id": "2",
+          "text": "نحذفها",
+          "feedback": "السؤال أساس البحث.",
+          "isCorrect": false
+        },
+        {
+          "id": "3",
+          "text": "نحولها لملف PDF",
+          "feedback": "غير مطلوب.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "نرسلها للفهرس كرقم Top K",
+          "feedback": "Top K عدد النتائج مش تمثيل السؤال.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "1",
+      "explanation": "السؤال لازم يتقارن في نفس فضاء التمثيل.",
+      "review": {
+        "source": "12 Part 2.mp4.srt",
+        "start": "00:02:23,900",
+        "end": "00:03:05,900",
+        "cueStart": 62,
+        "cueEnd": 79
+      },
+      "lessonTitle": "RAG Coding - Part 2"
+    },
+    {
+      "id": "s8-l3-q03",
+      "lessonNumber": "8.3",
+      "question": "ليه Top K = 1 ممكن يفشل؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "أقرب قطعة ممكن تكون مرتبطة بالموضوع لكن لا تحتوي الإجابة",
+          "feedback": "المثال يوضح إن التشابه مش ضمان لوجود الدليل.",
+          "isCorrect": true
+        },
+        {
+          "id": "2",
+          "text": "لأن البحث لازم يرجع كل الملفات",
+          "feedback": "مش شرط.",
+          "isCorrect": false
+        },
+        {
+          "id": "3",
+          "text": "لأن الفهرس يتوقف عند 1",
+          "feedback": "القيمة صالحة.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "لأن LLM لا يقرأ قطعة واحدة",
+          "feedback": "يقدر لو الدليل كافٍ.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "1",
+      "explanation": "المثال يوضح إن التشابه مش ضمان لوجود الدليل.",
+      "review": {
+        "source": "12 Part 2.mp4.srt",
+        "start": "00:05:25,900",
+        "end": "00:06:21,900",
+        "cueStart": 136,
+        "cueEnd": 154
+      },
+      "lessonTitle": "RAG Coding - Part 2"
+    },
+    {
+      "id": "s8-l3-q04",
+      "lessonNumber": "8.3",
+      "question": "إيه اللي بيتبعت للموديل بدل CV كامل؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "API key",
+          "feedback": "مش دليل.",
+          "isCorrect": false
+        },
+        {
+          "id": "2",
+          "text": "كل embeddings كأرقام",
+          "feedback": "الموديل في المثال بياخد النص.",
+          "isCorrect": false
+        },
+        {
+          "id": "3",
+          "text": "النص المجمع من القطع المسترجعة",
+          "feedback": "الـ context بيتكون من نتائج retriever.",
+          "isCorrect": true
+        },
+        {
+          "id": "4",
+          "text": "أرقام الفهرس فقط",
+          "feedback": "الموديل يحتاج المحتوى.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "3",
+      "explanation": "الـ context بيتكون من نتائج retriever.",
+      "review": {
+        "source": "12 Part 2.mp4.srt",
+        "start": "00:06:27,900",
+        "end": "00:07:54,900",
+        "cueStart": 157,
+        "cueEnd": 192
+      },
+      "lessonTitle": "RAG Coding - Part 2"
+    },
+    {
+      "id": "s8-l3-q05",
+      "lessonNumber": "8.3",
+      "question": "لما زودنا Top K من 3 إلى 5 في التجربة، إيه اللي حصل؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "كل الإجابات أصبحت صحيحة دائمًا",
+          "feedback": "دي تجربة مش ضمان.",
+          "isCorrect": false
+        },
+        {
+          "id": "2",
+          "text": "الإجابة اتحسنت في المثال مع تكلفة أعلى شوية",
+          "feedback": "زيادة السياق ممكن تساعد لكن بتزود التكلفة.",
+          "isCorrect": true
+        },
+        {
+          "id": "3",
+          "text": "اتغيرت أبعاد المتجه",
+          "feedback": "Top K لا يغير الأبعاد.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "التكلفة اختفت",
+          "feedback": "السياق الإضافي له تكلفة.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "2",
+      "explanation": "زيادة السياق ممكن تساعد لكن بتزود التكلفة.",
+      "review": {
+        "source": "12 Part 2.mp4.srt",
+        "start": "00:11:09,900",
+        "end": "00:11:53,900",
+        "cueStart": 249,
+        "cueEnd": 262
+      },
+      "lessonTitle": "RAG Coding - Part 2"
+    },
+    {
+      "id": "s8-l4-q01",
+      "lessonNumber": "8.4",
+      "question": "إيه مشكلة تقسيم CV باستخدام قائمة عناوين ثابتة؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "العناوين بتختلف بين السير الذاتية",
+          "feedback": "Skills وSoft Skills مثلًا ممكن يحتاجوا قواعد مختلفة.",
+          "isCorrect": true
+        },
+        {
+          "id": "2",
+          "text": "يولد embeddings تلقائيًا",
+          "feedback": "التقسيم منفصل.",
+          "isCorrect": false
+        },
+        {
+          "id": "3",
+          "text": "لا يمكن للكود قراءة النص",
+          "feedback": "الكود قادر يقرأه.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "يحتاج دائمًا استدعاء LLM",
+          "feedback": "Regex هنا محلي.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "1",
+      "explanation": "Skills وSoft Skills مثلًا ممكن يحتاجوا قواعد مختلفة.",
+      "review": {
+        "source": "Part 3.mp4.srt",
+        "start": "00:01:26,000",
+        "end": "00:02:35,280",
+        "cueStart": 40,
+        "cueEnd": 70
+      },
+      "lessonTitle": "RAG Coding - Part 3"
+    },
+    {
+      "id": "s8-l4-q02",
+      "lessonNumber": "8.4",
+      "question": "ليه Regex قطع Section في مكان غلط في المثال؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "كلمة من العناوين ظهرت داخل المحتوى نفسه",
+          "feedback": "المطابقة البسيطة خلطت بين عنوان وكلمة عادية.",
+          "isCorrect": true
+        },
+        {
+          "id": "2",
+          "text": "لأن JSON غير صالح",
+          "feedback": "المشكلة في حدود التقسيم.",
+          "isCorrect": false
+        },
+        {
+          "id": "3",
+          "text": "لأن المتجه طويل",
+          "feedback": "المشكلة قبل embedding.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "لأن Top K كبير",
+          "feedback": "البحث لسه ما حصلش.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "1",
+      "explanation": "المطابقة البسيطة خلطت بين عنوان وكلمة عادية.",
+      "review": {
+        "source": "Part 3.mp4.srt",
+        "start": "00:05:47,280",
+        "end": "00:06:51,280",
+        "cueStart": 158,
+        "cueEnd": 189
+      },
+      "lessonTitle": "RAG Coding - Part 3"
+    },
+    {
+      "id": "s8-l4-q03",
+      "lessonNumber": "8.4",
+      "question": "إيه شكل الإخراج المطلوب من LLM chunker؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "إجابة عن سؤال عميل",
+          "feedback": "المهمة تقسيم الملف.",
+          "isCorrect": false
+        },
+        {
+          "id": "2",
+          "text": "بيانات منظمة تحتوي section وcontent",
+          "feedback": "ده بيسهل معالجة كل قسم بالكود.",
+          "isCorrect": true
+        },
+        {
+          "id": "3",
+          "text": "متجه واحد لكل الملف",
+          "feedback": "المطلوب أقسام منفصلة.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "قائمة API keys",
+          "feedback": "مش بيانات CV.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "2",
+      "explanation": "ده بيسهل معالجة كل قسم بالكود.",
+      "review": {
+        "source": "Part 3.mp4.srt",
+        "start": "00:07:33,280",
+        "end": "00:08:15,280",
+        "cueStart": 211,
+        "cueEnd": 231
+      },
+      "lessonTitle": "RAG Coding - Part 3"
+    },
+    {
+      "id": "s8-l4-q04",
+      "lessonNumber": "8.4",
+      "question": "إمتى بننفذ LLM chunking للملف غير المتغير؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "بعد توليد كل إجابة",
+          "feedback": "التقسيم سابق للاسترجاع.",
+          "isCorrect": false
+        },
+        {
+          "id": "2",
+          "text": "عند التجهيز ثم نعيد استخدام القطع المخزنة",
+          "feedback": "مش لازم نعيد تقسيم الملف مع كل سؤال.",
+          "isCorrect": true
+        },
+        {
+          "id": "3",
+          "text": "مع كل رسالة حتى لو الملف ثابت",
+          "feedback": "ده بيكرر تكلفة التجهيز.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "فقط عند حذف الفهرس",
+          "feedback": "مطلوب عند بناء البيانات أو تحديثها.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "2",
+      "explanation": "مش لازم نعيد تقسيم الملف مع كل سؤال.",
+      "review": {
+        "source": "Part 3.mp4.srt",
+        "start": "00:08:33,280",
+        "end": "00:09:37,280",
+        "cueStart": 241,
+        "cueEnd": 270
+      },
+      "lessonTitle": "RAG Coding - Part 3"
+    },
+    {
+      "id": "s8-l4-q05",
+      "lessonNumber": "8.4",
+      "question": "لو الموديل رجع نص بدل JSON المتوقع، إيه اللي نحتاجه؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "تحديد شكل الإخراج ثم محاولة parsing والتحقق",
+          "feedback": "الكود لازم يتعامل مع بيانات منظمة قابلة للقراءة.",
+          "isCorrect": true
+        },
+        {
+          "id": "2",
+          "text": "إلغاء مرحلة التقسيم",
+          "feedback": "ممكن إصلاح الإخراج.",
+          "isCorrect": false
+        },
+        {
+          "id": "3",
+          "text": "رفع Top K",
+          "feedback": "مش مشكلة استرجاع.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "استخدام النص كمتجه رقمي مباشرة",
+          "feedback": "النص مش متجه.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "1",
+      "explanation": "الكود لازم يتعامل مع بيانات منظمة قابلة للقراءة.",
+      "review": {
+        "source": "Part 3.mp4.srt",
+        "start": "00:09:49,280",
+        "end": "00:11:05,280",
+        "cueStart": 276,
+        "cueEnd": 298
+      },
+      "lessonTitle": "RAG Coding - Part 3"
+    },
+    {
+      "id": "s8-l4-q06",
+      "lessonNumber": "8.4",
+      "question": "إيه المقايضة عند اختيار LLM chunking؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "الجودة والوقت والتكلفة",
+          "feedback": "المثال بيقارن جودة التقسيم بزمن وتكلفة الاستدعاء.",
+          "isCorrect": true
+        },
+        {
+          "id": "2",
+          "text": "إنه مجاني دائمًا",
+          "feedback": "الاستدعاء ممكن يكلف.",
+          "isCorrect": false
+        },
+        {
+          "id": "3",
+          "text": "عدد المستخدمين فقط",
+          "feedback": "مش كفاية لتقييم الطريقة.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "اللون وحجم الخط",
+          "feedback": "مش معيار التقسيم.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "1",
+      "explanation": "المثال بيقارن جودة التقسيم بزمن وتكلفة الاستدعاء.",
+      "review": {
+        "source": "Part 3.mp4.srt",
+        "start": "00:11:05,280",
+        "end": "00:11:33,280",
+        "cueStart": 299,
+        "cueEnd": 312
+      },
+      "lessonTitle": "RAG Coding - Part 3"
+    },
+    {
+      "id": "s8-l5-q01",
+      "lessonNumber": "8.5",
+      "question": "في sections JSON، إيه الفرق بين section وcontent؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "section عنوان وcontent تفاصيل القسم",
+          "feedback": "الكود يستخرج الحقلين لأدوار مختلفة.",
+          "isCorrect": true
+        },
+        {
+          "id": "2",
+          "text": "content هو Top K",
+          "feedback": "المحتوى مش إعداد البحث.",
+          "isCorrect": false
+        },
+        {
+          "id": "3",
+          "text": "section هو المتجه",
+          "feedback": "العنوان نص.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "الاتنين API keys",
+          "feedback": "دي حقول بيانات.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "1",
+      "explanation": "الكود يستخرج الحقلين لأدوار مختلفة.",
+      "review": {
+        "source": "part 4.mp4.srt",
+        "start": "00:01:50,000",
+        "end": "00:03:08,000",
+        "cueStart": 40,
+        "cueEnd": 74
+      },
+      "lessonTitle": "RAG Coding - Part 4"
+    },
+    {
+      "id": "s8-l5-q02",
+      "lessonNumber": "8.5",
+      "question": "لو content فاضي داخل for loop، نعمل إيه في المثال؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "نوقف كل الفهرسة",
+          "feedback": "continue مش break.",
+          "isCorrect": false
+        },
+        {
+          "id": "2",
+          "text": "continue للعنصر التالي",
+          "feedback": "ما نعملش embedding لمحتوى فاضي.",
+          "isCorrect": true
+        },
+        {
+          "id": "3",
+          "text": "نضيف متجه عشوائي",
+          "feedback": "ده يلوث الفهرس.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "نحذف كل الأقسام",
+          "feedback": "مش لازم.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "2",
+      "explanation": "ما نعملش embedding لمحتوى فاضي.",
+      "review": {
+        "source": "part 4.mp4.srt",
+        "start": "00:03:08,000",
+        "end": "00:03:49,000",
+        "cueStart": 75,
+        "cueEnd": 94
+      },
+      "lessonTitle": "RAG Coding - Part 4"
+    },
+    {
+      "id": "s8-l5-q03",
+      "lessonNumber": "8.5",
+      "question": "ليه بنستخدم json.dumps لو content عبارة عن list أو object؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "لتحويل المتجه إلى PDF",
+          "feedback": "مش وظيفتها.",
+          "isCorrect": false
+        },
+        {
+          "id": "2",
+          "text": "لتحليل JSON string إلى object",
+          "feedback": "ده دور json.loads.",
+          "isCorrect": false
+        },
+        {
+          "id": "3",
+          "text": "لزيادة Top K",
+          "feedback": "ملهاش علاقة بالبحث.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "لتحويله إلى نص قبل embedding",
+          "feedback": "الشرح بيجهز المحتوى المركب كتمثيل نصي.",
+          "isCorrect": true
+        }
+      ],
+      "correctOptionId": "4",
+      "explanation": "الشرح بيجهز المحتوى المركب كتمثيل نصي.",
+      "review": {
+        "source": "part 4.mp4.srt",
+        "start": "00:07:24,000",
+        "end": "00:08:24,000",
+        "cueStart": 194,
+        "cueEnd": 224
+      },
+      "lessonTitle": "RAG Coding - Part 4"
+    },
+    {
+      "id": "s8-l5-q04",
+      "lessonNumber": "8.5",
+      "question": "إيه مثال metadata اللي بنخزنه في الكود؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "كل المتجهات بدل النص",
+          "feedback": "المتجهات قائمة منفصلة.",
+          "isCorrect": false
+        },
+        {
+          "id": "2",
+          "text": "اسم القسم",
+          "feedback": "بيحافظ على هوية القطعة بجانب محتواها ومتجهها.",
+          "isCorrect": true
+        },
+        {
+          "id": "3",
+          "text": "إجابة LLM النهائية",
+          "feedback": "لسه في تجهيز البيانات.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "كلمة مرور المستخدم",
+          "feedback": "مش metadata مطلوبة.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "2",
+      "explanation": "بيحافظ على هوية القطعة بجانب محتواها ومتجهها.",
+      "review": {
+        "source": "part 4.mp4.srt",
+        "start": "00:08:08,000",
+        "end": "00:09:04,000",
+        "cueStart": 217,
+        "cueEnd": 244
+      },
+      "lessonTitle": "RAG Coding - Part 4"
+    },
+    {
+      "id": "s8-l5-q05",
+      "lessonNumber": "8.5",
+      "question": "إيه استخدام I الناتج من بحث FAISS؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "عدد التوكنات",
+          "feedback": "مش قياس توكنات.",
+          "isCorrect": false
+        },
+        {
+          "id": "2",
+          "text": "نص الإجابة النهائية",
+          "feedback": "I مش نص.",
+          "isCorrect": false
+        },
+        {
+          "id": "3",
+          "text": "معرفات أو مواضع النتائج لاسترجاع النص والـ metadata المقابلين",
+          "feedback": "لازم ترتيب السجلات يفضل متطابق.",
+          "isCorrect": true
+        },
+        {
+          "id": "4",
+          "text": "اسم embedding model",
+          "feedback": "مش اسم موديل.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "3",
+      "explanation": "لازم ترتيب السجلات يفضل متطابق.",
+      "review": {
+        "source": "part 4.mp4.srt",
+        "start": "00:09:54,000",
+        "end": "00:11:22,000",
+        "cueStart": 270,
+        "cueEnd": 310
+      },
+      "lessonTitle": "RAG Coding - Part 4"
+    },
+    {
+      "id": "s8-l5-q06",
+      "lessonNumber": "8.5",
+      "question": "لو غيرت ترتيب قائمة النصوص وحدها بعد الفهرسة، إيه الخطر؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "نتيجة البحث تشير إلى نص غير مطابق للمتجه",
+          "feedback": "الربط بالـ index يتطلب الحفاظ على التطابق.",
+          "isCorrect": true
+        },
+        {
+          "id": "2",
+          "text": "كل شيء يظل صحيحًا بالضرورة",
+          "feedback": "المواضع لم تعد متطابقة.",
+          "isCorrect": false
+        },
+        {
+          "id": "3",
+          "text": "أبعاد المتجه تزيد",
+          "feedback": "ترتيب النص مش بيغير الأبعاد.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "الجودة تتحسن تلقائيًا",
+          "feedback": "إعادة الترتيب تكسر الربط.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "1",
+      "explanation": "الربط بالـ index يتطلب الحفاظ على التطابق.",
+      "review": {
+        "source": "part 4.mp4.srt",
+        "start": "00:09:54,000",
+        "end": "00:11:22,000",
+        "cueStart": 270,
+        "cueEnd": 310
+      },
+      "lessonTitle": "RAG Coding - Part 4"
+    },
+    {
+      "id": "s8-l5-q07",
+      "lessonNumber": "8.5",
+      "question": "إيه الفرق بين dense semantic search وkeyword search في نهاية الفيديو؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "الاتنين نفس النتائج دائمًا",
+          "feedback": "الترتيب ممكن يختلف.",
+          "isCorrect": false
+        },
+        {
+          "id": "2",
+          "text": "الأول يعتمد على المعنى والثاني على الكلمات",
+          "feedback": "المحاضرة تفرق بين التمثيل الدلالي والبحث اللفظي.",
+          "isCorrect": true
+        },
+        {
+          "id": "3",
+          "text": "الأول يحذف النص والثاني يحذف الفهرس",
+          "feedback": "ده مش الفرق.",
+          "isCorrect": false
+        },
+        {
+          "id": "4",
+          "text": "الاتنين توليد إجابات",
+          "feedback": "هما طرق استرجاع.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "2",
+      "explanation": "المحاضرة تفرق بين التمثيل الدلالي والبحث اللفظي.",
+      "review": {
+        "source": "part 4.mp4.srt",
+        "start": "00:18:56,000",
+        "end": "00:21:06,000",
+        "cueStart": 460,
+        "cueEnd": 498
+      },
+      "lessonTitle": "RAG Coding - Part 4"
+    },
+    {
+      "id": "s8-l5-q08",
+      "lessonNumber": "8.5",
+      "question": "إيه فكرة Hybrid Search اللي اتعرضت تمهيدًا للتطبيق؟",
+      "options": [
+        {
+          "id": "1",
+          "text": "اختيار أول نتيجة بدون مقارنة",
+          "feedback": "الدمج يحتاج آلية ترتيب.",
+          "isCorrect": false
+        },
+        {
+          "id": "2",
+          "text": "استخدام LLM بدون استرجاع",
+          "feedback": "ده مش hybrid retrieval.",
+          "isCorrect": false
+        },
+        {
+          "id": "3",
+          "text": "دمج نتائج البحث الدلالي واللفظي",
+          "feedback": "الجزء ده مقدمة مش تنفيذ كامل.",
+          "isCorrect": true
+        },
+        {
+          "id": "4",
+          "text": "تقسيم الملف مرتين فقط",
+          "feedback": "المقصود دمج طرق البحث.",
+          "isCorrect": false
+        }
+      ],
+      "correctOptionId": "3",
+      "explanation": "الجزء ده مقدمة مش تنفيذ كامل.",
+      "review": {
+        "source": "part 4.mp4.srt",
+        "start": "00:20:15,000",
+        "end": "00:21:06,000",
+        "cueStart": 484,
+        "cueEnd": 498
+      },
+      "lessonTitle": "RAG Coding - Part 4"
+    }
+  ]
+}

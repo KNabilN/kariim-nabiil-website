@@ -1,0 +1,547 @@
+{
+  "id": "section-7-rag-rescue-v1",
+  "section": 7,
+  "title": {
+    "en": "RAG Rescue: The Missing Evidence",
+    "ar": "إنقاذ الـRAG: الدليل المفقود"
+  },
+  "intro": {
+    "en": "Nour runs a fictional online store. Its assistant quotes an outdated refund policy. Repair the knowledge base and retrieval pipeline before launch.",
+    "ar": "نور بتدير متجر افتراضي ومساعده بيرد بسياسة استرجاع قديمة. صلّح قاعدة المعرفة والاسترجاع قبل الإطلاق."
+  },
+  "completion": {
+    "en": "You delivered an evidence-grounded assistant.",
+    "ar": "سلّمت مساعداً مبنياً على الأدلة."
+  },
+  "ui": {
+    "next": {
+      "en": "Next",
+      "ar": "التالي"
+    },
+    "retry": {
+      "en": "Try again",
+      "ar": "جرب تاني"
+    },
+    "hint": {
+      "en": "Hint",
+      "ar": "تلميح"
+    },
+    "run": {
+      "en": "Run simulation",
+      "ar": "شغّل المحاكاة"
+    },
+    "success": {
+      "en": "Correct",
+      "ar": "صحيح"
+    },
+    "failure": {
+      "en": "Review your configuration",
+      "ar": "راجع إعداداتك"
+    },
+    "simulation": {
+      "en": "Educational simulation",
+      "ar": "محاكاة تعليمية"
+    },
+    "reset": {
+      "en": "Reset stage",
+      "ar": "إعادة المرحلة"
+    },
+    "source": {
+      "en": "Source",
+      "ar": "المصدر"
+    },
+    "noEvidence": {
+      "en": "Insufficient evidence",
+      "ar": "الدليل غير كافٍ"
+    },
+    "start": {
+      "en": "Start",
+      "ar": "ابدأ"
+    },
+    "check": {
+      "en": "Check",
+      "ar": "تحقق"
+    },
+    "back": {
+      "en": "Back",
+      "ar": "رجوع"
+    },
+    "progress": {
+      "en": "Progress",
+      "ar": "التقدم"
+    },
+    "review": {
+      "en": "Review lesson",
+      "ar": "راجع الدرس"
+    },
+    "complete": {
+      "en": "Mission complete",
+      "ar": "المهمة اكتملت"
+    },
+    "supplementary": {
+      "en": "Supplemental stage",
+      "ar": "مرحلة تكميلية"
+    }
+  },
+  "stages": [
+    {
+      "id": "goal",
+      "title": {
+        "en": "Evidence before answers",
+        "ar": "الدليل قبل الإجابة"
+      },
+      "interaction": "order",
+      "instructions": {
+        "en": "Order the pipeline for a visitor asking about refunds.",
+        "ar": "رتب مراحل النظام للإجابة عن الاسترجاع."
+      },
+      "expected": [
+        "retrieve",
+        "augment",
+        "generate"
+      ],
+      "options": [
+        {
+          "id": "retrieve",
+          "label": {
+            "en": "Retrieve relevant documents",
+            "ar": "استرجع المستندات المرتبطة"
+          }
+        },
+        {
+          "id": "augment",
+          "label": {
+            "en": "Attach evidence to the question",
+            "ar": "أضف الأدلة للسؤال"
+          }
+        },
+        {
+          "id": "generate",
+          "label": {
+            "en": "Generate a grounded answer",
+            "ar": "ولّد إجابة مبنية على الأدلة"
+          }
+        }
+      ],
+      "hint": {
+        "en": "Retrieval must precede generation.",
+        "ar": "الاسترجاع لازم يسبق التوليد."
+      },
+      "success": {
+        "en": "Stage complete. Retrieval must precede generation.",
+        "ar": "تمت المرحلة. الاسترجاع لازم يسبق التوليد."
+      },
+      "failure": {
+        "en": "Try again. Retrieval must precede generation.",
+        "ar": "حاول تاني. الاسترجاع لازم يسبق التوليد."
+      },
+      "reviewLesson": "7.1 RAG Introduction"
+    },
+    {
+      "id": "metadata",
+      "title": {
+        "en": "Find the applicable policy",
+        "ar": "حدد السياسة السارية"
+      },
+      "interaction": "filter",
+      "instructions": {
+        "en": "Set the date to 2026-06-01 and select the applicable policy for Egypt.",
+        "ar": "حدد التاريخ 2026-06-01 واختار السياسة السارية لمصر."
+      },
+      "expected": "p2",
+      "options": [
+        {
+          "id": "p1",
+          "label": {
+            "en": "Egypt • 2024 • 30 days",
+            "ar": "مصر • 2024 • 30 يوم"
+          }
+        },
+        {
+          "id": "p2",
+          "label": {
+            "en": "Egypt • 2026 • 14 days",
+            "ar": "مصر • 2026 • 14 يوم"
+          }
+        },
+        {
+          "id": "p3",
+          "label": {
+            "en": "UAE • 2026 • 7 days",
+            "ar": "الإمارات • 2026 • 7 أيام"
+          }
+        }
+      ],
+      "hint": {
+        "en": "Filter region and effective dates; check supersession.",
+        "ar": "فلتر الدولة وتاريخ السريان وراجع التعديلات."
+      },
+      "success": {
+        "en": "Stage complete. Filter region and effective dates; check supersession.",
+        "ar": "تمت المرحلة. فلتر الدولة وتاريخ السريان وراجع التعديلات."
+      },
+      "failure": {
+        "en": "Try again. Filter region and effective dates; check supersession.",
+        "ar": "حاول تاني. فلتر الدولة وتاريخ السريان وراجع التعديلات."
+      },
+      "reviewLesson": "7.2 Retrieval"
+    },
+    {
+      "id": "fixed",
+      "title": {
+        "en": "Chunking laboratory",
+        "ar": "معمل تقسيم النص"
+      },
+      "interaction": "chunk",
+      "instructions": {
+        "en": "Set size and overlap to keep the complete phrase \"within 14 days\" in a chunk.",
+        "ar": "اضبط الحجم والتداخل بحيث تظل عبارة within 14 days في جزء واحد."
+      },
+      "expected": null,
+      "options": [],
+      "hint": {
+        "en": "Try a larger window or overlap; the goal is evidence coverage.",
+        "ar": "جرب حجم أو تداخل أكبر؛ المهم اكتمال الدليل."
+      },
+      "success": {
+        "en": "Stage complete. Try a larger window or overlap; the goal is evidence coverage.",
+        "ar": "تمت المرحلة. جرب حجم أو تداخل أكبر؛ المهم اكتمال الدليل."
+      },
+      "failure": {
+        "en": "Try again. Try a larger window or overlap; the goal is evidence coverage.",
+        "ar": "حاول تاني. جرب حجم أو تداخل أكبر؛ المهم اكتمال الدليل."
+      },
+      "reviewLesson": "7.3 Fixed Size Chunking"
+    },
+    {
+      "id": "semantic",
+      "title": {
+        "en": "Preserve meaning",
+        "ar": "حافظ على المعنى"
+      },
+      "interaction": "group",
+      "instructions": {
+        "en": "Group each source sentence by its topic, preserving original text.",
+        "ar": "اجمع الجمل حسب الموضوع من غير تغيير النص."
+      },
+      "expected": {
+        "s1": "refund",
+        "s2": "refund",
+        "s3": "shipping",
+        "s4": "shipping"
+      },
+      "options": [
+        {
+          "id": "refund",
+          "label": {
+            "en": "Refunds",
+            "ar": "الاسترجاع"
+          }
+        },
+        {
+          "id": "shipping",
+          "label": {
+            "en": "Shipping",
+            "ar": "الشحن"
+          }
+        }
+      ],
+      "hint": {
+        "en": "Keep the rule and its exception together.",
+        "ar": "خلي القاعدة والاستثناء مع بعض."
+      },
+      "success": {
+        "en": "Stage complete. Keep the rule and its exception together.",
+        "ar": "تمت المرحلة. خلي القاعدة والاستثناء مع بعض."
+      },
+      "failure": {
+        "en": "Try again. Keep the rule and its exception together.",
+        "ar": "حاول تاني. خلي القاعدة والاستثناء مع بعض."
+      },
+      "reviewLesson": "7.4 Semantic Chunking"
+    },
+    {
+      "id": "search",
+      "title": {
+        "en": "Search workbench",
+        "ar": "معمل البحث"
+      },
+      "interaction": "search",
+      "instructions": {
+        "en": "Find the refund policy with the query \"return purchase\". Compare keyword, semantic and hybrid ranking.",
+        "ar": "دور على سياسة الاسترجاع بسؤال return purchase وقارن أنواع البحث."
+      },
+      "expected": null,
+      "options": [],
+      "hint": {
+        "en": "Synonyms can favor semantic search; exact IDs favor keyword search.",
+        "ar": "المرادفات تفيد البحث الدلالي والأكواد تفيد البحث بالكلمات."
+      },
+      "success": {
+        "en": "Stage complete. Synonyms can favor semantic search; exact IDs favor keyword search.",
+        "ar": "تمت المرحلة. المرادفات تفيد البحث الدلالي والأكواد تفيد البحث بالكلمات."
+      },
+      "failure": {
+        "en": "Try again. Synonyms can favor semantic search; exact IDs favor keyword search.",
+        "ar": "حاول تاني. المرادفات تفيد البحث الدلالي والأكواد تفيد البحث بالكلمات."
+      },
+      "reviewLesson": "7.2 Retrieval"
+    },
+    {
+      "id": "vector",
+      "title": {
+        "en": "Explore the vector space",
+        "ar": "استكشف فضاء المتجهات"
+      },
+      "interaction": "vector",
+      "instructions": {
+        "en": "Select the two nearest chunks to the query using cosine similarity.",
+        "ar": "اختار أقرب جزئين للسؤال باستخدام تشابه جيب التمام."
+      },
+      "expected": [
+        "p2",
+        "p1"
+      ],
+      "options": [],
+      "hint": {
+        "en": "Compare direction, not just vector length.",
+        "ar": "قارن الاتجاه مش طول المتجه بس."
+      },
+      "success": {
+        "en": "Stage complete. Compare direction, not just vector length.",
+        "ar": "تمت المرحلة. قارن الاتجاه مش طول المتجه بس."
+      },
+      "failure": {
+        "en": "Try again. Compare direction, not just vector length.",
+        "ar": "حاول تاني. قارن الاتجاه مش طول المتجه بس."
+      },
+      "reviewLesson": "7.5 How Vector Database Works"
+    },
+    {
+      "id": "rerank",
+      "title": {
+        "en": "Repair the ranking",
+        "ar": "صحح ترتيب النتائج"
+      },
+      "interaction": "rerank",
+      "instructions": {
+        "en": "Choose a candidate pool that includes the current policy, then rerank to one applicable result.",
+        "ar": "اختار مجموعة مرشحين فيها السياسة السارية ثم أعد الترتيب لنتيجة واحدة."
+      },
+      "expected": null,
+      "options": [],
+      "hint": {
+        "en": "Reranking cannot recover a missing candidate.",
+        "ar": "إعادة الترتيب لا تسترجع مرشحاً غائباً."
+      },
+      "success": {
+        "en": "Stage complete. Reranking cannot recover a missing candidate.",
+        "ar": "تمت المرحلة. إعادة الترتيب لا تسترجع مرشحاً غائباً."
+      },
+      "failure": {
+        "en": "Try again. Reranking cannot recover a missing candidate.",
+        "ar": "حاول تاني. إعادة الترتيب لا تسترجع مرشحاً غائباً."
+      },
+      "reviewLesson": "7.5 How Vector Database Works"
+    },
+    {
+      "id": "delivery",
+      "title": {
+        "en": "Deliver the grounded assistant",
+        "ar": "سلّم المساعد المبني على الأدلة"
+      },
+      "interaction": "test",
+      "instructions": {
+        "en": "Run every test and inspect the source or abstention.",
+        "ar": "شغل كل الاختبارات وراجع المصدر أو الامتناع عن الإجابة."
+      },
+      "expected": null,
+      "options": [],
+      "hint": {
+        "en": "Do not guess when evidence is missing.",
+        "ar": "متخمنش لما الدليل يكون ناقص."
+      },
+      "success": {
+        "en": "Stage complete. Do not guess when evidence is missing.",
+        "ar": "تمت المرحلة. متخمنش لما الدليل يكون ناقص."
+      },
+      "failure": {
+        "en": "Try again. Do not guess when evidence is missing.",
+        "ar": "حاول تاني. متخمنش لما الدليل يكون ناقص."
+      },
+      "reviewLesson": "7.1 RAG Introduction"
+    }
+  ],
+  "fixtures": {
+    "documents": [
+      {
+        "id": "p1",
+        "region": "EG",
+        "effective": "2024-01-01",
+        "superseded": "2026-01-01",
+        "text": {
+          "en": "Refunds within 30 days.",
+          "ar": "الاسترجاع خلال 30 يوم."
+        },
+        "vector": [
+          0.95,
+          0.2
+        ]
+      },
+      {
+        "id": "p2",
+        "region": "EG",
+        "effective": "2026-01-01",
+        "superseded": null,
+        "text": {
+          "en": "Refunds within 14 days for unused products.",
+          "ar": "الاسترجاع خلال 14 يوم للمنتجات غير المستخدمة."
+        },
+        "vector": [
+          1,
+          0.1
+        ]
+      },
+      {
+        "id": "p3",
+        "region": "AE",
+        "effective": "2026-01-01",
+        "superseded": null,
+        "text": {
+          "en": "Refunds within 7 days.",
+          "ar": "الاسترجاع خلال 7 أيام."
+        },
+        "vector": [
+          0.8,
+          0.5
+        ]
+      },
+      {
+        "id": "s4",
+        "region": "EG",
+        "effective": "2026-01-01",
+        "superseded": null,
+        "text": {
+          "en": "Shipping takes 3 business days.",
+          "ar": "الشحن يستغرق 3 أيام عمل."
+        },
+        "vector": [
+          0.1,
+          1
+        ]
+      }
+    ],
+    "chunkText": "Store policy refunds are allowed within 14 days for unused products only shipping takes three business days",
+    "chunkPhrase": "within 14 days",
+    "semanticSentences": [
+      {
+        "id": "s1",
+        "text": {
+          "en": "Refunds are allowed within 14 days.",
+          "ar": "الاسترجاع خلال 14 يوم."
+        }
+      },
+      {
+        "id": "s2",
+        "text": {
+          "en": "Only unused products qualify.",
+          "ar": "للمنتجات غير المستخدمة فقط."
+        }
+      },
+      {
+        "id": "s3",
+        "text": {
+          "en": "Shipping takes 3 business days.",
+          "ar": "الشحن يستغرق 3 أيام عمل."
+        }
+      },
+      {
+        "id": "s4",
+        "text": {
+          "en": "Tracking is provided after dispatch.",
+          "ar": "يتم توفير التتبع بعد الشحن."
+        }
+      }
+    ],
+    "searchScores": {
+      "p1": {
+        "keyword": 0.3,
+        "semantic": 0.95
+      },
+      "p2": {
+        "keyword": 0.2,
+        "semantic": 0.99
+      },
+      "p3": {
+        "keyword": 0.1,
+        "semantic": 0.8
+      },
+      "s4": {
+        "keyword": 0.5,
+        "semantic": 0.1
+      }
+    },
+    "queryVector": [
+      1,
+      0.1
+    ],
+    "initialRank": [
+      "p1",
+      "s4",
+      "p2",
+      "p3"
+    ],
+    "tests": [
+      {
+        "id": "current",
+        "region": "EG",
+        "date": "2026-06-01",
+        "topic": "refund",
+        "expected": "p2"
+      },
+      {
+        "id": "historical",
+        "region": "EG",
+        "date": "2025-06-01",
+        "topic": "refund",
+        "expected": "p1"
+      },
+      {
+        "id": "uae",
+        "region": "AE",
+        "date": "2026-06-01",
+        "topic": "refund",
+        "expected": "p3"
+      },
+      {
+        "id": "shipping",
+        "region": "EG",
+        "date": "2026-06-01",
+        "topic": "shipping",
+        "expected": "s4"
+      },
+      {
+        "id": "unknown",
+        "region": "EG",
+        "date": "2026-06-01",
+        "topic": "warranty",
+        "expected": null
+      },
+      {
+        "id": "no_region",
+        "region": "XX",
+        "date": "2026-06-01",
+        "topic": "refund",
+        "expected": null
+      }
+    ]
+  },
+  "version": 1,
+  "status": "ready_for_integration_review",
+  "estimatedMinutes": 15,
+  "placement": {
+    "afterLesson": "How Vector Database Works",
+    "publish": false,
+    "reason": "Preview and instructor approval before publishing"
+  }
+}

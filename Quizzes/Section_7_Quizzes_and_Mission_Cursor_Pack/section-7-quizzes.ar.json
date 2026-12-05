@@ -1,0 +1,1396 @@
+{
+  "section": 7,
+  "language": "ar",
+  "quizzes": [
+    {
+      "lessonTitle": "7.1 RAG Introduction",
+      "source": "1 RAG Intro.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-1-q01",
+          "question": "ليه الـLLM لوحده ممكن يفشل في الرد عن أسعار منتجات شركتك؟",
+          "choices": [
+            {
+              "text": "لأن كل الأسعار ثابتة",
+              "feedback": "الأسعار قد تتغير والموديل لا يعرفها تلقائياً.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "لأن API ممنوع",
+              "feedback": "استخدام API لا يعني وصوله لبيانات الشركة.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "البيانات الخاصة بالشركة مش بالضرورة ضمن تدريبه",
+              "feedback": "صحيح. البيانات الخاصة بالشركة مش بالضرورة ضمن تدريبه",
+              "correct": true,
+              "id": "C"
+            },
+            {
+              "text": "لأنه لا يستطيع توليد نص",
+              "feedback": "هو قادر على توليد النص لكن قد لا يعرف البيانات الخاصة.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "C",
+          "explanation": "البيانات الخاصة بالشركة مش بالضرورة ضمن تدريبه",
+          "review": {
+            "startSeconds": 267.06,
+            "endSeconds": 317.06,
+            "source": "1 RAG Intro.mp4.srt",
+            "cueStart": 133,
+            "cueEnd": 155
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-1-q02",
+          "question": "إيه المقصود بـHallucination؟",
+          "choices": [
+            {
+              "text": "ارتفاع عدد التوكنز فقط",
+              "feedback": "عدد التوكنز ليس تعريف الهلوسة.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "رد يبدو مقنعاً لكنه غير صحيح",
+              "feedback": "صحيح. رد يبدو مقنعاً لكنه غير صحيح",
+              "correct": true,
+              "id": "B"
+            },
+            {
+              "text": "توقف الاتصال",
+              "feedback": "ده خطأ اتصال مش هلوسة.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "تجزئة الملف",
+              "feedback": "دي عملية Chunking.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "B",
+          "explanation": "رد يبدو مقنعاً لكنه غير صحيح",
+          "review": {
+            "startSeconds": 193.06,
+            "endSeconds": 217.06,
+            "source": "1 RAG Intro.mp4.srt",
+            "cueStart": 98,
+            "cueEnd": 107
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-1-q03",
+          "question": "إيه تأثير Knowledge Cutoff؟",
+          "choices": [
+            {
+              "text": "الموديل يتحدث تلقائياً كل يوم",
+              "feedback": "التدريب لا يتحدث مع كل سؤال.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "الموديل لا يفهم الأسئلة القديمة",
+              "feedback": "المشكلة هنا حداثة المعرفة.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "الموديل لا يستطيع استخدام سياق جديد",
+              "feedback": "يمكن إمداده بسياق خارجي.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "الموديل قد لا يعرف أحداثاً بعد فترة بيانات تدريبه",
+              "feedback": "صحيح. الموديل قد لا يعرف أحداثاً بعد فترة بيانات تدريبه",
+              "correct": true,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "D",
+          "explanation": "الموديل قد لا يعرف أحداثاً بعد فترة بيانات تدريبه",
+          "review": {
+            "startSeconds": 217.06,
+            "endSeconds": 267.06,
+            "source": "1 RAG Intro.mp4.srt",
+            "cueStart": 108,
+            "cueEnd": 132
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-1-q04",
+          "question": "في مثال المكتبة، إيه دور Retrieval؟",
+          "choices": [
+            {
+              "text": "تدريب موديل جديد",
+              "feedback": "البحث لا يغير أوزان الموديل.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "إرسال كل كتب المكتبة",
+              "feedback": "المطلوب اختيار المعلومات المناسبة.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "كتابة البحث النهائي",
+              "feedback": "دي Generation.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "البحث عن المعلومات المرتبطة بالسؤال",
+              "feedback": "صحيح. البحث عن المعلومات المرتبطة بالسؤال",
+              "correct": true,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "D",
+          "explanation": "البحث عن المعلومات المرتبطة بالسؤال",
+          "review": {
+            "startSeconds": 544.06,
+            "endSeconds": 586.74,
+            "source": "1 RAG Intro.mp4.srt",
+            "cueStart": 267,
+            "cueEnd": 284
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-1-q05",
+          "question": "إيه المقصود بـAugmentation؟",
+          "choices": [
+            {
+              "text": "إضافة المعلومات المسترجعة إلى سياق الطلب",
+              "feedback": "صحيح. إضافة المعلومات المسترجعة إلى سياق الطلب",
+              "correct": true,
+              "id": "A"
+            },
+            {
+              "text": "حذف سؤال المستخدم",
+              "feedback": "لازم السؤال يظل موجوداً.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "توليد Embedding فقط",
+              "feedback": "الـEmbedding يمثل النص ولا يضيف السياق للمولد.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "تغيير أوزان الموديل",
+              "feedback": "إضافة السياق لا تعني تدريباً.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "A",
+          "explanation": "إضافة المعلومات المسترجعة إلى سياق الطلب",
+          "review": {
+            "startSeconds": 681.52,
+            "endSeconds": 801.52,
+            "source": "1 RAG Intro.mp4.srt",
+            "cueStart": 325,
+            "cueEnd": 370
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-1-q06",
+          "question": "إيه ترتيب RAG في مثال سياسة الاسترجاع؟",
+          "choices": [
+            {
+              "text": "تدريب الموديل مع كل سؤال",
+              "feedback": "المثال يعتمد على الاسترجاع لا التدريب.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "توليد الرد ثم البحث",
+              "feedback": "الأدلة مطلوب توفرها قبل التوليد.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "استرجاع المعلومات ثم إضافة السياق ثم توليد الرد",
+              "feedback": "صحيح. استرجاع المعلومات ثم إضافة السياق ثم توليد الرد",
+              "correct": true,
+              "id": "C"
+            },
+            {
+              "text": "إرسال السؤال دون سياق",
+              "feedback": "ده مش المسار الموضح.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "C",
+          "explanation": "استرجاع المعلومات ثم إضافة السياق ثم توليد الرد",
+          "review": {
+            "startSeconds": 1317.72,
+            "endSeconds": 1438.72,
+            "source": "1 RAG Intro.mp4.srt",
+            "cueStart": 560,
+            "cueEnd": 600
+          },
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "lessonTitle": "7.2 Retrieval",
+      "source": "2 - Retrieval.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-2-q01",
+          "question": "الميتاداتا في مثال المكتبة بتشبه إيه؟",
+          "choices": [
+            {
+              "text": "النص الكامل للكتاب فقط",
+              "feedback": "الميتاداتا حقول وصفية منفصلة.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "بطاقة تعريف الملف مثل المؤلف واللغة والتاريخ",
+              "feedback": "صحيح. بطاقة تعريف الملف مثل المؤلف واللغة والتاريخ",
+              "correct": true,
+              "id": "B"
+            },
+            {
+              "text": "إجابة الـLLM",
+              "feedback": "دي نتيجة التوليد.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "أوزان الموديل",
+              "feedback": "الميتاداتا تصف المصدر وليس النموذج.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "B",
+          "explanation": "بطاقة تعريف الملف مثل المؤلف واللغة والتاريخ",
+          "review": {
+            "startSeconds": 90.0,
+            "endSeconds": 154.0,
+            "source": "2 - Retrieval.mp4.srt",
+            "cueStart": 25,
+            "cueEnd": 54
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-2-q02",
+          "question": "لو محتاج تذاكر دعم من شهر معين، إيه الحقل المهم؟",
+          "choices": [
+            {
+              "text": "درجة حرارة الموديل",
+              "feedback": "لا تصلح كفلتر زمني.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "لون واجهة التطبيق",
+              "feedback": "لا يحدد وقت فتح التذكرة.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "عدد أبعاد الـEmbedding",
+              "feedback": "لا يحدد التاريخ.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "تاريخ فتح التذكرة",
+              "feedback": "صحيح. تاريخ فتح التذكرة",
+              "correct": true,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "D",
+          "explanation": "تاريخ فتح التذكرة",
+          "review": {
+            "startSeconds": 278.0,
+            "endSeconds": 370.66,
+            "source": "2 - Retrieval.mp4.srt",
+            "cueStart": 98,
+            "cueEnd": 113
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-2-q03",
+          "question": "في مثال مادة قانونية اتعدلت، إيه اللي يساعد في استرجاع المادة الجديدة؟",
+          "choices": [
+            {
+              "text": "ربط المواد ذات العلاقة وتخزين التاريخ ضمن الميتاداتا",
+              "feedback": "صحيح. ربط المواد ذات العلاقة وتخزين التاريخ ضمن الميتاداتا",
+              "correct": true,
+              "id": "A"
+            },
+            {
+              "text": "زيادة Temperature",
+              "feedback": "لا تحل مشكلة العلاقات بين المستندات.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "اختيار أول نتيجة فقط",
+              "feedback": "ممكن تكون المادة القديمة.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "حذف كل التواريخ",
+              "feedback": "ده يفقد القدرة على تحديد النسخة.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "A",
+          "explanation": "ربط المواد ذات العلاقة وتخزين التاريخ ضمن الميتاداتا",
+          "review": {
+            "startSeconds": 407.2,
+            "endSeconds": 564.64,
+            "source": "2 - Retrieval.mp4.srt",
+            "cueStart": 122,
+            "cueEnd": 151
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-2-q04",
+          "question": "إيه الفكرة الأساسية في Keyword Search؟",
+          "choices": [
+            {
+              "text": "تعديل الملف الأصلي",
+              "feedback": "البحث لا يعدل المستند.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "البحث عن المعنى فقط دون اعتبار الكلمات",
+              "feedback": "ده أقرب للـSemantic Search.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "توليد الرد قبل البحث",
+              "feedback": "البحث يسبق التوليد.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "مطابقة الكلمات الموجودة في السؤال والمستند",
+              "feedback": "صحيح. مطابقة الكلمات الموجودة في السؤال والمستند",
+              "correct": true,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "D",
+          "explanation": "مطابقة الكلمات الموجودة في السؤال والمستند",
+          "review": {
+            "startSeconds": 820.6,
+            "endSeconds": 936.6,
+            "source": "2 - Retrieval.mp4.srt",
+            "cueStart": 241,
+            "cueEnd": 299
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-2-q05",
+          "question": "ليه BM25 مش مجرد عدد مرات تكرار الكلمة؟",
+          "choices": [
+            {
+              "text": "يأخذ في الاعتبار عوامل مثل طول المستند وأهمية المصطلح",
+              "feedback": "صحيح. يأخذ في الاعتبار عوامل مثل طول المستند وأهمية المصطلح",
+              "correct": true,
+              "id": "A"
+            },
+            {
+              "text": "لأنه يحذف الكلمات المتكررة كلها",
+              "feedback": "التكرار يظل عاملاً في التقييم.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "لأنه يستخدم تاريخ الملف فقط",
+              "feedback": "التاريخ Metadata وليس أساس BM25.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "لأنه يترجم كل النصوص",
+              "feedback": "BM25 ليس مترجماً.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "A",
+          "explanation": "يأخذ في الاعتبار عوامل مثل طول المستند وأهمية المصطلح",
+          "review": {
+            "startSeconds": 936.6,
+            "endSeconds": 1031.6,
+            "source": "2 - Retrieval.mp4.srt",
+            "cueStart": 300,
+            "cueEnd": 340
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-2-q06",
+          "question": "إيه فائدة Semantic Search لو السؤال استخدم مرادفاً؟",
+          "choices": [
+            {
+              "text": "لازم التطابق الحرفي دائماً",
+              "feedback": "ده قيد البحث بالكلمات.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "يضمن الإجابة الصحيحة دائماً",
+              "feedback": "تشابه المعنى لا يضمن كفاية الدليل.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "قد يسترجع نصاً قريباً في المعنى رغم اختلاف اللفظ",
+              "feedback": "صحيح. قد يسترجع نصاً قريباً في المعنى رغم اختلاف اللفظ",
+              "correct": true,
+              "id": "C"
+            },
+            {
+              "text": "يغير النص المخزن",
+              "feedback": "الاسترجاع لا يستلزم تعديل المصدر.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "C",
+          "explanation": "قد يسترجع نصاً قريباً في المعنى رغم اختلاف اللفظ",
+          "review": {
+            "startSeconds": 1389.22,
+            "endSeconds": 1648.84,
+            "source": "2 - Retrieval.mp4.srt",
+            "cueStart": 401,
+            "cueEnd": 481
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-2-q07",
+          "question": "إيه فكرة Hybrid Search؟",
+          "choices": [
+            {
+              "text": "استخدام الميتاداتا وحدها",
+              "feedback": "الفلاتر لا تمثل وحدها دمج الإشارتين.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "استخدام الكلمات فقط",
+              "feedback": "ده Keyword Search وحده.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "الجمع بين إشارات البحث بالكلمات والمعنى",
+              "feedback": "صحيح. الجمع بين إشارات البحث بالكلمات والمعنى",
+              "correct": true,
+              "id": "C"
+            },
+            {
+              "text": "إرسال كل الملفات للموديل",
+              "feedback": "ده لا يحدد النتائج المرتبطة.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "C",
+          "explanation": "الجمع بين إشارات البحث بالكلمات والمعنى",
+          "review": {
+            "startSeconds": 1643.84,
+            "endSeconds": 1794.84,
+            "source": "2 - Retrieval.mp4.srt",
+            "cueStart": 481,
+            "cueEnd": 560
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-2-q08",
+          "question": "لو زودت وزن البحث الدلالي في الدمج، إيه المتوقع؟",
+          "choices": [
+            {
+              "text": "كل النتائج تصبح صحيحة",
+              "feedback": "الوزن لا يضمن صحة النتائج.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "يزيد تأثير درجات التشابه الدلالي في الترتيب",
+              "feedback": "صحيح. يزيد تأثير درجات التشابه الدلالي في الترتيب",
+              "correct": true,
+              "id": "B"
+            },
+            {
+              "text": "يتوقف البحث بالكلمات بالضرورة",
+              "feedback": "قد يظل له وزن غير صفري.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "يتغير محتوى الملفات",
+              "feedback": "الوزن يؤثر على الترتيب لا المحتوى.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "B",
+          "explanation": "يزيد تأثير درجات التشابه الدلالي في الترتيب",
+          "review": {
+            "startSeconds": 2038.24,
+            "endSeconds": 2113.32,
+            "source": "2 - Retrieval.mp4.srt",
+            "cueStart": 630,
+            "cueEnd": 666
+          },
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "lessonTitle": "7.3 Fixed Size Chunking",
+      "source": "3 Fixed Size.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-3-q01",
+          "question": "إيه الـChunking؟",
+          "choices": [
+            {
+              "text": "تدريب موديل على الملف",
+              "feedback": "التقسيم ليس تدريباً.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "تقسيم المستند إلى أجزاء أصغر للتخزين والاسترجاع",
+              "feedback": "صحيح. تقسيم المستند إلى أجزاء أصغر للتخزين والاسترجاع",
+              "correct": true,
+              "id": "B"
+            },
+            {
+              "text": "توليد إجابة نهائية",
+              "feedback": "دي مرحلة لاحقة.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "دمج كل المستندات في نص واحد",
+              "feedback": "ده عكس التقسيم.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "B",
+          "explanation": "تقسيم المستند إلى أجزاء أصغر للتخزين والاسترجاع",
+          "review": {
+            "startSeconds": 112.5,
+            "endSeconds": 223.7,
+            "source": "3 Fixed Size.mp4.srt",
+            "cueStart": 53,
+            "cueEnd": 82
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-3-q02",
+          "question": "Fixed Size Chunking بيعتمد على إيه؟",
+          "choices": [
+            {
+              "text": "حجم محدد بوحدة مثل التوكن أو الحرف أو الكلمة",
+              "feedback": "صحيح. حجم محدد بوحدة مثل التوكن أو الحرف أو الكلمة",
+              "correct": true,
+              "id": "A"
+            },
+            {
+              "text": "المعنى فقط",
+              "feedback": "ده أسلوب تقسيم دلالي.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "اسم صاحب الملف فقط",
+              "feedback": "ده Metadata.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "ترتيب نتائج البحث",
+              "feedback": "ده Ranking.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "A",
+          "explanation": "حجم محدد بوحدة مثل التوكن أو الحرف أو الكلمة",
+          "review": {
+            "startSeconds": 379.7,
+            "endSeconds": 417.7,
+            "source": "3 Fixed Size.mp4.srt",
+            "cueStart": 139,
+            "cueEnd": 156
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-3-q03",
+          "question": "إيه وظيفة الـOverlap؟",
+          "choices": [
+            {
+              "text": "تكرار جزء من نهاية Chunk في بداية التالية",
+              "feedback": "صحيح. تكرار جزء من نهاية Chunk في بداية التالية",
+              "correct": true,
+              "id": "A"
+            },
+            {
+              "text": "حذف الجزء المشترك",
+              "feedback": "الهدف هو الاحتفاظ بسياق مشترك.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "منع أي فقد للسياق بشكل مضمون",
+              "feedback": "بيقلل المشكلة لكن لا يضمن حلها.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "تكبير أبعاد المتجه",
+              "feedback": "الـOverlap متعلق بالنص لا أبعاد الـEmbedding.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "A",
+          "explanation": "تكرار جزء من نهاية Chunk في بداية التالية",
+          "review": {
+            "startSeconds": 417.7,
+            "endSeconds": 469.7,
+            "source": "3 Fixed Size.mp4.srt",
+            "cueStart": 157,
+            "cueEnd": 181
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-3-q04",
+          "question": "إيه عيب التقسيم بحجم ثابت؟",
+          "choices": [
+            {
+              "text": "لا يمكن تنفيذه بالكود",
+              "feedback": "هو من الطرق السهلة في التنفيذ.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "لا يمكن إرفاق Metadata",
+              "feedback": "يمكن إرفاقها بكل Chunk.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "لا يمكن تحديد حجمه",
+              "feedback": "الحجم هو أساس الطريقة.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "ممكن يفصل معلومة واحدة بين أجزاء مختلفة",
+              "feedback": "صحيح. ممكن يفصل معلومة واحدة بين أجزاء مختلفة",
+              "correct": true,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "D",
+          "explanation": "ممكن يفصل معلومة واحدة بين أجزاء مختلفة",
+          "review": {
+            "startSeconds": 599.7,
+            "endSeconds": 666.7,
+            "source": "3 Fixed Size.mp4.srt",
+            "cueStart": 246,
+            "cueEnd": 278
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-3-q05",
+          "question": "ليه فصل اسم الجامعة عن قسم التعليم ممكن يضر الاسترجاع؟",
+          "choices": [
+            {
+              "text": "قد لا تظهر المعلومة ضمن الجزء الأكثر ارتباطاً بالسؤال",
+              "feedback": "صحيح. قد لا تظهر المعلومة ضمن الجزء الأكثر ارتباطاً بالسؤال",
+              "correct": true,
+              "id": "A"
+            },
+            {
+              "text": "لأن اسم الجامعة يتحول تلقائياً إلى رقم خاطئ",
+              "feedback": "المشكلة هنا فقد السياق.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "لأن البحث يقرأ كل الأجزاء دائماً",
+              "feedback": "غالباً يرجع مجموعة محدودة.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "لأن كل Chunk لازم تكون صفحة",
+              "feedback": "لا يوجد شرط كهذا.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "A",
+          "explanation": "قد لا تظهر المعلومة ضمن الجزء الأكثر ارتباطاً بالسؤال",
+          "review": {
+            "startSeconds": 752.7,
+            "endSeconds": 865.7,
+            "source": "3 Fixed Size.mp4.srt",
+            "cueStart": 321,
+            "cueEnd": 380
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-3-q06",
+          "question": "إيه معنى Top K في الاسترجاع؟",
+          "choices": [
+            {
+              "text": "عدد النتائج المطلوب إرجاعها",
+              "feedback": "صحيح. عدد النتائج المطلوب إرجاعها",
+              "correct": true,
+              "id": "A"
+            },
+            {
+              "text": "نسبة الـOverlap",
+              "feedback": "ده مقدار التداخل.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "عدد أبعاد الـEmbedding",
+              "feedback": "الأبعاد خاصية للمتجه.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "حجم كل Chunk",
+              "feedback": "ده Chunk Size.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "A",
+          "explanation": "عدد النتائج المطلوب إرجاعها",
+          "review": {
+            "startSeconds": 914.7,
+            "endSeconds": 1011.54,
+            "source": "3 Fixed Size.mp4.srt",
+            "cueStart": 405,
+            "cueEnd": 420
+          },
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "lessonTitle": "7.4 Semantic Chunking",
+      "source": "4 Semantic Chunking.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-4-q01",
+          "question": "في مثال CV، إيه التقسيم المبني على المعنى؟",
+          "choices": [
+            {
+              "text": "تقسيم كل 300 حرف دائماً",
+              "feedback": "ده Fixed Size.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "التعليم والخبرة والمهارات في أجزاء مستقلة بحسب الموضوع",
+              "feedback": "صحيح. التعليم والخبرة والمهارات في أجزاء مستقلة بحسب الموضوع",
+              "correct": true,
+              "id": "B"
+            },
+            {
+              "text": "تقسيم حسب لون النص فقط",
+              "feedback": "اللون ليس المعنى.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "وضع كل الأقسام في كل Chunk",
+              "feedback": "ده يكرر معلومات غير لازمة.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "B",
+          "explanation": "التعليم والخبرة والمهارات في أجزاء مستقلة بحسب الموضوع",
+          "review": {
+            "startSeconds": 29.0,
+            "endSeconds": 159.0,
+            "source": "4 Semantic Chunking.mp4.srt",
+            "cueStart": 13,
+            "cueEnd": 55
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-4-q02",
+          "question": "في طريقة Language-based Chunking المشروحة، دور الـLLM إيه؟",
+          "choices": [
+            {
+              "text": "الإجابة على سؤال العميل مباشرة",
+              "feedback": "المرحلة هنا تجهيز البيانات.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "حساب مسافة المتجهات فقط",
+              "feedback": "ده جزء من الاسترجاع.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "حذف كل عناوين المستند",
+              "feedback": "العناوين تساعد على فهم البنية.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "قراءة المحتوى وتقسيمه حسب الموضوع وإرجاع الأجزاء",
+              "feedback": "صحيح. قراءة المحتوى وتقسيمه حسب الموضوع وإرجاع الأجزاء",
+              "correct": true,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "D",
+          "explanation": "قراءة المحتوى وتقسيمه حسب الموضوع وإرجاع الأجزاء",
+          "review": {
+            "startSeconds": 171.0,
+            "endSeconds": 341.0,
+            "source": "4 Semantic Chunking.mp4.srt",
+            "cueStart": 61,
+            "cueEnd": 132
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-4-q03",
+          "question": "في مثال القوانين، إيه الوحدة المنطقية للتقسيم؟",
+          "choices": [
+            {
+              "text": "خلط نصف مادة مع نصف أخرى دائماً",
+              "feedback": "ده يفقد حدود المواد.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "كل كلمة منفصلة",
+              "feedback": "ده يفقد سياق المادة.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "مادة كاملة كوحدة عندما يسمح حجمها",
+              "feedback": "صحيح. مادة كاملة كوحدة عندما يسمح حجمها",
+              "correct": true,
+              "id": "C"
+            },
+            {
+              "text": "كل الملفات في Chunk واحدة",
+              "feedback": "ده يلغي فائدة التجزئة.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "C",
+          "explanation": "مادة كاملة كوحدة عندما يسمح حجمها",
+          "review": {
+            "startSeconds": 346.0,
+            "endSeconds": 403.0,
+            "source": "4 Semantic Chunking.mp4.srt",
+            "cueStart": 135,
+            "cueEnd": 157
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-4-q04",
+          "question": "إيه الإضافة في Context-aware Chunking بالمثال؟",
+          "choices": [
+            {
+              "text": "وصف مختصر لسياق الجزء يساعد في فهم موضوعه",
+              "feedback": "صحيح. وصف مختصر لسياق الجزء يساعد في فهم موضوعه",
+              "correct": true,
+              "id": "A"
+            },
+            {
+              "text": "حذف النص الأصلي",
+              "feedback": "الوصف إضافة وليس بديلاً عن المصدر.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "زيادة Top K فقط",
+              "feedback": "ده إعداد استرجاع.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "إعادة تدريب الموديل",
+              "feedback": "الوصف لا يتطلب تغيير الأوزان.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "A",
+          "explanation": "وصف مختصر لسياق الجزء يساعد في فهم موضوعه",
+          "review": {
+            "startSeconds": 428.0,
+            "endSeconds": 488.0,
+            "source": "4 Semantic Chunking.mp4.srt",
+            "cueStart": 167,
+            "cueEnd": 185
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-4-q05",
+          "question": "إيه المقايضة في تقسيم المحتوى باستخدام LLM؟",
+          "choices": [
+            {
+              "text": "مجاني دائماً",
+              "feedback": "استدعاء الموديل قد يحاسب على التوكنز.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "أقل جودة دائماً",
+              "feedback": "قد يحافظ على المعنى بشكل أفضل.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "قد يحسن تماسك الأجزاء لكنه يضيف تكلفة معالجة",
+              "feedback": "صحيح. قد يحسن تماسك الأجزاء لكنه يضيف تكلفة معالجة",
+              "correct": true,
+              "id": "C"
+            },
+            {
+              "text": "يلغي الحاجة للاسترجاع",
+              "feedback": "الأجزاء تظل تحتاج لاسترجاع.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "C",
+          "explanation": "قد يحسن تماسك الأجزاء لكنه يضيف تكلفة معالجة",
+          "review": {
+            "startSeconds": 521.0,
+            "endSeconds": 575.0,
+            "source": "4 Semantic Chunking.mp4.srt",
+            "cueStart": 197,
+            "cueEnd": 213
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-4-q06",
+          "question": "ليه ممكن التقسيم الدلالي يقلل عدد الأجزاء المطلوبة في مثال القوانين؟",
+          "choices": [
+            {
+              "text": "المادة الكاملة تجمع سياقها فتقل الحاجة لاسترجاع أجزاء متفرقة",
+              "feedback": "صحيح. المادة الكاملة تجمع سياقها فتقل الحاجة لاسترجاع أجزاء متفرقة",
+              "correct": true,
+              "id": "A"
+            },
+            {
+              "text": "لأنه يجعل كل المتجهات متطابقة",
+              "feedback": "المتجهات المتطابقة تعيق التمييز.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "لأنه يمنع جميع الأخطاء",
+              "feedback": "لا يوجد ضمان مطلق.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "لأنه يحذف المواد الطويلة",
+              "feedback": "المطلوب الحفاظ على محتواها.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "A",
+          "explanation": "المادة الكاملة تجمع سياقها فتقل الحاجة لاسترجاع أجزاء متفرقة",
+          "review": {
+            "startSeconds": 575.0,
+            "endSeconds": 632.0,
+            "source": "4 Semantic Chunking.mp4.srt",
+            "cueStart": 214,
+            "cueEnd": 229
+          },
+          "status": "ready"
+        }
+      ]
+    },
+    {
+      "lessonTitle": "7.5 How Vector Database Works",
+      "source": "7 Indexing and Reranking.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-5-q01",
+          "question": "إيه وظيفة Embedding Model؟",
+          "choices": [
+            {
+              "text": "توليد الرد النهائي للمستخدم",
+              "feedback": "دي وظيفة مولد الإجابة.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "تقسيم كل ملف حسب الحروف",
+              "feedback": "دي طريقة Chunking.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "تحديد تاريخ المستند تلقائياً دائماً",
+              "feedback": "التاريخ من المصدر أو الميتاداتا.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "تحويل النص إلى متجه عددي يمثل خصائصه الدلالية",
+              "feedback": "صحيح. تحويل النص إلى متجه عددي يمثل خصائصه الدلالية",
+              "correct": true,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "D",
+          "explanation": "تحويل النص إلى متجه عددي يمثل خصائصه الدلالية",
+          "review": {
+            "startSeconds": 516.0,
+            "endSeconds": 573.0,
+            "source": "7 Indexing and Reranking.mp4.srt",
+            "cueStart": 129,
+            "cueEnd": 135
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-5-q02",
+          "question": "ليه بنستخدم نفس نموذج الـEmbedding للسؤال والأجزاء في المثال؟",
+          "choices": [
+            {
+              "text": "عشان المتجهات تكون في فضاء قابل للمقارنة",
+              "feedback": "صحيح. عشان المتجهات تكون في فضاء قابل للمقارنة",
+              "correct": true,
+              "id": "A"
+            },
+            {
+              "text": "عشان نمنع كل الهلوسة",
+              "feedback": "توافق المتجهات لا يضمن صحة الرد.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "عشان كل المتجهات تكون متساوية",
+              "feedback": "المطلوب تمييز المعاني.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "عشان نمسح السؤال الأصلي",
+              "feedback": "السؤال يظل مطلوباً للتوليد.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "A",
+          "explanation": "عشان المتجهات تكون في فضاء قابل للمقارنة",
+          "review": {
+            "startSeconds": 562.0,
+            "endSeconds": 635.5,
+            "source": "7 Indexing and Reranking.mp4.srt",
+            "cueStart": 135,
+            "cueEnd": 145
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-5-q03",
+          "question": "إيه اللي بيرجعه البحث الدلالي من Vector Database؟",
+          "choices": [
+            {
+              "text": "أوزان الموديل",
+              "feedback": "لا يرجع أوزان النموذج.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "كل الملفات مرتبة بالتاريخ فقط",
+              "feedback": "ده ترتيب مختلف.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "أجزاء مرتبة بحسب تشابه متجهاتها مع متجه السؤال",
+              "feedback": "صحيح. أجزاء مرتبة بحسب تشابه متجهاتها مع متجه السؤال",
+              "correct": true,
+              "id": "C"
+            },
+            {
+              "text": "رد نهائي جاهز دائماً",
+              "feedback": "الاسترجاع يرجع أدلة للتوليد.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "C",
+          "explanation": "أجزاء مرتبة بحسب تشابه متجهاتها مع متجه السؤال",
+          "review": {
+            "startSeconds": 655.5,
+            "endSeconds": 760.5,
+            "source": "7 Indexing and Reranking.mp4.srt",
+            "cueStart": 154,
+            "cueEnd": 201
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-5-q04",
+          "question": "Cosine Similarity بتقيس إيه بصورة مبسطة؟",
+          "choices": [
+            {
+              "text": "التشابه في اتجاه المتجهات",
+              "feedback": "صحيح. التشابه في اتجاه المتجهات",
+              "correct": true,
+              "id": "A"
+            },
+            {
+              "text": "عدد صفحات المستند",
+              "feedback": "ليس مقياساً للاتجاه.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "سعر استدعاء الموديل",
+              "feedback": "ده مقياس تكلفة.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "تاريخ إنشاء الملف",
+              "feedback": "ده Metadata.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "A",
+          "explanation": "التشابه في اتجاه المتجهات",
+          "review": {
+            "startSeconds": 848.5,
+            "endSeconds": 979.5,
+            "source": "7 Indexing and Reranking.mp4.srt",
+            "cueStart": 241,
+            "cueEnd": 297
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-5-q05",
+          "question": "إيه معنى Top K = 3 في المثال؟",
+          "choices": [
+            {
+              "text": "طلب أقرب ثلاث نتائج وفق ترتيب البحث",
+              "feedback": "صحيح. طلب أقرب ثلاث نتائج وفق ترتيب البحث",
+              "correct": true,
+              "id": "A"
+            },
+            {
+              "text": "ثلاث محاولات لتوليد الرد",
+              "feedback": "ده ليس عداد المحاولات.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "ثلاثة أبعاد لكل متجه",
+              "feedback": "الأبعاد لا تتحدد بـTop K.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "ثلاث كلمات من السؤال",
+              "feedback": "ده ليس تقسيم السؤال.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "A",
+          "explanation": "طلب أقرب ثلاث نتائج وفق ترتيب البحث",
+          "review": {
+            "startSeconds": 979.5,
+            "endSeconds": 1044.5,
+            "source": "7 Indexing and Reranking.mp4.srt",
+            "cueStart": 298,
+            "cueEnd": 315
+          },
+          "status": "ready"
+        },
+        {
+          "id": "s7-5-q06",
+          "question": "ليه ممكن نستخدم Query Enhancement؟",
+          "choices": [
+            {
+              "text": "استبدال كل مستندات القاعدة",
+              "feedback": "المطلوب تعديل صياغة البحث فقط.",
+              "correct": false,
+              "id": "A"
+            },
+            {
+              "text": "اختراع تفاصيل جديدة عن المستخدم",
+              "feedback": "ده يغير القصد ويضلل البحث.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "إلغاء تكلفة المعالجة",
+              "feedback": "الخطوة قد تضيف تكلفة.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "تحسين صياغة سؤال غير واضح قبل الاسترجاع مع الحفاظ على قصده",
+              "feedback": "صحيح. تحسين صياغة سؤال غير واضح قبل الاسترجاع مع الحفاظ على قصده",
+              "correct": true,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "D",
+          "explanation": "تحسين صياغة سؤال غير واضح قبل الاسترجاع مع الحفاظ على قصده",
+          "review": {
+            "startSeconds": 1072.5,
+            "endSeconds": 1233.5,
+            "source": "7 Indexing and Reranking.mp4.srt",
+            "cueStart": 321,
+            "cueEnd": 365
+          },
+          "status": "review_video_mapping"
+        },
+        {
+          "id": "s7-5-q07",
+          "question": "إيه دور Reranker بعد الاسترجاع الأولي؟",
+          "choices": [
+            {
+              "text": "إعادة ترتيب مجموعة النتائج المرشحة واختيار الأكثر ارتباطاً",
+              "feedback": "صحيح. إعادة ترتيب مجموعة النتائج المرشحة واختيار الأكثر ارتباطاً",
+              "correct": true,
+              "id": "A"
+            },
+            {
+              "text": "إعادة تقسيم الملفات كلها",
+              "feedback": "دي مرحلة تجهيز مختلفة.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "إنشاء أدلة غير موجودة",
+              "feedback": "لا يستطيع استرجاع دليل غائب عن المرشحين بمجرد إعادة الترتيب.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "إرسال كل المرشحين دون ترتيب",
+              "feedback": "ده عكس الهدف.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "A",
+          "explanation": "إعادة ترتيب مجموعة النتائج المرشحة واختيار الأكثر ارتباطاً",
+          "review": {
+            "startSeconds": 1465.5,
+            "endSeconds": 1633.5,
+            "source": "7 Indexing and Reranking.mp4.srt",
+            "cueStart": 445,
+            "cueEnd": 525
+          },
+          "status": "review_video_mapping"
+        },
+        {
+          "id": "s7-5-q08",
+          "question": "إيه المقايضة عند إضافة Reranking؟",
+          "choices": [
+            {
+              "text": "قد يحسن اختيار الأدلة مقابل وقت وتكلفة إضافيين",
+              "feedback": "صحيح. قد يحسن اختيار الأدلة مقابل وقت وتكلفة إضافيين",
+              "correct": true,
+              "id": "A"
+            },
+            {
+              "text": "يلغي تكلفة الاسترجاع",
+              "feedback": "الاسترجاع يظل مطلوباً.",
+              "correct": false,
+              "id": "B"
+            },
+            {
+              "text": "يزيد عدد الأجزاء النهائية بالضرورة",
+              "feedback": "يمكن تقليلها بعد إعادة الترتيب.",
+              "correct": false,
+              "id": "C"
+            },
+            {
+              "text": "يضمن صحة كل الإجابات",
+              "feedback": "لا يضمن صحة الأدلة أو التوليد.",
+              "correct": false,
+              "id": "D"
+            }
+          ],
+          "correctChoiceId": "A",
+          "explanation": "قد يحسن اختيار الأدلة مقابل وقت وتكلفة إضافيين",
+          "review": {
+            "startSeconds": 1535.5,
+            "endSeconds": 1633.5,
+            "source": "7 Indexing and Reranking.mp4.srt",
+            "cueStart": 480,
+            "cueEnd": 525
+          },
+          "status": "review_video_mapping"
+        }
+      ]
+    }
+  ]
+}

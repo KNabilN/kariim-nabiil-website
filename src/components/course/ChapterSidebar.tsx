@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, ChevronDown, ChevronRight, Circle, PlayCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 interface Lesson {
   id: string;
@@ -36,6 +37,8 @@ const ChapterSidebar = ({
   className,
   fillHeight = false,
 }: ChapterSidebarProps) => {
+  const { t, dir } = useLanguage();
+  const learn = t.course.learn;
   const [expandedChapters, setExpandedChapters] = useState<Set<string>>(() => new Set());
   const activeLessonRef = useRef<HTMLButtonElement | null>(null);
   const chapterIds = chapters.map((chapter) => chapter.id).join(",");
@@ -73,7 +76,7 @@ const ChapterSidebar = ({
       )}
     >
       <nav
-        aria-label="Course chapters and lessons"
+        aria-label={learn.chaptersAndLessons}
         className={cn(
           "flex flex-col overflow-hidden rounded-xl border border-border/60 bg-card p-3",
           fillHeight
@@ -83,7 +86,7 @@ const ChapterSidebar = ({
       >
         <div className="shrink-0 space-y-2 border-b border-border/60 pb-3">
           <div className="flex items-center justify-between gap-2 px-3 pt-1">
-            <h3 className="text-sm font-semibold text-muted-foreground">Course content</h3>
+            <h3 className="text-sm font-semibold text-muted-foreground">{learn.courseContent}</h3>
             <span className="text-xs font-semibold text-primary">
               {completedCount}/{totalLessons}
             </span>
@@ -114,19 +117,23 @@ const ChapterSidebar = ({
                       return next;
                     })
                   }
-                  className="h-auto min-h-12 w-full justify-between gap-2 whitespace-normal px-3 py-2.5 text-left"
+                  className="h-auto min-h-12 w-full justify-between gap-2 whitespace-normal px-3 py-2.5 text-start"
                 >
                   <span className="min-w-0 flex-1 break-words">
                     <span className="me-2 text-muted-foreground">{chapterIndex + 1}.</span>
                     {chapter.title}
                     <span className="ms-2 text-xs text-muted-foreground">{chapter.lessons.length}</span>
                   </span>
-                  {expanded ? <ChevronDown className="h-4 w-4 shrink-0" /> : <ChevronRight className="h-4 w-4 shrink-0" />}
+                  {expanded ? (
+                    <ChevronDown className="h-4 w-4 shrink-0" />
+                  ) : (
+                    <ChevronRight className={cn("h-4 w-4 shrink-0", dir === "rtl" && "rotate-180")} />
+                  )}
                 </Button>
                 {expanded && (
                   <div className="ms-3 border-s border-border ps-2">
                     {chapter.lessons.length === 0 ? (
-                      <p className="px-3 py-2 text-xs text-muted-foreground">No published lessons</p>
+                      <p className="px-3 py-2 text-xs text-muted-foreground">{learn.noPublishedLessons}</p>
                     ) : (
                       chapter.lessons.map((lesson, lessonIndex) => {
                         const done = completedLessonIds.has(lesson.id);
@@ -138,7 +145,7 @@ const ChapterSidebar = ({
                             variant={isActive ? "secondary" : "ghost"}
                             onClick={() => onSelect(lesson.id)}
                             aria-current={isActive ? "true" : undefined}
-                            className="h-auto min-h-12 w-full justify-start gap-2 whitespace-normal px-3 py-2.5 text-left"
+                            className="h-auto min-h-12 w-full justify-start gap-2 whitespace-normal px-3 py-2.5 text-start"
                           >
                             {done ? (
                               <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />

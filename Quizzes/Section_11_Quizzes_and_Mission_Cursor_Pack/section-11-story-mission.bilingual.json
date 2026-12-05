@@ -1,0 +1,631 @@
+{
+  "id": "s11-hiring-crew",
+  "title": {
+    "en": "Crew Command: The Hiring Desk",
+    "ar": "قيادة الـ Crew: مكتب التوظيف"
+  },
+  "intro": {
+    "en": "Build Maya’s HR crew from business requirements to an evidence-based job description.",
+    "ar": "ابني فريق مايا للموارد البشرية من متطلبات البزنس لحد وصف وظيفي مبني على الأدلة."
+  },
+  "completion": {
+    "en": "Crew delivered. All acceptance cases passed.",
+    "ar": "تم تسليم الـ Crew وكل الاختبارات نجحت."
+  },
+  "estimatedMinutes": 15,
+  "fixtures": {
+    "brief": {
+      "en": "A fictional engineering team knows Python and SQL but lacks workflow automation and multi-agent development experience.",
+      "ar": "فريق هندسي افتراضي بيعرف Python وSQL لكن ناقصه خبرة أتمتة سير العمل وتطوير الأنظمة متعددة الوكلاء."
+    },
+    "evaluation": {
+      "strengths": {
+        "en": "Python and SQL",
+        "ar": "Python وSQL"
+      },
+      "weaknesses": [
+        {
+          "en": "Workflow automation",
+          "ar": "أتمتة سير العمل"
+        },
+        {
+          "en": "Multi-agent development",
+          "ar": "تطوير الأنظمة متعددة الوكلاء"
+        }
+      ],
+      "missing_tools": [
+        "n8n",
+        "CrewAI"
+      ]
+    },
+    "market": [
+      {
+        "id": "market-1",
+        "skills": [
+          "n8n",
+          "CrewAI"
+        ],
+        "source": {
+          "en": "Synthetic market fixture — not live data",
+          "ar": "بيانات سوق تجريبية وليست حقيقية"
+        },
+        "salary": null
+      }
+    ],
+    "draft": {
+      "en": "AI Automation Engineer\nRequired: workflow automation, multi-agent development, n8n and CrewAI.\nSalary: not verified. Human review required.",
+      "ar": "مهندس أتمتة AI\nالمطلوب: أتمتة سير العمل وتطوير الأنظمة متعددة الوكلاء وn8n وCrewAI.\nالراتب: غير متحقق منه. يلزم مراجعة بشرية."
+    }
+  },
+  "stages": [
+    {
+      "id": "design",
+      "lesson": "11.1",
+      "kind": "sequence",
+      "title": {
+        "en": "Map the hiring workflow",
+        "ar": "ارسم مسار التوظيف"
+      },
+      "dialogue": {
+        "en": "Maya: Our engineering team needs a new colleague. Find the skill gaps before writing the job ad.",
+        "ar": "مايا: فريق الهندسة محتاج زميل جديد. حدد المهارات الناقصة قبل كتابة الإعلان."
+      },
+      "instruction": {
+        "en": "Arrange the dependent deliverables.",
+        "ar": "رتب المخرجات اللي بتعتمد على بعضها."
+      },
+      "hint": {
+        "en": "Market research needs the evaluation first.",
+        "ar": "بحث السوق محتاج تقييم الفريق الأول."
+      },
+      "success": {
+        "en": "The workflow has a clear business goal.",
+        "ar": "مسار العمل بقى له هدف واضح."
+      },
+      "failure": {
+        "en": "Inspect the result and retry.",
+        "ar": "راجع النتيجة وجرب تاني."
+      },
+      "config": {
+        "items": [
+          {
+            "id": "write",
+            "label": {
+              "en": "Write job description",
+              "ar": "اكتب الوصف الوظيفي"
+            }
+          },
+          {
+            "id": "evaluate",
+            "label": {
+              "en": "Evaluate team",
+              "ar": "قيّم الفريق"
+            }
+          },
+          {
+            "id": "format",
+            "label": {
+              "en": "Format the draft",
+              "ar": "نسّق المسودة"
+            }
+          },
+          {
+            "id": "research",
+            "label": {
+              "en": "Research market",
+              "ar": "حلل السوق"
+            }
+          }
+        ],
+        "expected": [
+          "evaluate",
+          "research",
+          "write",
+          "format"
+        ]
+      }
+    },
+    {
+      "id": "agents",
+      "lesson": "11.2",
+      "kind": "field-builder",
+      "title": {
+        "en": "Configure your agents",
+        "ar": "جهز فريق الـ Agents"
+      },
+      "dialogue": {
+        "en": "Maya: Give each specialist a clear role, goal and background.",
+        "ar": "مايا: حدد لكل متخصص دوره وهدفه وخلفيته."
+      },
+      "instruction": {
+        "en": "Match each field to its intended purpose. Then inspect the three resulting agent cards.",
+        "ar": "اربط كل حقل بوظيفته وبعدها راجع كروت الوكلاء التلاتة."
+      },
+      "hint": {
+        "en": "A goal is a result, not a job title.",
+        "ar": "الـ Goal نتيجة مش مسمى وظيفي."
+      },
+      "success": {
+        "en": "Each agent now has a focused responsibility.",
+        "ar": "كل وكيل بقى له مسؤولية محددة."
+      },
+      "failure": {
+        "en": "Inspect the result and retry.",
+        "ar": "راجع النتيجة وجرب تاني."
+      },
+      "config": {
+        "fields": [
+          {
+            "id": "role",
+            "label": {
+              "en": "Role",
+              "ar": "الدور"
+            }
+          },
+          {
+            "id": "goal",
+            "label": {
+              "en": "Goal",
+              "ar": "الهدف"
+            }
+          },
+          {
+            "id": "backstory",
+            "label": {
+              "en": "Backstory",
+              "ar": "الخلفية"
+            }
+          }
+        ],
+        "values": [
+          {
+            "id": "identity",
+            "label": {
+              "en": "Team evaluation specialist",
+              "ar": "متخصص تقييم الفريق"
+            }
+          },
+          {
+            "id": "result",
+            "label": {
+              "en": "Identify skill gaps from the provided team brief",
+              "ar": "حدد المهارات الناقصة من وصف الفريق"
+            }
+          },
+          {
+            "id": "context",
+            "label": {
+              "en": "Internal HR analyst working with engineering leaders",
+              "ar": "محلل موارد بشرية بيتعاون مع قادة الهندسة"
+            }
+          }
+        ],
+        "expected": {
+          "role": "identity",
+          "goal": "result",
+          "backstory": "context"
+        }
+      }
+    },
+    {
+      "id": "task",
+      "lesson": "11.3",
+      "kind": "schema-builder",
+      "title": {
+        "en": "Define the task contract",
+        "ar": "حدد عقد المخرجات"
+      },
+      "dialogue": {
+        "en": "Maya: Research cannot start until the evaluation has a predictable structure.",
+        "ar": "مايا: بحث السوق مش هيبدأ قبل ما التقييم يبقى له شكل واضح."
+      },
+      "instruction": {
+        "en": "Assign the evaluation task and select the types for its three fields.",
+        "ar": "اسند مهمة التقييم وحدد نوع الحقول التلاتة."
+      },
+      "hint": {
+        "en": "Weaknesses and missing tools may contain several entries.",
+        "ar": "نقاط الضعف والأدوات الناقصة ممكن تحتوي أكتر من عنصر."
+      },
+      "success": {
+        "en": "The structured evaluation is ready for the next task.",
+        "ar": "التقييم المنظم جاهز للمهمة التالية."
+      },
+      "failure": {
+        "en": "Inspect the result and retry.",
+        "ar": "راجع النتيجة وجرب تاني."
+      },
+      "config": {
+        "fields": [
+          "strengths",
+          "weaknesses",
+          "missing_tools"
+        ],
+        "typeOptions": [
+          "string",
+          "list[string]"
+        ],
+        "agentOptions": [
+          {
+            "id": "evaluator",
+            "label": {
+              "en": "Evaluator",
+              "ar": "المقيّم"
+            }
+          },
+          {
+            "id": "researcher",
+            "label": {
+              "en": "Researcher",
+              "ar": "الباحث"
+            }
+          },
+          {
+            "id": "writer",
+            "label": {
+              "en": "Writer",
+              "ar": "الكاتب"
+            }
+          }
+        ],
+        "expected": {
+          "agent": "evaluator",
+          "strengths": "string",
+          "weaknesses": "list[string]",
+          "missing_tools": "list[string]"
+        }
+      }
+    },
+    {
+      "id": "crew",
+      "lesson": "11.4",
+      "kind": "crew-builder",
+      "title": {
+        "en": "Assemble and run the crew",
+        "ar": "جمّع وشغّل الـ Crew"
+      },
+      "dialogue": {
+        "en": "Maya: These tasks have dependencies. Make sure each specialist receives the previous result.",
+        "ar": "مايا: المهام مرتبطة ببعض. اتأكد إن كل متخصص بياخد نتيجة اللي قبله."
+      },
+      "instruction": {
+        "en": "Select the process, order the tasks, and run kickoff in the simulator.",
+        "ar": "اختار نمط التنفيذ ورتب المهام وشغّل kickoff في المحاكاة."
+      },
+      "hint": {
+        "en": "The evaluation must finish before market research.",
+        "ar": "التقييم لازم يخلص قبل بحث السوق."
+      },
+      "success": {
+        "en": "The crew passed the outputs in order.",
+        "ar": "الـ Crew سلّم المخرجات بالترتيب."
+      },
+      "failure": {
+        "en": "Inspect the result and retry.",
+        "ar": "راجع النتيجة وجرب تاني."
+      },
+      "config": {
+        "processOptions": [
+          "sequential",
+          "hierarchical"
+        ],
+        "tasks": [
+          {
+            "id": "research",
+            "label": {
+              "en": "Market analysis",
+              "ar": "تحليل السوق"
+            }
+          },
+          {
+            "id": "write",
+            "label": {
+              "en": "Job description",
+              "ar": "الوصف الوظيفي"
+            }
+          },
+          {
+            "id": "evaluate",
+            "label": {
+              "en": "Evaluation",
+              "ar": "التقييم"
+            }
+          }
+        ],
+        "expected": {
+          "process": "sequential",
+          "tasks": [
+            "evaluate",
+            "research",
+            "write"
+          ],
+          "kickoff": true
+        }
+      }
+    },
+    {
+      "id": "tools",
+      "lesson": "11.5",
+      "kind": "tool-board",
+      "title": {
+        "en": "Equip the researcher",
+        "ar": "جهّز الباحث بالأدوات"
+      },
+      "dialogue": {
+        "en": "Maya: We need market evidence, not invented salary figures.",
+        "ar": "مايا: محتاجين دليل من السوق مش أرقام رواتب متخيلة."
+      },
+      "instruction": {
+        "en": "Attach the simulated search tool to the researcher and run the search fixture.",
+        "ar": "اربط أداة البحث التجريبية بالباحث وشغل مثال البحث."
+      },
+      "hint": {
+        "en": "Only the researcher needs this capability for this workflow.",
+        "ar": "الباحث بس محتاج القدرة دي في المسار ده."
+      },
+      "success": {
+        "en": "Market evidence is now available.",
+        "ar": "دليل السوق بقى متاح."
+      },
+      "failure": {
+        "en": "Inspect the result and retry.",
+        "ar": "راجع النتيجة وجرب تاني."
+      },
+      "config": {
+        "agents": [
+          "evaluator",
+          "researcher",
+          "writer"
+        ],
+        "tools": [
+          {
+            "id": "mock_search",
+            "label": {
+              "en": "Simulated Serper search",
+              "ar": "بحث Serper تجريبي"
+            }
+          },
+          {
+            "id": "style",
+            "label": {
+              "en": "Format description",
+              "ar": "نسّق الوصف"
+            }
+          }
+        ],
+        "expected": {
+          "agent": "researcher",
+          "tool": "mock_search",
+          "run": true
+        }
+      }
+    },
+    {
+      "id": "custom",
+      "lesson": "11.6",
+      "kind": "code-assembly",
+      "title": {
+        "en": "Create a custom tool",
+        "ar": "ابني Custom Tool"
+      },
+      "dialogue": {
+        "en": "Maya: We need a formatter that does not change the facts.",
+        "ar": "مايا: محتاجين منسق ما يغيرش الحقائق."
+      },
+      "instruction": {
+        "en": "Assemble the Python tool definition, then attach it to the writer.",
+        "ar": "ركّب تعريف أداة بايثون وبعدها اربطها بالكاتب."
+      },
+      "hint": {
+        "en": "Use the decorator and a descriptive docstring.",
+        "ar": "استخدم الـ decorator ووصف واضح للدالة."
+      },
+      "success": {
+        "en": "The formatter is registered with its intended specialist.",
+        "ar": "أداة التنسيق اتربطت بالمتخصص المناسب."
+      },
+      "failure": {
+        "en": "Inspect the result and retry.",
+        "ar": "راجع النتيجة وجرب تاني."
+      },
+      "config": {
+        "lines": [
+          {
+            "id": "body",
+            "label": {
+              "en": "    return format_text(text)",
+              "ar": "    return format_text(text)"
+            }
+          },
+          {
+            "id": "doc",
+            "label": {
+              "en": "    \"\"\"Format a job description without changing facts.\"\"\"",
+              "ar": "    \"\"\"Format a job description without changing facts.\"\"\""
+            }
+          },
+          {
+            "id": "decorator",
+            "label": {
+              "en": "@tool",
+              "ar": "@tool"
+            }
+          },
+          {
+            "id": "def",
+            "label": {
+              "en": "def style_job_description(text: str) -> str:",
+              "ar": "def style_job_description(text: str) -> str:"
+            }
+          }
+        ],
+        "expected": {
+          "order": [
+            "decorator",
+            "def",
+            "doc",
+            "body"
+          ],
+          "agent": "writer"
+        }
+      }
+    },
+    {
+      "id": "output",
+      "lesson": "11.7",
+      "kind": "output-preview",
+      "title": {
+        "en": "Deliver a readable draft",
+        "ar": "سلّم مسودة مقروءة"
+      },
+      "dialogue": {
+        "en": "Maya: I want a preview before anyone posts it.",
+        "ar": "مايا: عايزة أشوف معاينة قبل ما أي حد ينشر الإعلان."
+      },
+      "instruction": {
+        "en": "Choose structured output for evaluation and readable text for the job description, then format the draft.",
+        "ar": "اختار مخرجات منظمة للتقييم ونص مقروء للوصف وبعدها نسق المسودة."
+      },
+      "hint": {
+        "en": "Formatting should not alter requirements or publish anything.",
+        "ar": "التنسيق ما يغيرش المتطلبات ولا ينشر حاجة."
+      },
+      "success": {
+        "en": "The draft is ready for human review.",
+        "ar": "المسودة جاهزة للمراجعة البشرية."
+      },
+      "failure": {
+        "en": "Inspect the result and retry.",
+        "ar": "راجع النتيجة وجرب تاني."
+      },
+      "config": {
+        "expected": {
+          "evaluation": "json",
+          "description": "text",
+          "format": "html-preview",
+          "publish": false
+        }
+      }
+    },
+    {
+      "id": "memory",
+      "lesson": "11.8",
+      "kind": "memory-lab",
+      "title": {
+        "en": "Keep the right context",
+        "ar": "احتفظ بالسياق المناسب"
+      },
+      "dialogue": {
+        "en": "Maya: Remember the hiring brief within a session and approved facts across sessions.",
+        "ar": "مايا: افتكر تفاصيل التوظيف داخل الجلسة والحقائق المعتمدة بين الجلسات."
+      },
+      "instruction": {
+        "en": "Test a follow-up, a new session and an entity relationship.",
+        "ar": "اختبر متابعة داخل الجلسة وجلسة جديدة وعلاقة بين كيانين."
+      },
+      "hint": {
+        "en": "Session context, durable facts and entity relations serve different purposes.",
+        "ar": "سياق الجلسة والحقائق المستمرة وعلاقات الكيانات ليهم أدوار مختلفة."
+      },
+      "success": {
+        "en": "All memory scenarios passed without mixing users.",
+        "ar": "كل اختبارات الذاكرة نجحت من غير خلط المستخدمين."
+      },
+      "failure": {
+        "en": "Inspect the result and retry.",
+        "ar": "راجع النتيجة وجرب تاني."
+      },
+      "config": {
+        "expected": {
+          "sameSession": "short",
+          "newSession": "long",
+          "relationship": "entity",
+          "isolateUsers": true
+        }
+      }
+    },
+    {
+      "id": "delivery",
+      "lesson": "11.1–11.8",
+      "kind": "acceptance-console",
+      "title": {
+        "en": "Run acceptance tests",
+        "ar": "اختبر المشروع قبل التسليم"
+      },
+      "dialogue": {
+        "en": "Maya: Show me that the crew can fail safely and still produce an auditable draft.",
+        "ar": "مايا: وريني إن الفريق بيتعامل مع الأخطاء بأمان وبيطلع مسودة قابلة للمراجعة."
+      },
+      "instruction": {
+        "en": "Run all six test cases and inspect their traces.",
+        "ar": "شغّل الاختبارات الستة وراجع سجل كل واحد."
+      },
+      "hint": {
+        "en": "Do not invent missing market evidence or publish automatically.",
+        "ar": "ما تخترعش دليل سوق ناقص وما تنشرش تلقائيًا."
+      },
+      "success": {
+        "en": "The hiring crew is ready for review.",
+        "ar": "فريق التوظيف جاهز للمراجعة."
+      },
+      "failure": {
+        "en": "Inspect the result and retry.",
+        "ar": "راجع النتيجة وجرب تاني."
+      },
+      "config": {
+        "cases": [
+          {
+            "id": "happy",
+            "label": {
+              "en": "Complete workflow",
+              "ar": "المسار الكامل"
+            }
+          },
+          {
+            "id": "invalid",
+            "label": {
+              "en": "Invalid evaluation schema",
+              "ar": "شكل تقييم غير صالح"
+            }
+          },
+          {
+            "id": "searchfail",
+            "label": {
+              "en": "Search unavailable",
+              "ar": "البحث غير متاح"
+            }
+          },
+          {
+            "id": "badtool",
+            "label": {
+              "en": "Wrong tool assignment",
+              "ar": "أداة غير مناسبة"
+            }
+          },
+          {
+            "id": "memory",
+            "label": {
+              "en": "Cross-session memory",
+              "ar": "ذاكرة بين الجلسات"
+            }
+          },
+          {
+            "id": "privacy",
+            "label": {
+              "en": "User isolation",
+              "ar": "فصل المستخدمين"
+            }
+          }
+        ],
+        "expected": [
+          "happy",
+          "invalid",
+          "searchfail",
+          "badtool",
+          "memory",
+          "privacy"
+        ]
+      }
+    }
+  ]
+}

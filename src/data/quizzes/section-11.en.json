@@ -1,0 +1,686 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "section-11-crewai-v1",
+  "language": "en",
+  "direction": "ltr",
+  "courseTitle": "Agentic Engineering",
+  "sectionNumber": "11",
+  "sectionTitle": "CrewAI",
+  "purpose": "formative_learning",
+  "lessons": [
+    {
+      "quizId": "s11-crewai-introduction",
+      "lessonId": null,
+      "title": "CrewAI Introduction",
+      "kind": "formative",
+      "sourceVideoFilename": "Part 1 - CrewAI.mp4",
+      "sourceSrtFilename": "Part 1 - CrewAI.mp4.srt",
+      "questions": [
+        {
+          "id": "s11-l1-q01",
+          "type": "single_choice",
+          "prompt": "Why use a framework like CrewAI instead of building everything from scratch?",
+          "options": [
+            {"id": "1", "text": "To reuse common code", "feedback": "It provides a ready-made layer for handling recurring details."},
+            {"id": "2", "text": "To eliminate business design", "feedback": "You still need to understand and break down the task."},
+            {"id": "3", "text": "To prevent every possible error", "feedback": "A framework does not guarantee correctness."},
+            {"id": "4", "text": "To eliminate the LLM", "feedback": "The model is still part of the system."}
+          ],
+          "correctOptionId": "1",
+          "explanation": "It provides a ready-made layer for handling recurring details.",
+          "review": {
+            "sourceVideoFilename": "Part 1 - CrewAI.mp4",
+            "sourceSrtFilename": "Part 1 - CrewAI.mp4.srt",
+            "startSeconds": 0,
+            "endSeconds": 110,
+            "displayRange": "00:00–01:50",
+            "buttonLabel": "Review this point at 00:00–00:00"
+          }
+        },
+        {
+          "id": "s11-l1-q02",
+          "type": "single_choice",
+          "prompt": "Before creating Agents for a Job Posting workflow, what should you start with?",
+          "options": [
+            {"id": "1", "text": "Break the business process into smaller tasks", "feedback": "The lesson starts with team evaluation, then market analysis, and finally the job description."},
+            {"id": "2", "text": "Write the posting immediately", "feedback": "That would ignore the required inputs."},
+            {"id": "3", "text": "Create an Agent for every competitor", "feedback": "The process is divided according to the required responsibilities."},
+            {"id": "4", "text": "Choose the interface color", "feedback": "That does not define the tasks."}
+          ],
+          "correctOptionId": "1",
+          "explanation": "The lesson starts with team evaluation, then market analysis, and finally the job description.",
+          "review": {
+            "sourceVideoFilename": "Part 1 - CrewAI.mp4",
+            "sourceSrtFilename": "Part 1 - CrewAI.mp4.srt",
+            "startSeconds": 258,
+            "endSeconds": 360,
+            "displayRange": "04:18–06:00",
+            "buttonLabel": "Review this point at 04:18–04:18"
+          }
+        },
+        {
+          "id": "s11-l1-q03",
+          "type": "single_choice",
+          "prompt": "What happens in a Sequential Process?",
+          "options": [
+            {"id": "1", "text": "All tasks start at the same time", "feedback": "That is not sequential execution."},
+            {"id": "2", "text": "Tasks run in order, and each output supports the next task", "feedback": "This matches the example in which specialists pass work from one to the next."},
+            {"id": "3", "text": "Only one task is executed", "feedback": "The example contains a sequence of tasks."},
+            {"id": "4", "text": "The Crew is just a model", "feedback": "It groups the work and the Agents."}
+          ],
+          "correctOptionId": "2",
+          "explanation": "This matches the example in which specialists pass work from one to the next.",
+          "review": {
+            "sourceVideoFilename": "Part 1 - CrewAI.mp4",
+            "sourceSrtFilename": "Part 1 - CrewAI.mp4.srt",
+            "startSeconds": 371,
+            "endSeconds": 442,
+            "displayRange": "06:11–07:22",
+            "buttonLabel": "Review this point at 06:11–06:11"
+          }
+        }
+      ],
+      "lessonNumber": "11.1",
+      "displayTitle": "11.1 CrewAI Introduction",
+      "sectionNumber": "11",
+      "sectionTitle": "CrewAI",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s11-agent",
+      "lessonId": null,
+      "title": "Agent",
+      "kind": "formative",
+      "sourceVideoFilename": "Part 2 - CrewAI.mp4",
+      "sourceSrtFilename": "Part 2 - CrewAI.mp4.srt",
+      "questions": [
+        {
+          "id": "s11-l2-q01",
+          "type": "single_choice",
+          "prompt": "What is the difference between role and goal?",
+          "options": [
+            {"id": "1", "text": "role is the output file", "feedback": "The output file is a Task setting."},
+            {"id": "2", "text": "Both are API keys", "feedback": "Those are connection credentials, not instructions."},
+            {"id": "3", "text": "goal is the variable name", "feedback": "The goal describes the desired result."},
+            {"id": "4", "text": "role defines the role, while goal defines the objective", "feedback": "The role is the Agent's specialty, while the goal is the result expected from it."}
+          ],
+          "correctOptionId": "4",
+          "explanation": "The role is the Agent's specialty, while the goal is the result expected from it.",
+          "review": {
+            "sourceVideoFilename": "Part 2 - CrewAI.mp4",
+            "sourceSrtFilename": "Part 2 - CrewAI.mp4.srt",
+            "startSeconds": 70.24,
+            "endSeconds": 211.26,
+            "displayRange": "01:10–03:31",
+            "buttonLabel": "Review this point at 01:10–01:10"
+          }
+        },
+        {
+          "id": "s11-l2-q02",
+          "type": "single_choice",
+          "prompt": "What is the purpose of backstory?",
+          "options": [
+            {"id": "1", "text": "To provide context and background for the Agent", "feedback": "It explains the circumstances and experience that guide the Agent's work."},
+            {"id": "2", "text": "To set the token price", "feedback": "It is not a pricing setting."},
+            {"id": "3", "text": "To run the Crew", "feedback": "Execution is a separate step."},
+            {"id": "4", "text": "To define the JSON type", "feedback": "That relates to the Task output."}
+          ],
+          "correctOptionId": "1",
+          "explanation": "It explains the circumstances and experience that guide the Agent's work.",
+          "review": {
+            "sourceVideoFilename": "Part 2 - CrewAI.mp4",
+            "sourceSrtFilename": "Part 2 - CrewAI.mp4.srt",
+            "startSeconds": 211.26,
+            "endSeconds": 270.26,
+            "displayRange": "03:31–04:30",
+            "buttonLabel": "Review this point at 03:31–03:31"
+          }
+        },
+        {
+          "id": "s11-l2-q03",
+          "type": "single_choice",
+          "prompt": "What must you do before importing CrewAI in a new environment?",
+          "options": [
+            {"id": "1", "text": "Change the goal", "feedback": "That does not address dependencies."},
+            {"id": "2", "text": "Create a Task without the library", "feedback": "The class would not be available."},
+            {"id": "3", "text": "Create an HTML file", "feedback": "That is not required for installation."},
+            {"id": "4", "text": "Install the library in the environment", "feedback": "The library must be available before it can be imported."}
+          ],
+          "correctOptionId": "4",
+          "explanation": "The library must be available before it can be imported.",
+          "review": {
+            "sourceVideoFilename": "Part 2 - CrewAI.mp4",
+            "sourceSrtFilename": "Part 2 - CrewAI.mp4.srt",
+            "startSeconds": 274.26,
+            "endSeconds": 318.26,
+            "displayRange": "04:34–05:18",
+            "buttonLabel": "Review this point at 04:34–04:34"
+          }
+        },
+        {
+          "id": "s11-l2-q04",
+          "type": "single_choice",
+          "prompt": "What does join do in the instruction-writing example?",
+          "options": [
+            {"id": "1", "text": "Runs Agents in parallel", "feedback": "It is a text operation."},
+            {"id": "2", "text": "Converts text into an embedding", "feedback": "That is not its purpose."},
+            {"id": "3", "text": "Combines text items using a specified separator", "feedback": "For example, you can place a new line between sentences."},
+            {"id": "4", "text": "Deletes every item in the list", "feedback": "It combines the items; it does not delete them."}
+          ],
+          "correctOptionId": "3",
+          "explanation": "For example, you can place a new line between sentences.",
+          "review": {
+            "sourceVideoFilename": "Part 2 - CrewAI.mp4",
+            "sourceSrtFilename": "Part 2 - CrewAI.mp4.srt",
+            "startSeconds": 496.26,
+            "endSeconds": 594.26,
+            "displayRange": "08:16–09:54",
+            "buttonLabel": "Review this point at 08:16–08:16"
+          }
+        }
+      ],
+      "lessonNumber": "11.2",
+      "displayTitle": "11.2 Agent",
+      "sectionNumber": "11",
+      "sectionTitle": "CrewAI",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s11-task",
+      "lessonId": null,
+      "title": "Task",
+      "kind": "formative",
+      "sourceVideoFilename": "Part 3 - Task.mp4",
+      "sourceSrtFilename": "Part 3 - Task.mp4.srt",
+      "questions": [
+        {
+          "id": "s11-l3-q01",
+          "type": "single_choice",
+          "prompt": "What is the purpose of description inside a Task?",
+          "options": [
+            {"id": "1", "text": "To define the required work in detail", "feedback": "The Task describes the specific assignment given to the Agent."},
+            {"id": "2", "text": "To set the model's price", "feedback": "That is not a Task setting."},
+            {"id": "3", "text": "To create a new Agent", "feedback": "The Agent is defined separately."},
+            {"id": "4", "text": "To store Memory", "feedback": "That is not its purpose."}
+          ],
+          "correctOptionId": "1",
+          "explanation": "The Task describes the specific assignment given to the Agent.",
+          "review": {
+            "sourceVideoFilename": "Part 3 - Task.mp4",
+            "sourceSrtFilename": "Part 3 - Task.mp4.srt",
+            "startSeconds": 152,
+            "endSeconds": 222,
+            "displayRange": "02:32–03:42",
+            "buttonLabel": "Review this point at 02:32–02:32"
+          }
+        },
+        {
+          "id": "s11-l3-q02",
+          "type": "single_choice",
+          "prompt": "Why is expected_output important in a sequence of Agents?",
+          "options": [
+            {"id": "1", "text": "It removes the need for inputs", "feedback": "The Task still needs inputs."},
+            {"id": "2", "text": "It clarifies the expected format and result of the work", "feedback": "Later Tasks will use the output."},
+            {"id": "3", "text": "It guarantees that every fact is correct", "feedback": "A defined format does not guarantee factual accuracy."},
+            {"id": "4", "text": "It defines the API key", "feedback": "That is a connection setting."}
+          ],
+          "correctOptionId": "2",
+          "explanation": "Later Tasks will use the output.",
+          "review": {
+            "sourceVideoFilename": "Part 3 - Task.mp4",
+            "sourceSrtFilename": "Part 3 - Task.mp4.srt",
+            "startSeconds": 222,
+            "endSeconds": 286,
+            "displayRange": "03:42–04:46",
+            "buttonLabel": "Review this point at 03:42–03:42"
+          }
+        },
+        {
+          "id": "s11-l3-q03",
+          "type": "single_choice",
+          "prompt": "What is the purpose of output_file?",
+          "options": [
+            {"id": "1", "text": "To select the Agent", "feedback": "agent identifies who is responsible."},
+            {"id": "2", "text": "To change the language model", "feedback": "It is not a model setting."},
+            {"id": "3", "text": "To force parallel execution", "feedback": "It is not a process setting."},
+            {"id": "4", "text": "To optionally save the Task output to a file", "feedback": "This makes it easier to review the output of each stage."}
+          ],
+          "correctOptionId": "4",
+          "explanation": "This makes it easier to review the output of each stage.",
+          "review": {
+            "sourceVideoFilename": "Part 3 - Task.mp4",
+            "sourceSrtFilename": "Part 3 - Task.mp4.srt",
+            "startSeconds": 286,
+            "endSeconds": 336,
+            "displayRange": "04:46–05:36",
+            "buttonLabel": "Review this point at 04:46–04:46"
+          }
+        },
+        {
+          "id": "s11-l3-q04",
+          "type": "single_choice",
+          "prompt": "Why is Pydantic used in the evaluation example?",
+          "options": [
+            {"id": "1", "text": "To guarantee that every conclusion is correct", "feedback": "Structural validation does not prove facts."},
+            {"id": "2", "text": "To generate an API key", "feedback": "That is not its purpose."},
+            {"id": "3", "text": "To define the required data structure and fields", "feedback": "Examples include strengths, weaknesses, and missing tools."},
+            {"id": "4", "text": "To search the internet", "feedback": "It is not a search tool."}
+          ],
+          "correctOptionId": "3",
+          "explanation": "Examples include strengths, weaknesses, and missing tools.",
+          "review": {
+            "sourceVideoFilename": "Part 3 - Task.mp4",
+            "sourceSrtFilename": "Part 3 - Task.mp4.srt",
+            "startSeconds": 897.6,
+            "endSeconds": 1063.6,
+            "displayRange": "14:57–17:43",
+            "buttonLabel": "Review this point at 14:57–14:57"
+          }
+        }
+      ],
+      "lessonNumber": "11.3",
+      "displayTitle": "11.3 Task",
+      "sectionNumber": "11",
+      "sectionTitle": "CrewAI",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s11-crew",
+      "lessonId": null,
+      "title": "Crew",
+      "kind": "formative",
+      "sourceVideoFilename": "Part 4 - Crew.mp4",
+      "sourceSrtFilename": "Part 4 - Crew.mp4.srt",
+      "questions": [
+        {
+          "id": "s11-l4-q01",
+          "type": "single_choice",
+          "prompt": "What does a Crew bring together?",
+          "options": [
+            {"id": "1", "text": "Only API keys", "feedback": "Those are connection settings."},
+            {"id": "2", "text": "Only image files", "feedback": "That is not its definition."},
+            {"id": "3", "text": "Agents, Tasks, and the execution process", "feedback": "It is responsible for bringing together the workflow components."},
+            {"id": "4", "text": "Only JSON outputs", "feedback": "It brings together the execution components."}
+          ],
+          "correctOptionId": "3",
+          "explanation": "It is responsible for bringing together the workflow components.",
+          "review": {
+            "sourceVideoFilename": "Part 4 - Crew.mp4",
+            "sourceSrtFilename": "Part 4 - Crew.mp4.srt",
+            "startSeconds": 23.82,
+            "endSeconds": 57.64,
+            "displayRange": "00:23–00:57",
+            "buttonLabel": "Review this point at 00:23–00:23"
+          }
+        },
+        {
+          "id": "s11-l4-q02",
+          "type": "single_choice",
+          "prompt": "What is the difference between sequential and hierarchical?",
+          "options": [
+            {"id": "1", "text": "The first does not use Agents", "feedback": "Both can use Agents."},
+            {"id": "2", "text": "Both always execute in parallel", "feedback": "That is not the difference."},
+            {"id": "3", "text": "The first runs in sequence, while the second manages and delegates Tasks", "feedback": "The lesson compares the second approach to an orchestrator."},
+            {"id": "4", "text": "The second is only text formatting", "feedback": "It is an execution management pattern."}
+          ],
+          "correctOptionId": "3",
+          "explanation": "The lesson compares the second approach to an orchestrator.",
+          "review": {
+            "sourceVideoFilename": "Part 4 - Crew.mp4",
+            "sourceSrtFilename": "Part 4 - Crew.mp4.srt",
+            "startSeconds": 61.44,
+            "endSeconds": 129.76,
+            "displayRange": "01:01–02:09",
+            "buttonLabel": "Review this point at 01:01–01:01"
+          }
+        },
+        {
+          "id": "s11-l4-q03",
+          "type": "single_choice",
+          "prompt": "After configuring a Crew, which call starts its execution?",
+          "options": [
+            {"id": "1", "text": "kickoff()", "feedback": "This is the call that started execution in the example."},
+            {"id": "2", "text": "import Agent", "feedback": "This imports a class; it does not start execution."},
+            {"id": "3", "text": "join()", "feedback": "This combines text."},
+            {"id": "4", "text": "json.dumps()", "feedback": "This converts data into JSON text."}
+          ],
+          "correctOptionId": "1",
+          "explanation": "This is the call that started execution in the example.",
+          "review": {
+            "sourceVideoFilename": "Part 4 - Crew.mp4",
+            "sourceSrtFilename": "Part 4 - Crew.mp4.srt",
+            "startSeconds": 211.68,
+            "endSeconds": 362.18,
+            "displayRange": "03:31–06:02",
+            "buttonLabel": "Review this point at 03:31–03:31"
+          }
+        }
+      ],
+      "lessonNumber": "11.4",
+      "displayTitle": "11.4 Crew",
+      "sectionNumber": "11",
+      "sectionTitle": "CrewAI",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s11-tools",
+      "lessonId": null,
+      "title": "Tools",
+      "kind": "formative",
+      "sourceVideoFilename": "Part 5 - Tools.mp4",
+      "sourceSrtFilename": "Part 5 - Tools.mp4.srt",
+      "questions": [
+        {
+          "id": "s11-l5-q01",
+          "type": "single_choice",
+          "prompt": "Why does the Market Analysis Agent need a search tool?",
+          "options": [
+            {"id": "1", "text": "To access external information instead of relying only on the model's knowledge", "feedback": "A raw LLM does not perform searches by itself."},
+            {"id": "2", "text": "To write the role", "feedback": "The role is instruction text."},
+            {"id": "3", "text": "To eliminate the Task", "feedback": "The tool helps execute the Task."},
+            {"id": "4", "text": "To delete the evaluation output", "feedback": "That output is an important input."}
+          ],
+          "correctOptionId": "1",
+          "explanation": "A raw LLM does not perform searches by itself.",
+          "review": {
+            "sourceVideoFilename": "Part 5 - Tools.mp4",
+            "sourceSrtFilename": "Part 5 - Tools.mp4.srt",
+            "startSeconds": 0,
+            "endSeconds": 69,
+            "displayRange": "00:00–01:09",
+            "buttonLabel": "Review this point at 00:00–00:00"
+          }
+        },
+        {
+          "id": "s11-l5-q02",
+          "type": "single_choice",
+          "prompt": "In the Serper example, what must be stored securely?",
+          "options": [
+            {"id": "1", "text": "The search result as a password", "feedback": "The result is not a credential."},
+            {"id": "2", "text": "The role name", "feedback": "That is not a credential."},
+            {"id": "3", "text": "The API key", "feedback": "The service key must remain secret."},
+            {"id": "4", "text": "The Task title", "feedback": "That is not the service key."}
+          ],
+          "correctOptionId": "3",
+          "explanation": "The service key must remain secret.",
+          "review": {
+            "sourceVideoFilename": "Part 5 - Tools.mp4",
+            "sourceSrtFilename": "Part 5 - Tools.mp4.srt",
+            "startSeconds": 219,
+            "endSeconds": 327,
+            "displayRange": "03:39–05:27",
+            "buttonLabel": "Review this point at 03:39–03:39"
+          }
+        },
+        {
+          "id": "s11-l5-q03",
+          "type": "single_choice",
+          "prompt": "In the example, how do you add a ready-made tool to an Agent?",
+          "options": [
+            {"id": "1", "text": "Write its name in output_file", "feedback": "That is a file path."},
+            {"id": "2", "text": "Change only the backstory", "feedback": "The tool must be connected to the Agent."},
+            {"id": "3", "text": "Import the tool and add it to the tools list", "feedback": "The framework handles the details of defining and calling the tool."},
+            {"id": "4", "text": "Add it only to the tasks list", "feedback": "That is a list of Tasks, not tools."}
+          ],
+          "correctOptionId": "3",
+          "explanation": "The framework handles the details of defining and calling the tool.",
+          "review": {
+            "sourceVideoFilename": "Part 5 - Tools.mp4",
+            "sourceSrtFilename": "Part 5 - Tools.mp4.srt",
+            "startSeconds": 345,
+            "endSeconds": 469,
+            "displayRange": "05:45–07:49",
+            "buttonLabel": "Review this point at 05:45–05:45"
+          }
+        }
+      ],
+      "lessonNumber": "11.5",
+      "displayTitle": "11.5 Tools",
+      "sectionNumber": "11",
+      "sectionTitle": "CrewAI",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s11-custom-tools",
+      "lessonId": null,
+      "title": "Custom Tools",
+      "kind": "formative",
+      "sourceVideoFilename": "Part 6 - Custom Tools.mp4",
+      "sourceSrtFilename": "Part 6 - Custom Tools.mp4.srt",
+      "questions": [
+        {
+          "id": "s11-l6-q01",
+          "type": "single_choice",
+          "prompt": "What should you do if the tool you need is not available as a ready-made tool?",
+          "options": [
+            {"id": "1", "text": "Replace every Task", "feedback": "That is not necessary."},
+            {"id": "2", "text": "Write a function and define it using @tool", "feedback": "The lesson uses a decorator to define the tool."},
+            {"id": "3", "text": "Change the Crew name", "feedback": "That does not add functionality."},
+            {"id": "4", "text": "Write its name without implementing it", "feedback": "A name alone is not enough."}
+          ],
+          "correctOptionId": "2",
+          "explanation": "The lesson uses a decorator to define the tool.",
+          "review": {
+            "sourceVideoFilename": "Part 6 - Custom Tools.mp4",
+            "sourceSrtFilename": "Part 6 - Custom Tools.mp4.srt",
+            "startSeconds": 14.34,
+            "endSeconds": 78.66,
+            "displayRange": "00:14–01:18",
+            "buttonLabel": "Review this point at 00:14–00:14"
+          }
+        },
+        {
+          "id": "s11-l6-q02",
+          "type": "single_choice",
+          "prompt": "Why is a docstring important in a Custom Tool?",
+          "options": [
+            {"id": "1", "text": "It forces the tool to run every time", "feedback": "A description does not guarantee that the tool will be called."},
+            {"id": "2", "text": "It stores a password", "feedback": "That would be unsafe and is not its purpose."},
+            {"id": "3", "text": "It explains the tool's use to the framework and model", "feedback": "The description helps them understand when to use it."},
+            {"id": "4", "text": "It removes the function parameters", "feedback": "The tool still needs its inputs."}
+          ],
+          "correctOptionId": "3",
+          "explanation": "The description helps them understand when to use it.",
+          "review": {
+            "sourceVideoFilename": "Part 6 - Custom Tools.mp4",
+            "sourceSrtFilename": "Part 6 - Custom Tools.mp4.srt",
+            "startSeconds": 90.66,
+            "endSeconds": 172.64,
+            "displayRange": "01:30–02:52",
+            "buttonLabel": "Review this point at 01:30–01:30"
+          }
+        },
+        {
+          "id": "s11-l6-q03",
+          "type": "single_choice",
+          "prompt": "What step is required after defining a Custom Tool?",
+          "options": [
+            {"id": "1", "text": "Add it to the appropriate Agent's tools", "feedback": "This makes it available within that Agent's scope of work."},
+            {"id": "2", "text": "Save it in expected_output", "feedback": "That describes the output."},
+            {"id": "3", "text": "Delete the Agent", "feedback": "The tool supports the Agent."},
+            {"id": "4", "text": "Run every tool automatically", "feedback": "Not every tool is needed for every Task."}
+          ],
+          "correctOptionId": "1",
+          "explanation": "This makes it available within that Agent's scope of work.",
+          "review": {
+            "sourceVideoFilename": "Part 6 - Custom Tools.mp4",
+            "sourceSrtFilename": "Part 6 - Custom Tools.mp4.srt",
+            "startSeconds": 174.4,
+            "endSeconds": 185,
+            "displayRange": "02:54–03:05",
+            "buttonLabel": "Review this point at 02:54–02:54"
+          }
+        }
+      ],
+      "lessonNumber": "11.6",
+      "displayTitle": "11.6 Custom Tools",
+      "sectionNumber": "11",
+      "sectionTitle": "CrewAI",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s11-output-style",
+      "lessonId": null,
+      "title": "Output Style",
+      "kind": "formative",
+      "sourceVideoFilename": "Part 7 - Output Style.mp4",
+      "sourceSrtFilename": "Part 7 - Output Style.mp4.srt",
+      "questions": [
+        {
+          "id": "s11-l7-q01",
+          "type": "single_choice",
+          "prompt": "Why can the Job Description Task in the example return Text instead of JSON?",
+          "options": [
+            {"id": "1", "text": "Any Text is automatically correct", "feedback": "The content still needs to be reviewed."},
+            {"id": "2", "text": "This stage needs a readable job description, not structured data", "feedback": "The output format depends on how the output will be used."},
+            {"id": "3", "text": "JSON is not supported", "feedback": "Previous lessons used it."},
+            {"id": "4", "text": "Text does not require a Task", "feedback": "The Task is still required."}
+          ],
+          "correctOptionId": "2",
+          "explanation": "The output format depends on how the output will be used.",
+          "review": {
+            "sourceVideoFilename": "Part 7 - Output Style.mp4",
+            "sourceSrtFilename": "Part 7 - Output Style.mp4.srt",
+            "startSeconds": 140.02,
+            "endSeconds": 180.02,
+            "displayRange": "02:20–03:00",
+            "buttonLabel": "Review this point at 02:20–02:20"
+          }
+        },
+        {
+          "id": "s11-l7-q02",
+          "type": "single_choice",
+          "prompt": "What does the Job Description Writer rely on?",
+          "options": [
+            {"id": "1", "text": "Only the file name", "feedback": "That is not enough to create the content."},
+            {"id": "2", "text": "The API key", "feedback": "That is not job-related information."},
+            {"id": "3", "text": "Random outputs", "feedback": "It should rely on the results from earlier stages."},
+            {"id": "4", "text": "The team evaluation and market analysis results", "feedback": "The earlier stages provide the required skills and context."}
+          ],
+          "correctOptionId": "4",
+          "explanation": "The earlier stages provide the required skills and context.",
+          "review": {
+            "sourceVideoFilename": "Part 7 - Output Style.mp4",
+            "sourceSrtFilename": "Part 7 - Output Style.mp4.srt",
+            "startSeconds": 214.02,
+            "endSeconds": 271.02,
+            "displayRange": "03:34–04:31",
+            "buttonLabel": "Review this point at 03:34–03:34"
+          }
+        },
+        {
+          "id": "s11-l7-q03",
+          "type": "single_choice",
+          "prompt": "What is the role of the style_job_description tool in the example?",
+          "options": [
+            {"id": "1", "text": "Searching for salaries", "feedback": "That is part of the market analysis Task."},
+            {"id": "2", "text": "Publishing the job automatically", "feedback": "Formatting is not publishing."},
+            {"id": "3", "text": "Evaluating the team's skills", "feedback": "That is the first stage's Task."},
+            {"id": "4", "text": "Formatting the job description for display, such as HTML", "feedback": "The tool processes the generated text to improve its presentation."}
+          ],
+          "correctOptionId": "4",
+          "explanation": "The tool processes the generated text to improve its presentation.",
+          "review": {
+            "sourceVideoFilename": "Part 7 - Output Style.mp4",
+            "sourceSrtFilename": "Part 7 - Output Style.mp4.srt",
+            "startSeconds": 421.02,
+            "endSeconds": 517.02,
+            "displayRange": "07:01–08:37",
+            "buttonLabel": "Review this point at 07:01–07:01"
+          }
+        }
+      ],
+      "lessonNumber": "11.7",
+      "displayTitle": "11.7 Output Style",
+      "sectionNumber": "11",
+      "sectionTitle": "CrewAI",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s11-memory",
+      "lessonId": null,
+      "title": "Memory",
+      "kind": "formative",
+      "sourceVideoFilename": "memory.mp4",
+      "sourceSrtFilename": "memory.mp4.srt",
+      "questions": [
+        {
+          "id": "s11-l8-q01",
+          "type": "single_choice",
+          "prompt": "What is the benefit of short-term memory in the pants-size example?",
+          "options": [
+            {"id": "1", "text": "Saving everything forever", "feedback": "That is not the purpose of short-term memory."},
+            {"id": "2", "text": "Knowing the actual inventory", "feedback": "That requires a data source."},
+            {"id": "3", "text": "Retraining the model", "feedback": "Adding context is not training."},
+            {"id": "4", "text": "Connecting the current response to the conversation context", "feedback": "The size is understood because of the earlier question about the product."}
+          ],
+          "correctOptionId": "4",
+          "explanation": "The size is understood because of the earlier question about the product.",
+          "review": {
+            "sourceVideoFilename": "memory.mp4",
+            "sourceSrtFilename": "memory.mp4.srt",
+            "startSeconds": 52.2,
+            "endSeconds": 138.9,
+            "displayRange": "00:52–02:18",
+            "buttonLabel": "Review this point at 00:52–00:52"
+          }
+        },
+        {
+          "id": "s11-l8-q02",
+          "type": "single_choice",
+          "prompt": "What is the purpose of long-term memory?",
+          "options": [
+            {"id": "1", "text": "Retrieving important information across different sessions", "feedback": "It supports continuity after a conversation ends."},
+            {"id": "2", "text": "Changing the HTML layout", "feedback": "It is not used for formatting."},
+            {"id": "3", "text": "Forgetting every detail when you exit", "feedback": "That is the opposite of its purpose."},
+            {"id": "4", "text": "Increasing the number of tools", "feedback": "That is not its purpose."}
+          ],
+          "correctOptionId": "1",
+          "explanation": "It supports continuity after a conversation ends.",
+          "review": {
+            "sourceVideoFilename": "memory.mp4",
+            "sourceSrtFilename": "memory.mp4.srt",
+            "startSeconds": 138.9,
+            "endSeconds": 185.04,
+            "displayRange": "02:18–03:05",
+            "buttonLabel": "Review this point at 02:18–02:18"
+          }
+        },
+        {
+          "id": "s11-l8-q03",
+          "type": "single_choice",
+          "prompt": "What does entity memory represent in the lesson example?",
+          "options": [
+            {"id": "1", "text": "Random text from the internet", "feedback": "That is not its purpose."},
+            {"id": "2", "text": "A list of token prices", "feedback": "Those are not entity relationships."},
+            {"id": "3", "text": "Only the final output file", "feedback": "Memory has a different purpose."},
+            {"id": "4", "text": "Entities and relationships, such as a person, a company, and an employment relationship", "feedback": "This makes it easier to connect and retrieve information."}
+          ],
+          "correctOptionId": "4",
+          "explanation": "This makes it easier to connect and retrieve information.",
+          "review": {
+            "sourceVideoFilename": "memory.mp4",
+            "sourceSrtFilename": "memory.mp4.srt",
+            "startSeconds": 305.16,
+            "endSeconds": 353.46,
+            "displayRange": "05:05–05:53",
+            "buttonLabel": "Review this point at 05:05–05:05"
+          }
+        }
+      ],
+      "lessonNumber": "11.8",
+      "displayTitle": "11.8 Memory",
+      "sectionNumber": "11",
+      "sectionTitle": "CrewAI",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    }
+  ]
+}

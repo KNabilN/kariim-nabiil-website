@@ -6,19 +6,24 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { getDeviceFingerprint, getDeviceName, MAX_STUDENT_DEVICES } from "@/lib/deviceFingerprint";
 import {
+  hasUsableAccessToken,
   readStudentSession,
   writeStudentSession,
   type StudentSession,
 } from "@/lib/studentSession";
+import { withAccessToken } from "@/lib/studentAccessToken";
 import StudentDevicesPanel from "@/components/course/StudentDevicesPanel";
 import { toast } from "@/hooks/use-toast";
-import { Loader2, ShieldAlert, Mail, ArrowLeft } from "lucide-react";
+import { Loader2, ShieldAlert, Mail, ArrowLeft, ArrowRight } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 interface DeviceGateProps {
   onAccess: (student: StudentSession) => void;
 }
 
 const DeviceGate = ({ onAccess }: DeviceGateProps) => {
+  const { t, dir, locale } = useLanguage();
+  const copy = t.course.learn.device;
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [restoring, setRestoring] = useState(true);
@@ -43,11 +48,20 @@ const DeviceGate = ({ onAccess }: DeviceGateProps) => {
       if (!mounted) return;
 
       if (student?.is_active) {
-        const session: StudentSession = {
+        let session: StudentSession = {
           id: student.id,
           email: student.email,
           fullName: student.full_name || saved.fullName || "",
+          accessToken: saved.accessToken,
+          accessTokenExpiresAt: saved.accessTokenExpiresAt,
         };
+        try {
+          if (!hasUsableAccessToken(session)) {
+            session = await withAccessToken(session);
+          }
+        } catch {
+          // Fall through without quiz token; learn page still works for video/progress.
+        }
         writeStudentSession(session);
         onAccess(session);
         return;
@@ -76,11 +90,11 @@ const DeviceGate = ({ onAccess }: DeviceGateProps) => {
 
       if (fetchErr) throw fetchErr;
       if (!student) {
-        setError("This email is not registered. Please purchase the course first.");
+        setError(copy.emailNotRegistered);
         return;
       }
       if (!student.is_active) {
-        setError("Your access has been deactivated. Please contact support.");
+        setError(copy.accessDeactivated);
         return;
       }
 
@@ -98,7 +112,7 @@ const DeviceGate = ({ onAccess }: DeviceGateProps) => {
         if (devices && devices.length >= MAX_STUDENT_DEVICES) {
           setBlockedStudentId(student.id);
           setError(
-            `You've reached the maximum of ${MAX_STUDENT_DEVICES} devices. Remove a device below to continue.`,
+            copy.deviceLimit.replace("{count}", String(MAX_STUDENT_DEVICES)),
           );
           return;
         }
@@ -114,15 +128,24 @@ const DeviceGate = ({ onAccess }: DeviceGateProps) => {
           .eq("id", existingDevice.id);
       }
 
-      const session: StudentSession = {
+      let session: StudentSession = {
         id: student.id,
         email: student.email,
         fullName: student.full_name || "",
       };
+      try {
+        session = await withAccessToken(session);
+      } catch (tokenErr) {
+        toast({
+          title: copy.limitedQuizAccess,
+          description: tokenErr instanceof Error ? tokenErr.message : copy.tokenFailed,
+          variant: "destructive",
+        });
+      }
       writeStudentSession(session);
       onAccess(session);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Something went wrong");
+      setError(err instanceof Error ? err.message : copy.genericError);
     } finally {
       setLoading(false);
     }
@@ -135,28 +158,33 @@ const DeviceGate = ({ onAccess }: DeviceGateProps) => {
       </div>
     );
   }
+  const BackIcon = dir === "rtl" ? ArrowRight : ArrowLeft;
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-background px-6 py-16">
+    <div
+      className={`relative flex min-h-screen items-center justify-center bg-background px-6 py-16${locale === "ar" ? " font-arabic" : ""}`}
+      dir={dir}
+      lang={locale}
+    >
       <Link
         to="/"
-        className="absolute left-6 top-6 flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+        className="absolute start-6 top-6 flex min-h-10 items-center gap-2 px-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
-        <ArrowLeft className="h-4 w-4" />
-        Homepage
+        <BackIcon className="h-4 w-4" />
+        {copy.homepage}
       </Link>
       <div className="glass w-full max-w-md space-y-6 rounded-2xl p-8">
         <div className="text-center">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10">
             <Mail className="h-8 w-8 text-primary" />
           </div>
-          <h1 className="text-2xl font-bold">Student Access</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Enter your registered email to access the course</p>
+          <h1 className="text-2xl font-bold">{copy.title}</h1>
+          <p className="mt-2 text-sm text-muted-foreground">{copy.subtitle}</p>
         </div>
 
         <form onSubmit={(e) => void handleLogin(e)} className="space-y-4">
           <div>
-            <Label htmlFor="student-email">Email Address</Label>
+            <Label htmlFor="student-email">{copy.email}</Label>
             <Input
               id="student-email"
               type="email"
@@ -167,7 +195,7 @@ const DeviceGate = ({ onAccess }: DeviceGateProps) => {
                 setError("");
               }}
               required
-              placeholder="your@email.com"
+              placeholder={copy.emailPlaceholder}
               className="mt-1"
             />
           </div>
@@ -180,14 +208,14 @@ const DeviceGate = ({ onAccess }: DeviceGateProps) => {
           )}
 
           <Button type="submit" className="w-full" disabled={loading}>
-            {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Access Course
+            {loading && <Loader2 className="me-2 h-4 w-4 animate-spin" />}
+            {copy.accessCourse}
           </Button>
         </form>
 
         {blockedStudentId && (
           <div className="space-y-2 border-t border-border pt-4">
-            <p className="text-sm font-semibold">Your devices</p>
+            <p className="text-sm font-semibold">{copy.yourDevices}</p>
             <StudentDevicesPanel
               studentId={blockedStudentId}
               compact
@@ -196,14 +224,14 @@ const DeviceGate = ({ onAccess }: DeviceGateProps) => {
                   setError("");
                   setBlockedStudentId(null);
                   toast({
-                    title: "Device slot freed",
-                    description: "Tap Access Course to continue on this device.",
+                    title: copy.deviceSlotFreed,
+                    description: copy.continueOnDevice,
                   });
                 }
               }}
             />
             <p className="text-xs text-muted-foreground">
-              After removing a device, tap Access Course again.
+              {copy.removeDeviceHint}
             </p>
           </div>
         )}

@@ -1,0 +1,1186 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "section-3-agentic-system-v1",
+  "language": "en",
+  "direction": "ltr",
+  "courseTitle": "Agentic Engineering",
+  "sectionNumber": "3",
+  "sectionTitle": "Agentic System",
+  "purpose": "formative_learning",
+  "lessons": [
+    {
+      "quizId": "s3-code-flow",
+      "lessonId": null,
+      "title": "Code Flow",
+      "kind": "formative",
+      "sourceVideoFilename": "Lecture 2 - Code Flow.mp4",
+      "sourceSrtFilename": "Lecture 2 - Code Flow.mp4.srt",
+      "questions": [
+        {
+          "id": "s3-1-01",
+          "type": "single_choice",
+          "prompt": "What does controlling Code Flow mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Changing the programming language",
+              "feedback": "You can control the flow in the same language."
+            },
+            {
+              "id": "b",
+              "text": "Changing execution order, repeating parts, or choosing a path based on a condition",
+              "feedback": "Loops repeat steps, and conditions determine the path."
+            },
+            {
+              "id": "c",
+              "text": "Always executing every line",
+              "feedback": "Conditions can prevent some lines from running."
+            },
+            {
+              "id": "d",
+              "text": "Changing the file name",
+              "feedback": "The file name does not determine the execution path."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Loops repeat steps, and conditions determine the path.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Code Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Code Flow.mp4.srt",
+            "startSeconds": 130.68,
+            "endSeconds": 177.42000000000002,
+            "displayRange": "02:10–02:57",
+            "buttonLabel": "Review this point at 02:10"
+          }
+        },
+        {
+          "id": "s3-1-02",
+          "type": "single_choice",
+          "prompt": "In the calculator example, why do we define four separate functions?",
+          "options": [
+            {
+              "id": "a",
+              "text": "So all operations run together",
+              "feedback": "Only one operation should be selected."
+            },
+            {
+              "id": "b",
+              "text": "So we no longer need inputs",
+              "feedback": "The functions still need both numbers."
+            },
+            {
+              "id": "c",
+              "text": "To train an LLM",
+              "feedback": "These functions are traditional code."
+            },
+            {
+              "id": "d",
+              "text": "So each arithmetic operation has independent logic that we can call",
+              "feedback": "Each function receives x and y and performs one specific operation."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Each function receives x and y and performs one specific operation.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Code Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Code Flow.mp4.srt",
+            "startSeconds": 228.14,
+            "endSeconds": 281.74,
+            "displayRange": "03:48–04:41",
+            "buttonLabel": "Review this point at 03:48"
+          }
+        },
+        {
+          "id": "s3-1-03",
+          "type": "single_choice",
+          "prompt": "What is the role of the function named root in the traditional example?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It trains the model",
+              "feedback": "There is no model in the traditional example."
+            },
+            {
+              "id": "b",
+              "text": "It selects the appropriate function based on the request",
+              "feedback": "The router connects the request to the appropriate path."
+            },
+            {
+              "id": "c",
+              "text": "It stores all conversations",
+              "feedback": "That is not its role in this example."
+            },
+            {
+              "id": "d",
+              "text": "It always adds the two numbers",
+              "feedback": "Addition is only one possible path."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The router connects the request to the appropriate path.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Code Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Code Flow.mp4.srt",
+            "startSeconds": 301.4,
+            "endSeconds": 365.52,
+            "displayRange": "05:01–06:05",
+            "buttonLabel": "Review this point at 05:01"
+          }
+        },
+        {
+          "id": "s3-1-04",
+          "type": "single_choice",
+          "prompt": "If the request is \"+\" and the two numbers are 5 and 2, what happens?",
+          "options": [
+            {
+              "id": "a",
+              "text": "All functions are called",
+              "feedback": "Only the matching branch should run."
+            },
+            {
+              "id": "b",
+              "text": "add is called, and the result is 7",
+              "feedback": "The addition condition matches, and the function receives both numbers."
+            },
+            {
+              "id": "c",
+              "text": "The result is 52",
+              "feedback": "The function adds numbers; it does not concatenate text."
+            },
+            {
+              "id": "d",
+              "text": "multiplication is called, and the result is 10",
+              "feedback": "The multiplication symbol was not requested."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The addition condition matches, and the function receives both numbers.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Code Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Code Flow.mp4.srt",
+            "startSeconds": 392.46,
+            "endSeconds": 492.84,
+            "displayRange": "06:32–08:12",
+            "buttonLabel": "Review this point at 06:32"
+          }
+        },
+        {
+          "id": "s3-1-05",
+          "type": "single_choice",
+          "prompt": "If subtraction calculates x - y, and x=2 and y=5, what is the result?",
+          "options": [
+            {
+              "id": "a",
+              "text": "-3",
+              "feedback": "Input order matters in subtraction."
+            },
+            {
+              "id": "b",
+              "text": "3",
+              "feedback": "That is the result of 5 - 2."
+            },
+            {
+              "id": "c",
+              "text": "10",
+              "feedback": "That is multiplication."
+            },
+            {
+              "id": "d",
+              "text": "7",
+              "feedback": "That is addition."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Input order matters in subtraction.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Code Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Code Flow.mp4.srt",
+            "startSeconds": 495.5,
+            "endSeconds": 535.84,
+            "displayRange": "08:15–08:55",
+            "buttonLabel": "Review this point at 08:15"
+          }
+        },
+        {
+          "id": "s3-1-06",
+          "type": "single_choice",
+          "prompt": "Why might sending the word add instead of the + symbol produce the wrong result in the code shown?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Every else branch must perform addition",
+              "feedback": "An else branch runs whatever logic is written inside it."
+            },
+            {
+              "id": "b",
+              "text": "The addition function does not accept numbers",
+              "feedback": "The problem is path selection."
+            },
+            {
+              "id": "c",
+              "text": "Python does not accept text",
+              "feedback": "Python accepts strings."
+            },
+            {
+              "id": "d",
+              "text": "The router looks for specific symbols, and the else branch routes to division",
+              "feedback": "The code does not understand meaning automatically, and this fallback is inappropriate."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "The code does not understand meaning automatically, and this fallback is inappropriate.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Code Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Code Flow.mp4.srt",
+            "startSeconds": 545.6,
+            "endSeconds": 591.22,
+            "displayRange": "09:05–09:51",
+            "buttonLabel": "Review this point at 09:05"
+          }
+        },
+        {
+          "id": "s3-1-07",
+          "type": "single_choice",
+          "prompt": "If request is the number 10 instead of a string, what is wrong with testing whether it contains a symbol?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The functions disappear from memory",
+              "feedback": "The problem is the input type."
+            },
+            {
+              "id": "b",
+              "text": "The number is automatically converted to a + symbol",
+              "feedback": "No such meaning-based conversion occurs."
+            },
+            {
+              "id": "c",
+              "text": "The data type is not suitable for this test",
+              "feedback": "The example expects text; a number is not iterable in this way."
+            },
+            {
+              "id": "d",
+              "text": "A number always means division",
+              "feedback": "The data type does not determine the operation."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "The example expects text; a number is not iterable in this way.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Code Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Code Flow.mp4.srt",
+            "startSeconds": 591.22,
+            "endSeconds": 640.96,
+            "displayRange": "09:51–10:40",
+            "buttonLabel": "Review this point at 09:51"
+          }
+        }
+      ],
+      "lessonNumber": "3.1",
+      "displayTitle": "Code Flow",
+      "sectionNumber": "3",
+      "sectionTitle": "Agentic System",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s3-llm-flow-part-1",
+      "lessonId": null,
+      "title": "LLM Flow Control - Part 1",
+      "kind": "formative",
+      "sourceVideoFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4",
+      "sourceSrtFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4.srt",
+      "questions": [
+        {
+          "id": "s3-2-01",
+          "type": "single_choice",
+          "prompt": "What main improvement does the lesson propose for the traditional router?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use an LLM to understand the request and select the path",
+              "feedback": "The goal is to handle varied phrasing instead of exact text matches."
+            },
+            {
+              "id": "b",
+              "text": "Train a model from scratch",
+              "feedback": "The example uses an existing model."
+            },
+            {
+              "id": "c",
+              "text": "Only add more if statements",
+              "feedback": "That is not the intended improvement."
+            },
+            {
+              "id": "d",
+              "text": "Delete all functions",
+              "feedback": "The functions still perform the operations."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The goal is to handle varied phrasing instead of exact text matches.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4",
+            "sourceSrtFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4.srt",
+            "startSeconds": 0,
+            "endSeconds": 75.1,
+            "displayRange": "00:00–01:15",
+            "buttonLabel": "Review this point at 00:00"
+          }
+        },
+        {
+          "id": "s3-2-02",
+          "type": "single_choice",
+          "prompt": "Why does the example use an LLM to select a function instead of asking it to calculate the result directly?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To learn how to route requests to functions that perform real tasks",
+              "feedback": "The calculator is a simplified example of broader tasks such as sending an email or updating data."
+            },
+            {
+              "id": "b",
+              "text": "To eliminate all code",
+              "feedback": "The code still performs the task."
+            },
+            {
+              "id": "c",
+              "text": "Because functions must be APIs",
+              "feedback": "They can be local functions."
+            },
+            {
+              "id": "d",
+              "text": "Because an LLM is not allowed to add",
+              "feedback": "That is not the reason."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The calculator is a simplified example of broader tasks such as sending an email or updating data.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4",
+            "sourceSrtFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4.srt",
+            "startSeconds": 92.7,
+            "endSeconds": 207.96,
+            "displayRange": "01:32–03:27",
+            "buttonLabel": "Review this point at 01:32"
+          }
+        },
+        {
+          "id": "s3-2-03",
+          "type": "single_choice",
+          "prompt": "What are the three main elements of the model call in the example?",
+          "options": [
+            {
+              "id": "a",
+              "text": "CPU, RAM, and Disk",
+              "feedback": "Those are computer resources."
+            },
+            {
+              "id": "b",
+              "text": "Model, System Prompt, and User Prompt",
+              "feedback": "The selected model, instructions, and user request are the call components described in the lesson."
+            },
+            {
+              "id": "c",
+              "text": "GET, POST, and DELETE",
+              "feedback": "Those are HTTP methods."
+            },
+            {
+              "id": "d",
+              "text": "Only x, y, and result",
+              "feedback": "Those are operation data, not the model call components."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The selected model, instructions, and user request are the call components described in the lesson.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4",
+            "sourceSrtFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4.srt",
+            "startSeconds": 428.96,
+            "endSeconds": 496.96,
+            "displayRange": "07:08–08:16",
+            "buttonLabel": "Review this point at 07:08"
+          }
+        },
+        {
+          "id": "s3-2-04",
+          "type": "single_choice",
+          "prompt": "What does intent mean in the router?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A Python file name",
+              "feedback": "That is not what intent means."
+            },
+            {
+              "id": "b",
+              "text": "Token cost",
+              "feedback": "That is a usage cost."
+            },
+            {
+              "id": "c",
+              "text": "Always the calculation result",
+              "feedback": "The intent identifies what is needed before execution."
+            },
+            {
+              "id": "d",
+              "text": "What the user means to accomplish with the request",
+              "feedback": "The router tries to identify the operation the user wants."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "The router tries to identify the operation the user wants.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4",
+            "sourceSrtFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4.srt",
+            "startSeconds": 544.74,
+            "endSeconds": 642.94,
+            "displayRange": "09:04–10:42",
+            "buttonLabel": "Review this point at 09:04"
+          }
+        },
+        {
+          "id": "s3-2-05",
+          "type": "single_choice",
+          "prompt": "If the user says add two to three, what output does the first example expect?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only 5",
+              "feedback": "That is the result, not the routing data."
+            },
+            {
+              "id": "b",
+              "text": "root = +, x = 2, y = 3",
+              "feedback": "The goal is to extract the operation and both numbers, not only the result."
+            },
+            {
+              "id": "c",
+              "text": "Only x = 3",
+              "feedback": "The request contains two numbers and an operation."
+            },
+            {
+              "id": "d",
+              "text": "root = divide",
+              "feedback": "The request asks for addition."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The goal is to extract the operation and both numbers, not only the result.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4",
+            "sourceSrtFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4.srt",
+            "startSeconds": 604.6,
+            "endSeconds": 713.38,
+            "displayRange": "10:04–11:53",
+            "buttonLabel": "Review this point at 10:04"
+          }
+        },
+        {
+          "id": "s3-2-06",
+          "type": "single_choice",
+          "prompt": "Why do we add examples to the System Prompt?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To stop accepting requests",
+              "feedback": "Requests are still required."
+            },
+            {
+              "id": "b",
+              "text": "To change the model weights",
+              "feedback": "Prompt examples do not train or change the model weights."
+            },
+            {
+              "id": "c",
+              "text": "To show the model the relationship between request wording and the expected format",
+              "feedback": "The shots are examples of the required input and output."
+            },
+            {
+              "id": "d",
+              "text": "To remove the output format",
+              "feedback": "Examples help clarify the format."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "The shots are examples of the required input and output.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4",
+            "sourceSrtFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4.srt",
+            "startSeconds": 642.94,
+            "endSeconds": 713.38,
+            "displayRange": "10:42–11:53",
+            "buttonLabel": "Review this point at 10:42"
+          }
+        },
+        {
+          "id": "s3-2-07",
+          "type": "single_choice",
+          "prompt": "Why do we request JSON containing root, x, and y instead of a free-form response?",
+          "options": [
+            {
+              "id": "a",
+              "text": "So the code can use known fields in later steps",
+              "feedback": "Structured output is easier to process, though it still needs validation."
+            },
+            {
+              "id": "b",
+              "text": "To display longer text",
+              "feedback": "The goal is machine processing."
+            },
+            {
+              "id": "c",
+              "text": "To guarantee the calculation is always correct",
+              "feedback": "The format alone does not guarantee correct values."
+            },
+            {
+              "id": "d",
+              "text": "So JSON can run the functions by itself",
+              "feedback": "JSON is data, not executable logic."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Structured output is easier to process, though it still needs validation.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4",
+            "sourceSrtFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4.srt",
+            "startSeconds": 713.38,
+            "endSeconds": 801.76,
+            "displayRange": "11:53–13:21",
+            "buttonLabel": "Review this point at 11:53"
+          }
+        },
+        {
+          "id": "s3-2-08",
+          "type": "single_choice",
+          "prompt": "In the example, if a quotation mark inside a string closes the string by mistake, which solution is explained?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Call the API twice",
+              "feedback": "That does not solve a syntax problem."
+            },
+            {
+              "id": "b",
+              "text": "Place a backslash before the internal quotation mark",
+              "feedback": "Escaping lets the quotation mark be represented inside the string."
+            },
+            {
+              "id": "c",
+              "text": "Convert the text to a number",
+              "feedback": "That is not appropriate for the prompt."
+            },
+            {
+              "id": "d",
+              "text": "Delete all characters",
+              "feedback": "That would remove the content."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Escaping lets the quotation mark be represented inside the string.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4",
+            "sourceSrtFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4.srt",
+            "startSeconds": 816.28,
+            "endSeconds": 870.42,
+            "displayRange": "13:36–14:30",
+            "buttonLabel": "Review this point at 13:36"
+          }
+        }
+      ],
+      "lessonNumber": "3.2",
+      "displayTitle": "LLM Flow Control - Part 1",
+      "sectionNumber": "3",
+      "sectionTitle": "Agentic System",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s3-llm-flow-part-2",
+      "lessonId": null,
+      "title": "LLM Flow Control - Part 2",
+      "kind": "formative",
+      "sourceVideoFilename": "Lecture 2 - Part 3 - LLM Flow.mp4",
+      "sourceSrtFilename": "Lecture 2 - Part 3 - LLM Flow.mp4.srt",
+      "questions": [
+        {
+          "id": "s3-3-01",
+          "type": "single_choice",
+          "prompt": "What should the router function receive in this part?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A required PDF file",
+              "feedback": "This example uses an arithmetic request."
+            },
+            {
+              "id": "b",
+              "text": "Only the final result",
+              "feedback": "The result comes after processing."
+            },
+            {
+              "id": "c",
+              "text": "Only the selected function name",
+              "feedback": "The function has not been selected yet."
+            },
+            {
+              "id": "d",
+              "text": "user_prompt",
+              "feedback": "The function receives the user's request and sends it to the model with the instructions."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "The function receives the user's request and sends it to the model with the instructions.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 3 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 3 - LLM Flow.mp4.srt",
+            "startSeconds": 30,
+            "endSeconds": 111,
+            "displayRange": "00:30–01:51",
+            "buttonLabel": "Review this point at 00:30"
+          }
+        },
+        {
+          "id": "s3-3-02",
+          "type": "single_choice",
+          "prompt": "Why do we store the model name in a shared variable?",
+          "options": [
+            {
+              "id": "a",
+              "text": "So we can change the model in one place for the calls that use it",
+              "feedback": "This reduces repeated values and makes changes easier."
+            },
+            {
+              "id": "b",
+              "text": "To guarantee that the model is free",
+              "feedback": "The variable does not determine pricing."
+            },
+            {
+              "id": "c",
+              "text": "To remove the API key",
+              "feedback": "The key is separate."
+            },
+            {
+              "id": "d",
+              "text": "To train the model",
+              "feedback": "This is only configuration."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "This reduces repeated values and makes changes easier.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 3 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 3 - LLM Flow.mp4.srt",
+            "startSeconds": 229,
+            "endSeconds": 314,
+            "displayRange": "03:49–05:14",
+            "buttonLabel": "Review this point at 03:49"
+          }
+        },
+        {
+          "id": "s3-3-03",
+          "type": "single_choice",
+          "prompt": "What is the difference between role=system and role=user in messages?",
+          "options": [
+            {
+              "id": "a",
+              "text": "user is the model name",
+              "feedback": "The model name is a separate field."
+            },
+            {
+              "id": "b",
+              "text": "Both must contain the same text",
+              "feedback": "Each has a different purpose."
+            },
+            {
+              "id": "c",
+              "text": "system is the output",
+              "feedback": "The output comes in the response."
+            },
+            {
+              "id": "d",
+              "text": "system contains instructions, while user contains the user's request",
+              "feedback": "Each message has a role and content appropriate to its purpose."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Each message has a role and content appropriate to its purpose.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 3 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 3 - LLM Flow.mp4.srt",
+            "startSeconds": 349,
+            "endSeconds": 441,
+            "displayRange": "05:49–07:21",
+            "buttonLabel": "Review this point at 05:49"
+          }
+        },
+        {
+          "id": "s3-3-04",
+          "type": "single_choice",
+          "prompt": "What is the purpose of response_format in the call shown?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Automatically execute the requested function",
+              "feedback": "The code is responsible for execution."
+            },
+            {
+              "id": "b",
+              "text": "Remove the system prompt",
+              "feedback": "The instructions remain important."
+            },
+            {
+              "id": "c",
+              "text": "Request JSON output from a model that supports this option",
+              "feedback": "The option specifies the output format; it does not guarantee that every field and value is correct."
+            },
+            {
+              "id": "d",
+              "text": "Automatically convert Python text into a dict",
+              "feedback": "The response content still needs parsing in this example."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "The option specifies the output format; it does not guarantee that every field and value is correct.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 3 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 3 - LLM Flow.mp4.srt",
+            "startSeconds": 449,
+            "endSeconds": 567,
+            "displayRange": "07:29–09:27",
+            "buttonLabel": "Review this point at 07:29"
+          }
+        },
+        {
+          "id": "s3-3-05",
+          "type": "single_choice",
+          "prompt": "If response_format is misspelled and an error appears, where should we start?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Delete all functions",
+              "feedback": "That is not the cause of the error."
+            },
+            {
+              "id": "b",
+              "text": "Read the error message and check the parameter name",
+              "feedback": "The instructor corrected the misspelled parameter after reading the error."
+            },
+            {
+              "id": "c",
+              "text": "Change the arithmetic operation",
+              "feedback": "The problem is the parameter name."
+            },
+            {
+              "id": "d",
+              "text": "Repeat the same request without changes",
+              "feedback": "The error will remain."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The instructor corrected the misspelled parameter after reading the error.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 3 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 3 - LLM Flow.mp4.srt",
+            "startSeconds": 659,
+            "endSeconds": 723,
+            "displayRange": "10:59–12:03",
+            "buttonLabel": "Review this point at 10:59"
+          }
+        },
+        {
+          "id": "s3-3-06",
+          "type": "single_choice",
+          "prompt": "In response.choices[0].message.content, what does [0] do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Convert the response to JSON",
+              "feedback": "An index does not perform parsing."
+            },
+            {
+              "id": "b",
+              "text": "Force the model to try only once",
+              "feedback": "The number of outputs is not determined by the read index."
+            },
+            {
+              "id": "c",
+              "text": "Set the temperature",
+              "feedback": "temperature is a separate setting."
+            },
+            {
+              "id": "d",
+              "text": "Select the first item in choices",
+              "feedback": "Technical correction: [0] indexes the first item; it does not configure the model's number of attempts."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Technical correction: [0] indexes the first item; it does not configure the model's number of attempts.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 3 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 3 - LLM Flow.mp4.srt",
+            "startSeconds": 595,
+            "endSeconds": 651,
+            "displayRange": "09:55–10:51",
+            "buttonLabel": "Review this point at 09:55"
+          }
+        },
+        {
+          "id": "s3-3-07",
+          "type": "single_choice",
+          "prompt": "If answer_string looks like JSON, why might answer_string[\"root\"] fail?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Because the model did not send any text",
+              "feedback": "The issue is the type of the returned text."
+            },
+            {
+              "id": "b",
+              "text": "Because it is a string, not a dictionary",
+              "feedback": "Use json.loads to convert valid text into the appropriate Python object."
+            },
+            {
+              "id": "c",
+              "text": "Because JSON cannot contain keys",
+              "feedback": "A JSON object contains keys."
+            },
+            {
+              "id": "d",
+              "text": "Because root is a forbidden word",
+              "feedback": "root is a valid key name."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Use json.loads to convert valid text into the appropriate Python object.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 3 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 3 - LLM Flow.mp4.srt",
+            "startSeconds": 759,
+            "endSeconds": 871,
+            "displayRange": "12:39–14:31",
+            "buttonLabel": "Review this point at 12:39"
+          }
+        },
+        {
+          "id": "s3-3-08",
+          "type": "single_choice",
+          "prompt": "What does json.loads(answer_string) do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Runs the LLM again",
+              "feedback": "This is a local operation."
+            },
+            {
+              "id": "b",
+              "text": "Parses JSON text into a Python object",
+              "feedback": "If the text is a valid JSON object, the result is a dict; invalid JSON raises an error."
+            },
+            {
+              "id": "c",
+              "text": "Converts all numbers to strings",
+              "feedback": "It preserves the corresponding JSON data types."
+            },
+            {
+              "id": "d",
+              "text": "Runs the arithmetic function",
+              "feedback": "Parsing is not execution."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "If the text is a valid JSON object, the result is a dict; invalid JSON raises an error.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 3 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 3 - LLM Flow.mp4.srt",
+            "startSeconds": 839,
+            "endSeconds": 911,
+            "displayRange": "13:59–15:11",
+            "buttonLabel": "Review this point at 13:59"
+          }
+        }
+      ],
+      "lessonNumber": "3.3",
+      "displayTitle": "LLM Flow Control - Part 2",
+      "sectionNumber": "3",
+      "sectionTitle": "Agentic System",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s3-llm-flow-part-3",
+      "lessonId": null,
+      "title": "LLM Flow Control - Part 3",
+      "kind": "formative",
+      "sourceVideoFilename": "Lecture 2 - Part 4 - LLM Flow.mp4",
+      "sourceSrtFilename": "Lecture 2 - Part 4 - LLM Flow.mp4.srt",
+      "questions": [
+        {
+          "id": "s3-4-01",
+          "type": "single_choice",
+          "prompt": "If answer_json = {\"root\":\"+\",\"x\":2,\"y\":5}, what is the value of answer_json[\"x\"]?",
+          "options": [
+            {
+              "id": "a",
+              "text": "2",
+              "feedback": "This reads the value associated with the key x."
+            },
+            {
+              "id": "b",
+              "text": "5",
+              "feedback": "That is the value of y."
+            },
+            {
+              "id": "c",
+              "text": "+",
+              "feedback": "That is the value of root."
+            },
+            {
+              "id": "d",
+              "text": "x",
+              "feedback": "That is the key name, not its value."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "This reads the value associated with the key x.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 4 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 4 - LLM Flow.mp4.srt",
+            "startSeconds": 0,
+            "endSeconds": 48,
+            "displayRange": "00:00–00:48",
+            "buttonLabel": "Review this point at 00:00"
+          }
+        },
+        {
+          "id": "s3-4-02",
+          "type": "single_choice",
+          "prompt": "What is the difference between the if statement in the first example and the if statement after introducing the LLM?",
+          "options": [
+            {
+              "id": "a",
+              "text": "There is no code anymore",
+              "feedback": "The code still contains if statements and functions."
+            },
+            {
+              "id": "b",
+              "text": "The new if statement depends on the root extracted from the request",
+              "feedback": "The model understands the request and proposes a path, then the code executes the branch."
+            },
+            {
+              "id": "c",
+              "text": "The new if statement trains the model",
+              "feedback": "An if statement is a programming condition."
+            },
+            {
+              "id": "d",
+              "text": "All requests are routed to addition",
+              "feedback": "root determines the path."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The model understands the request and proposes a path, then the code executes the branch.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 4 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 4 - LLM Flow.mp4.srt",
+            "startSeconds": 76,
+            "endSeconds": 215,
+            "displayRange": "01:16–03:35",
+            "buttonLabel": "Review this point at 01:16"
+          }
+        },
+        {
+          "id": "s3-4-03",
+          "type": "single_choice",
+          "prompt": "After receiving text from the model, what is the correct sequence?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Execute the function, then parse",
+              "feedback": "The inputs have not been extracted yet."
+            },
+            {
+              "id": "b",
+              "text": "Always display only the text",
+              "feedback": "The goal is to execute a function."
+            },
+            {
+              "id": "c",
+              "text": "Delete x and y",
+              "feedback": "The functions need both numbers."
+            },
+            {
+              "id": "d",
+              "text": "Parse, extract root, x, and y, then select and execute the function",
+              "feedback": "The data must be understood before it can be used for execution."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "The data must be understood before it can be used for execution.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 4 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 4 - LLM Flow.mp4.srt",
+            "startSeconds": 338.72,
+            "endSeconds": 439.74,
+            "displayRange": "05:38–07:19",
+            "buttonLabel": "Review this point at 05:38"
+          }
+        },
+        {
+          "id": "s3-4-04",
+          "type": "single_choice",
+          "prompt": "How did root change when the instructor switched to using function names?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It became an API key",
+              "feedback": "The key is not a route."
+            },
+            {
+              "id": "b",
+              "text": "It became the number x",
+              "feedback": "x is a separate field."
+            },
+            {
+              "id": "c",
+              "text": "It became a name such as add or multiplication instead of a symbol",
+              "feedback": "The name helps connect the output to the intended function."
+            },
+            {
+              "id": "d",
+              "text": "It became the calculation result",
+              "feedback": "root remains the route name."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "The name helps connect the output to the intended function.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 4 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 4 - LLM Flow.mp4.srt",
+            "startSeconds": 573.74,
+            "endSeconds": 670.74,
+            "displayRange": "09:33–11:10",
+            "buttonLabel": "Review this point at 09:33"
+          }
+        },
+        {
+          "id": "s3-4-05",
+          "type": "single_choice",
+          "prompt": "Why are clear function names and examples important?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They show the model what each path means and when to select it",
+              "feedback": "Names and examples help explain the relationship between a request and a path."
+            },
+            {
+              "id": "b",
+              "text": "They eliminate the need for inputs",
+              "feedback": "The function still needs parameters."
+            },
+            {
+              "id": "c",
+              "text": "They execute the function as soon as its name is written",
+              "feedback": "Execution requires code."
+            },
+            {
+              "id": "d",
+              "text": "They guarantee that no error can occur",
+              "feedback": "The model can still make mistakes."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Names and examples help explain the relationship between a request and a path.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 4 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 4 - LLM Flow.mp4.srt",
+            "startSeconds": 624.74,
+            "endSeconds": 670.74,
+            "displayRange": "10:24–11:10",
+            "buttonLabel": "Review this point at 10:24"
+          }
+        },
+        {
+          "id": "s3-4-06",
+          "type": "single_choice",
+          "prompt": "After the model returns root as a function name, what actually performs the operation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "JSON itself",
+              "feedback": "JSON is data."
+            },
+            {
+              "id": "b",
+              "text": "The application code that calls the function with both numbers",
+              "feedback": "The model selects the path, and the local code performs the operation."
+            },
+            {
+              "id": "c",
+              "text": "The user, always manually",
+              "feedback": "The application calls the function."
+            },
+            {
+              "id": "d",
+              "text": "The function name executes itself as text",
+              "feedback": "A dispatch mechanism is required."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The model selects the path, and the local code performs the operation.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 4 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 4 - LLM Flow.mp4.srt",
+            "startSeconds": 708.74,
+            "endSeconds": 783.74,
+            "displayRange": "11:48–13:03",
+            "buttonLabel": "Review this point at 11:48"
+          }
+        },
+        {
+          "id": "s3-4-07",
+          "type": "single_choice",
+          "prompt": "What topic does the instructor say this example prepares you for in the next lesson?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tools",
+              "feedback": "The example introduces the idea of using functions as tools."
+            },
+            {
+              "id": "b",
+              "text": "Training a Transformer from scratch",
+              "feedback": "That is not the topic mentioned."
+            },
+            {
+              "id": "c",
+              "text": "Token pricing",
+              "feedback": "That is not the topic mentioned."
+            },
+            {
+              "id": "d",
+              "text": "Changing the IDE",
+              "feedback": "That is not the topic mentioned."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The example introduces the idea of using functions as tools.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 4 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 4 - LLM Flow.mp4.srt",
+            "startSeconds": 780.74,
+            "endSeconds": 799.74,
+            "displayRange": "13:00–13:19",
+            "buttonLabel": "Review this point at 13:00"
+          }
+        }
+      ],
+      "lessonNumber": "3.4",
+      "displayTitle": "LLM Flow Control - Part 3",
+      "sectionNumber": "3",
+      "sectionTitle": "Agentic System",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    }
+  ]
+}

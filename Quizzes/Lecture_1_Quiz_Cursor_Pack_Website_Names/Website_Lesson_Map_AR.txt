@@ -1,0 +1,47 @@
+﻿خريطة الربط بأسماء الموقع كما تظهر في الصور
+
+1. Let's Learn More About AI!
+
+1.1 Section Introduction
+  المصدر: 00 - AI.MOV
+  quizId: l01-ai-preview
+  عدد الأسئلة: 1
+
+1.2 Introduction to AI
+  المصدر: 1 - Introduction to AI.mp4
+  quizId: l01-ai-foundations
+  عدد الأسئلة: 6
+
+1.3 What are LLMs
+  المصدر: 2 - LLMs.mp4
+  quizId: l01-llms
+  عدد الأسئلة: 8
+
+1.4 Prompt Engineering
+  المصدر: 4 - Prompt Engineering.mp4
+  quizId: l01-prompt-engineering
+  عدد الأسئلة: 8
+
+1.5 LLMs Models
+  المصدر: 5 - Models.mp4
+  quizId: l01-models
+  عدد الأسئلة: 5
+
+مصدر إضافي محفوظ دون ربط:
+3 - Prompt Engineering Intro.MOV — سؤال واحد معطّل في unassignedSources.
+لا يوجد له درس مستقل ظاهر، فلا تنشئ 1.6 ولا تزيح 1.4 أو 1.5 ولا تفترض إلحاقه بأي فيديو.
+
+2. Programming Basics — أسماء مرجعية فقط؛ المحتوى والكويزات لم تُجهز بعد:
+
+2.1 Section Introduction
+2.2 Programming Basics
+2.3 API
+2.4 Environment
+2.5 Google Colab
+2.6 Your First GenAI Application
+2.7 AI Generated Code
+2.8 AI Agent Code
+
+أرقام 1.1 و1.2 وغيرها أرقام عرض، وليست معرّفات قاعدة البيانات.
+اسم Section Introduction مكرر في القسمين: اربط باسم القسم ورقمه مع رقم الدرس، وليس بعنوان الدرس وحده.
+التوقيتات تخص المصدر الأصلي؛ افحص مطابقة نسخة فيديو الموقع قبل تفعيل القفز.

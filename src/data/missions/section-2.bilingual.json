@@ -1,0 +1,715 @@
+{
+  "id": "section-2-cv-assistant-v1",
+  "version": 1,
+  "status": "draft_pending_2_8",
+  "title": {
+    "ar": "مهمة: من الفكرة لأول تطبيق AI",
+    "en": "Mission: From idea to your first AI app"
+  },
+  "intro": {
+    "ar": "ليلى محتاجة تطبيق Chat with CV. هتجهز البيانات والبيئة والاتصال وتراجع الكود وتختبره. كل شيء محاكاة تعليمية.",
+    "en": "Layla needs a Chat with CV app. Prepare data, environment and connectivity, review the code, and test it. Everything is an educational simulation."
+  },
+  "fixture": {
+    "cv": {
+      "ar": "الاسم: نور. المهارات: Python وSQL. الدور: مطور مبتدئ.",
+      "en": "Name: Noor. Skills: Python and SQL. Role: junior developer."
+    },
+    "fictional": true
+  },
+  "placement": {
+    "afterLesson": "2.8 AI Agent Code",
+    "publish": false,
+    "reason": "Missing transcript for 2.8; instructor must approve final coverage before publishing. Preview allowed after 2.7 in development only."
+  },
+  "estimatedMinutes": 12,
+  "stages": [
+    {
+      "id": "flow",
+      "lesson": "2.6 Your First GenAI Application",
+      "reviewQuestionId": "s2-4-01",
+      "title": {
+        "ar": "ارسم خطة التطبيق",
+        "en": "Plan the application"
+      },
+      "dialogue": {
+        "ar": "ليلى من فريق التوظيف: عايزة مساعد يجاوب عن CV تجريبي، من غير ما يخترع بيانات.",
+        "en": "Layla from HR: I need an assistant that answers questions about a sample CV without inventing facts."
+      },
+      "instruction": {
+        "ar": "رتب خطوات تنفيذ الطلب.",
+        "en": "Arrange the steps for handling a request."
+      },
+      "type": "order",
+      "items": [
+        {
+          "id": "read",
+          "label": {
+            "ar": "اقرأ PDF واستخرج النص",
+            "en": "Read PDF and extract text"
+          }
+        },
+        {
+          "id": "question",
+          "label": {
+            "ar": "استقبل سؤال المستخدم",
+            "en": "Receive user question"
+          }
+        },
+        {
+          "id": "messages",
+          "label": {
+            "ar": "كوّن الرسائل بالنص والسؤال",
+            "en": "Build messages from text and question"
+          }
+        },
+        {
+          "id": "request",
+          "label": {
+            "ar": "أرسل الطلب للنموذج",
+            "en": "Send request to model"
+          }
+        },
+        {
+          "id": "display",
+          "label": {
+            "ar": "اعرض الإجابة",
+            "en": "Display answer"
+          }
+        }
+      ],
+      "expected": [
+        "read",
+        "question",
+        "messages",
+        "request",
+        "display"
+      ],
+      "hint": {
+        "ar": "جهز النص والسؤال قبل استدعاء النموذج.",
+        "en": "Prepare text and question before calling the model."
+      },
+      "success": {
+        "ar": "الخطة جاهزة، نبدأ التنفيذ.",
+        "en": "The plan is ready. Let’s build it."
+      },
+      "incorrect": {
+        "ar": "في خطوة بتحاول تستخدم بيانات قبل تجهيزها.",
+        "en": "A step uses data before it is ready."
+      },
+      "review": {
+        "startSeconds": 72.0,
+        "endSeconds": 222.0,
+        "sourceCueStart": 24,
+        "sourceCueEnd": 69
+      }
+    },
+    {
+      "id": "python",
+      "lesson": "2.2 Programming Basics",
+      "reviewQuestionId": "s2-1-05",
+      "title": {
+        "ar": "نظم بيانات المرشح",
+        "en": "Organize candidate data"
+      },
+      "dialogue": {
+        "ar": "ليلى: النص التجريبي فيه اسم نور ومهارتين Python وSQL.",
+        "en": "Layla: The sample text contains Noor’s name and two skills, Python and SQL."
+      },
+      "instruction": {
+        "ar": "وصل كل قيمة بنوع البيانات المناسب.",
+        "en": "Match each value to its data type."
+      },
+      "type": "match",
+      "items": [
+        {
+          "id": "name",
+          "label": {
+            "ar": "\"Noor\" → نوع الاسم",
+            "en": "\"Noor\" → name type"
+          }
+        },
+        {
+          "id": "skills",
+          "label": {
+            "ar": "[\"Python\", \"SQL\"] → نوع المهارات",
+            "en": "[\"Python\", \"SQL\"] → skills type"
+          }
+        },
+        {
+          "id": "profile",
+          "label": {
+            "ar": "{\"name\": \"Noor\"} → نوع الملف",
+            "en": "{\"name\": \"Noor\"} → profile type"
+          }
+        },
+        {
+          "id": "active",
+          "label": {
+            "ar": "True → نوع الحالة",
+            "en": "True → status type"
+          }
+        }
+      ],
+      "expected": {
+        "name": "string",
+        "skills": "list",
+        "profile": "dictionary",
+        "active": "boolean"
+      },
+      "hint": {
+        "ar": "فرّق بين النص والقائمة والقاموس والقيمة المنطقية.",
+        "en": "Separate string, list, dictionary, and boolean."
+      },
+      "success": {
+        "ar": "دلوقتي البيانات منظمة وقابلة للاستخدام.",
+        "en": "The data is now structured and usable."
+      },
+      "incorrect": {
+        "ar": "راجع نوع كل قيمة مرة تانية.",
+        "en": "Check each value’s type again."
+      },
+      "targets": [
+        {
+          "id": "string",
+          "label": {
+            "ar": "نص (string)",
+            "en": "String"
+          }
+        },
+        {
+          "id": "list",
+          "label": {
+            "ar": "قائمة (list)",
+            "en": "List"
+          }
+        },
+        {
+          "id": "dictionary",
+          "label": {
+            "ar": "قاموس (dictionary)",
+            "en": "Dictionary"
+          }
+        },
+        {
+          "id": "boolean",
+          "label": {
+            "ar": "قيمة منطقية (boolean)",
+            "en": "Boolean"
+          }
+        }
+      ],
+      "review": {
+        "startSeconds": 1261.0,
+        "endSeconds": 1323.0,
+        "sourceCueStart": 487,
+        "sourceCueEnd": 516
+      }
+    },
+    {
+      "id": "environment",
+      "lesson": "2.4 Environment",
+      "reviewQuestionId": "s2-3-04",
+      "title": {
+        "ar": "جهز بيئة العمل",
+        "en": "Prepare the workspace"
+      },
+      "dialogue": {
+        "ar": "جهازك جاهز لـCursor وuv، لكن المشروع لسه فاضي.",
+        "en": "Cursor and uv are ready, but the project folder is empty."
+      },
+      "instruction": {
+        "ar": "رتب خطوات الإعداد حسب المسار التدريبي هنا: تهيئة، مزامنة، إضافة المكتبات، ثم تشغيل الملف المحفوظ.",
+        "en": "Recreate this guided setup sequence: initialize, sync, add dependencies, then run the saved script."
+      },
+      "type": "order",
+      "items": [
+        {
+          "id": "init",
+          "label": {
+            "ar": "uv init",
+            "en": "uv init"
+          }
+        },
+        {
+          "id": "sync",
+          "label": {
+            "ar": "uv sync",
+            "en": "uv sync"
+          }
+        },
+        {
+          "id": "add",
+          "label": {
+            "ar": "uv add openai pypdf python-dotenv",
+            "en": "uv add openai pypdf python-dotenv"
+          }
+        },
+        {
+          "id": "run",
+          "label": {
+            "ar": "uv run main.py",
+            "en": "uv run main.py"
+          }
+        }
+      ],
+      "expected": [
+        "init",
+        "sync",
+        "add",
+        "run"
+      ],
+      "hint": {
+        "ar": "ده ترتيب تدريبي؛ uv add ممكن يزامن البيئة كمان.",
+        "en": "This is a guided sequence; uv add can also synchronize the environment."
+      },
+      "success": {
+        "ar": "بيئة المشروع جاهزة.",
+        "en": "The project environment is ready."
+      },
+      "incorrect": {
+        "ar": "التشغيل قبل تجهيز المشروع والاعتماديات ممكن يفشل.",
+        "en": "Running before setup and dependencies may fail."
+      },
+      "review": {
+        "startSeconds": 366.2,
+        "endSeconds": 402.2,
+        "sourceCueStart": 161,
+        "sourceCueEnd": 176
+      }
+    },
+    {
+      "id": "colab",
+      "lesson": "2.5 Google Colab",
+      "reviewQuestionId": "s2-6-03",
+      "title": {
+        "ar": "خطة بديلة على Colab",
+        "en": "Colab fallback"
+      },
+      "dialogue": {
+        "ar": "زميلك مش قادر يجهز البيئة المحلية، وعايز يجرب نفس التطبيق على Colab.",
+        "en": "Your teammate cannot set up locally and wants to try the same app in Colab."
+      },
+      "instruction": {
+        "ar": "اختر كل التعديلات اللازمة لهذا المثال.",
+        "en": "Select all required adaptations for this example."
+      },
+      "type": "multi",
+      "items": [
+        {
+          "id": "secret",
+          "label": {
+            "ar": "خزن المفتاح في Secrets وامنح الوصول",
+            "en": "Store the key in Secrets and grant access"
+          }
+        },
+        {
+          "id": "read",
+          "label": {
+            "ar": "استخدم userdata.get باسم السر",
+            "en": "Use userdata.get with the secret name"
+          }
+        },
+        {
+          "id": "install",
+          "label": {
+            "ar": "ثبت المكتبات الناقصة باستخدام !pip install",
+            "en": "Install missing libraries with !pip install"
+          }
+        },
+        {
+          "id": "upload",
+          "label": {
+            "ar": "ارفع PDF وراجع المسار",
+            "en": "Upload the PDF and check its path"
+          }
+        },
+        {
+          "id": "print",
+          "label": {
+            "ar": "اطبع المفتاح كاملًا",
+            "en": "Print the full key"
+          }
+        },
+        {
+          "id": "unchanged",
+          "label": {
+            "ar": "افترض إن الملف المحلي موجود تلقائيًا",
+            "en": "Assume the local file is already available"
+          }
+        }
+      ],
+      "expected": [
+        "secret",
+        "read",
+        "install",
+        "upload"
+      ],
+      "hint": {
+        "ar": "الملفات والأسرار والاعتماديات تختلف بين البيئتين.",
+        "en": "Files, secrets and dependencies differ between environments."
+      },
+      "success": {
+        "ar": "زميلك يقدر يجرب نفس الفكرة بدون إعداد محلي.",
+        "en": "Your teammate can try the same idea without local setup."
+      },
+      "incorrect": {
+        "ar": "في اختيار غير آمن أو خطوة ناقصة.",
+        "en": "An unsafe choice or missing step remains."
+      },
+      "review": {
+        "startSeconds": 251.08,
+        "endSeconds": 311.08,
+        "sourceCueStart": 18,
+        "sourceCueEnd": 19
+      }
+    },
+    {
+      "id": "api",
+      "lesson": "2.3 API",
+      "reviewQuestionId": "s2-2-07",
+      "title": {
+        "ar": "ابنِ طلب API",
+        "en": "Build the API request"
+      },
+      "dialogue": {
+        "ar": "المزود التجريبي عنده واجهة موثقة: POST /chat/completions، Authorization header، وJSON body.",
+        "en": "The mock provider documents POST /chat/completions, an Authorization header, and a JSON body."
+      },
+      "instruction": {
+        "ar": "وصل كل جزء بمكانه في الطلب.",
+        "en": "Match each request component to its location."
+      },
+      "type": "match",
+      "items": [
+        {
+          "id": "method",
+          "label": {
+            "ar": "POST",
+            "en": "POST"
+          }
+        },
+        {
+          "id": "endpoint",
+          "label": {
+            "ar": "/chat/completions",
+            "en": "/chat/completions"
+          }
+        },
+        {
+          "id": "auth",
+          "label": {
+            "ar": "Authorization: Bearer DEMO_ONLY",
+            "en": "Authorization: Bearer DEMO_ONLY"
+          }
+        },
+        {
+          "id": "payload",
+          "label": {
+            "ar": "{\"model\":\"demo-text\",\"messages\":[...]}",
+            "en": "{\"model\":\"demo-text\",\"messages\":[...]}"
+          }
+        }
+      ],
+      "expected": {
+        "method": "method",
+        "endpoint": "endpoint",
+        "auth": "headers",
+        "payload": "body"
+      },
+      "hint": {
+        "ar": "بيانات الاعتماد في header والرسائل في body حسب التوثيق.",
+        "en": "Credentials belong in the header and messages in the body for this contract."
+      },
+      "success": {
+        "ar": "الطلب التجريبي جاهز للإرسال الوهمي.",
+        "en": "The mock request is ready for simulated submission."
+      },
+      "incorrect": {
+        "ar": "راجع الـmethod والـendpoint ومكان البيانات.",
+        "en": "Review the method, endpoint and data location."
+      },
+      "targets": [
+        {
+          "id": "method",
+          "label": {
+            "ar": "طريقة الطلب",
+            "en": "Method"
+          }
+        },
+        {
+          "id": "endpoint",
+          "label": {
+            "ar": "المسار",
+            "en": "Endpoint"
+          }
+        },
+        {
+          "id": "headers",
+          "label": {
+            "ar": "الهيدر",
+            "en": "Headers"
+          }
+        },
+        {
+          "id": "body",
+          "label": {
+            "ar": "جسم الطلب",
+            "en": "Body"
+          }
+        },
+        {
+          "id": "status",
+          "label": {
+            "ar": "حالة الرد",
+            "en": "Response status"
+          }
+        }
+      ],
+      "review": {
+        "startSeconds": 822.84,
+        "endSeconds": 856.84,
+        "sourceCueStart": 291,
+        "sourceCueEnd": 307
+      }
+    },
+    {
+      "id": "review",
+      "lesson": "2.7 AI Generated Code",
+      "reviewQuestionId": "s2-5-03",
+      "title": {
+        "ar": "راجع الكود اللي كتبه AI",
+        "en": "Review AI-generated code"
+      },
+      "dialogue": {
+        "ar": "المساعد كتب نسخة فيها مفتاح داخل الكود، ومزود مختلف، ومفيش فحص لوجود المفتاح.",
+        "en": "The assistant generated code with an inline key, a different provider and no missing-key check."
+      },
+      "instruction": {
+        "ar": "اختار الإصلاحات قبل تشغيل النسخة المحلية.",
+        "en": "Select the fixes before running the local version."
+      },
+      "type": "multi",
+      "items": [
+        {
+          "id": "env",
+          "label": {
+            "ar": "استخدم .env وos.getenv وأبعد .env عن Git",
+            "en": "Use .env and os.getenv; keep .env out of Git"
+          }
+        },
+        {
+          "id": "provider",
+          "label": {
+            "ar": "حدد base_url والمفتاح ومعرف الموديل المتوافقين",
+            "en": "Set matching base_url, key and model ID"
+          }
+        },
+        {
+          "id": "raise",
+          "label": {
+            "ar": "ارفع خطأ واضح لو المفتاح غائب",
+            "en": "Raise a clear error if the key is missing"
+          }
+        },
+        {
+          "id": "deps",
+          "label": {
+            "ar": "استخدم uv لإضافة الاعتماديات",
+            "en": "Use uv for dependencies"
+          }
+        },
+        {
+          "id": "publish",
+          "label": {
+            "ar": "انشر المفتاح مع المشروع",
+            "en": "Publish the key with the project"
+          }
+        },
+        {
+          "id": "skip",
+          "label": {
+            "ar": "تجاهل الاختبار لأن AI كتب الكود",
+            "en": "Skip testing because AI wrote it"
+          }
+        }
+      ],
+      "expected": [
+        "env",
+        "provider",
+        "raise",
+        "deps"
+      ],
+      "hint": {
+        "ar": "راجع الكود كمهندس: الاعتماديات، الاتصال، الأسرار والأخطاء.",
+        "en": "Review dependencies, connectivity, secrets and errors like an engineer."
+      },
+      "success": {
+        "ar": "الكود جاهز للاختبار التجريبي.",
+        "en": "The code is ready for mock testing."
+      },
+      "incorrect": {
+        "ar": "لسه فيه مشكلة في الأمان أو الإعداد.",
+        "en": "A security or configuration issue remains."
+      },
+      "review": {
+        "startSeconds": 194.0,
+        "endSeconds": 259.0,
+        "sourceCueStart": 89,
+        "sourceCueEnd": 121
+      }
+    },
+    {
+      "id": "test",
+      "lesson": "2.6 Your First GenAI Application",
+      "reviewQuestionId": "s2-4-09",
+      "title": {
+        "ar": "اختبر التطبيق وسلمه",
+        "en": "Test and deliver"
+      },
+      "dialogue": {
+        "ar": "ليلى: اسأل عن المهارات، وبعدين عن معلومة مش موجودة، وبعدها اقفل المحادثة.",
+        "en": "Layla: Ask about skills, then a missing fact, then exit the conversation."
+      },
+      "instruction": {
+        "ar": "وصل كل input بالتصرف الصحيح.",
+        "en": "Match each input to the correct behavior."
+      },
+      "type": "match",
+      "items": [
+        {
+          "id": "known",
+          "label": {
+            "ar": "ما مهارات نور؟",
+            "en": "What are Noor’s skills?"
+          }
+        },
+        {
+          "id": "unknown",
+          "label": {
+            "ar": "ما اسم جامعة نور؟",
+            "en": "What university did Noor attend?"
+          }
+        },
+        {
+          "id": "exit",
+          "label": {
+            "ar": "exit",
+            "en": "exit"
+          }
+        }
+      ],
+      "expected": {
+        "known": "skills",
+        "unknown": "missing",
+        "exit": "stop"
+      },
+      "hint": {
+        "ar": "الرد يعتمد على CV؛ والخروج ينهي الـwhile loop.",
+        "en": "Ground answers in the CV; exit ends the while loop."
+      },
+      "success": {
+        "ar": "تم التسليم: المساعد أجاب من النص، ولم يخترع الجامعة، وأنهى المحادثة.",
+        "en": "Delivered: the assistant answered from the text, did not invent a university, and exited."
+      },
+      "incorrect": {
+        "ar": "راجع مصدر الإجابة وشرط الخروج.",
+        "en": "Check the answer source and exit condition."
+      },
+      "targets": [
+        {
+          "id": "skills",
+          "label": {
+            "ar": "Python وSQL",
+            "en": "Python and SQL"
+          }
+        },
+        {
+          "id": "missing",
+          "label": {
+            "ar": "المعلومة غير موجودة في CV",
+            "en": "Not stated in the CV"
+          }
+        },
+        {
+          "id": "stop",
+          "label": {
+            "ar": "إنهاء الحلقة دون طلب جديد",
+            "en": "Stop loop without a new request"
+          }
+        },
+        {
+          "id": "guess",
+          "label": {
+            "ar": "اختراع اسم جامعة",
+            "en": "Invent a university"
+          }
+        }
+      ],
+      "review": {
+        "startSeconds": 2468.86,
+        "endSeconds": 2670.86,
+        "sourceCueStart": 871,
+        "sourceCueEnd": 901
+      }
+    }
+  ],
+  "completion": {
+    "ar": "أحسنت! بنيت تصورًا متكاملًا لتطبيق Chat with CV واختبرته في محاكاة آمنة.",
+    "en": "Well done! You designed and tested a complete Chat with CV workflow in a safe simulation."
+  },
+  "ui": {
+    "start": {
+      "ar": "ابدأ المهمة",
+      "en": "Start mission"
+    },
+    "check": {
+      "ar": "تحقق",
+      "en": "Check"
+    },
+    "retry": {
+      "ar": "حاول مرة تانية",
+      "en": "Try again"
+    },
+    "hint": {
+      "ar": "تلميح",
+      "en": "Hint"
+    },
+    "review": {
+      "ar": "راجع الدرس",
+      "en": "Review lesson"
+    },
+    "next": {
+      "ar": "التالي",
+      "en": "Next"
+    },
+    "back": {
+      "ar": "السابق",
+      "en": "Back"
+    },
+    "restart": {
+      "ar": "ابدأ من جديد",
+      "en": "Restart"
+    },
+    "complete": {
+      "ar": "تمت المهمة",
+      "en": "Mission complete"
+    },
+    "simulation": {
+      "ar": "محاكاة تعليمية",
+      "en": "Educational simulation"
+    },
+    "language": {
+      "ar": "اللغة",
+      "en": "Language"
+    },
+    "progress": {
+      "ar": "التقدم",
+      "en": "Progress"
+    },
+    "preview": {
+      "ar": "معاينة",
+      "en": "Preview"
+    }
+  }
+}

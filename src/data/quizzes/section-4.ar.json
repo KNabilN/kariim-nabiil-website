@@ -1,0 +1,1726 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "section-4-design-patterns-v1",
+  "language": "ar-EG",
+  "direction": "rtl",
+  "courseTitle": "Agentic Engineering",
+  "sectionNumber": "4",
+  "sectionTitle": "Agentic Design Patterns",
+  "purpose": "formative_learning",
+  "lessons": [
+    {
+      "quizId": "s4-ai-agent",
+      "lessonId": null,
+      "title": "What is an AI Agent?",
+      "kind": "formative",
+      "sourceVideoFilename": "AI Agent.mp4",
+      "sourceSrtFilename": "AI Agent.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l1-q01",
+          "type": "single_choice",
+          "prompt": "إيه المقصود بالـ Hallucination؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "امتلاء مساحة التخزين",
+              "feedback": "دي مشكلة موارد."
+            },
+            {
+              "id": "b",
+              "text": "فشل الاتصال بالـ API",
+              "feedback": "ده خطأ اتصال مش خطأ في المحتوى."
+            },
+            {
+              "id": "c",
+              "text": "انخفاض سرعة الإنترنت",
+              "feedback": "السرعة مش مقياس صحة الإجابة."
+            },
+            {
+              "id": "d",
+              "text": "النموذج يطلع معلومة غلط بشكل مقنع",
+              "feedback": "الثقة في صياغة الإجابة لا تضمن صحتها."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "الثقة في صياغة الإجابة لا تضمن صحتها.",
+          "review": {
+            "sourceVideoFilename": "AI Agent.mp4",
+            "sourceSrtFilename": "AI Agent.mp4.srt",
+            "startSeconds": 127,
+            "endSeconds": 193,
+            "displayRange": "02:07–03:13",
+            "buttonLabel": "راجع النقطة دي عند 02:07–02:07"
+          }
+        },
+        {
+          "id": "s4-l1-q02",
+          "type": "single_choice",
+          "prompt": "ليه نموذج من غير مصدر حديث ممكن يفشل في سؤال عن سعر النهارده؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "لأن النموذج لا يقرأ نصوص",
+              "feedback": "قراءة النص من قدراته الأساسية."
+            },
+            {
+              "id": "b",
+              "text": "لأن JSON لا يدعم الأسعار",
+              "feedback": "JSON يدعم الأرقام."
+            },
+            {
+              "id": "c",
+              "text": "معرفته التدريبية مش بالضرورة محدثة",
+              "feedback": "الـ knowledge cutoff يوضح الحاجة لمصدر حديث، مش ضمان معرفة كل ما قبله."
+            },
+            {
+              "id": "d",
+              "text": "لأن كل الأسعار سرية",
+              "feedback": "الأسعار ممكن تكون متاحة من مصدر خارجي."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "الـ knowledge cutoff يوضح الحاجة لمصدر حديث، مش ضمان معرفة كل ما قبله.",
+          "review": {
+            "sourceVideoFilename": "AI Agent.mp4",
+            "sourceSrtFilename": "AI Agent.mp4.srt",
+            "startSeconds": 199,
+            "endSeconds": 271,
+            "displayRange": "03:19–04:31",
+            "buttonLabel": "راجع النقطة دي عند 03:19–03:19"
+          }
+        },
+        {
+          "id": "s4-l1-q03",
+          "type": "single_choice",
+          "prompt": "لو طلبين مستقلين للـ LLM، إزاي يعرف اسم المستخدم من الطلب الأول؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "نغير اسم الموديل فقط",
+              "feedback": "تغيير الاسم لا ينقل السياق."
+            },
+            {
+              "id": "b",
+              "text": "نرفع Temperature",
+              "feedback": "ده لا يسترجع الرسائل."
+            },
+            {
+              "id": "c",
+              "text": "نكرر نفس مفتاح API",
+              "feedback": "المفتاح للتوثيق مش ذاكرة."
+            },
+            {
+              "id": "d",
+              "text": "نمرر التاريخ أو نسترجع سياق محفوظ",
+              "feedback": "الذاكرة تحتاج إدارة السياق أو تخزين واسترجاع."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "الذاكرة تحتاج إدارة السياق أو تخزين واسترجاع.",
+          "review": {
+            "sourceVideoFilename": "AI Agent.mp4",
+            "sourceSrtFilename": "AI Agent.mp4.srt",
+            "startSeconds": 271,
+            "endSeconds": 327,
+            "displayRange": "04:31–05:27",
+            "buttonLabel": "راجع النقطة دي عند 04:31–04:31"
+          }
+        },
+        {
+          "id": "s4-l1-q04",
+          "type": "single_choice",
+          "prompt": "إيه دور citations وguardrails؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "ضمان عدم الخطأ نهائياً",
+              "feedback": "لا يوجد ضمان مطلق."
+            },
+            {
+              "id": "b",
+              "text": "تدريب موديل جديد كل طلب",
+              "feedback": "ليست إعادة تدريب."
+            },
+            {
+              "id": "c",
+              "text": "دعم تتبع المصادر وتقليل مخاطر المخرجات",
+              "feedback": "دي وسائل لتحسين الموثوقية وليست ضماناً."
+            },
+            {
+              "id": "d",
+              "text": "إلغاء الحاجة لفحص النتائج",
+              "feedback": "الفحص يظل مهم."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "دي وسائل لتحسين الموثوقية وليست ضماناً.",
+          "review": {
+            "sourceVideoFilename": "AI Agent.mp4",
+            "sourceSrtFilename": "AI Agent.mp4.srt",
+            "startSeconds": 1081.48,
+            "endSeconds": 1178.28,
+            "displayRange": "18:01–19:38",
+            "buttonLabel": "راجع النقطة دي عند 18:01–18:01"
+          }
+        }
+      ],
+      "lessonNumber": "4.1",
+      "displayTitle": "4.1 What is an AI Agent?",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s4-mindset",
+      "lessonId": null,
+      "title": "Agentic System Mindset",
+      "kind": "formative",
+      "sourceVideoFilename": "Lecture 2 - Agentic System Mindset and Types.mp4",
+      "sourceSrtFilename": "Lecture 2 - Agentic System Mindset and Types.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l2-q01",
+          "type": "single_choice",
+          "prompt": "ليه تقسيم نظام كبير إلى مكونات متخصصة ممكن يفيد؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "يلغي كل التوكنز",
+              "feedback": "كل استدعاء له تكلفة سياق."
+            },
+            {
+              "id": "b",
+              "text": "يضمن صفر أخطاء",
+              "feedback": "التقسيم لا يضمن ذلك."
+            },
+            {
+              "id": "c",
+              "text": "يجعل كل الأدوات تعمل تلقائياً",
+              "feedback": "لازم تعريف وربط واضح."
+            },
+            {
+              "id": "d",
+              "text": "يقلل تعقيد المهام والسياق على كل مكون",
+              "feedback": "زيادة المهام والأدوات قد تعقد عمل النموذج."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "لما كل مكون يركز على مسؤولية محددة، بيقل حجم المهام والسياق والأدوات اللي محتاج يتعامل معاها.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Agentic System Mindset and Types.mp4",
+            "sourceSrtFilename": "Lecture 2 - Agentic System Mindset and Types.mp4.srt",
+            "startSeconds": 0,
+            "endSeconds": 143,
+            "displayRange": "00:00–02:23",
+            "buttonLabel": "راجع النقطة دي عند 00:00–00:00"
+          }
+        },
+        {
+          "id": "s4-l2-q02",
+          "type": "single_choice",
+          "prompt": "قبل تصميم نظام HR، تبدأ بإيه؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "اختيار أكبر موديل أولاً",
+              "feedback": "الاختيار يعتمد على المهمة."
+            },
+            {
+              "id": "b",
+              "text": "إضافة كل الأدوات لموديل واحد",
+              "feedback": "ده يتجاهل تحليل العمل."
+            },
+            {
+              "id": "c",
+              "text": "بناء واجهة فوراً",
+              "feedback": "الواجهة لا تحدد العملية."
+            },
+            {
+              "id": "d",
+              "text": "فهم خطوات العمل والأدوات والمدخلات الحالية",
+              "feedback": "فهم عملية البزنس يسبق اختيار التقنية."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "فهم عملية البزنس يسبق اختيار التقنية.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Agentic System Mindset and Types.mp4",
+            "sourceSrtFilename": "Lecture 2 - Agentic System Mindset and Types.mp4.srt",
+            "startSeconds": 220,
+            "endSeconds": 355.06,
+            "displayRange": "03:40–05:55",
+            "buttonLabel": "راجع النقطة دي عند 03:40–03:40"
+          }
+        },
+        {
+          "id": "s4-l2-q03",
+          "type": "single_choice",
+          "prompt": "هل كل عملية بزنس تحتاج Agentic AI؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "فقط لو فيها Gmail",
+              "feedback": "الأداة مش معيار كفاية."
+            },
+            {
+              "id": "b",
+              "text": "نعم دائماً",
+              "feedback": "مش كل مهمة تحتاج قراراً من نموذج."
+            },
+            {
+              "id": "c",
+              "text": "لا، التحليل ممكن يوضح إن الحل التقليدي أنسب",
+              "feedback": "اختيار المعمارية يعتمد على طبيعة المشكلة."
+            },
+            {
+              "id": "d",
+              "text": "فقط لو فيها واجهة",
+              "feedback": "وجود واجهة مش سبب لاستخدام AI."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "اختيار المعمارية يعتمد على طبيعة المشكلة.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Agentic System Mindset and Types.mp4",
+            "sourceSrtFilename": "Lecture 2 - Agentic System Mindset and Types.mp4.srt",
+            "startSeconds": 644.7,
+            "endSeconds": 935.7,
+            "displayRange": "10:44–15:35",
+            "buttonLabel": "راجع النقطة دي عند 10:44–10:44"
+          }
+        },
+        {
+          "id": "s4-l2-q04",
+          "type": "single_choice",
+          "prompt": "إيه الأفضل عند تصميم مكون متخصص؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "ضم كل مهام الشركة",
+              "feedback": "ده يوسع السياق والتعقيد."
+            },
+            {
+              "id": "b",
+              "text": "إخفاء الناتج عن باقي النظام",
+              "feedback": "قد تحتاج المكونات ناتجه."
+            },
+            {
+              "id": "c",
+              "text": "تحديد مسؤولية واضحة ومحدودة",
+              "feedback": "المحاضرة تربط التخصص بفكرة فصل المسؤوليات."
+            },
+            {
+              "id": "d",
+              "text": "إزالة وصف المهمة",
+              "feedback": "المكون يحتاج هدفاً."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "المحاضرة تربط التخصص بفكرة فصل المسؤوليات.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Agentic System Mindset and Types.mp4",
+            "sourceSrtFilename": "Lecture 2 - Agentic System Mindset and Types.mp4.srt",
+            "startSeconds": 954.7,
+            "endSeconds": 1100.7,
+            "displayRange": "15:54–18:20",
+            "buttonLabel": "راجع النقطة دي عند 15:54–15:54"
+          }
+        },
+        {
+          "id": "s4-l2-q05",
+          "type": "single_choice",
+          "prompt": "إيه الفرق في التحكم بين workflow محدد وagent أكثر استقلالاً؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "الأول مساره محدد برمجياً والثاني يقرر خطوات ضمن قدراته",
+              "feedback": "الفرق متعلق بمن يقرر المسار."
+            },
+            {
+              "id": "b",
+              "text": "الـ workflow مفيهوش كود",
+              "feedback": "قد يكون مبنياً بالكود."
+            },
+            {
+              "id": "c",
+              "text": "الاتنين لازم يستخدموا نفس الموديل",
+              "feedback": "نوع الموديل ليس الفرق."
+            },
+            {
+              "id": "d",
+              "text": "الـ agent يعمل بدون حدود",
+              "feedback": "لازم قيود وأدوات محددة."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "الفرق متعلق بمن يقرر المسار.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Agentic System Mindset and Types.mp4",
+            "sourceSrtFilename": "Lecture 2 - Agentic System Mindset and Types.mp4.srt",
+            "startSeconds": 1149.7,
+            "endSeconds": 1399.7,
+            "displayRange": "19:09–23:19",
+            "buttonLabel": "راجع النقطة دي عند 19:09–19:09"
+          }
+        }
+      ],
+      "lessonNumber": "4.2",
+      "displayTitle": "4.2 Agentic System Mindset",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s4-prompt-chaining",
+      "lessonId": null,
+      "title": "Prompt Chaining",
+      "kind": "formative",
+      "sourceVideoFilename": "Design Patterns - Prompt Chaining.mp4",
+      "sourceSrtFilename": "Design Patterns - Prompt Chaining.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l3-q01",
+          "type": "single_choice",
+          "prompt": "هل مدخل النظام لازم يكون رسالة شات؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "لازم PDF",
+              "feedback": "ده نوع واحد من المدخلات."
+            },
+            {
+              "id": "b",
+              "text": "لازم مخرج من موديل آخر",
+              "feedback": "مش شرط."
+            },
+            {
+              "id": "c",
+              "text": "لا، ممكن حدث أو زر أو تغيير في بيانات",
+              "feedback": "المدخل يمثل بداية العملية."
+            },
+            {
+              "id": "d",
+              "text": "لازم رسالة مكتوبة",
+              "feedback": "الحدث ممكن يبدأ التنفيذ."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "المدخل يمثل بداية العملية.",
+          "review": {
+            "sourceVideoFilename": "Design Patterns - Prompt Chaining.mp4",
+            "sourceSrtFilename": "Design Patterns - Prompt Chaining.mp4.srt",
+            "startSeconds": 46,
+            "endSeconds": 103,
+            "displayRange": "00:46–01:43",
+            "buttonLabel": "راجع النقطة دي عند 00:46–00:46"
+          }
+        },
+        {
+          "id": "s4-l3-q02",
+          "type": "single_choice",
+          "prompt": "إيه الفكرة الأساسية في Prompt Chaining؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تشغيل كل الخطوات المستقلة معاً",
+              "feedback": "ده Parallelization."
+            },
+            {
+              "id": "b",
+              "text": "تشغيل مسار واحد من بدائل",
+              "feedback": "ده Routing."
+            },
+            {
+              "id": "c",
+              "text": "تدريب موديل في كل خطوة",
+              "feedback": "الـ chaining لا يتطلب تدريب."
+            },
+            {
+              "id": "d",
+              "text": "تقسيم المهمة لخطوات تسلم ناتجها لبعض",
+              "feedback": "كل خطوة تبني على نتيجة السابقة."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "كل خطوة تبني على نتيجة السابقة.",
+          "review": {
+            "sourceVideoFilename": "Design Patterns - Prompt Chaining.mp4",
+            "sourceSrtFilename": "Design Patterns - Prompt Chaining.mp4.srt",
+            "startSeconds": 154,
+            "endSeconds": 243,
+            "displayRange": "02:34–04:03",
+            "buttonLabel": "راجع النقطة دي عند 02:34–02:34"
+          }
+        },
+        {
+          "id": "s4-l3-q03",
+          "type": "single_choice",
+          "prompt": "لو أول مرحلة لكتابة مقال هي outline، نعمل إيه بعدها؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "نحذف كل المدخلات",
+              "feedback": "الخطوة تحتاج سياق."
+            },
+            {
+              "id": "b",
+              "text": "نرسل مقال نهائي قبل المخطط",
+              "feedback": "ده يعكس الترتيب."
+            },
+            {
+              "id": "c",
+              "text": "نتجاهل المخطط",
+              "feedback": "ده يقطع الاعتماد."
+            },
+            {
+              "id": "d",
+              "text": "نستخدم المخطط لتطوير المحتوى",
+              "feedback": "ناتج المخطط مدخل للمرحلة التالية."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "ناتج المخطط مدخل للمرحلة التالية.",
+          "review": {
+            "sourceVideoFilename": "Design Patterns - Prompt Chaining.mp4",
+            "sourceSrtFilename": "Design Patterns - Prompt Chaining.mp4.srt",
+            "startSeconds": 254,
+            "endSeconds": 302,
+            "displayRange": "04:14–05:02",
+            "buttonLabel": "راجع النقطة دي عند 04:14–04:14"
+          }
+        },
+        {
+          "id": "s4-l3-q04",
+          "type": "single_choice",
+          "prompt": "هل لازم كل خطوة تستخدم موديل مختلف؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "لازم موديل بلا System Prompt",
+              "feedback": "ممكن لكل خطوة تعليماتها."
+            },
+            {
+              "id": "b",
+              "text": "نعم دائماً",
+              "feedback": "التخصص ممكن بالبرومبت."
+            },
+            {
+              "id": "c",
+              "text": "لا، ممكن نفس الموديل بمهام مختلفة",
+              "feedback": "المهم فصل المسؤوليات وترابط النتائج."
+            },
+            {
+              "id": "d",
+              "text": "لازم نموذج محلي فقط",
+              "feedback": "مكان التشغيل مش شرط."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "المهم فصل المسؤوليات وترابط النتائج.",
+          "review": {
+            "sourceVideoFilename": "Design Patterns - Prompt Chaining.mp4",
+            "sourceSrtFilename": "Design Patterns - Prompt Chaining.mp4.srt",
+            "startSeconds": 154,
+            "endSeconds": 174,
+            "displayRange": "02:34–02:54",
+            "buttonLabel": "راجع النقطة دي عند 02:34–02:34"
+          }
+        }
+      ],
+      "lessonNumber": "4.3",
+      "displayTitle": "4.3 Prompt Chaining",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s4-router",
+      "lessonId": null,
+      "title": "Router",
+      "kind": "formative",
+      "sourceVideoFilename": "Router.mp4",
+      "sourceSrtFilename": "Router.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l4-q01",
+          "type": "single_choice",
+          "prompt": "في مثال Routing، إيه اللي بيحصل للمسارات غير المختارة؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تتنفذ بعد المسار المختار",
+              "feedback": "ده ترتيب مختلف."
+            },
+            {
+              "id": "b",
+              "text": "تتحول لتدريب",
+              "feedback": "مفيش تدريب في الخطوة."
+            },
+            {
+              "id": "c",
+              "text": "كلها تتنفذ",
+              "feedback": "ده مش المثال المعروض."
+            },
+            {
+              "id": "d",
+              "text": "لا يتم تنفيذها",
+              "feedback": "الراوتر يختار مساراً واحداً في هذا المثال."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "الراوتر يختار مساراً واحداً في هذا المثال.",
+          "review": {
+            "sourceVideoFilename": "Router.mp4",
+            "sourceSrtFilename": "Router.mp4.srt",
+            "startSeconds": 0,
+            "endSeconds": 68,
+            "displayRange": "00:00–01:08",
+            "buttonLabel": "راجع النقطة دي عند 00:00–00:00"
+          }
+        },
+        {
+          "id": "s4-l4-q02",
+          "type": "single_choice",
+          "prompt": "لو المدخل بيبدأ بـ translate حسب قواعد المثال، نختار إيه؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "مسار الترجمة",
+              "feedback": "الكود يصنف بالبادئة المحددة."
+            },
+            {
+              "id": "b",
+              "text": "math",
+              "feedback": "ده للمدخل الرياضي."
+            },
+            {
+              "id": "c",
+              "text": "كل المسارات",
+              "feedback": "الاختيار واحد."
+            },
+            {
+              "id": "d",
+              "text": "general",
+              "feedback": "ده المسار الافتراضي."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "الكود يصنف بالبادئة المحددة.",
+          "review": {
+            "sourceVideoFilename": "Router.mp4",
+            "sourceSrtFilename": "Router.mp4.srt",
+            "startSeconds": 184,
+            "endSeconds": 257,
+            "displayRange": "03:04–04:17",
+            "buttonLabel": "راجع النقطة دي عند 03:04–03:04"
+          }
+        },
+        {
+          "id": "s4-l4-q03",
+          "type": "single_choice",
+          "prompt": "هل الراوتر لازم يكون LLM؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "لازم واجهة Gradio",
+              "feedback": "الواجهة مستقلة عن القرار."
+            },
+            {
+              "id": "b",
+              "text": "لا، ممكن قواعد كود أو LLM",
+              "feedback": "الاختيار حسب طبيعة المدخل."
+            },
+            {
+              "id": "c",
+              "text": "لازم قاعدة بيانات",
+              "feedback": "مش شرط للتصنيف."
+            },
+            {
+              "id": "d",
+              "text": "نعم دائماً",
+              "feedback": "المثال يستخدم الكود أيضاً."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "الاختيار حسب طبيعة المدخل.",
+          "review": {
+            "sourceVideoFilename": "Router.mp4",
+            "sourceSrtFilename": "Router.mp4.srt",
+            "startSeconds": 252,
+            "endSeconds": 314,
+            "displayRange": "04:12–05:14",
+            "buttonLabel": "راجع النقطة دي عند 04:12–04:12"
+          }
+        },
+        {
+          "id": "s4-l4-q04",
+          "type": "single_choice",
+          "prompt": "ليه كل مسار له System Prompt مناسب؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "عشان يمنع تمرير المدخل",
+              "feedback": "المسار يحتاج المدخل."
+            },
+            {
+              "id": "b",
+              "text": "عشان يغير API key تلقائياً",
+              "feedback": "البرومبت مش آلية توثيق."
+            },
+            {
+              "id": "c",
+              "text": "عشان كل المخرجات تبقى متطابقة",
+              "feedback": "المهام مختلفة."
+            },
+            {
+              "id": "d",
+              "text": "عشان يحدد دور وتعليمات المكون المختص",
+              "feedback": "كل تخصص يحتاج تعليماته."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "كل تخصص يحتاج تعليماته.",
+          "review": {
+            "sourceVideoFilename": "Router.mp4",
+            "sourceSrtFilename": "Router.mp4.srt",
+            "startSeconds": 226,
+            "endSeconds": 257,
+            "displayRange": "03:46–04:17",
+            "buttonLabel": "راجع النقطة دي عند 03:46–03:46"
+          }
+        }
+      ],
+      "lessonNumber": "4.4",
+      "displayTitle": "4.4 Router",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s4-parallelization",
+      "lessonId": null,
+      "title": "Parallelization",
+      "kind": "formative",
+      "sourceVideoFilename": "Parallelization.mp4",
+      "sourceSrtFilename": "Parallelization.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l5-q01",
+          "type": "single_choice",
+          "prompt": "إيه الفرق بين Parallelization وRouting في المثال؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "التوازي يختار فرع واحد",
+              "feedback": "ده Routing."
+            },
+            {
+              "id": "b",
+              "text": "التوازي يمنع التجميع",
+              "feedback": "الـ aggregator جزء منه."
+            },
+            {
+              "id": "c",
+              "text": "التوازي يشغل الفروع المستقلة ويجمع نتائجها",
+              "feedback": "الفروع المستقلة تعمل بالتزامن ثم تتجمع."
+            },
+            {
+              "id": "d",
+              "text": "الراوتر يشغل الجميع",
+              "feedback": "مش النموذج المعروض."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "الفروع المستقلة تعمل بالتزامن ثم تتجمع.",
+          "review": {
+            "sourceVideoFilename": "Parallelization.mp4",
+            "sourceSrtFilename": "Parallelization.mp4.srt",
+            "startSeconds": 0,
+            "endSeconds": 114,
+            "displayRange": "00:00–01:54",
+            "buttonLabel": "راجع النقطة دي عند 00:00–00:00"
+          }
+        },
+        {
+          "id": "s4-l5-q02",
+          "type": "single_choice",
+          "prompt": "إيه دور Aggregator؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تدريب كل نموذج",
+              "feedback": "التجميع مش تدريب."
+            },
+            {
+              "id": "b",
+              "text": "تخزين API key",
+              "feedback": "ده دور إدارة الأسرار."
+            },
+            {
+              "id": "c",
+              "text": "اختيار أول فرع فقط",
+              "feedback": "ده يهمل باقي النتائج."
+            },
+            {
+              "id": "d",
+              "text": "جمع نتائج الفروع في ناتج موحد",
+              "feedback": "النتيجة النهائية تعتمد على مخرجات الفروع."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "النتيجة النهائية تعتمد على مخرجات الفروع.",
+          "review": {
+            "sourceVideoFilename": "Parallelization.mp4",
+            "sourceSrtFilename": "Parallelization.mp4.srt",
+            "startSeconds": 32,
+            "endSeconds": 114,
+            "displayRange": "00:32–01:54",
+            "buttonLabel": "راجع النقطة دي عند 00:32–00:32"
+          }
+        },
+        {
+          "id": "s4-l5-q03",
+          "type": "single_choice",
+          "prompt": "ليه رفع ملف مع استمرار استخدام الواجهة مثال مفيد؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "يوضح إمكانية استمرار مهام أخرى أثناء الانتظار",
+              "feedback": "التزامن مفيد خصوصاً أثناء انتظار I/O."
+            },
+            {
+              "id": "b",
+              "text": "لأن الملف لا يُرفع فعلاً",
+              "feedback": "الرفع يحصل في الخلفية."
+            },
+            {
+              "id": "c",
+              "text": "لأن كل العمليات لازم CPU parallel",
+              "feedback": "التزامن لا يعني تعدد الأنوية."
+            },
+            {
+              "id": "d",
+              "text": "لأن الانتظار يختفي",
+              "feedback": "الانتظار موجود لكن لا يلزم تعطيل كل العمل."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "التزامن مفيد خصوصاً أثناء انتظار I/O.",
+          "review": {
+            "sourceVideoFilename": "Parallelization.mp4",
+            "sourceSrtFilename": "Parallelization.mp4.srt",
+            "startSeconds": 255,
+            "endSeconds": 340.24,
+            "displayRange": "04:15–05:40",
+            "buttonLabel": "راجع النقطة دي عند 04:15–04:15"
+          }
+        },
+        {
+          "id": "s4-l5-q04",
+          "type": "single_choice",
+          "prompt": "قبل تشغيل مهام خطة التعلم معاً، نتحقق من إيه؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "هل المهام مستقلة ولا تحتاج نتائج بعضها",
+              "feedback": "الاعتماد بين المهام يحدد ترتيب التنفيذ."
+            },
+            {
+              "id": "b",
+              "text": "أنها تستخدم نفس الاسم",
+              "feedback": "الأسماء لا تحدد الاعتماد."
+            },
+            {
+              "id": "c",
+              "text": "أن كل مهمة مدتها متساوية",
+              "feedback": "المدد قد تختلف."
+            },
+            {
+              "id": "d",
+              "text": "عدد حروف اسم كل مهمة",
+              "feedback": "ليس معيار اعتماد."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "الاعتماد بين المهام يحدد ترتيب التنفيذ.",
+          "review": {
+            "sourceVideoFilename": "Parallelization.mp4",
+            "sourceSrtFilename": "Parallelization.mp4.srt",
+            "startSeconds": 1280,
+            "endSeconds": 1362.98,
+            "displayRange": "21:20–22:42",
+            "buttonLabel": "راجع النقطة دي عند 21:20–21:20"
+          }
+        }
+      ],
+      "lessonNumber": "4.5",
+      "displayTitle": "4.5 Parallelization",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s4-orchestration",
+      "lessonId": null,
+      "title": "Orchestration",
+      "kind": "formative",
+      "sourceVideoFilename": "Orch.mp4",
+      "sourceSrtFilename": "Orch.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l6-q01",
+          "type": "single_choice",
+          "prompt": "إيه دور Orchestrator؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تحديد وتوزيع المهام على المكونات المناسبة",
+              "feedback": "الأوركستريتور يشبه مديراً ينسق العمل."
+            },
+            {
+              "id": "b",
+              "text": "اختيار موديل عشوائياً",
+              "feedback": "التوزيع حسب المهمة."
+            },
+            {
+              "id": "c",
+              "text": "إظهار واجهة فقط",
+              "feedback": "ده دور مختلف."
+            },
+            {
+              "id": "d",
+              "text": "تنفيذ كل مهمة بنفسه بالضرورة",
+              "feedback": "يمكن تفويضها."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "الأوركستريتور يشبه مديراً ينسق العمل.",
+          "review": {
+            "sourceVideoFilename": "Orch.mp4",
+            "sourceSrtFilename": "Orch.mp4.srt",
+            "startSeconds": 149.92000000000002,
+            "endSeconds": 199.54,
+            "displayRange": "02:29–03:19",
+            "buttonLabel": "راجع النقطة دي عند 02:29–02:29"
+          }
+        },
+        {
+          "id": "s4-l6-q02",
+          "type": "single_choice",
+          "prompt": "هل كل مهام الـ Orchestrator لازم تتنفذ بالتوازي؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "نعم دائماً",
+              "feedback": "بعض الخطوات تعتمد على السابقة."
+            },
+            {
+              "id": "b",
+              "text": "لا يتم تنفيذ أي مهمة",
+              "feedback": "الهدف تنسيق التنفيذ."
+            },
+            {
+              "id": "c",
+              "text": "لازم كلها بالتتابع",
+              "feedback": "المستقلة قد تتزامن."
+            },
+            {
+              "id": "d",
+              "text": "لا، التنفيذ حسب الاعتماد والخطة",
+              "feedback": "يمكن المزج بين التتابع والتزامن."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "يمكن المزج بين التتابع والتزامن.",
+          "review": {
+            "sourceVideoFilename": "Orch.mp4",
+            "sourceSrtFilename": "Orch.mp4.srt",
+            "startSeconds": 90.52,
+            "endSeconds": 149.92000000000002,
+            "displayRange": "01:30–02:29",
+            "buttonLabel": "راجع النقطة دي عند 01:30–01:30"
+          }
+        },
+        {
+          "id": "s4-l6-q03",
+          "type": "single_choice",
+          "prompt": "إيه دور Synthesizer؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تسجيل الدخول",
+              "feedback": "ده ليس دوره."
+            },
+            {
+              "id": "b",
+              "text": "اختيار API key",
+              "feedback": "ده ليس دمج نتائج."
+            },
+            {
+              "id": "c",
+              "text": "تنظيم ودمج المخرجات النهائية",
+              "feedback": "يجمع العمل في نتيجة قابلة للاستخدام."
+            },
+            {
+              "id": "d",
+              "text": "إلغاء نتائج العاملين",
+              "feedback": "ده يفقد المعلومات."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "يجمع العمل في نتيجة قابلة للاستخدام.",
+          "review": {
+            "sourceVideoFilename": "Orch.mp4",
+            "sourceSrtFilename": "Orch.mp4.srt",
+            "startSeconds": 239.6,
+            "endSeconds": 253.3,
+            "displayRange": "03:59–04:13",
+            "buttonLabel": "راجع النقطة دي عند 03:59–03:59"
+          }
+        },
+        {
+          "id": "s4-l6-q04",
+          "type": "single_choice",
+          "prompt": "في مثال تقسيم الطلب إلى Tasks، مين ينفذ المهام بعد التخطيط؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "الواجهة فقط",
+              "feedback": "الواجهة ليست العامل."
+            },
+            {
+              "id": "b",
+              "text": "الـ workers",
+              "feedback": "المخطط يحدد المهام ثم العامل ينفذها."
+            },
+            {
+              "id": "c",
+              "text": "المستخدم يكتبها كلها بنفسه",
+              "feedback": "الهدف تفويض التنفيذ."
+            },
+            {
+              "id": "d",
+              "text": "الـ API key",
+              "feedback": "المفتاح للتوثيق."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "المخطط يحدد المهام ثم العامل ينفذها.",
+          "review": {
+            "sourceVideoFilename": "Orch.mp4",
+            "sourceSrtFilename": "Orch.mp4.srt",
+            "startSeconds": 431.16,
+            "endSeconds": 711.16,
+            "displayRange": "07:11–11:51",
+            "buttonLabel": "راجع النقطة دي عند 07:11–07:11"
+          }
+        }
+      ],
+      "lessonNumber": "4.6",
+      "displayTitle": "4.6 Orchestration",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s4-reviewer-optimizer",
+      "lessonId": null,
+      "title": "Reviewer Optimizer",
+      "kind": "formative",
+      "sourceVideoFilename": "2 - Reviewer Optimizer.mp4",
+      "sourceSrtFilename": "2 - Reviewer Optimizer.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l7-q01",
+          "type": "single_choice",
+          "prompt": "إيه دور Evaluator؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "إنشاء مفتاح API",
+              "feedback": "ليس تقييم محتوى."
+            },
+            {
+              "id": "b",
+              "text": "اختيار اللغة عشوائياً",
+              "feedback": "التقييم له معايير."
+            },
+            {
+              "id": "c",
+              "text": "تقييم المسودة وإنتاج Feedback عند وجود مشكلة",
+              "feedback": "المراجع يقرر قبول الناتج أو طلب تحسين."
+            },
+            {
+              "id": "d",
+              "text": "إلغاء المسودة دائماً",
+              "feedback": "قد يقبلها."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "المراجع يقرر قبول الناتج أو طلب تحسين.",
+          "review": {
+            "sourceVideoFilename": "2 - Reviewer Optimizer.mp4",
+            "sourceSrtFilename": "2 - Reviewer Optimizer.mp4.srt",
+            "startSeconds": 34,
+            "endSeconds": 130,
+            "displayRange": "00:34–02:10",
+            "buttonLabel": "راجع النقطة دي عند 00:34–00:34"
+          }
+        },
+        {
+          "id": "s4-l7-q02",
+          "type": "single_choice",
+          "prompt": "إيه المدخل المهم للـ Optimizer؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "نتيجة نهائية بلا نقد",
+              "feedback": "النقد يوجه التحسين."
+            },
+            {
+              "id": "b",
+              "text": "اسم العميل فقط",
+              "feedback": "لا يوضح المطلوب."
+            },
+            {
+              "id": "c",
+              "text": "مفتاح API فقط",
+              "feedback": "لا يكفي للتحسين."
+            },
+            {
+              "id": "d",
+              "text": "المسودة والـ feedback",
+              "feedback": "التحسين يستفيد من ملاحظات المراجع."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "التحسين يستفيد من ملاحظات المراجع.",
+          "review": {
+            "sourceVideoFilename": "2 - Reviewer Optimizer.mp4",
+            "sourceSrtFilename": "2 - Reviewer Optimizer.mp4.srt",
+            "startSeconds": 113,
+            "endSeconds": 181,
+            "displayRange": "01:53–03:01",
+            "buttonLabel": "راجع النقطة دي عند 01:53–01:53"
+          }
+        },
+        {
+          "id": "s4-l7-q03",
+          "type": "single_choice",
+          "prompt": "لو المراجع قبل الرد حسب المعايير، إيه الخطوة؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "إعادة التحسين للأبد",
+              "feedback": "لا حاجة بعد القبول."
+            },
+            {
+              "id": "b",
+              "text": "تشغيل كل الـ routers",
+              "feedback": "لا علاقة مباشرة."
+            },
+            {
+              "id": "c",
+              "text": "إخراج الرد المقبول",
+              "feedback": "القبول شرط خروج من دورة التحسين."
+            },
+            {
+              "id": "d",
+              "text": "حذف الرد",
+              "feedback": "ده عكس الهدف."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "القبول شرط خروج من دورة التحسين.",
+          "review": {
+            "sourceVideoFilename": "2 - Reviewer Optimizer.mp4",
+            "sourceSrtFilename": "2 - Reviewer Optimizer.mp4.srt",
+            "startSeconds": 54,
+            "endSeconds": 74,
+            "displayRange": "00:54–01:14",
+            "buttonLabel": "راجع النقطة دي عند 00:54–00:54"
+          }
+        },
+        {
+          "id": "s4-l7-q04",
+          "type": "single_choice",
+          "prompt": "ليه نحدد max loops؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "عشان نلغي المراجع",
+              "feedback": "المراجع جزء من الحلقة."
+            },
+            {
+              "id": "b",
+              "text": "عشان نضمن قبول النتيجة",
+              "feedback": "الوصول للحد لا يعني النجاح."
+            },
+            {
+              "id": "c",
+              "text": "لتجنب تكرار غير محدود واستهلاك موارد",
+              "feedback": "الحد الأقصى يحمي النظام من استمرار الحلقة."
+            },
+            {
+              "id": "d",
+              "text": "عشان نخفي feedback",
+              "feedback": "الحد لا يخفي الملاحظات."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "الحد الأقصى يحمي النظام من استمرار الحلقة.",
+          "review": {
+            "sourceVideoFilename": "2 - Reviewer Optimizer.mp4",
+            "sourceSrtFilename": "2 - Reviewer Optimizer.mp4.srt",
+            "startSeconds": 1014.82,
+            "endSeconds": 1090.82,
+            "displayRange": "16:54–18:10",
+            "buttonLabel": "راجع النقطة دي عند 16:54–16:54"
+          }
+        }
+      ],
+      "lessonNumber": "4.7",
+      "displayTitle": "4.7 Reviewer Optimizer",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s4-async",
+      "lessonId": null,
+      "title": "Async",
+      "kind": "formative",
+      "sourceVideoFilename": "3 - Async.mp4",
+      "sourceSrtFilename": "3 - Async.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l8-q01",
+          "type": "single_choice",
+          "prompt": "دالتان تستخدمان time.sleep(5) بالتتابع، المدة تقريباً؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "10 ثواني",
+              "feedback": "المدد تتجمع في التنفيذ المتتابع."
+            },
+            {
+              "id": "b",
+              "text": "5 ثواني",
+              "feedback": "كل انتظار يبدأ بعد السابق."
+            },
+            {
+              "id": "c",
+              "text": "صفر",
+              "feedback": "الانتظار فعلي."
+            },
+            {
+              "id": "d",
+              "text": "20 ثانية",
+              "feedback": "مجموع الانتظارين عشرة."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "المدد تتجمع في التنفيذ المتتابع.",
+          "review": {
+            "sourceVideoFilename": "3 - Async.mp4",
+            "sourceSrtFilename": "3 - Async.mp4.srt",
+            "startSeconds": 31,
+            "endSeconds": 83,
+            "displayRange": "00:31–01:23",
+            "buttonLabel": "راجع النقطة دي عند 00:31–00:31"
+          }
+        },
+        {
+          "id": "s4-l8-q02",
+          "type": "single_choice",
+          "prompt": "إيه نتيجة استدعاء async function بدون await أو scheduling؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "Thread جديد تلقائياً",
+              "feedback": "async لا ينشئ thread لكل دالة."
+            },
+            {
+              "id": "b",
+              "text": "Coroutine object لا ينفذ جسم الدالة فوراً",
+              "feedback": "استدعاء async def ينشئ coroutine."
+            },
+            {
+              "id": "c",
+              "text": "تحويل الناتج لـ JSON",
+              "feedback": "لا علاقة بالصيغة."
+            },
+            {
+              "id": "d",
+              "text": "تنفيذ كامل فوراً",
+              "feedback": "يلزم await أو جدولة."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "استدعاء async def ينشئ coroutine.",
+          "review": {
+            "sourceVideoFilename": "3 - Async.mp4",
+            "sourceSrtFilename": "3 - Async.mp4.srt",
+            "startSeconds": 171,
+            "endSeconds": 213,
+            "displayRange": "02:51–03:33",
+            "buttonLabel": "راجع النقطة دي عند 02:51–02:51"
+          }
+        },
+        {
+          "id": "s4-l8-q03",
+          "type": "single_choice",
+          "prompt": "لو عملت await لكل دالة واحدة بعد الثانية، إيه النتيجة؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "الانتظاران يظلان متتابعين في المثال",
+              "feedback": "await المتتابع لا يحقق التزامن المطلوب."
+            },
+            {
+              "id": "b",
+              "text": "تتحول الدوال إلى sync",
+              "feedback": "الدوال تظل async."
+            },
+            {
+              "id": "c",
+              "text": "لا تنفذ أي دالة",
+              "feedback": "await يشغلها."
+            },
+            {
+              "id": "d",
+              "text": "يتزامنان تلقائياً",
+              "feedback": "لازم جدولة مشتركة."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "await المتتابع لا يحقق التزامن المطلوب.",
+          "review": {
+            "sourceVideoFilename": "3 - Async.mp4",
+            "sourceSrtFilename": "3 - Async.mp4.srt",
+            "startSeconds": 213,
+            "endSeconds": 255,
+            "displayRange": "03:33–04:15",
+            "buttonLabel": "راجع النقطة دي عند 03:33–03:33"
+          }
+        },
+        {
+          "id": "s4-l8-q04",
+          "type": "single_choice",
+          "prompt": "أي تركيب يناسب تشغيل الانتظارين معاً؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "await asyncio.gather(...) مع asyncio.sleep",
+              "feedback": "gather يجدول المهام وsleep غير الحاجب يسمح بالتداخل."
+            },
+            {
+              "id": "b",
+              "text": "time.sleep داخل كل coroutine",
+              "feedback": "يحجب event loop."
+            },
+            {
+              "id": "c",
+              "text": "await الأولى ثم الثانية",
+              "feedback": "ده متتابع."
+            },
+            {
+              "id": "d",
+              "text": "تعريف async فقط",
+              "feedback": "التعريف لا يجدول التنفيذ."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "gather يجدول المهام وsleep غير الحاجب يسمح بالتداخل.",
+          "review": {
+            "sourceVideoFilename": "3 - Async.mp4",
+            "sourceSrtFilename": "3 - Async.mp4.srt",
+            "startSeconds": 243,
+            "endSeconds": 284,
+            "displayRange": "04:03–04:44",
+            "buttonLabel": "راجع النقطة دي عند 04:03–04:03"
+          }
+        }
+      ],
+      "lessonNumber": "4.8",
+      "displayTitle": "4.8 Async",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s4-gradio",
+      "lessonId": null,
+      "title": "Gradio",
+      "kind": "formative",
+      "sourceVideoFilename": "4 - gradio.mp4",
+      "sourceSrtFilename": "4 - gradio.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l9-q01",
+          "type": "single_choice",
+          "prompt": "إيه الغرض من Gradio في الدرس؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تدريب LLM من الصفر",
+              "feedback": "دي ليست وظيفة الواجهة."
+            },
+            {
+              "id": "b",
+              "text": "تخزين كل الأسرار علناً",
+              "feedback": "ده غير آمن."
+            },
+            {
+              "id": "c",
+              "text": "عمل واجهة بسيطة للتفاعل مع دالة Python",
+              "feedback": "Gradio يربط منطق التطبيق بواجهة."
+            },
+            {
+              "id": "d",
+              "text": "استبدال كل منطق التطبيق",
+              "feedback": "المنطق يظل في الدالة."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Gradio يربط منطق التطبيق بواجهة.",
+          "review": {
+            "sourceVideoFilename": "4 - gradio.mp4",
+            "sourceSrtFilename": "4 - gradio.mp4.srt",
+            "startSeconds": 7,
+            "endSeconds": 82,
+            "displayRange": "00:07–01:22",
+            "buttonLabel": "راجع النقطة دي عند 00:07–00:07"
+          }
+        },
+        {
+          "id": "s4-l9-q02",
+          "type": "single_choice",
+          "prompt": "إيه اللي بيحدده fn في gr.Interface؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "نوع الموديل فقط",
+              "feedback": "الموديل قد يكون داخل الدالة."
+            },
+            {
+              "id": "b",
+              "text": "اسم المستخدم",
+              "feedback": "ده input."
+            },
+            {
+              "id": "c",
+              "text": "الدالة التي تستدعيها الواجهة",
+              "feedback": "fn يربط حدث الواجهة بالمنطق."
+            },
+            {
+              "id": "d",
+              "text": "عنوان API key",
+              "feedback": "ليس وظيفة fn."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "fn يربط حدث الواجهة بالمنطق.",
+          "review": {
+            "sourceVideoFilename": "4 - gradio.mp4",
+            "sourceSrtFilename": "4 - gradio.mp4.srt",
+            "startSeconds": 222.4,
+            "endSeconds": 292,
+            "displayRange": "03:42–04:52",
+            "buttonLabel": "راجع النقطة دي عند 03:42–03:42"
+          }
+        },
+        {
+          "id": "s4-l9-q03",
+          "type": "single_choice",
+          "prompt": "إيه دور inputs وoutputs؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تدريب النموذج",
+              "feedback": "ليست تدريباً."
+            },
+            {
+              "id": "b",
+              "text": "تشفير المفاتيح",
+              "feedback": "ليست إدارة أسرار."
+            },
+            {
+              "id": "c",
+              "text": "إلغاء الحاجة للدالة",
+              "feedback": "الدالة تنفذ المنطق."
+            },
+            {
+              "id": "d",
+              "text": "تحديد مكونات إدخال وعرض البيانات",
+              "feedback": "مثال الدرس يستخدم حقول نص."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "inputs بتحدد مكونات إدخال البيانات، وoutputs بتحدد المكونات اللي هتعرض النتيجة.",
+          "review": {
+            "sourceVideoFilename": "4 - gradio.mp4",
+            "sourceSrtFilename": "4 - gradio.mp4.srt",
+            "startSeconds": 258.4,
+            "endSeconds": 292,
+            "displayRange": "04:18–04:52",
+            "buttonLabel": "راجع النقطة دي عند 04:18–04:18"
+          }
+        },
+        {
+          "id": "s4-l9-q04",
+          "type": "single_choice",
+          "prompt": "ليه نمرر history في تطبيق الشات؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "عشان يغير لغة Python",
+              "feedback": "مش وظيفة التاريخ."
+            },
+            {
+              "id": "b",
+              "text": "عشان النموذج يستفيد من الرسائل السابقة",
+              "feedback": "الرسائل السابقة توفر سياقاً للرد."
+            },
+            {
+              "id": "c",
+              "text": "عشان يضمن صحة كل رد",
+              "feedback": "السياق لا يضمن الصحة."
+            },
+            {
+              "id": "d",
+              "text": "عشان يخزن كل شيء دائماً بلا إعداد",
+              "feedback": "التخزين الدائم موضوع منفصل."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "الرسائل السابقة توفر سياقاً للرد.",
+          "review": {
+            "sourceVideoFilename": "4 - gradio.mp4",
+            "sourceSrtFilename": "4 - gradio.mp4.srt",
+            "startSeconds": 808.4,
+            "endSeconds": 892.4,
+            "displayRange": "13:28–14:52",
+            "buttonLabel": "راجع النقطة دي عند 13:28–13:28"
+          }
+        }
+      ],
+      "lessonNumber": "4.9",
+      "displayTitle": "4.9 Gradio",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s4-practice",
+      "lessonId": null,
+      "title": "Practice",
+      "kind": "formative",
+      "sourceVideoFilename": "5 - Practice.mp4",
+      "sourceSrtFilename": "5 - Practice.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l10-q01",
+          "type": "single_choice",
+          "prompt": "في تطبيق حملة التسويق، إيه أول خطوة في التفكير؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تحديد هدف التطبيق ثم تحليل المهام",
+              "feedback": "الهدف يقود تصميم الفلو."
+            },
+            {
+              "id": "b",
+              "text": "كتابة واجهة قبل فهم الهدف",
+              "feedback": "الواجهة لا تحدد الهدف."
+            },
+            {
+              "id": "c",
+              "text": "اختيار pattern عشوائي",
+              "feedback": "النمط يتبع الحاجة."
+            },
+            {
+              "id": "d",
+              "text": "تشغيل جميع الموديلات فوراً",
+              "feedback": "لازم تحديد ما يلزم."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "الهدف يقود تصميم الفلو.",
+          "review": {
+            "sourceVideoFilename": "5 - Practice.mp4",
+            "sourceSrtFilename": "5 - Practice.mp4.srt",
+            "startSeconds": 18,
+            "endSeconds": 96,
+            "displayRange": "00:18–01:36",
+            "buttonLabel": "راجع النقطة دي عند 00:18–00:18"
+          }
+        },
+        {
+          "id": "s4-l10-q02",
+          "type": "single_choice",
+          "prompt": "ليه نحط Router في بداية تطبيق الحملة؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "كتابة كل محتوى الحملة",
+              "feedback": "ده عمل مكونات أخرى."
+            },
+            {
+              "id": "b",
+              "text": "تصنيف الطلب والتأكد إنه في نطاق التطبيق",
+              "feedback": "الراوتر يوجه الطلب المناسب أو يرفض الخارج عن النطاق."
+            },
+            {
+              "id": "c",
+              "text": "ضمان أمان مطلق",
+              "feedback": "التصنيف وحده مش حماية كاملة."
+            },
+            {
+              "id": "d",
+              "text": "تشغيل كل طلب بدون فحص",
+              "feedback": "ده يلغي الفلترة."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "الراوتر يوجه الطلب المناسب أو يرفض الخارج عن النطاق.",
+          "review": {
+            "sourceVideoFilename": "5 - Practice.mp4",
+            "sourceSrtFilename": "5 - Practice.mp4.srt",
+            "startSeconds": 78,
+            "endSeconds": 140,
+            "displayRange": "01:18–02:20",
+            "buttonLabel": "راجع النقطة دي عند 01:18–01:18"
+          }
+        },
+        {
+          "id": "s4-l10-q03",
+          "type": "single_choice",
+          "prompt": "إيه المهام الأساسية في مثال الحملة؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "ترجمة كل شيء فقط",
+              "feedback": "الحملة تحتاج أكثر من ذلك."
+            },
+            {
+              "id": "b",
+              "text": "تدريب موديل وتغيير GPU فقط",
+              "feedback": "مش مهام الحملة."
+            },
+            {
+              "id": "c",
+              "text": "تسجيل الدخول فقط",
+              "feedback": "ليس هدف الحملة."
+            },
+            {
+              "id": "d",
+              "text": "Research وCopywriting وPlanning",
+              "feedback": "المهام مستمدة من عملية التسويق."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "المهام مستمدة من عملية التسويق.",
+          "review": {
+            "sourceVideoFilename": "5 - Practice.mp4",
+            "sourceSrtFilename": "5 - Practice.mp4.srt",
+            "startSeconds": 166,
+            "endSeconds": 268,
+            "displayRange": "02:46–04:28",
+            "buttonLabel": "راجع النقطة دي عند 02:46–02:46"
+          }
+        },
+        {
+          "id": "s4-l10-q04",
+          "type": "single_choice",
+          "prompt": "ليه ممكن نشغل بعض مهام الحملة معاً؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "لأن التوازي يمنع المراجعة",
+              "feedback": "يمكن المراجعة بعد التجميع."
+            },
+            {
+              "id": "b",
+              "text": "لأن كل المهام دائماً مستقلة",
+              "feedback": "بعضها قد يعتمد على research."
+            },
+            {
+              "id": "c",
+              "text": "لو كانت مستقلة في التصميم المختار",
+              "feedback": "المحاضرة تعرض قراراً تصميمياً للديمو، وليس قاعدة عامة."
+            },
+            {
+              "id": "d",
+              "text": "لأن async يزيل كل اعتماد",
+              "feedback": "الاعتماد منطقي."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "المحاضرة تعرض قراراً تصميمياً للديمو، وليس قاعدة عامة.",
+          "review": {
+            "sourceVideoFilename": "5 - Practice.mp4",
+            "sourceSrtFilename": "5 - Practice.mp4.srt",
+            "startSeconds": 228,
+            "endSeconds": 270,
+            "displayRange": "03:48–04:30",
+            "buttonLabel": "راجع النقطة دي عند 03:48–03:48"
+          }
+        },
+        {
+          "id": "s4-l10-q05",
+          "type": "single_choice",
+          "prompt": "بعد قبول طلب الحملة، إيه دور Orchestrator في المثال؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "عرض رسالة فقط",
+              "feedback": "المطلوب تقسيم العمل."
+            },
+            {
+              "id": "b",
+              "text": "رفض الطلب المقبول بلا سبب",
+              "feedback": "التصنيف تم بالفعل."
+            },
+            {
+              "id": "c",
+              "text": "تقسيم الطلب إلى مهام فرعية",
+              "feedback": "المكون يحول الطلب العام إلى مهام قابلة للتنفيذ."
+            },
+            {
+              "id": "d",
+              "text": "حذف مدخل المستخدم",
+              "feedback": "المدخل أساس التخطيط."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "المكون يحول الطلب العام إلى مهام قابلة للتنفيذ.",
+          "review": {
+            "sourceVideoFilename": "5 - Practice.mp4",
+            "sourceSrtFilename": "5 - Practice.mp4.srt",
+            "startSeconds": 1607.4,
+            "endSeconds": 1672.4,
+            "displayRange": "26:47–27:52",
+            "buttonLabel": "راجع النقطة دي عند 26:47–26:47"
+          }
+        }
+      ],
+      "lessonNumber": "4.10",
+      "displayTitle": "4.10 Practice",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    }
+  ]
+}

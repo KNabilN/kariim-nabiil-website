@@ -22,6 +22,13 @@ import CourseLearn from "./pages/CourseLearn";
 import StudentProfile from "./pages/StudentProfile";
 import TeamDashboard from "./pages/TeamDashboard";
 import EmployeeDashboard from "./pages/EmployeeDashboard";
+import Section2Preview from "./pages/dev/Section2Preview";
+import Section3Preview from "./pages/dev/Section3Preview";
+import Section4Preview from "./pages/dev/Section4Preview";
+import Section6Preview from "./pages/dev/Section6Preview";
+import Section7Preview from "./pages/dev/Section7Preview";
+import Section8Preview from "./pages/dev/Section8Preview";
+import Section11Preview from "./pages/dev/Section11Preview";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -62,6 +69,13 @@ const App = () => (
               <Route path="/course/profile" element={<StudentProfile />} />
               <Route path="/team-dashboard" element={<TeamDashboard />} />
               <Route path="/employee-dashboard" element={<EmployeeDashboard />} />
+              {import.meta.env.DEV ? <Route path="/dev/section-2" element={<Section2Preview />} /> : null}
+              {import.meta.env.DEV ? <Route path="/dev/section-3" element={<Section3Preview />} /> : null}
+              {import.meta.env.DEV ? <Route path="/dev/section-4" element={<Section4Preview />} /> : null}
+              {import.meta.env.DEV ? <Route path="/dev/section-6" element={<Section6Preview />} /> : null}
+              {import.meta.env.DEV ? <Route path="/dev/section-7" element={<Section7Preview />} /> : null}
+              {import.meta.env.DEV ? <Route path="/dev/section-8" element={<Section8Preview />} /> : null}
+              {import.meta.env.DEV ? <Route path="/dev/section-11" element={<Section11Preview />} /> : null}
               <Route path="*" element={<NotFound />} />
             </Routes>
           </BrowserRouter>

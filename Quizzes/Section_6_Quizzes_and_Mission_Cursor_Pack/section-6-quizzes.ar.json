@@ -1,0 +1,1306 @@
+[
+  {
+    "id": "s6-l1",
+    "lessonNumber": "6.1",
+    "lessonTitle": "LLMs Limitations and Tools Effect",
+    "questions": [
+      {
+        "id": "s6-l1-q1",
+        "question": "إيه الفرق بين LLM لوحده وبين نظام متوصل بأداة تنفيذ؟",
+        "options": [
+          {
+            "id": "w3",
+            "text": "النظام لا يحتاج مدخلات",
+            "feedback": "ما زال يحتاج سياق وطلب",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "الأداة تلغي الحاجة للكود",
+            "feedback": "الأداة تحتاج تنفيذ فعلي",
+            "isCorrect": false
+          },
+          {
+            "id": "w1",
+            "text": "الـLLM لوحده ينشر المحتوى تلقائياً",
+            "feedback": "كتابة المحتوى ليست نشره",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "النظام يقدر يطلب تنفيذ إجراء فعلي عن طريق الكود",
+            "feedback": "صحيح. النظام يقدر يطلب تنفيذ إجراء فعلي عن طريق الكود",
+            "isCorrect": true
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: النظام يقدر يطلب تنفيذ إجراء فعلي عن طريق الكود",
+        "review": {
+          "source": "1 - LLMs Limitation and Tools Effect.mp4.srt",
+          "start": "00:00:51,860",
+          "end": "00:02:15,860",
+          "cueStart": 20,
+          "cueEnd": 56
+        }
+      },
+      {
+        "id": "s6-l1-q2",
+        "question": "إيه المقصود بالـHallucination؟",
+        "options": [
+          {
+            "id": "w1",
+            "text": "انقطاع الإنترنت",
+            "feedback": "ده خطأ اتصال",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "زيادة عدد الأدوات",
+            "feedback": "ده قرار تصميم",
+            "isCorrect": false
+          },
+          {
+            "id": "w3",
+            "text": "رفض سؤال",
+            "feedback": "الرفض ليس اختلاق معلومة",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "إجابة غير صحيحة قد تبدو واثقة",
+            "feedback": "صحيح. إجابة غير صحيحة قد تبدو واثقة",
+            "isCorrect": true
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: إجابة غير صحيحة قد تبدو واثقة",
+        "review": {
+          "source": "1 - LLMs Limitation and Tools Effect.mp4.srt",
+          "start": "00:02:43,960",
+          "end": "00:03:44,580",
+          "cueStart": 68,
+          "cueEnd": 96
+        }
+      },
+      {
+        "id": "s6-l1-q3",
+        "question": "ليه سؤال عن سعر النهارده ممكن يحتاج أداة بيانات؟",
+        "options": [
+          {
+            "id": "correct",
+            "text": "معرفة التدريب لا تضمن معلومات لحظية",
+            "feedback": "صحيح. معرفة التدريب لا تضمن معلومات لحظية",
+            "isCorrect": true
+          },
+          {
+            "id": "w1",
+            "text": "كل موديل يعرف سعر اليوم",
+            "feedback": "المعلومات قديمة بدون مصدر حديث",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "زيادة الحرارة تجيب السعر الصحيح",
+            "feedback": "الحرارة لا توفر بيانات",
+            "isCorrect": false
+          },
+          {
+            "id": "w3",
+            "text": "تغيير اسم المتغير يحدث المعرفة",
+            "feedback": "الاسم لا يغير المعرفة",
+            "isCorrect": false
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: معرفة التدريب لا تضمن معلومات لحظية",
+        "review": {
+          "source": "1 - LLMs Limitation and Tools Effect.mp4.srt",
+          "start": "00:03:46,540",
+          "end": "00:05:40,580",
+          "cueStart": 98,
+          "cueEnd": 166
+        }
+      },
+      {
+        "id": "s6-l1-q4",
+        "question": "إيه فايدة تدريب الموظف في التشبيه على أدوات الشركة؟",
+        "options": [
+          {
+            "id": "w3",
+            "text": "إلغاء قواعد العمل",
+            "feedback": "القواعد تحدد الاستخدام",
+            "isCorrect": false
+          },
+          {
+            "id": "w1",
+            "text": "تغيير كل بيانات التدريب",
+            "feedback": "التشبيه عن إضافة قدرات",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "تحديد طريقة استخدام الموارد والمهام المطلوبة",
+            "feedback": "صحيح. تحديد طريقة استخدام الموارد والمهام المطلوبة",
+            "isCorrect": true
+          },
+          {
+            "id": "w2",
+            "text": "إلغاء وصف المهمة",
+            "feedback": "الوصف ضروري",
+            "isCorrect": false
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: تحديد طريقة استخدام الموارد والمهام المطلوبة",
+        "review": {
+          "source": "1 - LLMs Limitation and Tools Effect.mp4.srt",
+          "start": "00:10:14,280",
+          "end": "00:12:55,300",
+          "cueStart": 380,
+          "cueEnd": 453
+        }
+      }
+    ]
+  },
+  {
+    "id": "s6-l2",
+    "lessonNumber": "6.2",
+    "lessonTitle": "What are Tools?",
+    "questions": [
+      {
+        "id": "s6-l2-q1",
+        "question": "قبل اختيار موديل لنظام Tool Calling تتأكد من إيه؟",
+        "options": [
+          {
+            "id": "w2",
+            "text": "أرخص سعر فقط",
+            "feedback": "السعر لا يثبت القدرة",
+            "isCorrect": false
+          },
+          {
+            "id": "w1",
+            "text": "أكبر اسم تجاري فقط",
+            "feedback": "الاسم لا يثبت الدعم",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "يدعم استخدام الأدوات",
+            "feedback": "صحيح. يدعم استخدام الأدوات",
+            "isCorrect": true
+          },
+          {
+            "id": "w3",
+            "text": "يدعم الصور فقط",
+            "feedback": "الصور غير كافية",
+            "isCorrect": false
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: يدعم استخدام الأدوات",
+        "review": {
+          "source": "2 - What are Tools.mp4.srt",
+          "start": "00:03:46,020",
+          "end": "00:05:29,260",
+          "cueStart": 55,
+          "cueEnd": 78
+        }
+      },
+      {
+        "id": "s6-l2-q2",
+        "question": "إيه العامل المناسب عند اختيار تكلفة الموديل؟",
+        "options": [
+          {
+            "id": "w2",
+            "text": "عدد حروف الاسم",
+            "feedback": "مش معيار تكلفة",
+            "isCorrect": false
+          },
+          {
+            "id": "w1",
+            "text": "السعر الأعلى دائماً",
+            "feedback": "مش كل مهمة تحتاج الأغلى",
+            "isCorrect": false
+          },
+          {
+            "id": "w3",
+            "text": "لون واجهة المزود",
+            "feedback": "لا علاقة له",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "تعقيد المهمة وقيمتها للبزنس",
+            "feedback": "صحيح. تعقيد المهمة وقيمتها للبزنس",
+            "isCorrect": true
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: تعقيد المهمة وقيمتها للبزنس",
+        "review": {
+          "source": "2 - What are Tools.mp4.srt",
+          "start": "00:01:34,440",
+          "end": "00:02:29,640",
+          "cueStart": 23,
+          "cueEnd": 35
+        }
+      },
+      {
+        "id": "s6-l2-q3",
+        "question": "الـParameters في وصف أداة إضافة صف بتمثل إيه؟",
+        "options": [
+          {
+            "id": "w3",
+            "text": "كلمة سر المستخدم دائماً",
+            "feedback": "ليست كل المدخلات أسرار",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "اسم الشركة فقط",
+            "feedback": "لا يحدد المدخلات",
+            "isCorrect": false
+          },
+          {
+            "id": "w1",
+            "text": "الناتج النهائي فقط",
+            "feedback": "دي مدخلات مش مخرجات",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "البيانات التي تحتاجها الدالة لتنفيذ المهمة",
+            "feedback": "صحيح. البيانات التي تحتاجها الدالة لتنفيذ المهمة",
+            "isCorrect": true
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: البيانات التي تحتاجها الدالة لتنفيذ المهمة",
+        "review": {
+          "source": "2 - What are Tools.mp4.srt",
+          "start": "00:07:54,460",
+          "end": "00:08:38,060",
+          "cueStart": 142,
+          "cueEnd": 180
+        }
+      },
+      {
+        "id": "s6-l2-q4",
+        "question": "مين ينفذ الدالة بعد ما الموديل يحددها؟",
+        "options": [
+          {
+            "id": "w3",
+            "text": "وصف الأداة نفسه",
+            "feedback": "الوصف ليس كود تنفيذ",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "المستخدم لازم يكتب الدالة كل مرة",
+            "feedback": "التطبيق ينفذها",
+            "isCorrect": false
+          },
+          {
+            "id": "w1",
+            "text": "الموديل ينفذ كل كود داخلي تلقائياً",
+            "feedback": "الموديل يطلب التنفيذ",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "كود التطبيق الذي يستقبل طلب الأداة",
+            "feedback": "صحيح. كود التطبيق الذي يستقبل طلب الأداة",
+            "isCorrect": true
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: كود التطبيق الذي يستقبل طلب الأداة",
+        "review": {
+          "source": "2 - What are Tools.mp4.srt",
+          "start": "00:09:43,400",
+          "end": "00:11:04,740",
+          "cueStart": 225,
+          "cueEnd": 275
+        }
+      }
+    ]
+  },
+  {
+    "id": "s6-l3",
+    "lessonNumber": "6.3",
+    "lessonTitle": "OpenRouter",
+    "questions": [
+      {
+        "id": "s6-l3-q1",
+        "question": "إيه ميزة OpenRouter في المثال؟",
+        "options": [
+          {
+            "id": "w3",
+            "text": "تشغيل كل الموديلات محلياً",
+            "feedback": "المثال يستدعي API",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "استخدام مفتاح واحد للوصول لموديلات متعددة متاحة عليه",
+            "feedback": "صحيح. استخدام مفتاح واحد للوصول لموديلات متعددة متاحة عليه",
+            "isCorrect": true
+          },
+          {
+            "id": "w1",
+            "text": "تدريب موديل جديد لكل طلب",
+            "feedback": "هو بوابة وصول",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "إلغاء كل تكاليف الاستخدام",
+            "feedback": "التكلفة تعتمد على الموديل",
+            "isCorrect": false
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: استخدام مفتاح واحد للوصول لموديلات متعددة متاحة عليه",
+        "review": {
+          "source": "Use OpenRouter.mp4.srt",
+          "start": "00:02:41,020",
+          "end": "00:04:08,680",
+          "cueStart": 48,
+          "cueEnd": 65
+        }
+      },
+      {
+        "id": "s6-l3-q2",
+        "question": "عند استخدام مكتبة OpenAI مع OpenRouter إيه المطلوب تخصيصه؟",
+        "options": [
+          {
+            "id": "correct",
+            "text": "base_url ومفتاح OpenRouter",
+            "feedback": "صحيح. base_url ومفتاح OpenRouter",
+            "isCorrect": true
+          },
+          {
+            "id": "w3",
+            "text": "حذف الـclient",
+            "feedback": "ما زال مطلوباً",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "System prompt فقط",
+            "feedback": "لا يغير عنوان المزود",
+            "isCorrect": false
+          },
+          {
+            "id": "w1",
+            "text": "اسم ملف Python فقط",
+            "feedback": "لا يغير جهة الاتصال",
+            "isCorrect": false
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: base_url ومفتاح OpenRouter",
+        "review": {
+          "source": "Use OpenRouter.mp4.srt",
+          "start": "00:07:34,340",
+          "end": "00:09:29,340",
+          "cueStart": 160,
+          "cueEnd": 205
+        }
+      },
+      {
+        "id": "s6-l3-q3",
+        "question": "فين نخزن مفتاح API في المشروع المحلي حسب الشرح؟",
+        "options": [
+          {
+            "id": "w1",
+            "text": "داخل رسالة المستخدم",
+            "feedback": "يكشف السر",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "في مستودع عام",
+            "feedback": "يعرض السر",
+            "isCorrect": false
+          },
+          {
+            "id": "w3",
+            "text": "في وصف كل أداة",
+            "feedback": "الوصف يرسل للموديل",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "ملف .env خارج الكود المشارك",
+            "feedback": "صحيح. ملف .env خارج الكود المشارك",
+            "isCorrect": true
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: ملف .env خارج الكود المشارك",
+        "review": {
+          "source": "Use OpenRouter.mp4.srt",
+          "start": "00:01:56,920",
+          "end": "00:04:08,680",
+          "cueStart": 40,
+          "cueEnd": 65
+        }
+      },
+      {
+        "id": "s6-l3-q4",
+        "question": "إزاي تختار معرف الموديل في الاستدعاء؟",
+        "options": [
+          {
+            "id": "w3",
+            "text": "اسم مفتاح API",
+            "feedback": "المفتاح للاعتماد",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "تستخدم معرف الموديل المحدد من صفحة المزود",
+            "feedback": "صحيح. تستخدم معرف الموديل المحدد من صفحة المزود",
+            "isCorrect": true
+          },
+          {
+            "id": "w1",
+            "text": "أي اسم مختصر عشوائي",
+            "feedback": "قد لا يكون معرفاً صالحاً",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "اسم ملف المشروع",
+            "feedback": "ليس معرف موديل",
+            "isCorrect": false
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: تستخدم معرف الموديل المحدد من صفحة المزود",
+        "review": {
+          "source": "Use OpenRouter.mp4.srt",
+          "start": "00:09:47,340",
+          "end": "00:11:15,340",
+          "cueStart": 214,
+          "cueEnd": 254
+        }
+      }
+    ]
+  },
+  {
+    "id": "s6-l4",
+    "lessonNumber": "6.4",
+    "lessonTitle": "Tools Description",
+    "questions": [
+      {
+        "id": "s6-l4-q1",
+        "question": "إيه المكونات الأساسية لوصف الأداة؟",
+        "options": [
+          {
+            "id": "w3",
+            "text": "الناتج المتوقع فقط",
+            "feedback": "لا يوضح المدخلات",
+            "isCorrect": false
+          },
+          {
+            "id": "w1",
+            "text": "اسم فقط",
+            "feedback": "لا يشرح الاستخدام والمدخلات",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "الكود الكامل فقط",
+            "feedback": "الموديل يحتاج تعريفاً منظماً",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "الاسم والوصف والـparameters",
+            "feedback": "صحيح. الاسم والوصف والـparameters",
+            "isCorrect": true
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: الاسم والوصف والـparameters",
+        "review": {
+          "source": "4 - Tools Description.mp4.srt",
+          "start": "00:03:12,360",
+          "end": "00:04:46,620",
+          "cueStart": 45,
+          "cueEnd": 60
+        }
+      },
+      {
+        "id": "s6-l4-q2",
+        "question": "إيه دور description؟",
+        "options": [
+          {
+            "id": "correct",
+            "text": "توضيح متى تستخدم الأداة وما وظيفتها",
+            "feedback": "صحيح. توضيح متى تستخدم الأداة وما وظيفتها",
+            "isCorrect": true
+          },
+          {
+            "id": "w3",
+            "text": "اختيار عنوان API",
+            "feedback": "ليس عنوان الاتصال",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "تخزين المفتاح",
+            "feedback": "لا تضع أسراراً فيه",
+            "isCorrect": false
+          },
+          {
+            "id": "w1",
+            "text": "تنفيذ الدالة",
+            "feedback": "الوصف ليس تنفيذ",
+            "isCorrect": false
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: توضيح متى تستخدم الأداة وما وظيفتها",
+        "review": {
+          "source": "4 - Tools Description.mp4.srt",
+          "start": "00:04:19,020",
+          "end": "00:06:06,540",
+          "cueStart": 57,
+          "cueEnd": 80
+        }
+      },
+      {
+        "id": "s6-l4-q3",
+        "question": "إيه فايدة تحديد نوع x و y والحقول المطلوبة؟",
+        "options": [
+          {
+            "id": "w3",
+            "text": "استبدال الدالة",
+            "feedback": "الدالة ما زالت مطلوبة",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "توضيح شكل المدخلات اللازمة للأداة",
+            "feedback": "صحيح. توضيح شكل المدخلات اللازمة للأداة",
+            "isCorrect": true
+          },
+          {
+            "id": "w1",
+            "text": "ضمان صحة كل ناتج حسابي",
+            "feedback": "لا يضمن الحساب",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "منع استدعاء الموديل",
+            "feedback": "التعريف يستخدم معه",
+            "isCorrect": false
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: توضيح شكل المدخلات اللازمة للأداة",
+        "review": {
+          "source": "4 - Tools Description.mp4.srt",
+          "start": "00:06:06,540",
+          "end": "00:08:23,000",
+          "cueStart": 81,
+          "cueEnd": 110
+        }
+      },
+      {
+        "id": "s6-l4-q4",
+        "question": "إزاي تجمع أكتر من أداة في الطلب؟",
+        "options": [
+          {
+            "id": "w1",
+            "text": "تكتب أسماءهم في متغير رقم",
+            "feedback": "لا يمثل التعريفات",
+            "isCorrect": false
+          },
+          {
+            "id": "w3",
+            "text": "تستخدم أداة واحدة فقط دائماً",
+            "feedback": "يمكن تمرير قائمة",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "تبعت الناتج بدل التعريف",
+            "feedback": "الناتج مرحلة لاحقة",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "قائمة تعريفات كل عنصر فيها type function ووصف الدالة",
+            "feedback": "صحيح. قائمة تعريفات كل عنصر فيها type function ووصف الدالة",
+            "isCorrect": true
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: قائمة تعريفات كل عنصر فيها type function ووصف الدالة",
+        "review": {
+          "source": "4 - Tools Description.mp4.srt",
+          "start": "00:25:43,800",
+          "end": "00:28:38,800",
+          "cueStart": 475,
+          "cueEnd": 525
+        }
+      }
+    ]
+  },
+  {
+    "id": "s6-l5",
+    "lessonNumber": "6.5",
+    "lessonTitle": "Not That Smart",
+    "questions": [
+      {
+        "id": "s6-l5-q1",
+        "question": "ليه بنوضح استخدام الأدوات في الـSystem Prompt؟",
+        "options": [
+          {
+            "id": "w3",
+            "text": "عشان نضمن عدم الخطأ مطلقاً",
+            "feedback": "التوجيه لا يضمن الصحة",
+            "isCorrect": false
+          },
+          {
+            "id": "w1",
+            "text": "عشان ينفذ الكود بنفسه",
+            "feedback": "التنفيذ مسؤولية التطبيق",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "عشان نخفي كل المدخلات",
+            "feedback": "المدخلات لازمة",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "لتوجيه الموديل لاختيار الأداة المناسبة",
+            "feedback": "صحيح. لتوجيه الموديل لاختيار الأداة المناسبة",
+            "isCorrect": true
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: لتوجيه الموديل لاختيار الأداة المناسبة",
+        "review": {
+          "source": "5 - Stupid AI.mp4.srt",
+          "start": "00:00:56,000",
+          "end": "00:03:17,000",
+          "cueStart": 29,
+          "cueEnd": 88
+        }
+      },
+      {
+        "id": "s6-l5-q2",
+        "question": "بعد كتابة الدوال ووصفها إيه الخطوة المذكورة؟",
+        "options": [
+          {
+            "id": "w1",
+            "text": "حذف الدوال",
+            "feedback": "الدوال مطلوبة",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "تجميع التعريفات في قائمة tools وتجهيز التوجيه",
+            "feedback": "صحيح. تجميع التعريفات في قائمة tools وتجهيز التوجيه",
+            "isCorrect": true
+          },
+          {
+            "id": "w3",
+            "text": "تغيير نوع الأرقام لنص دائماً",
+            "feedback": "مش شرط",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "إرسال النتيجة قبل الطلب",
+            "feedback": "ترتيب غير صحيح",
+            "isCorrect": false
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: تجميع التعريفات في قائمة tools وتجهيز التوجيه",
+        "review": {
+          "source": "5 - Stupid AI.mp4.srt",
+          "start": "00:03:26,440",
+          "end": "00:03:59,340",
+          "cueStart": 94,
+          "cueEnd": 109
+        }
+      },
+      {
+        "id": "s6-l5-q3",
+        "question": "لو الموديل كتب I will use add tool هل ده دليل تنفيذها؟",
+        "options": [
+          {
+            "id": "w2",
+            "text": "نعم إذا كانت الإجابة طويلة",
+            "feedback": "الطول لا يثبت التنفيذ",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "لا، ده كلام عن الإجراء وليس تنفيذ فعلي",
+            "feedback": "صحيح. لا، ده كلام عن الإجراء وليس تنفيذ فعلي",
+            "isCorrect": true
+          },
+          {
+            "id": "w1",
+            "text": "نعم لأن الاسم ظهر",
+            "feedback": "ذكر الاسم لا يكفي",
+            "isCorrect": false
+          },
+          {
+            "id": "w3",
+            "text": "نعم إذا كانت بالإنجليزية",
+            "feedback": "اللغة لا تثبت التنفيذ",
+            "isCorrect": false
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: لا، ده كلام عن الإجراء وليس تنفيذ فعلي",
+        "review": {
+          "source": "5 - Stupid AI.mp4.srt",
+          "start": "00:05:43,080",
+          "end": "00:06:49,080",
+          "cueStart": 169,
+          "cueEnd": 205
+        }
+      },
+      {
+        "id": "s6-l5-q4",
+        "question": "إيه سبب أهمية اختبار الأداة بدل الثقة في إجابة الموديل؟",
+        "options": [
+          {
+            "id": "w3",
+            "text": "الاختبار يلغي الحاجة للتوجيه",
+            "feedback": "التوجيه والاختبار متكاملان",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "ممكن يختار أو يصف إجراءً دون تنفيذه",
+            "feedback": "صحيح. ممكن يختار أو يصف إجراءً دون تنفيذه",
+            "isCorrect": true
+          },
+          {
+            "id": "w2",
+            "text": "كل الأدوات تعمل تلقائياً",
+            "feedback": "تحتاج ربطاً",
+            "isCorrect": false
+          },
+          {
+            "id": "w1",
+            "text": "كل الإجابات النصية خطأ",
+            "feedback": "قد تكون صحيحة دون تنفيذ",
+            "isCorrect": false
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: ممكن يختار أو يصف إجراءً دون تنفيذه",
+        "review": {
+          "source": "5 - Stupid AI.mp4.srt",
+          "start": "00:07:19,080",
+          "end": "00:09:34,200",
+          "cueStart": 220,
+          "cueEnd": 269
+        }
+      }
+    ]
+  },
+  {
+    "id": "s6-l6",
+    "lessonNumber": "6.6",
+    "lessonTitle": "Tool Decision",
+    "questions": [
+      {
+        "id": "s6-l6-q1",
+        "question": "إيه اللي بنضيفه لاستدعاء الموديل عشان يعرف الأدوات المتاحة؟",
+        "options": [
+          {
+            "id": "w1",
+            "text": "results فقط",
+            "feedback": "دي نتائج بعد التنفيذ",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "اسم ملف Python",
+            "feedback": "لا يصف الأدوات",
+            "isCorrect": false
+          },
+          {
+            "id": "w3",
+            "text": "مفتاح منفصل لكل دالة",
+            "feedback": "مش مطلوب في المثال",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "tools بقائمة تعريفات الأدوات",
+            "feedback": "صحيح. tools بقائمة تعريفات الأدوات",
+            "isCorrect": true
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: tools بقائمة تعريفات الأدوات",
+        "review": {
+          "source": "6 - Tool Decision.mp4.srt",
+          "start": "00:01:55,000",
+          "end": "00:02:35,000",
+          "cueStart": 44,
+          "cueEnd": 62
+        }
+      },
+      {
+        "id": "s6-l6-q2",
+        "question": "إيه معنى finish_reason يساوي tool_calls في المثال؟",
+        "options": [
+          {
+            "id": "w3",
+            "text": "الموديل لا يدعم الأدوات",
+            "feedback": "الطلب دليل أنه طلبها",
+            "isCorrect": false
+          },
+          {
+            "id": "w1",
+            "text": "الأدوات نفذت بنجاح",
+            "feedback": "ده طلب مش نتيجة",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "انتهى كل الشغل",
+            "feedback": "لسه في تنفيذ",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "الموديل طلب استدعاء أداة أو أكثر",
+            "feedback": "صحيح. الموديل طلب استدعاء أداة أو أكثر",
+            "isCorrect": true
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: الموديل طلب استدعاء أداة أو أكثر",
+        "review": {
+          "source": "6 - Tool Decision.mp4.srt",
+          "start": "00:03:03,000",
+          "end": "00:04:31,000",
+          "cueStart": 73,
+          "cueEnd": 108
+        }
+      },
+      {
+        "id": "s6-l6-q3",
+        "question": "إيه دور while not done؟",
+        "options": [
+          {
+            "id": "correct",
+            "text": "استمرار الدورة طالما لم تنتهِ",
+            "feedback": "صحيح. استمرار الدورة طالما لم تنتهِ",
+            "isCorrect": true
+          },
+          {
+            "id": "w3",
+            "text": "إجبار الموديل على جمع رقمين",
+            "feedback": "الحلقة لا تحدد العملية",
+            "isCorrect": false
+          },
+          {
+            "id": "w1",
+            "text": "تنفيذ دورة واحدة دائماً",
+            "feedback": "الشرط يسمح بالتكرار",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "حذف الرسائل السابقة",
+            "feedback": "مش وظيفة الحلقة",
+            "isCorrect": false
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: استمرار الدورة طالما لم تنتهِ",
+        "review": {
+          "source": "6 - Tool Decision.mp4.srt",
+          "start": "00:04:35,000",
+          "end": "00:05:19,000",
+          "cueStart": 111,
+          "cueEnd": 132
+        }
+      },
+      {
+        "id": "s6-l6-q4",
+        "question": "فين نلاقي طلبات الأدوات نفسها؟",
+        "options": [
+          {
+            "id": "w2",
+            "text": "اسم الموديل",
+            "feedback": "ليس قائمة الطلبات",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "message.tool_calls",
+            "feedback": "صحيح. message.tool_calls",
+            "isCorrect": true
+          },
+          {
+            "id": "w1",
+            "text": "message.content فقط",
+            "feedback": "النص مختلف عن الطلبات المنظمة",
+            "isCorrect": false
+          },
+          {
+            "id": "w3",
+            "text": "base_url",
+            "feedback": "عنوان اتصال",
+            "isCorrect": false
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: message.tool_calls",
+        "review": {
+          "source": "6 - Tool Decision.mp4.srt",
+          "start": "00:17:47,600",
+          "end": "00:19:42,600",
+          "cueStart": 365,
+          "cueEnd": 425
+        }
+      }
+    ]
+  },
+  {
+    "id": "s6-l7",
+    "lessonNumber": "6.7",
+    "lessonTitle": "Tool Calling",
+    "questions": [
+      {
+        "id": "s6-l7-q1",
+        "question": "ليه بنعمل loop على tool_calls؟",
+        "options": [
+          {
+            "id": "w1",
+            "text": "لأن كل رد يحتوي أداة واحدة",
+            "feedback": "ممكن أكتر",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "لإعادة تدريب الموديل",
+            "feedback": "لا تدريب هنا",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "لأن الرد ممكن يحتوي أكثر من طلب أداة",
+            "feedback": "صحيح. لأن الرد ممكن يحتوي أكثر من طلب أداة",
+            "isCorrect": true
+          },
+          {
+            "id": "w3",
+            "text": "لحذف النتائج",
+            "feedback": "الغرض تنفيذ الطلبات",
+            "isCorrect": false
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: لأن الرد ممكن يحتوي أكثر من طلب أداة",
+        "review": {
+          "source": "7 - Tool Calling.mp4.srt",
+          "start": "00:01:00,500",
+          "end": "00:02:06,500",
+          "cueStart": 27,
+          "cueEnd": 58
+        }
+      },
+      {
+        "id": "s6-l7-q2",
+        "question": "إيه وظيفة json.loads على arguments؟",
+        "options": [
+          {
+            "id": "correct",
+            "text": "تحويل نص JSON إلى بيانات يمكن استخدامها",
+            "feedback": "صحيح. تحويل نص JSON إلى بيانات يمكن استخدامها",
+            "isCorrect": true
+          },
+          {
+            "id": "w1",
+            "text": "تحويل البيانات إلى نص",
+            "feedback": "دي وظيفة dumps",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "تنفيذ الدالة تلقائياً",
+            "feedback": "التحليل ليس التنفيذ",
+            "isCorrect": false
+          },
+          {
+            "id": "w3",
+            "text": "إنشاء API key",
+            "feedback": "لا علاقة",
+            "isCorrect": false
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: تحويل نص JSON إلى بيانات يمكن استخدامها",
+        "review": {
+          "source": "7 - Tool Calling.mp4.srt",
+          "start": "00:02:34,500",
+          "end": "00:03:28,500",
+          "cueStart": 73,
+          "cueEnd": 99
+        }
+      },
+      {
+        "id": "s6-l7-q3",
+        "question": "بعد استخراج الاسم والمدخلات التطبيق يعمل إيه؟",
+        "options": [
+          {
+            "id": "w2",
+            "text": "يعيد تعريف الموديل",
+            "feedback": "مش مطلوب",
+            "isCorrect": false
+          },
+          {
+            "id": "w3",
+            "text": "يستخدم كل الدوال عشوائياً",
+            "feedback": "يختار المطابقة",
+            "isCorrect": false
+          },
+          {
+            "id": "w1",
+            "text": "يرسل اسم الدالة فقط للمستخدم",
+            "feedback": "لا يكمل التنفيذ",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "يستدعي الدالة المطابقة ويجمع الناتج",
+            "feedback": "صحيح. يستدعي الدالة المطابقة ويجمع الناتج",
+            "isCorrect": true
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: يستدعي الدالة المطابقة ويجمع الناتج",
+        "review": {
+          "source": "7 - Tool Calling.mp4.srt",
+          "start": "00:03:28,500",
+          "end": "00:05:07,500",
+          "cueStart": 100,
+          "cueEnd": 124
+        }
+      },
+      {
+        "id": "s6-l7-q4",
+        "question": "ليه نربط رسالة tool بالـtool_call_id؟",
+        "options": [
+          {
+            "id": "w3",
+            "text": "عشان نحذف سجل المحادثة",
+            "feedback": "النتيجة تضاف للسجل",
+            "isCorrect": false
+          },
+          {
+            "id": "w1",
+            "text": "عشان نغير اسم الموديل",
+            "feedback": "لا علاقة",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "عشان نخزن كلمة السر",
+            "feedback": "ليس سراً",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "عشان يتربط الناتج بطلب الأداة الصحيح",
+            "feedback": "صحيح. عشان يتربط الناتج بطلب الأداة الصحيح",
+            "isCorrect": true
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: عشان يتربط الناتج بطلب الأداة الصحيح",
+        "review": {
+          "source": "7 - Tool Calling.mp4.srt",
+          "start": "00:05:07,500",
+          "end": "00:08:07,500",
+          "cueStart": 125,
+          "cueEnd": 130
+        }
+      }
+    ]
+  },
+  {
+    "id": "s6-l8",
+    "lessonNumber": "6.8",
+    "lessonTitle": "Push Notification Project",
+    "questions": [
+      {
+        "id": "s6-l8-q1",
+        "question": "إيه هدف الأداتين في مشروع Chat with CV؟",
+        "options": [
+          {
+            "id": "w2",
+            "text": "تعيين الموظفين تلقائياً",
+            "feedback": "المشروع مساعد تواصل",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "تسجيل بيانات المهتم والأسئلة غير المجاب عنها",
+            "feedback": "صحيح. تسجيل بيانات المهتم والأسئلة غير المجاب عنها",
+            "isCorrect": true
+          },
+          {
+            "id": "w1",
+            "text": "تعديل الـCV تلقائياً",
+            "feedback": "مش الهدف",
+            "isCorrect": false
+          },
+          {
+            "id": "w3",
+            "text": "نشر الـCV على الإنترنت",
+            "feedback": "ليس مطلوباً",
+            "isCorrect": false
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: تسجيل بيانات المهتم والأسئلة غير المجاب عنها",
+        "review": {
+          "source": "Push Notification.mp4.srt",
+          "start": "00:00:48,000",
+          "end": "00:01:23,000",
+          "cueStart": 23,
+          "cueEnd": 35
+        }
+      },
+      {
+        "id": "s6-l8-q2",
+        "question": "إيه البيانات المطلوبة للربط بـPushover في الشرح؟",
+        "options": [
+          {
+            "id": "correct",
+            "text": "user key وapplication token",
+            "feedback": "صحيح. user key وapplication token",
+            "isCorrect": true
+          },
+          {
+            "id": "w2",
+            "text": "OpenRouter key فقط",
+            "feedback": "مزود مختلف",
+            "isCorrect": false
+          },
+          {
+            "id": "w1",
+            "text": "اسم المستخدم فقط",
+            "feedback": "مش كافي",
+            "isCorrect": false
+          },
+          {
+            "id": "w3",
+            "text": "عنوان السؤال فقط",
+            "feedback": "ليس اعتماد API",
+            "isCorrect": false
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: user key وapplication token",
+        "review": {
+          "source": "Push Notification.mp4.srt",
+          "start": "00:03:10,000",
+          "end": "00:05:04,000",
+          "cueStart": 81,
+          "cueEnd": 135
+        }
+      },
+      {
+        "id": "s6-l8-q3",
+        "question": "ليه نستخدم record_user_details وrecord_unknown_question بدل push عامة للموديل؟",
+        "options": [
+          {
+            "id": "w1",
+            "text": "عشان الموديل ينفذ الشبكة بنفسه",
+            "feedback": "التطبيق ينفذ",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "عشان كل رسالة تبعت إشعار",
+            "feedback": "المقصود حالات محددة",
+            "isCorrect": false
+          },
+          {
+            "id": "correct",
+            "text": "نحدد حالات الاستخدام ومدخلات كل إجراء",
+            "feedback": "صحيح. نحدد حالات الاستخدام ومدخلات كل إجراء",
+            "isCorrect": true
+          },
+          {
+            "id": "w3",
+            "text": "عشان نلغي وصف الأدوات",
+            "feedback": "الوصف ضروري",
+            "isCorrect": false
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: نحدد حالات الاستخدام ومدخلات كل إجراء",
+        "review": {
+          "source": "Push Notification.mp4.srt",
+          "start": "00:15:30,120",
+          "end": "00:18:28,120",
+          "cueStart": 420,
+          "cueEnd": 500
+        }
+      },
+      {
+        "id": "s6-l8-q4",
+        "question": "لو المساعد لا يعرف إجابة من الـCV يعمل إيه؟",
+        "options": [
+          {
+            "id": "correct",
+            "text": "يستخدم أداة تسجيل السؤال غير المعروف وفق التوجيه",
+            "feedback": "صحيح. يستخدم أداة تسجيل السؤال غير المعروف وفق التوجيه",
+            "isCorrect": true
+          },
+          {
+            "id": "w3",
+            "text": "يغير الـCV",
+            "feedback": "ليس المطلوب",
+            "isCorrect": false
+          },
+          {
+            "id": "w1",
+            "text": "يخترع إجابة",
+            "feedback": "ده هلوسة",
+            "isCorrect": false
+          },
+          {
+            "id": "w2",
+            "text": "يستخدم أداة تسجيل مهتم دون اهتمام",
+            "feedback": "حالة مختلفة",
+            "isCorrect": false
+          }
+        ],
+        "correctOptionId": "correct",
+        "explanation": "الإجابة الصحيحة: يستخدم أداة تسجيل السؤال غير المعروف وفق التوجيه",
+        "review": {
+          "source": "Push Notification.mp4.srt",
+          "start": "00:24:38,120",
+          "end": "00:26:22,120",
+          "cueStart": 710,
+          "cueEnd": 755
+        }
+      }
+    ]
+  }
+]

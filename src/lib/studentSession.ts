@@ -4,6 +4,9 @@ export type StudentSession = {
   id: string;
   email: string;
   fullName: string;
+  /** Server-issued opaque access token for quiz RPCs. Never a fingerprint substitute alone. */
+  accessToken?: string;
+  accessTokenExpiresAt?: string;
 };
 
 export function readStudentSession(): StudentSession | null {
@@ -16,6 +19,8 @@ export function readStudentSession(): StudentSession | null {
       id: parsed.id,
       email: parsed.email,
       fullName: parsed.fullName || "",
+      accessToken: parsed.accessToken,
+      accessTokenExpiresAt: parsed.accessTokenExpiresAt,
     };
   } catch {
     return null;
@@ -33,4 +38,12 @@ export function clearStudentSession() {
 export function makeCertificateCode() {
   const part = () => Math.random().toString(36).slice(2, 6).toUpperCase();
   return `KN-${part()}-${part()}`;
+}
+
+export function hasUsableAccessToken(session: StudentSession | null | undefined): boolean {
+  if (!session?.accessToken) return false;
+  if (!session.accessTokenExpiresAt) return true;
+  const expires = Date.parse(session.accessTokenExpiresAt);
+  if (Number.isNaN(expires)) return true;
+  return expires > Date.now() + 60_000;
 }

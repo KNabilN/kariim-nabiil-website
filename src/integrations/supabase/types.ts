@@ -422,6 +422,174 @@ export type Database = {
           },
         ]
       }
+      quiz_attempts: {
+        Row: {
+          attempt_no: number
+          content_version: string
+          course_id: string
+          id: string
+          quiz_id: string
+          started_at: string
+          student_id: string
+        }
+        Insert: {
+          attempt_no: number
+          content_version: string
+          course_id: string
+          id?: string
+          quiz_id: string
+          started_at?: string
+          student_id: string
+        }
+        Update: {
+          attempt_no?: number
+          content_version?: string
+          course_id?: string
+          id?: string
+          quiz_id?: string
+          started_at?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_attempts_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "paid_courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quiz_attempts_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "course_students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_question_answers: {
+        Row: {
+          answered_correctly: boolean
+          attempt_count: number
+          attempt_id: string
+          first_attempt_correct: boolean
+          first_submitted_option_id: string
+          id: string
+          last_submitted_option_id: string
+          question_id: string
+          updated_at: string
+        }
+        Insert: {
+          answered_correctly?: boolean
+          attempt_count?: number
+          attempt_id: string
+          first_attempt_correct: boolean
+          first_submitted_option_id: string
+          id?: string
+          last_submitted_option_id: string
+          question_id: string
+          updated_at?: string
+        }
+        Update: {
+          answered_correctly?: boolean
+          attempt_count?: number
+          attempt_id?: string
+          first_attempt_correct?: boolean
+          first_submitted_option_id?: string
+          id?: string
+          last_submitted_option_id?: string
+          question_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_question_answers_attempt_id_fkey"
+            columns: ["attempt_id"]
+            isOneToOne: false
+            referencedRelation: "quiz_attempts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      student_access_tokens: {
+        Row: {
+          created_at: string
+          device_fingerprint: string
+          expires_at: string
+          id: string
+          last_used_at: string | null
+          revoked_at: string | null
+          student_id: string
+          token_hash: string
+        }
+        Insert: {
+          created_at?: string
+          device_fingerprint: string
+          expires_at: string
+          id?: string
+          last_used_at?: string | null
+          revoked_at?: string | null
+          student_id: string
+          token_hash: string
+        }
+        Update: {
+          created_at?: string
+          device_fingerprint?: string
+          expires_at?: string
+          id?: string
+          last_used_at?: string | null
+          revoked_at?: string | null
+          student_id?: string
+          token_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_access_tokens_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "course_students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_rpc_requests: {
+        Row: {
+          client_request_id: string
+          created_at: string
+          id: string
+          operation: string
+          request_digest: string
+          response: Json
+          student_id: string
+        }
+        Insert: {
+          client_request_id: string
+          created_at?: string
+          id?: string
+          operation: string
+          request_digest: string
+          response: Json
+          student_id: string
+        }
+        Update: {
+          client_request_id?: string
+          created_at?: string
+          id?: string
+          operation?: string
+          request_digest?: string
+          response?: Json
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_rpc_requests_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "course_students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       leads: {
         Row: {
           company_name: string | null
@@ -650,6 +818,46 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      issue_student_access_token: {
+        Args: {
+          p_student_id: string
+          p_device_fingerprint: string
+          p_ttl_hours?: number
+        }
+        Returns: Json
+      }
+      get_quiz_progress: {
+        Args: {
+          p_access_token: string
+          p_course_id: string
+          p_quiz_id: string
+          p_content_version: string
+        }
+        Returns: Json
+      }
+      start_quiz_attempt: {
+        Args: {
+          p_access_token: string
+          p_course_id: string
+          p_quiz_id: string
+          p_content_version: string
+          p_client_request_id: string
+        }
+        Returns: Json
+      }
+      submit_quiz_answer: {
+        Args: {
+          p_access_token: string
+          p_course_id: string
+          p_quiz_id: string
+          p_content_version: string
+          p_question_id: string
+          p_option_id: string
+          p_is_correct: boolean
+          p_client_request_id: string
+        }
+        Returns: Json
       }
     }
     Enums: {

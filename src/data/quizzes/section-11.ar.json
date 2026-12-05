@@ -1,0 +1,1102 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "section-11-crewai-v1",
+  "language": "ar-EG",
+  "direction": "rtl",
+  "courseTitle": "Agentic Engineering",
+  "sectionNumber": "11",
+  "sectionTitle": "CrewAI",
+  "purpose": "formative_learning",
+  "lessons": [
+    {
+      "quizId": "s11-crewai-introduction",
+      "lessonId": null,
+      "title": "CrewAI Introduction",
+      "kind": "formative",
+      "sourceVideoFilename": "Part 1 - CrewAI.mp4",
+      "sourceSrtFilename": "Part 1 - CrewAI.mp4.srt",
+      "questions": [
+        {
+          "id": "s11-l1-q01",
+          "type": "single_choice",
+          "prompt": "ليه بنستخدم Framework زي CrewAI بدل كتابة كل حاجة من الصفر؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "إعادة استخدام الكود المتكرر",
+              "feedback": "بيوفر طبقة جاهزة للتعامل مع تفاصيل متكررة."
+            },
+            {
+              "id": "2",
+              "text": "إلغاء تصميم البزنس",
+              "feedback": "لسه لازم تفهم وتقسم المهمة."
+            },
+            {
+              "id": "3",
+              "text": "منع أي خطأ",
+              "feedback": "الـ Framework مش ضمان للصحة."
+            },
+            {
+              "id": "4",
+              "text": "إلغاء الـ LLM",
+              "feedback": "الموديل لسه جزء من النظام."
+            }
+          ],
+          "correctOptionId": "1",
+          "explanation": "بيوفر طبقة جاهزة للتعامل مع تفاصيل متكررة.",
+          "review": {
+            "sourceVideoFilename": "Part 1 - CrewAI.mp4",
+            "sourceSrtFilename": "Part 1 - CrewAI.mp4.srt",
+            "startSeconds": 0,
+            "endSeconds": 110,
+            "displayRange": "00:00–01:50",
+            "buttonLabel": "راجع النقطة دي عند 00:00–00:00"
+          }
+        },
+        {
+          "id": "s11-l1-q02",
+          "type": "single_choice",
+          "prompt": "قبل ما تعمل Agents لمهمة Job Posting تبدأ بإيه؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "تقسيم عملية البزنس لمهام صغيرة",
+              "feedback": "المحاضرة بتبدأ بتقييم الفريق ثم تحليل السوق ثم الوصف الوظيفي."
+            },
+            {
+              "id": "2",
+              "text": "كتابة الإعلان مباشرة",
+              "feedback": "كده بتتجاهل المدخلات المطلوبة."
+            },
+            {
+              "id": "3",
+              "text": "عمل Agent لكل شركة منافسة",
+              "feedback": "التقسيم حسب المسؤوليات المطلوبة."
+            },
+            {
+              "id": "4",
+              "text": "اختيار لون الواجهة",
+              "feedback": "مش بيحدد المهام."
+            }
+          ],
+          "correctOptionId": "1",
+          "explanation": "المحاضرة بتبدأ بتقييم الفريق ثم تحليل السوق ثم الوصف الوظيفي.",
+          "review": {
+            "sourceVideoFilename": "Part 1 - CrewAI.mp4",
+            "sourceSrtFilename": "Part 1 - CrewAI.mp4.srt",
+            "startSeconds": 258,
+            "endSeconds": 360,
+            "displayRange": "04:18–06:00",
+            "buttonLabel": "راجع النقطة دي عند 04:18–04:18"
+          }
+        },
+        {
+          "id": "s11-l1-q03",
+          "type": "single_choice",
+          "prompt": "في الـ Sequential Process إيه اللي بيحصل؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "كل المهام تبدأ مع بعض",
+              "feedback": "ده مش التنفيذ المتتابع."
+            },
+            {
+              "id": "2",
+              "text": "المهام تتنفذ بالترتيب والمخرجات تفيد اللي بعدها",
+              "feedback": "ده نفس المثال اللي اتشرح لتسليم الشغل بين المتخصصين."
+            },
+            {
+              "id": "3",
+              "text": "مهمة واحدة فقط تتنفذ",
+              "feedback": "المثال فيه سلسلة مهام."
+            },
+            {
+              "id": "4",
+              "text": "الـ Crew مجرد موديل",
+              "feedback": "هو تجميع للعمل والوكلاء."
+            }
+          ],
+          "correctOptionId": "2",
+          "explanation": "ده نفس المثال اللي اتشرح لتسليم الشغل بين المتخصصين.",
+          "review": {
+            "sourceVideoFilename": "Part 1 - CrewAI.mp4",
+            "sourceSrtFilename": "Part 1 - CrewAI.mp4.srt",
+            "startSeconds": 371,
+            "endSeconds": 442,
+            "displayRange": "06:11–07:22",
+            "buttonLabel": "راجع النقطة دي عند 06:11–06:11"
+          }
+        }
+      ],
+      "lessonNumber": "11.1",
+      "displayTitle": "11.1 CrewAI Introduction",
+      "sectionNumber": "11",
+      "sectionTitle": "CrewAI",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s11-agent",
+      "lessonId": null,
+      "title": "Agent",
+      "kind": "formative",
+      "sourceVideoFilename": "Part 2 - CrewAI.mp4",
+      "sourceSrtFilename": "Part 2 - CrewAI.mp4.srt",
+      "questions": [
+        {
+          "id": "s11-l2-q01",
+          "type": "single_choice",
+          "prompt": "إيه الفرق بين role و goal؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "role هو ملف الناتج",
+              "feedback": "ملف الناتج إعداد للمهمة."
+            },
+            {
+              "id": "2",
+              "text": "الاتنين API keys",
+              "feedback": "دي بيانات اتصال مش تعليمات."
+            },
+            {
+              "id": "3",
+              "text": "goal اسم المتغير",
+              "feedback": "الهدف وصف للنتيجة."
+            },
+            {
+              "id": "4",
+              "text": "role يحدد الدور و goal يحدد الهدف",
+              "feedback": "الدور هو تخصص الوكيل والهدف النتيجة المطلوبة منه."
+            }
+          ],
+          "correctOptionId": "4",
+          "explanation": "الدور هو تخصص الوكيل والهدف النتيجة المطلوبة منه.",
+          "review": {
+            "sourceVideoFilename": "Part 2 - CrewAI.mp4",
+            "sourceSrtFilename": "Part 2 - CrewAI.mp4.srt",
+            "startSeconds": 70.24,
+            "endSeconds": 211.26,
+            "displayRange": "01:10–03:31",
+            "buttonLabel": "راجع النقطة دي عند 01:10–01:10"
+          }
+        },
+        {
+          "id": "s11-l2-q02",
+          "type": "single_choice",
+          "prompt": "إيه وظيفة backstory؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "توفير سياق وخلفية للوكيل",
+              "feedback": "بتوضح الظروف والخبرة اللي الوكيل بيشتغل على أساسها."
+            },
+            {
+              "id": "2",
+              "text": "تحديد سعر التوكن",
+              "feedback": "مش إعداد تسعير."
+            },
+            {
+              "id": "3",
+              "text": "تشغيل الـ Crew",
+              "feedback": "التشغيل له خطوة منفصلة."
+            },
+            {
+              "id": "4",
+              "text": "تحديد نوع JSON",
+              "feedback": "ده مرتبط بمخرجات المهمة."
+            }
+          ],
+          "correctOptionId": "1",
+          "explanation": "بتوضح الظروف والخبرة اللي الوكيل بيشتغل على أساسها.",
+          "review": {
+            "sourceVideoFilename": "Part 2 - CrewAI.mp4",
+            "sourceSrtFilename": "Part 2 - CrewAI.mp4.srt",
+            "startSeconds": 211.26,
+            "endSeconds": 270.26,
+            "displayRange": "03:31–04:30",
+            "buttonLabel": "راجع النقطة دي عند 03:31–03:31"
+          }
+        },
+        {
+          "id": "s11-l2-q03",
+          "type": "single_choice",
+          "prompt": "قبل استيراد CrewAI في بيئة جديدة إيه المطلوب؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "تغيير الـ goal",
+              "feedback": "مش بيعالج الاعتماديات."
+            },
+            {
+              "id": "2",
+              "text": "عمل Task من غير المكتبة",
+              "feedback": "الكلاس مش هيبقى متاح."
+            },
+            {
+              "id": "3",
+              "text": "إنشاء ملف HTML",
+              "feedback": "مش شرط للتثبيت."
+            },
+            {
+              "id": "4",
+              "text": "تثبيت المكتبة في البيئة",
+              "feedback": "لازم المكتبة تكون متاحة للاستيراد."
+            }
+          ],
+          "correctOptionId": "4",
+          "explanation": "لازم المكتبة تكون متاحة للاستيراد.",
+          "review": {
+            "sourceVideoFilename": "Part 2 - CrewAI.mp4",
+            "sourceSrtFilename": "Part 2 - CrewAI.mp4.srt",
+            "startSeconds": 274.26,
+            "endSeconds": 318.26,
+            "displayRange": "04:34–05:18",
+            "buttonLabel": "راجع النقطة دي عند 04:34–04:34"
+          }
+        },
+        {
+          "id": "s11-l2-q04",
+          "type": "single_choice",
+          "prompt": "إيه وظيفة join في مثال كتابة التعليمات؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "تشغيل الوكلاء بالتوازي",
+              "feedback": "دي عملية نصية."
+            },
+            {
+              "id": "2",
+              "text": "تحويل النص لـ embedding",
+              "feedback": "مش وظيفتها."
+            },
+            {
+              "id": "3",
+              "text": "دمج عناصر نصية بفاصل محدد",
+              "feedback": "ممكن تستخدم سطر جديد بين الجمل."
+            },
+            {
+              "id": "4",
+              "text": "حذف كل عناصر القائمة",
+              "feedback": "بتجمعها مش بتحذفها."
+            }
+          ],
+          "correctOptionId": "3",
+          "explanation": "ممكن تستخدم سطر جديد بين الجمل.",
+          "review": {
+            "sourceVideoFilename": "Part 2 - CrewAI.mp4",
+            "sourceSrtFilename": "Part 2 - CrewAI.mp4.srt",
+            "startSeconds": 496.26,
+            "endSeconds": 594.26,
+            "displayRange": "08:16–09:54",
+            "buttonLabel": "راجع النقطة دي عند 08:16–08:16"
+          }
+        }
+      ],
+      "lessonNumber": "11.2",
+      "displayTitle": "11.2 Agent",
+      "sectionNumber": "11",
+      "sectionTitle": "CrewAI",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s11-task",
+      "lessonId": null,
+      "title": "Task",
+      "kind": "formative",
+      "sourceVideoFilename": "Part 3 - Task.mp4",
+      "sourceSrtFilename": "Part 3 - Task.mp4.srt",
+      "questions": [
+        {
+          "id": "s11-l3-q01",
+          "type": "single_choice",
+          "prompt": "إيه وظيفة description داخل Task؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "تحديد العمل المطلوب بالتفصيل",
+              "feedback": "المهمة بتوصف التكليف المحدد للوكيل."
+            },
+            {
+              "id": "2",
+              "text": "تحديد سعر الموديل",
+              "feedback": "مش إعداد المهمة."
+            },
+            {
+              "id": "3",
+              "text": "إنشاء وكيل جديد",
+              "feedback": "الوكيل بيتحدد منفصل."
+            },
+            {
+              "id": "4",
+              "text": "تخزين الذاكرة",
+              "feedback": "مش وظيفتها."
+            }
+          ],
+          "correctOptionId": "1",
+          "explanation": "المهمة بتوصف التكليف المحدد للوكيل.",
+          "review": {
+            "sourceVideoFilename": "Part 3 - Task.mp4",
+            "sourceSrtFilename": "Part 3 - Task.mp4.srt",
+            "startSeconds": 152,
+            "endSeconds": 222,
+            "displayRange": "02:32–03:42",
+            "buttonLabel": "راجع النقطة دي عند 02:32–02:32"
+          }
+        },
+        {
+          "id": "s11-l3-q02",
+          "type": "single_choice",
+          "prompt": "ليه expected_output مهم في سلسلة Agents؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "يلغي الحاجة للمدخلات",
+              "feedback": "المهمة لسه محتاجة مدخلات."
+            },
+            {
+              "id": "2",
+              "text": "يوضح شكل ونتيجة العمل المنتظرة",
+              "feedback": "المخرجات هتستخدمها المهام التالية."
+            },
+            {
+              "id": "3",
+              "text": "يضمن كل الحقائق صحيحة",
+              "feedback": "الشكل مش ضمان صحة."
+            },
+            {
+              "id": "4",
+              "text": "يحدد API key",
+              "feedback": "ده إعداد اتصال."
+            }
+          ],
+          "correctOptionId": "2",
+          "explanation": "المخرجات هتستخدمها المهام التالية.",
+          "review": {
+            "sourceVideoFilename": "Part 3 - Task.mp4",
+            "sourceSrtFilename": "Part 3 - Task.mp4.srt",
+            "startSeconds": 222,
+            "endSeconds": 286,
+            "displayRange": "03:42–04:46",
+            "buttonLabel": "راجع النقطة دي عند 03:42–03:42"
+          }
+        },
+        {
+          "id": "s11-l3-q03",
+          "type": "single_choice",
+          "prompt": "إيه وظيفة output_file؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "اختيار الوكيل",
+              "feedback": "agent هو اللي بيحدد المسؤول."
+            },
+            {
+              "id": "2",
+              "text": "تغيير نموذج اللغة",
+              "feedback": "مش إعداد موديل."
+            },
+            {
+              "id": "3",
+              "text": "فرض التوازي",
+              "feedback": "مش إعداد process."
+            },
+            {
+              "id": "4",
+              "text": "حفظ ناتج المهمة في ملف اختياري",
+              "feedback": "بيسهل مراجعة ناتج كل مرحلة."
+            }
+          ],
+          "correctOptionId": "4",
+          "explanation": "بيسهل مراجعة ناتج كل مرحلة.",
+          "review": {
+            "sourceVideoFilename": "Part 3 - Task.mp4",
+            "sourceSrtFilename": "Part 3 - Task.mp4.srt",
+            "startSeconds": 286,
+            "endSeconds": 336,
+            "displayRange": "04:46–05:36",
+            "buttonLabel": "راجع النقطة دي عند 04:46–04:46"
+          }
+        },
+        {
+          "id": "s11-l3-q04",
+          "type": "single_choice",
+          "prompt": "ليه بنستخدم Pydantic في مثال التقييم؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "ضمان صحة كل استنتاج",
+              "feedback": "التحقق البنيوي لا يثبت الحقائق."
+            },
+            {
+              "id": "2",
+              "text": "توليد API key",
+              "feedback": "مش وظيفته."
+            },
+            {
+              "id": "3",
+              "text": "تعريف شكل وحقول البيانات المطلوبة",
+              "feedback": "زي نقاط القوة والضعف والأدوات الناقصة."
+            },
+            {
+              "id": "4",
+              "text": "البحث في الإنترنت",
+              "feedback": "مش أداة بحث."
+            }
+          ],
+          "correctOptionId": "3",
+          "explanation": "زي نقاط القوة والضعف والأدوات الناقصة.",
+          "review": {
+            "sourceVideoFilename": "Part 3 - Task.mp4",
+            "sourceSrtFilename": "Part 3 - Task.mp4.srt",
+            "startSeconds": 897.6,
+            "endSeconds": 1063.6,
+            "displayRange": "14:57–17:43",
+            "buttonLabel": "راجع النقطة دي عند 14:57–14:57"
+          }
+        }
+      ],
+      "lessonNumber": "11.3",
+      "displayTitle": "11.3 Task",
+      "sectionNumber": "11",
+      "sectionTitle": "CrewAI",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s11-crew",
+      "lessonId": null,
+      "title": "Crew",
+      "kind": "formative",
+      "sourceVideoFilename": "Part 4 - Crew.mp4",
+      "sourceSrtFilename": "Part 4 - Crew.mp4.srt",
+      "questions": [
+        {
+          "id": "s11-l4-q01",
+          "type": "single_choice",
+          "prompt": "إيه اللي بيجمعه Crew؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "API keys فقط",
+              "feedback": "دي إعدادات اتصال."
+            },
+            {
+              "id": "2",
+              "text": "ملفات الصور فقط",
+              "feedback": "مش تعريفه."
+            },
+            {
+              "id": "3",
+              "text": "Agents و Tasks وطريقة التنفيذ",
+              "feedback": "هو المسؤول عن تجميع عناصر سير العمل."
+            },
+            {
+              "id": "4",
+              "text": "مخرجات JSON فقط",
+              "feedback": "بيجمع مكونات التنفيذ."
+            }
+          ],
+          "correctOptionId": "3",
+          "explanation": "هو المسؤول عن تجميع عناصر سير العمل.",
+          "review": {
+            "sourceVideoFilename": "Part 4 - Crew.mp4",
+            "sourceSrtFilename": "Part 4 - Crew.mp4.srt",
+            "startSeconds": 23.82,
+            "endSeconds": 57.64,
+            "displayRange": "00:23–00:57",
+            "buttonLabel": "راجع النقطة دي عند 00:23–00:23"
+          }
+        },
+        {
+          "id": "s11-l4-q02",
+          "type": "single_choice",
+          "prompt": "إيه الفرق بين sequential و hierarchical؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "الأول من غير Agents",
+              "feedback": "الاتنين ممكن يستخدموا وكلاء."
+            },
+            {
+              "id": "2",
+              "text": "الاتنين تنفيذ متوازي دائمًا",
+              "feedback": "مش ده الفرق."
+            },
+            {
+              "id": "3",
+              "text": "الأول متتابع والتاني فيه إدارة وتوزيع للمهام",
+              "feedback": "المحاضرة بتشبه التاني بالـ orchestrator."
+            },
+            {
+              "id": "4",
+              "text": "التاني مجرد تنسيق نص",
+              "feedback": "ده نمط إدارة تنفيذ."
+            }
+          ],
+          "correctOptionId": "3",
+          "explanation": "المحاضرة بتشبه التاني بالـ orchestrator.",
+          "review": {
+            "sourceVideoFilename": "Part 4 - Crew.mp4",
+            "sourceSrtFilename": "Part 4 - Crew.mp4.srt",
+            "startSeconds": 61.44,
+            "endSeconds": 129.76,
+            "displayRange": "01:01–02:09",
+            "buttonLabel": "راجع النقطة دي عند 01:01–01:01"
+          }
+        },
+        {
+          "id": "s11-l4-q03",
+          "type": "single_choice",
+          "prompt": "بعد تجهيز Crew إيه الاستدعاء المستخدم للتشغيل؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "kickoff()",
+              "feedback": "ده الاستدعاء اللي بدأ التنفيذ في المثال."
+            },
+            {
+              "id": "2",
+              "text": "import Agent",
+              "feedback": "ده استيراد مش تشغيل."
+            },
+            {
+              "id": "3",
+              "text": "join()",
+              "feedback": "دي لدمج النصوص."
+            },
+            {
+              "id": "4",
+              "text": "json.dumps()",
+              "feedback": "دي لتحويل البيانات لنص JSON."
+            }
+          ],
+          "correctOptionId": "1",
+          "explanation": "ده الاستدعاء اللي بدأ التنفيذ في المثال.",
+          "review": {
+            "sourceVideoFilename": "Part 4 - Crew.mp4",
+            "sourceSrtFilename": "Part 4 - Crew.mp4.srt",
+            "startSeconds": 211.68,
+            "endSeconds": 362.18,
+            "displayRange": "03:31–06:02",
+            "buttonLabel": "راجع النقطة دي عند 03:31–03:31"
+          }
+        }
+      ],
+      "lessonNumber": "11.4",
+      "displayTitle": "11.4 Crew",
+      "sectionNumber": "11",
+      "sectionTitle": "CrewAI",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s11-tools",
+      "lessonId": null,
+      "title": "Tools",
+      "kind": "formative",
+      "sourceVideoFilename": "Part 5 - Tools.mp4",
+      "sourceSrtFilename": "Part 5 - Tools.mp4.srt",
+      "questions": [
+        {
+          "id": "s11-l5-q01",
+          "type": "single_choice",
+          "prompt": "ليه Market Analysis Agent محتاج أداة بحث؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "عشان يوصل لمعلومات خارجية بدل الاعتماد على معرفة الموديل وحدها",
+              "feedback": "الـ LLM الخام مش بيبحث بنفسه."
+            },
+            {
+              "id": "2",
+              "text": "عشان يكتب role",
+              "feedback": "الدور نص تعليمات."
+            },
+            {
+              "id": "3",
+              "text": "عشان يلغي الـ Task",
+              "feedback": "الأداة بتساعد في تنفيذ المهمة."
+            },
+            {
+              "id": "4",
+              "text": "عشان يحذف ناتج التقييم",
+              "feedback": "الناتج مدخل مهم."
+            }
+          ],
+          "correctOptionId": "1",
+          "explanation": "الـ LLM الخام مش بيبحث بنفسه.",
+          "review": {
+            "sourceVideoFilename": "Part 5 - Tools.mp4",
+            "sourceSrtFilename": "Part 5 - Tools.mp4.srt",
+            "startSeconds": 0,
+            "endSeconds": 69,
+            "displayRange": "00:00–01:09",
+            "buttonLabel": "راجع النقطة دي عند 00:00–00:00"
+          }
+        },
+        {
+          "id": "s11-l5-q02",
+          "type": "single_choice",
+          "prompt": "في مثال Serper إيه اللي محتاج تخزنه بأمان؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "نتيجة البحث ككلمة مرور",
+              "feedback": "النتيجة مش بيانات اعتماد."
+            },
+            {
+              "id": "2",
+              "text": "اسم الـ role",
+              "feedback": "ده مش بيانات اعتماد."
+            },
+            {
+              "id": "3",
+              "text": "API key",
+              "feedback": "مفتاح الخدمة لازم يفضل سر."
+            },
+            {
+              "id": "4",
+              "text": "عنوان الـ Task",
+              "feedback": "مش مفتاح الخدمة."
+            }
+          ],
+          "correctOptionId": "3",
+          "explanation": "مفتاح الخدمة لازم يفضل سر.",
+          "review": {
+            "sourceVideoFilename": "Part 5 - Tools.mp4",
+            "sourceSrtFilename": "Part 5 - Tools.mp4.srt",
+            "startSeconds": 219,
+            "endSeconds": 327,
+            "displayRange": "03:39–05:27",
+            "buttonLabel": "راجع النقطة دي عند 03:39–03:39"
+          }
+        },
+        {
+          "id": "s11-l5-q03",
+          "type": "single_choice",
+          "prompt": "إزاي بتضيف أداة جاهزة لوكيل في المثال؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "تكتب اسمها في output_file",
+              "feedback": "ده مسار ملف."
+            },
+            {
+              "id": "2",
+              "text": "تغير backstory فقط",
+              "feedback": "لازم توصيل الأداة فعليًا."
+            },
+            {
+              "id": "3",
+              "text": "تستورد الأداة وتضيفها لقائمة tools",
+              "feedback": "الإطار بيهندل تفاصيل تعريف واستدعاء الأداة."
+            },
+            {
+              "id": "4",
+              "text": "تضيفها لقائمة tasks فقط",
+              "feedback": "دي قائمة مهام مش أدوات."
+            }
+          ],
+          "correctOptionId": "3",
+          "explanation": "الإطار بيهندل تفاصيل تعريف واستدعاء الأداة.",
+          "review": {
+            "sourceVideoFilename": "Part 5 - Tools.mp4",
+            "sourceSrtFilename": "Part 5 - Tools.mp4.srt",
+            "startSeconds": 345,
+            "endSeconds": 469,
+            "displayRange": "05:45–07:49",
+            "buttonLabel": "راجع النقطة دي عند 05:45–05:45"
+          }
+        }
+      ],
+      "lessonNumber": "11.5",
+      "displayTitle": "11.5 Tools",
+      "sectionNumber": "11",
+      "sectionTitle": "CrewAI",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s11-custom-tools",
+      "lessonId": null,
+      "title": "Custom Tools",
+      "kind": "formative",
+      "sourceVideoFilename": "Part 6 - Custom Tools.mp4",
+      "sourceSrtFilename": "Part 6 - Custom Tools.mp4.srt",
+      "questions": [
+        {
+          "id": "s11-l6-q01",
+          "type": "single_choice",
+          "prompt": "لو الأداة المطلوبة مش موجودة جاهزة تعمل إيه؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "تستبدل كل المهام",
+              "feedback": "مش مطلوب."
+            },
+            {
+              "id": "2",
+              "text": "تكتب function وتعرفها باستخدام @tool",
+              "feedback": "المحاضرة بتستخدم decorator لتعريف الأداة."
+            },
+            {
+              "id": "3",
+              "text": "تغير اسم Crew",
+              "feedback": "مش بيضيف وظيفة."
+            },
+            {
+              "id": "4",
+              "text": "تكتب اسمها من غير تنفيذ",
+              "feedback": "الاسم لوحده مش كفاية."
+            }
+          ],
+          "correctOptionId": "2",
+          "explanation": "المحاضرة بتستخدم decorator لتعريف الأداة.",
+          "review": {
+            "sourceVideoFilename": "Part 6 - Custom Tools.mp4",
+            "sourceSrtFilename": "Part 6 - Custom Tools.mp4.srt",
+            "startSeconds": 14.34,
+            "endSeconds": 78.66,
+            "displayRange": "00:14–01:18",
+            "buttonLabel": "راجع النقطة دي عند 00:14–00:14"
+          }
+        },
+        {
+          "id": "s11-l6-q02",
+          "type": "single_choice",
+          "prompt": "إيه أهمية docstring في Custom Tool؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "إجبار التنفيذ دايمًا",
+              "feedback": "الوصف مش ضمان للاستدعاء."
+            },
+            {
+              "id": "2",
+              "text": "تخزين كلمة مرور",
+              "feedback": "ده خطر ومش وظيفتها."
+            },
+            {
+              "id": "3",
+              "text": "شرح استخدام الأداة للـ Framework والموديل",
+              "feedback": "الوصف بيساعد على فهم إمتى تستخدمها."
+            },
+            {
+              "id": "4",
+              "text": "إلغاء معاملات الدالة",
+              "feedback": "لسه الأداة محتاجة مدخلاتها."
+            }
+          ],
+          "correctOptionId": "3",
+          "explanation": "الوصف بيساعد على فهم إمتى تستخدمها.",
+          "review": {
+            "sourceVideoFilename": "Part 6 - Custom Tools.mp4",
+            "sourceSrtFilename": "Part 6 - Custom Tools.mp4.srt",
+            "startSeconds": 90.66,
+            "endSeconds": 172.64,
+            "displayRange": "01:30–02:52",
+            "buttonLabel": "راجع النقطة دي عند 01:30–01:30"
+          }
+        },
+        {
+          "id": "s11-l6-q03",
+          "type": "single_choice",
+          "prompt": "بعد تعريف Custom Tool إيه الخطوة المطلوبة؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "إضافتها للوكيل المناسب في tools",
+              "feedback": "عشان تبقى متاحة في نطاق عمله."
+            },
+            {
+              "id": "2",
+              "text": "حفظها في expected_output",
+              "feedback": "ده وصف الناتج."
+            },
+            {
+              "id": "3",
+              "text": "حذف الـ Agent",
+              "feedback": "الأداة بتخدم الوكيل."
+            },
+            {
+              "id": "4",
+              "text": "تشغيل كل الأدوات تلقائيًا",
+              "feedback": "مش كل أداة مطلوبة لكل مهمة."
+            }
+          ],
+          "correctOptionId": "1",
+          "explanation": "عشان تبقى متاحة في نطاق عمله.",
+          "review": {
+            "sourceVideoFilename": "Part 6 - Custom Tools.mp4",
+            "sourceSrtFilename": "Part 6 - Custom Tools.mp4.srt",
+            "startSeconds": 174.4,
+            "endSeconds": 185,
+            "displayRange": "02:54–03:05",
+            "buttonLabel": "راجع النقطة دي عند 02:54–02:54"
+          }
+        }
+      ],
+      "lessonNumber": "11.6",
+      "displayTitle": "11.6 Custom Tools",
+      "sectionNumber": "11",
+      "sectionTitle": "CrewAI",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s11-output-style",
+      "lessonId": null,
+      "title": "Output Style",
+      "kind": "formative",
+      "sourceVideoFilename": "Part 7 - Output Style.mp4",
+      "sourceSrtFilename": "Part 7 - Output Style.mp4.srt",
+      "questions": [
+        {
+          "id": "s11-l7-q01",
+          "type": "single_choice",
+          "prompt": "ليه Job Description Task في المثال ممكن ترجع Text بدل JSON؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "أي Text صحيح تلقائيًا",
+              "feedback": "لازم مراجعة المحتوى."
+            },
+            {
+              "id": "2",
+              "text": "المطلوب وصف وظيفي مقروء مش بيانات منظمة للمرحلة دي",
+              "feedback": "شكل الناتج يتحدد حسب استخدامه."
+            },
+            {
+              "id": "3",
+              "text": "JSON غير مدعوم",
+              "feedback": "المحاضرات السابقة استخدمته."
+            },
+            {
+              "id": "4",
+              "text": "النص لا يحتاج Task",
+              "feedback": "لسه المهمة مطلوبة."
+            }
+          ],
+          "correctOptionId": "2",
+          "explanation": "شكل الناتج يتحدد حسب استخدامه.",
+          "review": {
+            "sourceVideoFilename": "Part 7 - Output Style.mp4",
+            "sourceSrtFilename": "Part 7 - Output Style.mp4.srt",
+            "startSeconds": 140.02,
+            "endSeconds": 180.02,
+            "displayRange": "02:20–03:00",
+            "buttonLabel": "راجع النقطة دي عند 02:20–02:20"
+          }
+        },
+        {
+          "id": "s11-l7-q02",
+          "type": "single_choice",
+          "prompt": "إيه اللي بيعتمد عليه Job Description Writer؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "اسم الملف فقط",
+              "feedback": "مش كفاية للمحتوى."
+            },
+            {
+              "id": "2",
+              "text": "الـ API key",
+              "feedback": "مش معلومة وظيفية."
+            },
+            {
+              "id": "3",
+              "text": "مخرجات عشوائية",
+              "feedback": "المطلوب الاعتماد على النتائج السابقة."
+            },
+            {
+              "id": "4",
+              "text": "نتائج تقييم الفريق وتحليل السوق",
+              "feedback": "المراحل السابقة بتوفر المهارات المطلوبة والسياق."
+            }
+          ],
+          "correctOptionId": "4",
+          "explanation": "المراحل السابقة بتوفر المهارات المطلوبة والسياق.",
+          "review": {
+            "sourceVideoFilename": "Part 7 - Output Style.mp4",
+            "sourceSrtFilename": "Part 7 - Output Style.mp4.srt",
+            "startSeconds": 214.02,
+            "endSeconds": 271.02,
+            "displayRange": "03:34–04:31",
+            "buttonLabel": "راجع النقطة دي عند 03:34–03:34"
+          }
+        },
+        {
+          "id": "s11-l7-q03",
+          "type": "single_choice",
+          "prompt": "إيه دور أداة style_job_description في المثال؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "البحث عن الرواتب",
+              "feedback": "دي مهمة تحليل السوق."
+            },
+            {
+              "id": "2",
+              "text": "نشر الوظيفة تلقائيًا",
+              "feedback": "التنسيق مش نشر."
+            },
+            {
+              "id": "3",
+              "text": "تقييم مهارات الفريق",
+              "feedback": "دي مهمة المرحلة الأولى."
+            },
+            {
+              "id": "4",
+              "text": "تنسيق الوصف الوظيفي في شكل قابل للعرض زي HTML",
+              "feedback": "الأداة بتتعامل مع النص الناتج لتحسين العرض."
+            }
+          ],
+          "correctOptionId": "4",
+          "explanation": "الأداة بتتعامل مع النص الناتج لتحسين العرض.",
+          "review": {
+            "sourceVideoFilename": "Part 7 - Output Style.mp4",
+            "sourceSrtFilename": "Part 7 - Output Style.mp4.srt",
+            "startSeconds": 421.02,
+            "endSeconds": 517.02,
+            "displayRange": "07:01–08:37",
+            "buttonLabel": "راجع النقطة دي عند 07:01–07:01"
+          }
+        }
+      ],
+      "lessonNumber": "11.7",
+      "displayTitle": "11.7 Output Style",
+      "sectionNumber": "11",
+      "sectionTitle": "CrewAI",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s11-memory",
+      "lessonId": null,
+      "title": "Memory",
+      "kind": "formative",
+      "sourceVideoFilename": "memory.mp4",
+      "sourceSrtFilename": "memory.mp4.srt",
+      "questions": [
+        {
+          "id": "s11-l8-q01",
+          "type": "single_choice",
+          "prompt": "إيه فايدة short-term memory في مثال مقاس البنطلون؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "حفظ كل شيء للأبد",
+              "feedback": "دي مش وظيفة الذاكرة قصيرة المدى."
+            },
+            {
+              "id": "2",
+              "text": "معرفة المخزون الحقيقي",
+              "feedback": "ده محتاج مصدر بيانات."
+            },
+            {
+              "id": "3",
+              "text": "تدريب الموديل من جديد",
+              "feedback": "إضافة السياق مش تدريب."
+            },
+            {
+              "id": "4",
+              "text": "ربط الرد الحالي بسياق المحادثة",
+              "feedback": "المقاس مفهوم بسبب السؤال السابق عن المنتج."
+            }
+          ],
+          "correctOptionId": "4",
+          "explanation": "المقاس مفهوم بسبب السؤال السابق عن المنتج.",
+          "review": {
+            "sourceVideoFilename": "memory.mp4",
+            "sourceSrtFilename": "memory.mp4.srt",
+            "startSeconds": 52.2,
+            "endSeconds": 138.9,
+            "displayRange": "00:52–02:18",
+            "buttonLabel": "راجع النقطة دي عند 00:52–00:52"
+          }
+        },
+        {
+          "id": "s11-l8-q02",
+          "type": "single_choice",
+          "prompt": "إيه هدف long-term memory؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "استرجاع معلومات مهمة عبر جلسات مختلفة",
+              "feedback": "بتساعد في الاستمرارية بعد انتهاء المحادثة."
+            },
+            {
+              "id": "2",
+              "text": "تغيير شكل HTML",
+              "feedback": "مش تنسيق."
+            },
+            {
+              "id": "3",
+              "text": "نسيان كل التفاصيل عند الخروج",
+              "feedback": "ده عكس الهدف."
+            },
+            {
+              "id": "4",
+              "text": "زيادة عدد الأدوات",
+              "feedback": "مش الهدف."
+            }
+          ],
+          "correctOptionId": "1",
+          "explanation": "بتساعد في الاستمرارية بعد انتهاء المحادثة.",
+          "review": {
+            "sourceVideoFilename": "memory.mp4",
+            "sourceSrtFilename": "memory.mp4.srt",
+            "startSeconds": 138.9,
+            "endSeconds": 185.04,
+            "displayRange": "02:18–03:05",
+            "buttonLabel": "راجع النقطة دي عند 02:18–02:18"
+          }
+        },
+        {
+          "id": "s11-l8-q03",
+          "type": "single_choice",
+          "prompt": "إيه اللي بتمثله entity memory في مثال المحاضرة؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "نص عشوائي من الإنترنت",
+              "feedback": "مش الهدف."
+            },
+            {
+              "id": "2",
+              "text": "قائمة أسعار توكنز",
+              "feedback": "مش علاقات كيانات."
+            },
+            {
+              "id": "3",
+              "text": "ملف الناتج النهائي فقط",
+              "feedback": "الذاكرة لها وظيفة مختلفة."
+            },
+            {
+              "id": "4",
+              "text": "كيانات وعلاقات زي شخص وشركة وعلاقة عمل",
+              "feedback": "بتسهل ربط المعلومات واسترجاعها."
+            }
+          ],
+          "correctOptionId": "4",
+          "explanation": "بتسهل ربط المعلومات واسترجاعها.",
+          "review": {
+            "sourceVideoFilename": "memory.mp4",
+            "sourceSrtFilename": "memory.mp4.srt",
+            "startSeconds": 305.16,
+            "endSeconds": 353.46,
+            "displayRange": "05:05–05:53",
+            "buttonLabel": "راجع النقطة دي عند 05:05–05:05"
+          }
+        }
+      ],
+      "lessonNumber": "11.8",
+      "displayTitle": "11.8 Memory",
+      "sectionNumber": "11",
+      "sectionTitle": "CrewAI",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    }
+  ]
+}

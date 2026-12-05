@@ -1,0 +1,443 @@
+{
+  "id": "s8-rag-notebook",
+  "title": {
+    "en": "RAG Notebook: From PDF to Evidence",
+    "ar": "معمل RAG: من PDF للدليل"
+  },
+  "intro": {
+    "en": "Salma needs a reliable CV assistant. Repair the notebook and inspect every intermediate artifact.",
+    "ar": "سلمى محتاجة مساعد سيرة ذاتية موثوق. صلح النوتبوك وراجع ناتج كل مرحلة."
+  },
+  "completion": {
+    "en": "Notebook repaired. All acceptance cases passed.",
+    "ar": "النوتبوك اتصلح وكل اختبارات التسليم نجحت."
+  },
+  "estimatedMinutes": 15,
+  "stages": [
+    {
+      "id": "prepare",
+      "title": {
+        "en": "Repair the parser",
+        "ar": "صلح استخراج البيانات"
+      },
+      "dialogue": {
+        "en": "Salma: Our CV parser lost the dates in a table.",
+        "ar": "سلمى: قارئ السيرة الذاتية ضيع التواريخ الموجودة في الجدول."
+      },
+      "instruction": {
+        "en": "Select the representation that preserves the row-to-column relationships.",
+        "ar": "اختار التمثيل اللي يحافظ على علاقة الصفوف بالأعمدة."
+      },
+      "hint": {
+        "en": "Compare the extracted values with the source table.",
+        "ar": "قارن القيم المستخرجة بالجدول الأصلي."
+      },
+      "success": {
+        "en": "The verified table is ready for ingestion.",
+        "ar": "الجدول المتراجع عليه جاهز للتجهيز."
+      },
+      "failure": {
+        "en": "Inspect the trace and retry. No progress is lost.",
+        "ar": "راجع مسار التنفيذ وجرب تاني. تقدمك محفوظ."
+      },
+      "lesson": "8.1",
+      "kind": "parser-compare",
+      "config": {
+        "source": {
+          "en": "Degree | Year\nEngineering | 2022",
+          "ar": "المؤهل | السنة\nهندسة | 2022"
+        },
+        "options": [
+          {
+            "id": "flat",
+            "text": {
+              "en": "Engineering Year",
+              "ar": "هندسة السنة"
+            }
+          },
+          {
+            "id": "markdown",
+            "text": {
+              "en": "| Degree | Year |\n| --- | --- |\n| Engineering | 2022 |",
+              "ar": "| المؤهل | السنة |\n| --- | --- |\n| هندسة | 2022 |"
+            }
+          }
+        ],
+        "expected": "markdown"
+      }
+    },
+    {
+      "id": "index",
+      "title": {
+        "en": "Build the ingestion pipeline",
+        "ar": "ابني مسار الفهرسة"
+      },
+      "dialogue": {
+        "en": "Salma: We need a searchable index, not another full-CV prompt.",
+        "ar": "سلمى: محتاجين فهرس قابل للبحث بدل ما نبعت السيرة كلها."
+      },
+      "instruction": {
+        "en": "Arrange the notebook cells in execution order.",
+        "ar": "رتب خلايا النوتبوك بترتيب التنفيذ."
+      },
+      "hint": {
+        "en": "The index accepts vectors, not raw PDF files.",
+        "ar": "الفهرس بياخد متجهات مش ملفات PDF خام."
+      },
+      "success": {
+        "en": "The index is ready.",
+        "ar": "الفهرس جاهز."
+      },
+      "failure": {
+        "en": "Inspect the trace and retry. No progress is lost.",
+        "ar": "راجع مسار التنفيذ وجرب تاني. تقدمك محفوظ."
+      },
+      "lesson": "8.2",
+      "kind": "sequence",
+      "config": {
+        "items": [
+          {
+            "id": "read",
+            "label": {
+              "en": "Read text",
+              "ar": "اقرأ النص"
+            }
+          },
+          {
+            "id": "split",
+            "label": {
+              "en": "Split text",
+              "ar": "قسم النص"
+            }
+          },
+          {
+            "id": "embed",
+            "label": {
+              "en": "Embed chunks",
+              "ar": "حول القطع لمتجهات"
+            }
+          },
+          {
+            "id": "add",
+            "label": {
+              "en": "Add vectors to index",
+              "ar": "ضيف المتجهات للفهرس"
+            }
+          }
+        ],
+        "expected": [
+          "read",
+          "split",
+          "embed",
+          "add"
+        ]
+      }
+    },
+    {
+      "id": "retrieve",
+      "title": {
+        "en": "Debug the retriever",
+        "ar": "صلح الاسترجاع"
+      },
+      "dialogue": {
+        "en": "Salma: A question about graduation returns a volunteering entry.",
+        "ar": "سلمى: سؤال عن التخرج بيرجع نشاط تطوعي."
+      },
+      "instruction": {
+        "en": "Adjust Top K until the education evidence appears; inspect the extra context.",
+        "ar": "عدل Top K لحد ما يظهر دليل التعليم وراجع السياق الإضافي."
+      },
+      "hint": {
+        "en": "The nearest chunk is not necessarily sufficient.",
+        "ar": "أقرب قطعة مش بالضرورة كافية."
+      },
+      "success": {
+        "en": "The education evidence is now retrieved.",
+        "ar": "دليل التعليم ظهر في النتائج."
+      },
+      "failure": {
+        "en": "Inspect the trace and retry. No progress is lost.",
+        "ar": "راجع مسار التنفيذ وجرب تاني. تقدمك محفوظ."
+      },
+      "lesson": "8.3",
+      "kind": "retrieval-lab",
+      "config": {
+        "query": {
+          "en": "Where did the candidate graduate?",
+          "ar": "المتقدم اتخرج منين؟"
+        },
+        "minK": 1,
+        "maxK": 4,
+        "expectedEvidence": "education"
+      }
+    },
+    {
+      "id": "semantic",
+      "title": {
+        "en": "Replace brittle regex",
+        "ar": "استبدل التقسيم الهش"
+      },
+      "dialogue": {
+        "en": "Salma: The word experience inside a paragraph created a false boundary.",
+        "ar": "سلمى: كلمة experience جوه فقرة عملت فصل غلط."
+      },
+      "instruction": {
+        "en": "Compare regex and semantic fixtures; choose the output preserving full sections.",
+        "ar": "قارن ناتج Regex والناتج الدلالي واختار اللي بيحافظ على الأقسام كاملة."
+      },
+      "hint": {
+        "en": "Headings are not every occurrence of a word.",
+        "ar": "مش كل ظهور للكلمة يعتبر عنوان."
+      },
+      "success": {
+        "en": "Complete sections preserved.",
+        "ar": "الأقسام كاملة."
+      },
+      "failure": {
+        "en": "Inspect the trace and retry. No progress is lost.",
+        "ar": "راجع مسار التنفيذ وجرب تاني. تقدمك محفوظ."
+      },
+      "lesson": "8.4",
+      "kind": "chunk-compare",
+      "config": {
+        "options": [
+          {
+            "id": "regex",
+            "label": {
+              "en": "Split on every occurrence of experience",
+              "ar": "اقطع عند كل ظهور لكلمة experience"
+            }
+          },
+          {
+            "id": "semantic",
+            "label": {
+              "en": "Keep complete sections with section and content fields",
+              "ar": "حافظ على الأقسام كاملة بحقول section وcontent"
+            }
+          }
+        ],
+        "expected": "semantic"
+      }
+    },
+    {
+      "id": "schema",
+      "title": {
+        "en": "Inspect structured output",
+        "ar": "راجع شكل البيانات"
+      },
+      "dialogue": {
+        "en": "Salma: The chunker sometimes sends an empty section.",
+        "ar": "سلمى: أداة التقسيم ساعات بترجع قسم فاضي."
+      },
+      "instruction": {
+        "en": "Parse the JSON, skip empty content, serialize structured content, and retain section metadata.",
+        "ar": "حلل JSON وتخطى المحتوى الفاضي وحول المحتوى المركب لنص واحفظ اسم القسم كميتا داتا."
+      },
+      "hint": {
+        "en": "json.loads parses; json.dumps serializes.",
+        "ar": "json.loads للتحليل وjson.dumps للتحويل لنص."
+      },
+      "success": {
+        "en": "Valid records are ready to embed.",
+        "ar": "السجلات الصالحة جاهزة للـ embedding."
+      },
+      "failure": {
+        "en": "Inspect the trace and retry. No progress is lost.",
+        "ar": "راجع مسار التنفيذ وجرب تاني. تقدمك محفوظ."
+      },
+      "lesson": "8.4–8.5",
+      "kind": "json-inspector",
+      "config": {
+        "input": {
+          "sections": [
+            {
+              "section": "education",
+              "content": [
+                "Engineering",
+                "2022"
+              ]
+            },
+            {
+              "section": "empty",
+              "content": []
+            },
+            {
+              "section": "skills",
+              "content": [
+                "Python"
+              ]
+            }
+          ]
+        },
+        "expectedIds": [
+          "education",
+          "skills"
+        ]
+      }
+    },
+    {
+      "id": "align",
+      "title": {
+        "en": "Fix the index mapping",
+        "ar": "صلح ربط الفهرس"
+      },
+      "dialogue": {
+        "en": "Salma: The index returns I=1 but the text belongs to another record.",
+        "ar": "سلمى: الفهرس بيرجع I=1 بس النص تابع لسجل تاني."
+      },
+      "instruction": {
+        "en": "Restore matching IDs for text, vector and metadata.",
+        "ar": "رجع التطابق بين معرفات النص والمتجه والميتا داتا."
+      },
+      "hint": {
+        "en": "I identifies the stored vector position; D is the metric value.",
+        "ar": "I بيدل على موضع المتجه وD قيمة مقياس المسافة أو التشابه."
+      },
+      "success": {
+        "en": "Every vector points to its original evidence.",
+        "ar": "كل متجه مربوط بدليله الأصلي."
+      },
+      "failure": {
+        "en": "Inspect the trace and retry. No progress is lost.",
+        "ar": "راجع مسار التنفيذ وجرب تاني. تقدمك محفوظ."
+      },
+      "lesson": "8.5",
+      "kind": "mapping-board",
+      "config": {
+        "expected": [
+          "volunteer",
+          "education",
+          "skills",
+          "summary"
+        ]
+      }
+    },
+    {
+      "id": "deliver",
+      "title": {
+        "en": "Run acceptance tests",
+        "ar": "نفذ اختبارات التسليم"
+      },
+      "dialogue": {
+        "en": "Salma: Show me that the assistant answers only from the retrieved CV.",
+        "ar": "سلمى: وريني إن المساعد بيرد من الدليل المسترجع بس."
+      },
+      "instruction": {
+        "en": "Run all cases and inspect evidence IDs and results.",
+        "ar": "شغل كل الحالات وراجع معرفات الأدلة والنتائج."
+      },
+      "hint": {
+        "en": "Missing evidence must not become an invented answer.",
+        "ar": "الدليل الناقص مينفعش يتحول لإجابة متخيلة."
+      },
+      "success": {
+        "en": "The CV assistant is ready for review.",
+        "ar": "مساعد السيرة الذاتية جاهز للمراجعة."
+      },
+      "failure": {
+        "en": "Inspect the trace and retry. No progress is lost.",
+        "ar": "راجع مسار التنفيذ وجرب تاني. تقدمك محفوظ."
+      },
+      "lesson": "8.3–8.5",
+      "kind": "acceptance-console",
+      "config": {
+        "cases": [
+          "graduation",
+          "skills",
+          "unknown",
+          "bad_json",
+          "empty",
+          "mapping"
+        ]
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "volunteer",
+      "text": {
+        "en": "Volunteered at Nile University in 2021.",
+        "ar": "تطوع في جامعة النيل سنة 2021."
+      },
+      "section": "activities",
+      "vector": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "education",
+      "text": {
+        "en": "Graduated from Delta University, Engineering, 2022.",
+        "ar": "اتخرج من جامعة دلتا، هندسة، سنة 2022."
+      },
+      "section": "education",
+      "vector": [
+        0.9,
+        0.1
+      ]
+    },
+    {
+      "id": "skills",
+      "text": {
+        "en": "Python and SQL.",
+        "ar": "Python وSQL."
+      },
+      "section": "skills",
+      "vector": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "summary",
+      "text": {
+        "en": "Software enthusiast.",
+        "ar": "مهتم بالبرمجيات."
+      },
+      "section": "summary",
+      "vector": [
+        0.4,
+        0.6
+      ]
+    }
+  ],
+  "ui": {
+    "run": {
+      "en": "Run cell",
+      "ar": "شغل الخلية"
+    },
+    "retry": {
+      "en": "Retry",
+      "ar": "جرب تاني"
+    },
+    "next": {
+      "en": "Next",
+      "ar": "التالي"
+    },
+    "hint": {
+      "en": "Hint",
+      "ar": "تلميح"
+    },
+    "trace": {
+      "en": "Execution trace",
+      "ar": "مسار التنفيذ"
+    },
+    "reset": {
+      "en": "Reset",
+      "ar": "إعادة ضبط"
+    },
+    "finish": {
+      "en": "Finish",
+      "ar": "إنهاء"
+    },
+    "simulation": {
+      "en": "Local simulation",
+      "ar": "محاكاة محلية"
+    },
+    "missing": {
+      "en": "Insufficient evidence",
+      "ar": "الدليل غير كافٍ"
+    }
+  }
+}

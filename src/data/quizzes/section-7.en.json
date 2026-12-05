@@ -1,0 +1,621 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "section-7-rag-v1",
+  "language": "en",
+  "direction": "ltr",
+  "courseTitle": "Agentic Engineering",
+  "sectionNumber": "7",
+  "sectionTitle": "RAG",
+  "purpose": "formative_learning",
+  "lessons": [
+    {
+      "quizId": "s7-rag-introduction",
+      "lessonId": null,
+      "title": "RAG Introduction",
+      "kind": "formative",
+      "sourceVideoFilename": "1 RAG Intro.mp4",
+      "sourceSrtFilename": "1 RAG Intro.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-1-q01",
+          "type": "single_choice",
+          "prompt": "Why might an LLM on its own fail to answer questions about your company's product prices?",
+          "options": [
+            {"id": "a", "text": "Because all prices are fixed", "feedback": "Prices may change, and the model does not learn those changes automatically."},
+            {"id": "b", "text": "Because using an API is prohibited", "feedback": "Using an API does not automatically give the model access to company data."},
+            {"id": "c", "text": "The company's private data may not be part of its training data", "feedback": "Correct. The company's private data may not be part of its training data."},
+            {"id": "d", "text": "Because it cannot generate text", "feedback": "It can generate text, but it may not know the private data."}
+          ],
+          "correctOptionId": "c",
+          "explanation": "The company's private data may not be part of its training data.",
+          "review": {"sourceVideoFilename": "1 RAG Intro.mp4", "sourceSrtFilename": "1 RAG Intro.mp4.srt", "startSeconds": 267.06, "endSeconds": 317.06, "displayRange": "04:27–05:17", "buttonLabel": "Review this point at 04:27–04:27"}
+        },
+        {
+          "id": "s7-1-q02",
+          "type": "single_choice",
+          "prompt": "What does Hallucination mean?",
+          "options": [
+            {"id": "a", "text": "Only an increase in the token count", "feedback": "Token count is not the definition of hallucination."},
+            {"id": "b", "text": "A response that sounds convincing but is incorrect", "feedback": "Correct. It is a response that sounds convincing but is incorrect."},
+            {"id": "c", "text": "A connection failure", "feedback": "That is a connection error, not a hallucination."},
+            {"id": "d", "text": "Splitting a file", "feedback": "That is Chunking."}
+          ],
+          "correctOptionId": "b",
+          "explanation": "A response that sounds convincing but is incorrect.",
+          "review": {"sourceVideoFilename": "1 RAG Intro.mp4", "sourceSrtFilename": "1 RAG Intro.mp4.srt", "startSeconds": 193.06, "endSeconds": 217.06, "displayRange": "03:13–03:37", "buttonLabel": "Review this point at 03:13–03:13"}
+        },
+        {
+          "id": "s7-1-q03",
+          "type": "single_choice",
+          "prompt": "What is the effect of a Knowledge Cutoff?",
+          "options": [
+            {"id": "a", "text": "The model updates itself automatically every day", "feedback": "Training is not updated with every question."},
+            {"id": "b", "text": "The model cannot understand older questions", "feedback": "The issue here is how current the model's knowledge is."},
+            {"id": "c", "text": "The model cannot use new context", "feedback": "It can be given external context."},
+            {"id": "d", "text": "The model may not know about events after the end of its training-data period", "feedback": "Correct. The model may not know about events after the end of its training-data period."}
+          ],
+          "correctOptionId": "d",
+          "explanation": "The model may not know about events after the end of its training-data period.",
+          "review": {"sourceVideoFilename": "1 RAG Intro.mp4", "sourceSrtFilename": "1 RAG Intro.mp4.srt", "startSeconds": 217.06, "endSeconds": 267.06, "displayRange": "03:37–04:27", "buttonLabel": "Review this point at 03:37–03:37"}
+        },
+        {
+          "id": "s7-1-q04",
+          "type": "single_choice",
+          "prompt": "In the library example, what is the role of Retrieval?",
+          "options": [
+            {"id": "a", "text": "Training a new model", "feedback": "Searching does not change the model's weights."},
+            {"id": "b", "text": "Sending every book in the library", "feedback": "The goal is to select the relevant information."},
+            {"id": "c", "text": "Writing the final research paper", "feedback": "That is Generation."},
+            {"id": "d", "text": "Searching for information related to the question", "feedback": "Correct. It searches for information related to the question."}
+          ],
+          "correctOptionId": "d",
+          "explanation": "Searching for information related to the question.",
+          "review": {"sourceVideoFilename": "1 RAG Intro.mp4", "sourceSrtFilename": "1 RAG Intro.mp4.srt", "startSeconds": 544.06, "endSeconds": 586.74, "displayRange": "09:04–09:46", "buttonLabel": "Review this point at 09:04–09:04"}
+        },
+        {
+          "id": "s7-1-q05",
+          "type": "single_choice",
+          "prompt": "What does Augmentation mean?",
+          "options": [
+            {"id": "a", "text": "Adding the retrieved information to the request context", "feedback": "Correct. It means adding the retrieved information to the request context."},
+            {"id": "b", "text": "Deleting the user's question", "feedback": "The question must remain present."},
+            {"id": "c", "text": "Generating an Embedding only", "feedback": "An Embedding represents the text; it does not add context for the generator."},
+            {"id": "d", "text": "Changing the model's weights", "feedback": "Adding context does not mean training the model."}
+          ],
+          "correctOptionId": "a",
+          "explanation": "Adding the retrieved information to the request context.",
+          "review": {"sourceVideoFilename": "1 RAG Intro.mp4", "sourceSrtFilename": "1 RAG Intro.mp4.srt", "startSeconds": 681.52, "endSeconds": 801.52, "displayRange": "11:21–13:21", "buttonLabel": "Review this point at 11:21–11:21"}
+        },
+        {
+          "id": "s7-1-q06",
+          "type": "single_choice",
+          "prompt": "What is the RAG sequence in the return-policy example?",
+          "options": [
+            {"id": "a", "text": "Train the model for every question", "feedback": "The example relies on retrieval, not training."},
+            {"id": "b", "text": "Generate the response, then search", "feedback": "The evidence must be available before generation."},
+            {"id": "c", "text": "Retrieve information, add it to the context, then generate the response", "feedback": "Correct. Retrieve information, add it to the context, then generate the response."},
+            {"id": "d", "text": "Send the question without context", "feedback": "That is not the workflow shown."}
+          ],
+          "correctOptionId": "c",
+          "explanation": "Retrieve information, add it to the context, then generate the response.",
+          "review": {"sourceVideoFilename": "1 RAG Intro.mp4", "sourceSrtFilename": "1 RAG Intro.mp4.srt", "startSeconds": 1317.72, "endSeconds": 1438.72, "displayRange": "21:57–23:58", "buttonLabel": "Review this point at 21:57–21:57"}
+        }
+      ],
+      "lessonNumber": "7.1",
+      "displayTitle": "7.1 RAG Introduction",
+      "sectionNumber": "7",
+      "sectionTitle": "RAG",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s7-retrieval",
+      "lessonId": null,
+      "title": "Retrieval",
+      "kind": "formative",
+      "sourceVideoFilename": "2 - Retrieval.mp4",
+      "sourceSrtFilename": "2 - Retrieval.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-2-q01",
+          "type": "single_choice",
+          "prompt": "In the library example, what is metadata similar to?",
+          "options": [
+            {"id": "a", "text": "Only the full text of the book", "feedback": "Metadata consists of separate descriptive fields."},
+            {"id": "b", "text": "A file's information card, such as author, language, and date", "feedback": "Correct. It is like a file's information card, such as author, language, and date."},
+            {"id": "c", "text": "The LLM's answer", "feedback": "That is the generation result."},
+            {"id": "d", "text": "The model's weights", "feedback": "Metadata describes the source, not the model."}
+          ],
+          "correctOptionId": "b",
+          "explanation": "A file's information card, such as author, language, and date.",
+          "review": {"sourceVideoFilename": "2 - Retrieval.mp4", "sourceSrtFilename": "2 - Retrieval.mp4.srt", "startSeconds": 90, "endSeconds": 154, "displayRange": "01:30–02:34", "buttonLabel": "Review this point at 01:30–01:30"}
+        },
+        {
+          "id": "s7-2-q02",
+          "type": "single_choice",
+          "prompt": "If you need support tickets from a specific month, which field is important?",
+          "options": [
+            {"id": "a", "text": "The model's temperature", "feedback": "It cannot be used as a time filter."},
+            {"id": "b", "text": "The application interface color", "feedback": "It does not indicate when the ticket was opened."},
+            {"id": "c", "text": "The number of Embedding dimensions", "feedback": "It does not specify the date."},
+            {"id": "d", "text": "The date the ticket was opened", "feedback": "Correct. The date the ticket was opened."}
+          ],
+          "correctOptionId": "d",
+          "explanation": "The date the ticket was opened.",
+          "review": {"sourceVideoFilename": "2 - Retrieval.mp4", "sourceSrtFilename": "2 - Retrieval.mp4.srt", "startSeconds": 278, "endSeconds": 370.66, "displayRange": "04:38–06:10", "buttonLabel": "Review this point at 04:38–04:38"}
+        },
+        {
+          "id": "s7-2-q03",
+          "type": "single_choice",
+          "prompt": "In the example of an amended legal article, what helps retrieve the newer article?",
+          "options": [
+            {"id": "a", "text": "Linking related articles and storing the date in metadata", "feedback": "Correct. Link related articles and store the date in metadata."},
+            {"id": "b", "text": "Increasing Temperature", "feedback": "That does not solve relationships between documents."},
+            {"id": "c", "text": "Selecting only the first result", "feedback": "It could be the older article."},
+            {"id": "d", "text": "Deleting all dates", "feedback": "That removes the ability to identify the version."}
+          ],
+          "correctOptionId": "a",
+          "explanation": "Linking related articles and storing the date in metadata.",
+          "review": {"sourceVideoFilename": "2 - Retrieval.mp4", "sourceSrtFilename": "2 - Retrieval.mp4.srt", "startSeconds": 407.2, "endSeconds": 564.64, "displayRange": "06:47–09:24", "buttonLabel": "Review this point at 06:47–06:47"}
+        },
+        {
+          "id": "s7-2-q04",
+          "type": "single_choice",
+          "prompt": "What is the main idea behind Keyword Search?",
+          "options": [
+            {"id": "a", "text": "Modifying the original file", "feedback": "Search does not modify the document."},
+            {"id": "b", "text": "Searching only by meaning without considering words", "feedback": "That is closer to Semantic Search."},
+            {"id": "c", "text": "Generating the response before searching", "feedback": "Search comes before generation."},
+            {"id": "d", "text": "Matching words that appear in the question and the document", "feedback": "Correct. It matches words that appear in the question and the document."}
+          ],
+          "correctOptionId": "d",
+          "explanation": "Matching words that appear in the question and the document.",
+          "review": {"sourceVideoFilename": "2 - Retrieval.mp4", "sourceSrtFilename": "2 - Retrieval.mp4.srt", "startSeconds": 820.6, "endSeconds": 936.6, "displayRange": "13:40–15:36", "buttonLabel": "Review this point at 13:40–13:40"}
+        },
+        {
+          "id": "s7-2-q05",
+          "type": "single_choice",
+          "prompt": "Why is BM25 more than simply counting how many times a word appears?",
+          "options": [
+            {"id": "a", "text": "It considers factors such as document length and term importance", "feedback": "Correct. It considers factors such as document length and term importance."},
+            {"id": "b", "text": "Because it removes every repeated word", "feedback": "Frequency remains a factor in scoring."},
+            {"id": "c", "text": "Because it uses only the file date", "feedback": "The date is Metadata, not the basis of BM25."},
+            {"id": "d", "text": "Because it translates every text", "feedback": "BM25 is not a translator."}
+          ],
+          "correctOptionId": "a",
+          "explanation": "It considers factors such as document length and term importance.",
+          "review": {"sourceVideoFilename": "2 - Retrieval.mp4", "sourceSrtFilename": "2 - Retrieval.mp4.srt", "startSeconds": 936.6, "endSeconds": 1031.6, "displayRange": "15:36–17:11", "buttonLabel": "Review this point at 15:36–15:36"}
+        },
+        {
+          "id": "s7-2-q06",
+          "type": "single_choice",
+          "prompt": "What is the benefit of Semantic Search when a question uses a synonym?",
+          "options": [
+            {"id": "a", "text": "An exact word match is always required", "feedback": "That is a limitation of keyword search."},
+            {"id": "b", "text": "It always guarantees the correct answer", "feedback": "Similarity in meaning does not guarantee sufficient evidence."},
+            {"id": "c", "text": "It may retrieve text with a similar meaning even when the wording differs", "feedback": "Correct. It may retrieve text with a similar meaning even when the wording differs."},
+            {"id": "d", "text": "It changes the stored text", "feedback": "Retrieval does not require modifying the source."}
+          ],
+          "correctOptionId": "c",
+          "explanation": "It may retrieve text with a similar meaning even when the wording differs.",
+          "review": {"sourceVideoFilename": "2 - Retrieval.mp4", "sourceSrtFilename": "2 - Retrieval.mp4.srt", "startSeconds": 1389.22, "endSeconds": 1648.84, "displayRange": "23:09–27:28", "buttonLabel": "Review this point at 23:09–23:09"}
+        },
+        {
+          "id": "s7-2-q07",
+          "type": "single_choice",
+          "prompt": "What is the idea behind Hybrid Search?",
+          "options": [
+            {"id": "a", "text": "Using metadata alone", "feedback": "Filters alone do not combine both search signals."},
+            {"id": "b", "text": "Using keywords alone", "feedback": "That is Keyword Search alone."},
+            {"id": "c", "text": "Combining keyword and semantic search signals", "feedback": "Correct. It combines keyword and semantic search signals."},
+            {"id": "d", "text": "Sending every file to the model", "feedback": "That does not identify the relevant results."}
+          ],
+          "correctOptionId": "c",
+          "explanation": "Combining keyword and semantic search signals.",
+          "review": {"sourceVideoFilename": "2 - Retrieval.mp4", "sourceSrtFilename": "2 - Retrieval.mp4.srt", "startSeconds": 1643.84, "endSeconds": 1794.84, "displayRange": "27:23–29:54", "buttonLabel": "Review this point at 27:23–27:23"}
+        },
+        {
+          "id": "s7-2-q08",
+          "type": "single_choice",
+          "prompt": "If you increase the semantic-search weight in the combined score, what should you expect?",
+          "options": [
+            {"id": "a", "text": "Every result becomes correct", "feedback": "The weight does not guarantee correct results."},
+            {"id": "b", "text": "Semantic similarity scores have more influence on ranking", "feedback": "Correct. Semantic similarity scores have more influence on ranking."},
+            {"id": "c", "text": "Keyword search necessarily stops", "feedback": "It may still have a nonzero weight."},
+            {"id": "d", "text": "The contents of the files change", "feedback": "The weight affects ranking, not content."}
+          ],
+          "correctOptionId": "b",
+          "explanation": "Semantic similarity scores have more influence on ranking.",
+          "review": {"sourceVideoFilename": "2 - Retrieval.mp4", "sourceSrtFilename": "2 - Retrieval.mp4.srt", "startSeconds": 2038.24, "endSeconds": 2113.32, "displayRange": "33:58–35:13", "buttonLabel": "Review this point at 33:58–33:58"}
+        }
+      ],
+      "lessonNumber": "7.2",
+      "displayTitle": "7.2 Retrieval",
+      "sectionNumber": "7",
+      "sectionTitle": "RAG",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s7-fixed-size-chunking",
+      "lessonId": null,
+      "title": "Fixed Size Chunking",
+      "kind": "formative",
+      "sourceVideoFilename": "3 Fixed Size.mp4",
+      "sourceSrtFilename": "3 Fixed Size.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-3-q01",
+          "type": "single_choice",
+          "prompt": "What is Chunking?",
+          "options": [
+            {"id": "a", "text": "Training a model on the file", "feedback": "Splitting content is not training."},
+            {"id": "b", "text": "Splitting a document into smaller pieces for storage and retrieval", "feedback": "Correct. It means splitting a document into smaller pieces for storage and retrieval."},
+            {"id": "c", "text": "Generating a final answer", "feedback": "That is a later stage."},
+            {"id": "d", "text": "Combining every document into one text", "feedback": "That is the opposite of Chunking."}
+          ],
+          "correctOptionId": "b",
+          "explanation": "Splitting a document into smaller pieces for storage and retrieval.",
+          "review": {"sourceVideoFilename": "3 Fixed Size.mp4", "sourceSrtFilename": "3 Fixed Size.mp4.srt", "startSeconds": 112.5, "endSeconds": 223.7, "displayRange": "01:52–03:43", "buttonLabel": "Review this point at 01:52–01:52"}
+        },
+        {
+          "id": "s7-3-q02",
+          "type": "single_choice",
+          "prompt": "What does Fixed Size Chunking rely on?",
+          "options": [
+            {"id": "a", "text": "A specified size measured in a unit such as tokens, characters, or words", "feedback": "Correct. It relies on a specified size measured in a unit such as tokens, characters, or words."},
+            {"id": "b", "text": "Meaning alone", "feedback": "That is a semantic Chunking approach."},
+            {"id": "c", "text": "Only the file owner's name", "feedback": "That is Metadata."},
+            {"id": "d", "text": "The order of search results", "feedback": "That is Ranking."}
+          ],
+          "correctOptionId": "a",
+          "explanation": "A specified size measured in a unit such as tokens, characters, or words.",
+          "review": {"sourceVideoFilename": "3 Fixed Size.mp4", "sourceSrtFilename": "3 Fixed Size.mp4.srt", "startSeconds": 379.7, "endSeconds": 417.7, "displayRange": "06:19–06:57", "buttonLabel": "Review this point at 06:19–06:19"}
+        },
+        {
+          "id": "s7-3-q03",
+          "type": "single_choice",
+          "prompt": "What is the purpose of Overlap?",
+          "options": [
+            {"id": "a", "text": "Repeating part of the end of one Chunk at the beginning of the next", "feedback": "Correct. It repeats part of the end of one Chunk at the beginning of the next."},
+            {"id": "b", "text": "Deleting the shared part", "feedback": "The goal is to retain shared context."},
+            {"id": "c", "text": "Guaranteeing that no context is ever lost", "feedback": "It reduces the problem but does not guarantee a complete solution."},
+            {"id": "d", "text": "Increasing the vector dimensions", "feedback": "Overlap concerns the text, not Embedding dimensions."}
+          ],
+          "correctOptionId": "a",
+          "explanation": "Repeating part of the end of one Chunk at the beginning of the next.",
+          "review": {"sourceVideoFilename": "3 Fixed Size.mp4", "sourceSrtFilename": "3 Fixed Size.mp4.srt", "startSeconds": 417.7, "endSeconds": 469.7, "displayRange": "06:57–07:49", "buttonLabel": "Review this point at 06:57–06:57"}
+        },
+        {
+          "id": "s7-3-q04",
+          "type": "single_choice",
+          "prompt": "What is a drawback of Fixed Size Chunking?",
+          "options": [
+            {"id": "a", "text": "It cannot be implemented in code", "feedback": "It is one of the easier methods to implement."},
+            {"id": "b", "text": "Metadata cannot be attached", "feedback": "Metadata can be attached to each Chunk."},
+            {"id": "c", "text": "Its size cannot be specified", "feedback": "The size is the basis of this method."},
+            {"id": "d", "text": "It may split one piece of information across different Chunks", "feedback": "Correct. It may split one piece of information across different Chunks."}
+          ],
+          "correctOptionId": "d",
+          "explanation": "It may split one piece of information across different Chunks.",
+          "review": {"sourceVideoFilename": "3 Fixed Size.mp4", "sourceSrtFilename": "3 Fixed Size.mp4.srt", "startSeconds": 599.7, "endSeconds": 666.7, "displayRange": "09:59–11:06", "buttonLabel": "Review this point at 09:59–09:59"}
+        },
+        {
+          "id": "s7-3-q05",
+          "type": "single_choice",
+          "prompt": "Why can separating a university's name from its education section harm retrieval?",
+          "options": [
+            {"id": "a", "text": "The information may not appear in the Chunk most relevant to the question", "feedback": "Correct. The information may not appear in the Chunk most relevant to the question."},
+            {"id": "b", "text": "Because the university name automatically becomes an incorrect number", "feedback": "The issue here is loss of context."},
+            {"id": "c", "text": "Because search always reads every Chunk", "feedback": "Search usually returns a limited set."},
+            {"id": "d", "text": "Because every Chunk must be a page", "feedback": "There is no such requirement."}
+          ],
+          "correctOptionId": "a",
+          "explanation": "The information may not appear in the Chunk most relevant to the question.",
+          "review": {"sourceVideoFilename": "3 Fixed Size.mp4", "sourceSrtFilename": "3 Fixed Size.mp4.srt", "startSeconds": 752.7, "endSeconds": 865.7, "displayRange": "12:32–14:25", "buttonLabel": "Review this point at 12:32–12:32"}
+        },
+        {
+          "id": "s7-3-q06",
+          "type": "single_choice",
+          "prompt": "What does Top K mean in retrieval?",
+          "options": [
+            {"id": "a", "text": "The number of results to return", "feedback": "Correct. It is the number of results to return."},
+            {"id": "b", "text": "The Overlap percentage", "feedback": "That is the amount of overlap."},
+            {"id": "c", "text": "The number of Embedding dimensions", "feedback": "Dimensionality is a property of the vector."},
+            {"id": "d", "text": "The size of each Chunk", "feedback": "That is Chunk Size."}
+          ],
+          "correctOptionId": "a",
+          "explanation": "The number of results to return.",
+          "review": {"sourceVideoFilename": "3 Fixed Size.mp4", "sourceSrtFilename": "3 Fixed Size.mp4.srt", "startSeconds": 914.7, "endSeconds": 1011.54, "displayRange": "15:14–16:51", "buttonLabel": "Review this point at 15:14–15:14"}
+        }
+      ],
+      "lessonNumber": "7.3",
+      "displayTitle": "7.3 Fixed Size Chunking",
+      "sectionNumber": "7",
+      "sectionTitle": "RAG",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s7-semantic-chunking",
+      "lessonId": null,
+      "title": "Semantic Chunking",
+      "kind": "formative",
+      "sourceVideoFilename": "4 Semantic Chunking.mp4",
+      "sourceSrtFilename": "4 Semantic Chunking.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-4-q01",
+          "type": "single_choice",
+          "prompt": "In the CV example, which division is based on meaning?",
+          "options": [
+            {"id": "a", "text": "Always splitting every 300 characters", "feedback": "That is Fixed Size Chunking."},
+            {"id": "b", "text": "Putting education, experience, and skills in separate Chunks by topic", "feedback": "Correct. Education, experience, and skills are placed in separate Chunks by topic."},
+            {"id": "c", "text": "Splitting only by text color", "feedback": "Color is not meaning."},
+            {"id": "d", "text": "Putting every section in every Chunk", "feedback": "That repeats unnecessary information."}
+          ],
+          "correctOptionId": "b",
+          "explanation": "Putting education, experience, and skills in separate Chunks by topic.",
+          "review": {"sourceVideoFilename": "4 Semantic Chunking.mp4", "sourceSrtFilename": "4 Semantic Chunking.mp4.srt", "startSeconds": 29, "endSeconds": 159, "displayRange": "00:29–02:39", "buttonLabel": "Review this point at 00:29–00:29"}
+        },
+        {
+          "id": "s7-4-q02",
+          "type": "single_choice",
+          "prompt": "In the Language-based Chunking method described, what is the LLM's role?",
+          "options": [
+            {"id": "a", "text": "Answering the customer's question directly", "feedback": "This stage prepares the data."},
+            {"id": "b", "text": "Only calculating vector distances", "feedback": "That is part of retrieval."},
+            {"id": "c", "text": "Deleting every document heading", "feedback": "Headings help reveal the structure."},
+            {"id": "d", "text": "Reading the content, splitting it by topic, and returning the Chunks", "feedback": "Correct. It reads the content, splits it by topic, and returns the Chunks."}
+          ],
+          "correctOptionId": "d",
+          "explanation": "Reading the content, splitting it by topic, and returning the Chunks.",
+          "review": {"sourceVideoFilename": "4 Semantic Chunking.mp4", "sourceSrtFilename": "4 Semantic Chunking.mp4.srt", "startSeconds": 171, "endSeconds": 341, "displayRange": "02:51–05:41", "buttonLabel": "Review this point at 02:51–02:51"}
+        },
+        {
+          "id": "s7-4-q03",
+          "type": "single_choice",
+          "prompt": "In the legal-code example, what is the logical unit for Chunking?",
+          "options": [
+            {"id": "a", "text": "Always mixing half of one article with half of another", "feedback": "That loses the boundaries between articles."},
+            {"id": "b", "text": "Each word separately", "feedback": "That loses the article's context."},
+            {"id": "c", "text": "A complete article as one unit when its size allows", "feedback": "Correct. Use a complete article as one unit when its size allows."},
+            {"id": "d", "text": "Every file in a single Chunk", "feedback": "That defeats the purpose of Chunking."}
+          ],
+          "correctOptionId": "c",
+          "explanation": "A complete article as one unit when its size allows.",
+          "review": {"sourceVideoFilename": "4 Semantic Chunking.mp4", "sourceSrtFilename": "4 Semantic Chunking.mp4.srt", "startSeconds": 346, "endSeconds": 403, "displayRange": "05:46–06:43", "buttonLabel": "Review this point at 05:46–05:46"}
+        },
+        {
+          "id": "s7-4-q04",
+          "type": "single_choice",
+          "prompt": "What does Context-aware Chunking add in the example?",
+          "options": [
+            {"id": "a", "text": "A brief description of a Chunk's context that helps explain its topic", "feedback": "Correct. It adds a brief description of a Chunk's context that helps explain its topic."},
+            {"id": "b", "text": "Deleting the original text", "feedback": "The description is an addition, not a replacement for the source."},
+            {"id": "c", "text": "Only increasing Top K", "feedback": "That is a retrieval setting."},
+            {"id": "d", "text": "Retraining the model", "feedback": "The description does not require changing the model's weights."}
+          ],
+          "correctOptionId": "a",
+          "explanation": "A brief description of a Chunk's context that helps explain its topic.",
+          "review": {"sourceVideoFilename": "4 Semantic Chunking.mp4", "sourceSrtFilename": "4 Semantic Chunking.mp4.srt", "startSeconds": 428, "endSeconds": 488, "displayRange": "07:08–08:08", "buttonLabel": "Review this point at 07:08–07:08"}
+        },
+        {
+          "id": "s7-4-q05",
+          "type": "single_choice",
+          "prompt": "What is the trade-off when using an LLM to split content?",
+          "options": [
+            {"id": "a", "text": "It is always free", "feedback": "Model calls may be billed by tokens."},
+            {"id": "b", "text": "It always produces lower quality", "feedback": "It may preserve meaning better."},
+            {"id": "c", "text": "It may improve Chunk coherence, but it adds processing cost", "feedback": "Correct. It may improve Chunk coherence, but it adds processing cost."},
+            {"id": "d", "text": "It removes the need for retrieval", "feedback": "The Chunks still need to be retrieved."}
+          ],
+          "correctOptionId": "c",
+          "explanation": "It may improve Chunk coherence, but it adds processing cost.",
+          "review": {"sourceVideoFilename": "4 Semantic Chunking.mp4", "sourceSrtFilename": "4 Semantic Chunking.mp4.srt", "startSeconds": 521, "endSeconds": 575, "displayRange": "08:41–09:35", "buttonLabel": "Review this point at 08:41–08:41"}
+        },
+        {
+          "id": "s7-4-q06",
+          "type": "single_choice",
+          "prompt": "Why might Semantic Chunking reduce the number of Chunks needed in the legal-code example?",
+          "options": [
+            {"id": "a", "text": "A complete article keeps its context together, reducing the need to retrieve scattered Chunks", "feedback": "Correct. A complete article keeps its context together, reducing the need to retrieve scattered Chunks."},
+            {"id": "b", "text": "Because it makes every vector identical", "feedback": "Identical vectors make it harder to distinguish content."},
+            {"id": "c", "text": "Because it prevents every error", "feedback": "There is no absolute guarantee."},
+            {"id": "d", "text": "Because it deletes long articles", "feedback": "Their content should be preserved."}
+          ],
+          "correctOptionId": "a",
+          "explanation": "A complete article keeps its context together, reducing the need to retrieve scattered Chunks.",
+          "review": {"sourceVideoFilename": "4 Semantic Chunking.mp4", "sourceSrtFilename": "4 Semantic Chunking.mp4.srt", "startSeconds": 575, "endSeconds": 632, "displayRange": "09:35–10:32", "buttonLabel": "Review this point at 09:35–09:35"}
+        }
+      ],
+      "lessonNumber": "7.4",
+      "displayTitle": "7.4 Semantic Chunking",
+      "sectionNumber": "7",
+      "sectionTitle": "RAG",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s7-vector-database",
+      "lessonId": null,
+      "title": "How Vector Database Works",
+      "kind": "formative",
+      "sourceVideoFilename": "7 Indexing and Reranking.mp4",
+      "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-5-q01",
+          "type": "single_choice",
+          "prompt": "What is the function of an Embedding Model?",
+          "options": [
+            {"id": "a", "text": "Generating the final response for the user", "feedback": "That is the answer generator's function."},
+            {"id": "b", "text": "Splitting every file by character count", "feedback": "That is a Chunking method."},
+            {"id": "c", "text": "Always determining the document date automatically", "feedback": "The date comes from the source or metadata."},
+            {"id": "d", "text": "Converting text into a numeric vector that represents its semantic features", "feedback": "Correct. It converts text into a numeric vector that represents its semantic features."}
+          ],
+          "correctOptionId": "d",
+          "explanation": "Converting text into a numeric vector that represents its semantic features.",
+          "review": {"sourceVideoFilename": "7 Indexing and Reranking.mp4", "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt", "startSeconds": 516, "endSeconds": 573, "displayRange": "08:36–09:33", "buttonLabel": "Review this point at 08:36–08:36"}
+        },
+        {
+          "id": "s7-5-q02",
+          "type": "single_choice",
+          "prompt": "In the example, why do we use the same Embedding Model for the question and the Chunks?",
+          "options": [
+            {"id": "a", "text": "So the vectors are in a space where they can be compared", "feedback": "Correct. The vectors need to be in a space where they can be compared."},
+            {"id": "b", "text": "To prevent every hallucination", "feedback": "Compatible vectors do not guarantee a correct response."},
+            {"id": "c", "text": "So every vector is equal", "feedback": "The goal is to distinguish meanings."},
+            {"id": "d", "text": "To delete the original question", "feedback": "The question is still needed for generation."}
+          ],
+          "correctOptionId": "a",
+          "explanation": "So the vectors are in a space where they can be compared.",
+          "review": {"sourceVideoFilename": "7 Indexing and Reranking.mp4", "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt", "startSeconds": 562, "endSeconds": 635.5, "displayRange": "09:22–10:35", "buttonLabel": "Review this point at 09:22–09:22"}
+        },
+        {
+          "id": "s7-5-q03",
+          "type": "single_choice",
+          "prompt": "What does semantic search return from a Vector Database?",
+          "options": [
+            {"id": "a", "text": "The model's weights", "feedback": "It does not return the model's weights."},
+            {"id": "b", "text": "Every file sorted only by date", "feedback": "That is a different ordering method."},
+            {"id": "c", "text": "Chunks ranked by the similarity between their vectors and the question vector", "feedback": "Correct. It returns Chunks ranked by the similarity between their vectors and the question vector."},
+            {"id": "d", "text": "A final answer that is always ready", "feedback": "Retrieval returns evidence for generation."}
+          ],
+          "correctOptionId": "c",
+          "explanation": "Chunks ranked by the similarity between their vectors and the question vector.",
+          "review": {"sourceVideoFilename": "7 Indexing and Reranking.mp4", "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt", "startSeconds": 655.5, "endSeconds": 760.5, "displayRange": "10:55–12:40", "buttonLabel": "Review this point at 10:55–10:55"}
+        },
+        {
+          "id": "s7-5-q04",
+          "type": "single_choice",
+          "prompt": "In simple terms, what does Cosine Similarity measure?",
+          "options": [
+            {"id": "a", "text": "Similarity in the direction of vectors", "feedback": "Correct. It measures similarity in the direction of vectors."},
+            {"id": "b", "text": "The number of pages in a document", "feedback": "That is not a measure of direction."},
+            {"id": "c", "text": "The cost of calling the model", "feedback": "That is a cost metric."},
+            {"id": "d", "text": "The file creation date", "feedback": "That is Metadata."}
+          ],
+          "correctOptionId": "a",
+          "explanation": "Similarity in the direction of vectors.",
+          "review": {"sourceVideoFilename": "7 Indexing and Reranking.mp4", "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt", "startSeconds": 848.5, "endSeconds": 979.5, "displayRange": "14:08–16:19", "buttonLabel": "Review this point at 14:08–14:08"}
+        },
+        {
+          "id": "s7-5-q05",
+          "type": "single_choice",
+          "prompt": "What does Top K = 3 mean in the example?",
+          "options": [
+            {"id": "a", "text": "Requesting the three nearest results according to the search ranking", "feedback": "Correct. It requests the three nearest results according to the search ranking."},
+            {"id": "b", "text": "Three attempts to generate the response", "feedback": "It is not a retry count."},
+            {"id": "c", "text": "Three dimensions for each vector", "feedback": "Top K does not determine dimensionality."},
+            {"id": "d", "text": "Three words from the question", "feedback": "It does not split the question."}
+          ],
+          "correctOptionId": "a",
+          "explanation": "Requesting the three nearest results according to the search ranking.",
+          "review": {"sourceVideoFilename": "7 Indexing and Reranking.mp4", "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt", "startSeconds": 979.5, "endSeconds": 1044.5, "displayRange": "16:19–17:24", "buttonLabel": "Review this point at 16:19–16:19"}
+        }
+      ],
+      "lessonNumber": "7.5",
+      "displayTitle": "7.5 How Vector Database Works",
+      "sectionNumber": "7",
+      "sectionTitle": "RAG",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched_partial_video_review"
+    }
+  ],
+  "unassignedSources": [
+    {
+      "quizId": "s7-vector-database-held",
+      "lessonId": null,
+      "title": "How Vector Database Works (held)",
+      "kind": "formative",
+      "sourceVideoFilename": "7 Indexing and Reranking.mp4",
+      "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-5-q06",
+          "type": "single_choice",
+          "prompt": "Why might we use Query Enhancement?",
+          "options": [
+            {"id": "a", "text": "Replacing every document in the database", "feedback": "Only the search phrasing needs to be adjusted."},
+            {"id": "b", "text": "Inventing new details about the user", "feedback": "That changes the intent and misleads the search."},
+            {"id": "c", "text": "Eliminating processing costs", "feedback": "This step may add cost."},
+            {"id": "d", "text": "Improving the wording of an unclear question before retrieval while preserving its intent", "feedback": "Correct. It improves the wording of an unclear question before retrieval while preserving its intent."}
+          ],
+          "correctOptionId": "d",
+          "explanation": "Improving the wording of an unclear question before retrieval while preserving its intent.",
+          "review": {"sourceVideoFilename": "7 Indexing and Reranking.mp4", "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt", "startSeconds": 1072.5, "endSeconds": 1233.5, "displayRange": "17:52–20:33", "buttonLabel": "Review this point at 17:52–17:52"}
+        }
+      ],
+      "lessonNumber": "7.5",
+      "displayTitle": "7.5 How Vector Database Works",
+      "sectionNumber": "7",
+      "sectionTitle": "RAG",
+      "enabled": false,
+      "mappingStatus": "review_video_mapping",
+      "mappingNote": "Inactive until video coverage is confirmed for query enhancement/reranking topics."
+    },
+    {
+      "quizId": "s7-vector-database-held",
+      "lessonId": null,
+      "title": "How Vector Database Works (held)",
+      "kind": "formative",
+      "sourceVideoFilename": "7 Indexing and Reranking.mp4",
+      "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-5-q07",
+          "type": "single_choice",
+          "prompt": "What is the Reranker's role after initial retrieval?",
+          "options": [
+            {"id": "a", "text": "Reordering the candidate results and selecting the most relevant ones", "feedback": "Correct. It reorders the candidate results and selects the most relevant ones."},
+            {"id": "b", "text": "Splitting every file again", "feedback": "That is a different data-preparation stage."},
+            {"id": "c", "text": "Creating evidence that does not exist", "feedback": "Reordering alone cannot retrieve evidence that is absent from the candidate set."},
+            {"id": "d", "text": "Sending every candidate without ordering", "feedback": "That is the opposite of the goal."}
+          ],
+          "correctOptionId": "a",
+          "explanation": "Reordering the candidate results and selecting the most relevant ones.",
+          "review": {"sourceVideoFilename": "7 Indexing and Reranking.mp4", "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt", "startSeconds": 1465.5, "endSeconds": 1633.5, "displayRange": "24:25–27:13", "buttonLabel": "Review this point at 24:25–24:25"}
+        }
+      ],
+      "lessonNumber": "7.5",
+      "displayTitle": "7.5 How Vector Database Works",
+      "sectionNumber": "7",
+      "sectionTitle": "RAG",
+      "enabled": false,
+      "mappingStatus": "review_video_mapping",
+      "mappingNote": "Inactive until video coverage is confirmed for query enhancement/reranking topics."
+    },
+    {
+      "quizId": "s7-vector-database-held",
+      "lessonId": null,
+      "title": "How Vector Database Works (held)",
+      "kind": "formative",
+      "sourceVideoFilename": "7 Indexing and Reranking.mp4",
+      "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-5-q08",
+          "type": "single_choice",
+          "prompt": "What is the trade-off when adding Reranking?",
+          "options": [
+            {"id": "a", "text": "It may improve evidence selection at the cost of additional time and expense", "feedback": "Correct. It may improve evidence selection at the cost of additional time and expense."},
+            {"id": "b", "text": "It eliminates the cost of retrieval", "feedback": "Retrieval is still required."},
+            {"id": "c", "text": "It necessarily increases the final number of Chunks", "feedback": "The set can be reduced after Reranking."},
+            {"id": "d", "text": "It guarantees that every answer is correct", "feedback": "It does not guarantee that the evidence or generation is correct."}
+          ],
+          "correctOptionId": "a",
+          "explanation": "It may improve evidence selection at the cost of additional time and expense.",
+          "review": {"sourceVideoFilename": "7 Indexing and Reranking.mp4", "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt", "startSeconds": 1535.5, "endSeconds": 1633.5, "displayRange": "25:35–27:13", "buttonLabel": "Review this point at 25:35–25:35"}
+        }
+      ],
+      "lessonNumber": "7.5",
+      "displayTitle": "7.5 How Vector Database Works",
+      "sectionNumber": "7",
+      "sectionTitle": "RAG",
+      "enabled": false,
+      "mappingStatus": "review_video_mapping",
+      "mappingNote": "Inactive until video coverage is confirmed for query enhancement/reranking topics."
+    }
+  ]
+}

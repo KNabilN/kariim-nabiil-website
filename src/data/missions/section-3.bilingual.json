@@ -1,0 +1,815 @@
+{
+  "id": "section-3-router-rescue-v1",
+  "version": 1,
+  "status": "ready_for_integration_review",
+  "title": {
+    "ar": "مهمة: أنقذ الـRouter",
+    "en": "Mission: Router Rescue"
+  },
+  "intro": {
+    "ar": "مروان عنده آلة حاسبة بتفشل لما العميل يكتب طلب طبيعي. مهمتك تحولها لنظام يفهم الـintent ويختار دالة وينفذها بأمان. كل شيء محاكاة تعليمية.",
+    "en": "Marwan’s calculator fails on natural-language requests. Transform it into a system that understands intent, selects a function and executes safely. Everything is an educational simulation."
+  },
+  "placement": {
+    "afterLesson": "3.4 LLM Flow Control - Part 3",
+    "publish": false,
+    "reason": "Preview and instructor approval before publishing"
+  },
+  "estimatedMinutes": 12,
+  "stages": [
+    {
+      "id": "legacy",
+      "lesson": "3.1 Code Flow",
+      "reviewQuestionId": "s3-1-06",
+      "review": {
+        "startSeconds": 545.6,
+        "endSeconds": 591.22,
+        "sourceCueStart": 301,
+        "sourceCueEnd": 328
+      },
+      "title": {
+        "ar": "اكتشف العطل",
+        "en": "Find the failure"
+      },
+      "dialogue": {
+        "ar": "مروان: العميل كتب add بدل +، والحاسبة رجعت 2.5 بدل 7!",
+        "en": "Marwan: The client typed add instead of +, and the calculator returned 2.5 instead of 7!"
+      },
+      "instruction": {
+        "ar": "شغّل الحالات الثلاث وشوف المسار الفعلي، ثم اختار سبب المشكلة.",
+        "en": "Run all three cases, inspect their actual paths, then choose the cause."
+      },
+      "type": "legacyTrace",
+      "hint": {
+        "ar": "لما الطلب مش فيه رمز زي +، الكود بيروح للخيار الأخير حتى لو المستخدم كتب add.",
+        "en": "If the request has no symbol like +, the code takes the last option—even when the user wrote add."
+      },
+      "success": {
+        "ar": "تمام. المشكلة إن الكود بيفهم الرموز بس، مش معنى الكلام. هنعلّمه يفهم النية.",
+        "en": "Right. The code understands symbols, not meaning. Next we’ll teach it to understand intent."
+      },
+      "incorrect": {
+        "ar": "شوف الفرق بين طلب + وطلب add وطلب رقم: إيه اللي اتنفّذ في كل حالة؟",
+        "en": "Compare +, add, and a number: what actually ran in each case?"
+      },
+      "cases": [
+        {
+          "id": "symbol",
+          "request": "+",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "id": "word",
+          "request": "add",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "id": "number",
+          "request": 10,
+          "x": 5,
+          "y": 2
+        }
+      ],
+      "options": [
+        {
+          "id": "fallback",
+          "label": {
+            "ar": "الكود بيدور على رموز زي + فقط، وأي حاجة تانية بتروح للقسمة بالغلط",
+            "en": "The code only looks for symbols like +, so anything else falls into divide by mistake"
+          }
+        },
+        {
+          "id": "math",
+          "label": {
+            "ar": "عملية الجمع نفسها فيها خطأ حسابي",
+            "en": "The addition operation itself has a math bug"
+          }
+        },
+        {
+          "id": "network",
+          "label": {
+            "ar": "مفيش إنترنت أو الاتصال وقع",
+            "en": "There is no internet / the connection dropped"
+          }
+        }
+      ],
+      "expected": "fallback"
+    },
+    {
+      "id": "prompt",
+      "lesson": "3.2 LLM Flow Control - Part 1",
+      "reviewQuestionId": "s3-2-06",
+      "review": {
+        "startSeconds": 642.94,
+        "endSeconds": 713.38,
+        "sourceCueStart": 237,
+        "sourceCueEnd": 251
+      },
+      "title": {
+        "ar": "صمّم عقل الـRouter",
+        "en": "Design the router prompt"
+      },
+      "dialogue": {
+        "ar": "مروان: محتاجين الموديل يفهم الطلب، مش يحسب بنفسه.",
+        "en": "Marwan: We need the model to understand the request, not calculate it."
+      },
+      "instruction": {
+        "ar": "ركّب البرومبت بالترتيب المحدد: الدور، المهمة، المسارات، الأمثلة، شكل الناتج.",
+        "en": "Assemble the prompt in the specified order: role, task, routes, examples, output contract."
+      },
+      "type": "order",
+      "hint": {
+        "ar": "الأمثلة توضح المدخل والمخرج، والـJSON يحدد العقد.",
+        "en": "Examples clarify input/output; JSON defines the contract."
+      },
+      "success": {
+        "ar": "الـrouter عنده تعليمات واضحة.",
+        "en": "The router has clear instructions."
+      },
+      "incorrect": {
+        "ar": "راجع الأجزاء المطلوبة بالترتيب.",
+        "en": "Check the required blocks in order."
+      },
+      "items": [
+        {
+          "id": "output",
+          "label": {
+            "ar": "أخرج JSON فقط: root, x, y",
+            "en": "Return only JSON: root, x, y"
+          }
+        },
+        {
+          "id": "role",
+          "label": {
+            "ar": "أنت calculator router",
+            "en": "You are a calculator router"
+          }
+        },
+        {
+          "id": "examples",
+          "label": {
+            "ar": "add two to three → {\"root\":\"add\",\"x\":2,\"y\":3}",
+            "en": "add two to three → {\"root\":\"add\",\"x\":2,\"y\":3}"
+          }
+        },
+        {
+          "id": "routes",
+          "label": {
+            "ar": "المسارات: add, subtraction, multiplication, divide",
+            "en": "Routes: add, subtraction, multiplication, divide"
+          }
+        },
+        {
+          "id": "task",
+          "label": {
+            "ar": "استخرج العملية والرقمين؛ اطلب توضيحًا لو الطلب ناقص",
+            "en": "Extract operation and operands; clarify incomplete requests"
+          }
+        }
+      ],
+      "expected": [
+        "role",
+        "task",
+        "routes",
+        "examples",
+        "output"
+      ]
+    },
+    {
+      "id": "intent",
+      "lesson": "3.2 LLM Flow Control - Part 1",
+      "reviewQuestionId": "s3-2-05",
+      "review": {
+        "startSeconds": 604.6,
+        "endSeconds": 713.38,
+        "sourceCueStart": 230,
+        "sourceCueEnd": 251
+      },
+      "title": {
+        "ar": "اختبر فهم الطلب",
+        "en": "Test intent recognition"
+      },
+      "dialogue": {
+        "ar": "مروان: نفس العملية ممكن تتكتب بأكثر من طريقة.",
+        "en": "Marwan: The same operation can be expressed in different ways."
+      },
+      "instruction": {
+        "ar": "وصّل كل طلب بالمسار المناسب.",
+        "en": "Match each request to its route."
+      },
+      "type": "match",
+      "hint": {
+        "ar": "خلي بالك من ترتيب الأرقام في الطرح والقسمة.",
+        "en": "Preserve operand order for subtraction and division."
+      },
+      "success": {
+        "ar": "كل الطلبات وصلت لمساراتها الصحيحة.",
+        "en": "All requests reached their correct routes."
+      },
+      "incorrect": {
+        "ar": "راجع معنى الطلب بدل البحث عن رمز فقط.",
+        "en": "Read the meaning rather than searching only for a symbol."
+      },
+      "items": [
+        {
+          "id": "a",
+          "label": {
+            "ar": "اجمع 5 و2",
+            "en": "Add 5 and 2"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ar": "اطرح 5 من 2",
+            "en": "Subtract 5 from 2"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "ar": "3 في 5",
+            "en": "3 times 5"
+          }
+        },
+        {
+          "id": "d",
+          "label": {
+            "ar": "اقسم 20 على 4",
+            "en": "Divide 20 by 4"
+          }
+        }
+      ],
+      "targets": [
+        {
+          "id": "add",
+          "label": {
+            "ar": "add",
+            "en": "add"
+          }
+        },
+        {
+          "id": "subtraction",
+          "label": {
+            "ar": "subtraction",
+            "en": "subtraction"
+          }
+        },
+        {
+          "id": "multiplication",
+          "label": {
+            "ar": "multiplication",
+            "en": "multiplication"
+          }
+        },
+        {
+          "id": "divide",
+          "label": {
+            "ar": "divide",
+            "en": "divide"
+          }
+        }
+      ],
+      "expected": {
+        "a": "add",
+        "b": "subtraction",
+        "c": "multiplication",
+        "d": "divide"
+      }
+    },
+    {
+      "id": "request",
+      "lesson": "3.3 LLM Flow Control - Part 2",
+      "reviewQuestionId": "s3-3-03",
+      "review": {
+        "startSeconds": 349.0,
+        "endSeconds": 441.0,
+        "sourceCueStart": 66,
+        "sourceCueEnd": 110
+      },
+      "title": {
+        "ar": "جهّز استدعاء الموديل",
+        "en": "Build the model request"
+      },
+      "dialogue": {
+        "ar": "مروان: جهّز الرسائل عشان الـLLM يعرف دوره وطلب العميل.",
+        "en": "Marwan: Prepare the messages so the LLM knows its role and the client request."
+      },
+      "instruction": {
+        "ar": "اختار محتوى كل حقل في الاستدعاء التجريبي.",
+        "en": "Choose the content of each field in the simulated request."
+      },
+      "type": "fields",
+      "hint": {
+        "ar": "system للتعليمات وuser للطلب.",
+        "en": "System holds instructions; user holds the request."
+      },
+      "success": {
+        "ar": "الطلب جاهز والرد هيكون محاكاة JSON.",
+        "en": "Request ready; the response is simulated JSON."
+      },
+      "incorrect": {
+        "ar": "في حقل محتواه مش مناسب.",
+        "en": "A field has the wrong content."
+      },
+      "fields": [
+        {
+          "id": "model",
+          "label": {
+            "ar": "الموديل",
+            "en": "Model"
+          },
+          "options": [
+            {
+              "id": "model_var",
+              "label": {
+                "ar": "متغير model",
+                "en": "model variable"
+              }
+            },
+            {
+              "id": "prompt",
+              "label": {
+                "ar": "نص الطلب",
+                "en": "Request text"
+              }
+            }
+          ]
+        },
+        {
+          "id": "system",
+          "label": {
+            "ar": "system content",
+            "en": "System content"
+          },
+          "options": [
+            {
+              "id": "instructions",
+              "label": {
+                "ar": "تعليمات الـrouter",
+                "en": "Router instructions"
+              }
+            },
+            {
+              "id": "query",
+              "label": {
+                "ar": "طلب المستخدم",
+                "en": "User request"
+              }
+            }
+          ]
+        },
+        {
+          "id": "user",
+          "label": {
+            "ar": "user content",
+            "en": "User content"
+          },
+          "options": [
+            {
+              "id": "instructions",
+              "label": {
+                "ar": "تعليمات الـrouter",
+                "en": "Router instructions"
+              }
+            },
+            {
+              "id": "query",
+              "label": {
+                "ar": "طلب المستخدم",
+                "en": "User request"
+              }
+            }
+          ]
+        },
+        {
+          "id": "format",
+          "label": {
+            "ar": "response_format",
+            "en": "Response format"
+          },
+          "options": [
+            {
+              "id": "json",
+              "label": {
+                "ar": "JSON object",
+                "en": "JSON object"
+              }
+            },
+            {
+              "id": "free",
+              "label": {
+                "ar": "نص حر",
+                "en": "Free text"
+              }
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "model": "model_var",
+        "system": "instructions",
+        "user": "query",
+        "format": "json"
+      }
+    },
+    {
+      "id": "parse",
+      "lesson": "3.3 LLM Flow Control - Part 2",
+      "reviewQuestionId": "s3-3-08",
+      "review": {
+        "startSeconds": 839.0,
+        "endSeconds": 911.0,
+        "sourceCueStart": 286,
+        "sourceCueEnd": 320
+      },
+      "title": {
+        "ar": "حوّل النص لبيانات",
+        "en": "Parse the response"
+      },
+      "dialogue": {
+        "ar": "مروان: الرد شكله JSON، لكنه لسه string.",
+        "en": "Marwan: The response looks like JSON, but it is still a string."
+      },
+      "instruction": {
+        "ar": "رتب خطوات استخراج البيانات قبل التنفيذ.",
+        "en": "Order the steps that extract data before execution."
+      },
+      "type": "order",
+      "hint": {
+        "ar": "json.loads بيحوّل النص الصالح لكائن Python.",
+        "en": "json.loads parses valid text into a Python object."
+      },
+      "success": {
+        "ar": "بقى عندك root وx وy جاهزين للتحقق.",
+        "en": "You now have root, x and y ready for validation."
+      },
+      "incorrect": {
+        "ar": "ماينفعش تقرأ مفتاح dict من string مباشرة.",
+        "en": "You cannot read a dictionary key directly from a string."
+      },
+      "items": [
+        {
+          "id": "extract",
+          "label": {
+            "ar": "اقرأ root وx وy",
+            "en": "Read root, x and y"
+          }
+        },
+        {
+          "id": "content",
+          "label": {
+            "ar": "اقرأ message.content من أول choice",
+            "en": "Read message.content from first choice"
+          }
+        },
+        {
+          "id": "parse",
+          "label": {
+            "ar": "استخدم json.loads",
+            "en": "Use json.loads"
+          }
+        },
+        {
+          "id": "validate",
+          "label": {
+            "ar": "تحقق من الحقول والقيم",
+            "en": "Validate fields and values"
+          }
+        }
+      ],
+      "expected": [
+        "content",
+        "parse",
+        "extract",
+        "validate"
+      ],
+      "fixture": "{\"root\":\"subtraction\",\"x\":2,\"y\":5}"
+    },
+    {
+      "id": "dispatch",
+      "lesson": "3.4 LLM Flow Control - Part 3",
+      "reviewQuestionId": "s3-4-06",
+      "review": {
+        "startSeconds": 708.74,
+        "endSeconds": 783.74,
+        "sourceCueStart": 224,
+        "sourceCueEnd": 260
+      },
+      "title": {
+        "ar": "وصل المسار بالدالة",
+        "en": "Connect routes to functions"
+      },
+      "dialogue": {
+        "ar": "مروان: بدل ما ننفذ أي اسم بيرجعه الموديل، هنسمح بأربع دوال بس.",
+        "en": "Marwan: Instead of executing any model-returned name, we allow only four functions."
+      },
+      "instruction": {
+        "ar": "وصل كل root بالدالة، وخلي أي اسم غريب مرفوض.",
+        "en": "Map every root to its function and reject unknown names."
+      },
+      "type": "match",
+      "hint": {
+        "ar": "دي إضافة هندسية للأمان: استخدم allowlist بدل استدعاء أسماء عشوائية.",
+        "en": "Engineering safeguard: use an allowlist instead of arbitrary name execution."
+      },
+      "success": {
+        "ar": "الـLLM بيقترح والكود بيتحقق وينفذ.",
+        "en": "The LLM proposes; code validates and executes."
+      },
+      "incorrect": {
+        "ar": "لازم أي مسار غير معروف يتوقف.",
+        "en": "Unknown routes must be rejected."
+      },
+      "items": [
+        {
+          "id": "add",
+          "label": {
+            "ar": "add",
+            "en": "add"
+          }
+        },
+        {
+          "id": "subtraction",
+          "label": {
+            "ar": "subtraction",
+            "en": "subtraction"
+          }
+        },
+        {
+          "id": "multiplication",
+          "label": {
+            "ar": "multiplication",
+            "en": "multiplication"
+          }
+        },
+        {
+          "id": "divide",
+          "label": {
+            "ar": "divide",
+            "en": "divide"
+          }
+        },
+        {
+          "id": "unknown",
+          "label": {
+            "ar": "unknown",
+            "en": "unknown"
+          }
+        }
+      ],
+      "targets": [
+        {
+          "id": "add(x,y)",
+          "label": {
+            "ar": "add(x,y)",
+            "en": "add(x,y)"
+          }
+        },
+        {
+          "id": "subtraction(x,y)",
+          "label": {
+            "ar": "subtraction(x,y)",
+            "en": "subtraction(x,y)"
+          }
+        },
+        {
+          "id": "multiplication(x,y)",
+          "label": {
+            "ar": "multiplication(x,y)",
+            "en": "multiplication(x,y)"
+          }
+        },
+        {
+          "id": "divide(x,y)",
+          "label": {
+            "ar": "divide(x,y)",
+            "en": "divide(x,y)"
+          }
+        },
+        {
+          "id": "reject",
+          "label": {
+            "ar": "reject",
+            "en": "reject"
+          }
+        }
+      ],
+      "expected": {
+        "add": "add(x,y)",
+        "subtraction": "subtraction(x,y)",
+        "multiplication": "multiplication(x,y)",
+        "divide": "divide(x,y)",
+        "unknown": "reject"
+      },
+      "engineeringExtension": true
+    },
+    {
+      "id": "test",
+      "lesson": "3.4 LLM Flow Control - Part 3",
+      "reviewQuestionId": "s3-4-03",
+      "review": {
+        "startSeconds": 338.72,
+        "endSeconds": 439.74,
+        "sourceCueStart": 101,
+        "sourceCueEnd": 124
+      },
+      "title": {
+        "ar": "اختبار التسليم",
+        "en": "Acceptance testing"
+      },
+      "dialogue": {
+        "ar": "مروان: العميل مش هيستلم قبل ما نتأكد من الحالات السليمة والغلط.",
+        "en": "Marwan: The client needs both successful and failure cases tested."
+      },
+      "instruction": {
+        "ar": "شغّل كل حالة محاكاة، وتوقع الناتج أو سبب الرفض قبل التشغيل.",
+        "en": "Run each simulation case; predict its result or rejection before running."
+      },
+      "type": "acceptance",
+      "hint": {
+        "ar": "JSON صالح مش معناه إن القيم أو المسار صالحين.",
+        "en": "Valid JSON does not mean valid values or routes."
+      },
+      "success": {
+        "ar": "نجحت الاختبارات. سلمت أول نظام توجيه بالـLLM!",
+        "en": "Tests passed. You delivered your first LLM routing system!"
+      },
+      "incorrect": {
+        "ar": "راجع الـtrace وحدد هل المشكلة parsing أو validation أو execution.",
+        "en": "Inspect the trace for parsing, validation or execution failures."
+      },
+      "cases": [
+        {
+          "id": "add",
+          "input": {
+            "ar": "اجمع 5 و2",
+            "en": "Add 5 and 2"
+          },
+          "response": "{\"root\":\"add\",\"x\":5,\"y\":2}",
+          "expected": "7"
+        },
+        {
+          "id": "sub",
+          "input": {
+            "ar": "اطرح 5 من 2",
+            "en": "Subtract 5 from 2"
+          },
+          "response": "{\"root\":\"subtraction\",\"x\":2,\"y\":5}",
+          "expected": "-3"
+        },
+        {
+          "id": "mul",
+          "input": {
+            "ar": "3 في 5",
+            "en": "3 times 5"
+          },
+          "response": "{\"root\":\"multiplication\",\"x\":3,\"y\":5}",
+          "expected": "15"
+        },
+        {
+          "id": "div",
+          "input": {
+            "ar": "اقسم 20 على 4",
+            "en": "Divide 20 by 4"
+          },
+          "response": "{\"root\":\"divide\",\"x\":20,\"y\":4}",
+          "expected": "5"
+        },
+        {
+          "id": "zero",
+          "input": {
+            "ar": "اقسم 5 على صفر",
+            "en": "Divide 5 by zero"
+          },
+          "response": "{\"root\":\"divide\",\"x\":5,\"y\":0}",
+          "expected": "division_by_zero"
+        },
+        {
+          "id": "badjson",
+          "input": {
+            "ar": "رد نموذج تالف",
+            "en": "Malformed model response"
+          },
+          "response": "{\"root\":",
+          "expected": "invalid_json"
+        },
+        {
+          "id": "unknown",
+          "input": {
+            "ar": "مسار غير معروف",
+            "en": "Unknown route"
+          },
+          "response": "{\"root\":\"unknown\",\"x\":5,\"y\":2}",
+          "expected": "invalid_route"
+        },
+        {
+          "id": "missing",
+          "input": {
+            "ar": "اجمع 5",
+            "en": "Add 5"
+          },
+          "response": "{\"root\":\"add\",\"x\":5}",
+          "expected": "invalid_operands"
+        }
+      ],
+      "engineeringExtension": true
+    }
+  ],
+  "completion": {
+    "ar": "تم التسليم! فهمت الفرق بين اختيار المسار وتنفيذ الدالة.",
+    "en": "Delivered! You learned the difference between route selection and function execution."
+  },
+  "ui": {
+    "next": {
+      "ar": "التالي",
+      "en": "Next"
+    },
+    "retry": {
+      "ar": "حاول تاني",
+      "en": "Try again"
+    },
+    "hint": {
+      "ar": "تلميح",
+      "en": "Hint"
+    },
+    "run": {
+      "ar": "شغّل المحاكاة",
+      "en": "Run simulation"
+    },
+    "review": {
+      "ar": "راجع الدرس",
+      "en": "Review lesson"
+    },
+    "progress": {
+      "ar": "التقدم",
+      "en": "Progress"
+    },
+    "reset": {
+      "ar": "ابدأ من جديد",
+      "en": "Restart"
+    },
+    "start": {
+      "ar": "ابدأ",
+      "en": "Start"
+    },
+    "check": {
+      "ar": "تحقق",
+      "en": "Check"
+    },
+    "back": {
+      "ar": "رجوع",
+      "en": "Back"
+    },
+    "complete": {
+      "ar": "المهمة اكتملت",
+      "en": "Mission complete"
+    },
+    "simulation": {
+      "ar": "محاكاة تعليمية",
+      "en": "Educational simulation"
+    },
+    "predict": {
+      "ar": "توقعك",
+      "en": "Your prediction"
+    },
+    "cause": {
+      "ar": "سبب العطل",
+      "en": "Failure cause"
+    },
+    "preview": {
+      "ar": "معاينة الطلب",
+      "en": "Request preview"
+    },
+    "trace": {
+      "ar": "المسار",
+      "en": "Trace"
+    },
+    "invalid_json": {
+      "ar": "JSON غير صالح",
+      "en": "Invalid JSON"
+    },
+    "invalid_route": {
+      "ar": "مسار غير مسموح",
+      "en": "Route not allowed"
+    },
+    "invalid_operands": {
+      "ar": "مدخلات ناقصة أو غير رقمية",
+      "en": "Missing or nonnumeric operands"
+    },
+    "division_by_zero": {
+      "ar": "لا يمكن القسمة على صفر",
+      "en": "Cannot divide by zero"
+    },
+    "invalid_result": {
+      "ar": "ناتج غير صالح",
+      "en": "Invalid result"
+    },
+    "invalid_input": {
+      "ar": "نوع المدخل غير صالح",
+      "en": "Invalid input"
+    }
+  }
+}

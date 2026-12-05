@@ -1,0 +1,1664 @@
+{
+  "sectionNumber": 2,
+  "chapterTitle": null,
+  "chapterTitleNote": "Resolve exact existing chapter title from repository; screenshot shows lesson labels only. Match number and exact title within section 2; fail closed on ambiguity.",
+  "locale": "ar",
+  "quizzes": [
+    {
+      "id": "section-2-lesson-2.2-v1",
+      "version": 1,
+      "websiteLessonTitle": "2.2 Programming Basics",
+      "sourceFile": "1 - Programming Basics.mp4.srt",
+      "questions": [
+        {
+          "id": "s2-1-01",
+          "question": "ليه بنخزن قيمة في variable؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "عشان نشغل API",
+              "feedback": "الـAPI وسيلة اتصال، مش وظيفة المتغير."
+            },
+            {
+              "id": "w2",
+              "text": "عشان نكرر الكود",
+              "feedback": "التكرار وظيفة loops."
+            },
+            {
+              "id": "w3",
+              "text": "عشان نثبت نوع كل قيمة يدويًا",
+              "feedback": "Python تستنتج النوع من القيمة عادة."
+            },
+            {
+              "id": "correct",
+              "text": "عشان نرجع نستخدمها باسم واضح",
+              "feedback": "المتغير اسم مرتبط بقيمة يمكن استخدامها لاحقًا."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "المتغير اسم مرتبط بقيمة يمكن استخدامها لاحقًا.",
+          "review": {
+            "startSeconds": 284.0,
+            "endSeconds": 385.0,
+            "sourceCueStart": 70,
+            "sourceCueEnd": 94
+          }
+        },
+        {
+          "id": "s2-1-02",
+          "question": "أي قيمة من دول Boolean في Python؟",
+          "options": [
+            {
+              "id": "w2",
+              "text": "1.5",
+              "feedback": "ده float."
+            },
+            {
+              "id": "w3",
+              "text": "[True]",
+              "feedback": "دي list تحتوي Boolean وليست Boolean نفسها."
+            },
+            {
+              "id": "correct",
+              "text": "True",
+              "feedback": "True وFalse قيم منطقية بحرف أول كبير."
+            },
+            {
+              "id": "w1",
+              "text": "\"True\"",
+              "feedback": "دي string بسبب علامات التنصيص."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "True وFalse قيم منطقية بحرف أول كبير.",
+          "review": {
+            "startSeconds": 387.0,
+            "endSeconds": 553.0,
+            "sourceCueStart": 96,
+            "sourceCueEnd": 163
+          }
+        },
+        {
+          "id": "s2-1-03",
+          "question": "لو عايز تخزن أسماء عدة أشخاص بالترتيب، تستخدم إيه؟",
+          "options": [
+            {
+              "id": "w3",
+              "text": "API key",
+              "feedback": "مفتاح وصول وليس بنية بيانات."
+            },
+            {
+              "id": "correct",
+              "text": "list",
+              "feedback": "الـlist مجموعة عناصر مرتبة وقد تحتوي قوائم أخرى."
+            },
+            {
+              "id": "w1",
+              "text": "boolean",
+              "feedback": "قيمة منطقية واحدة."
+            },
+            {
+              "id": "w2",
+              "text": "float",
+              "feedback": "رقم عشري."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الـlist مجموعة عناصر مرتبة وقد تحتوي قوائم أخرى.",
+          "review": {
+            "startSeconds": 563.0,
+            "endSeconds": 648.0,
+            "sourceCueStart": 171,
+            "sourceCueEnd": 201
+          }
+        },
+        {
+          "id": "s2-1-04",
+          "question": "إيه ميزة dictionary لبيانات شخص؟",
+          "options": [
+            {
+              "id": "correct",
+              "text": "ربط كل قيمة بمفتاح زي name وage",
+              "feedback": "المفاتيح بتوضح معنى القيم بدل الاعتماد على ترتيبها فقط."
+            },
+            {
+              "id": "w1",
+              "text": "كل القيم لازم أرقام",
+              "feedback": "القيم قد تكون أنواعًا مختلفة."
+            },
+            {
+              "id": "w2",
+              "text": "مفيش مفاتيح",
+              "feedback": "ده عكس فكرة dictionary."
+            },
+            {
+              "id": "w3",
+              "text": "بتشغل الكود تلقائيًا",
+              "feedback": "هي بنية بيانات وليست تنفيذًا."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "المفاتيح بتوضح معنى القيم بدل الاعتماد على ترتيبها فقط.",
+          "review": {
+            "startSeconds": 746.0,
+            "endSeconds": 883.0,
+            "sourceCueStart": 244,
+            "sourceCueEnd": 301
+          }
+        },
+        {
+          "id": "s2-1-05",
+          "question": "tools = [\"calculator\", \"screen\", \"laptop\"]؛ إيه tools[1]؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "calculator",
+              "feedback": "ده index 0."
+            },
+            {
+              "id": "w2",
+              "text": "laptop",
+              "feedback": "ده index 2."
+            },
+            {
+              "id": "w3",
+              "text": "خطأ",
+              "feedback": "index 1 موجود."
+            },
+            {
+              "id": "correct",
+              "text": "screen",
+              "feedback": "العد يبدأ من صفر."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "العد يبدأ من صفر.",
+          "review": {
+            "startSeconds": 1261.0,
+            "endSeconds": 1323.0,
+            "sourceCueStart": 487,
+            "sourceCueEnd": 516
+          }
+        },
+        {
+          "id": "s2-1-06",
+          "question": "أي تعبير يختبر إن temperature تساوي 30؟",
+          "options": [
+            {
+              "id": "w2",
+              "text": "temperature > 30",
+              "feedback": "دي أكبر من فقط."
+            },
+            {
+              "id": "w3",
+              "text": "temperature != 30",
+              "feedback": "دي عدم المساواة."
+            },
+            {
+              "id": "correct",
+              "text": "temperature == 30",
+              "feedback": "علامتا المساواة للمقارنة."
+            },
+            {
+              "id": "w1",
+              "text": "temperature = 30",
+              "feedback": "دي عملية إسناد."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "علامتا المساواة للمقارنة.",
+          "review": {
+            "startSeconds": 1437.0,
+            "endSeconds": 1491.0,
+            "sourceCueStart": 568,
+            "sourceCueEnd": 591
+          }
+        },
+        {
+          "id": "s2-1-07",
+          "question": "لو عندك أكثر من شرط بديل بعد if، تستخدم إيه؟",
+          "options": [
+            {
+              "id": "w3",
+              "text": "print",
+              "feedback": "عرض ناتج."
+            },
+            {
+              "id": "correct",
+              "text": "elif",
+              "feedback": "elif يختبر شرطًا بديلًا إذا لم يتحقق السابق."
+            },
+            {
+              "id": "w1",
+              "text": "def",
+              "feedback": "تعريف function."
+            },
+            {
+              "id": "w2",
+              "text": "import",
+              "feedback": "استيراد مكتبة."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "elif يختبر شرطًا بديلًا إذا لم يتحقق السابق.",
+          "review": {
+            "startSeconds": 1576.0,
+            "endSeconds": 1687.0,
+            "sourceCueStart": 631,
+            "sourceCueEnd": 681
+          }
+        },
+        {
+          "id": "s2-1-08",
+          "question": "ما القيم التي يمر عليها for i in range(3)؟",
+          "options": [
+            {
+              "id": "correct",
+              "text": "0, 1, 2",
+              "feedback": "range(3) يبدأ من صفر ولا يشمل 3."
+            },
+            {
+              "id": "w1",
+              "text": "1, 2, 3",
+              "feedback": "البداية الافتراضية صفر."
+            },
+            {
+              "id": "w2",
+              "text": "0, 1, 2, 3",
+              "feedback": "الحد النهائي غير مشمول."
+            },
+            {
+              "id": "w3",
+              "text": "3 فقط",
+              "feedback": "range ينتج تسلسلًا."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "range(3) يبدأ من صفر ولا يشمل 3.",
+          "review": {
+            "startSeconds": 1961.0,
+            "endSeconds": 2019.0,
+            "sourceCueStart": 801,
+            "sourceCueEnd": 826
+          }
+        },
+        {
+          "id": "s2-1-09",
+          "question": "while x < 5 مع x = 0؛ لو x لا تتغير إيه المشكلة؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "الحلقة تنفذ مرة واحدة",
+              "feedback": "لا يوجد ما يجعل الشرط خطأ."
+            },
+            {
+              "id": "w2",
+              "text": "x تزيد تلقائيًا",
+              "feedback": "while لا تزيد المتغير تلقائيًا."
+            },
+            {
+              "id": "w3",
+              "text": "تتحول إلى for",
+              "feedback": "نوع الحلقة لا يتغير."
+            },
+            {
+              "id": "correct",
+              "text": "الشرط يظل صحيحًا وقد تستمر الحلقة بلا نهاية",
+              "feedback": "لازم يتغير الشرط أو يحدث خروج من الحلقة."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "لازم يتغير الشرط أو يحدث خروج من الحلقة.",
+          "review": {
+            "startSeconds": 2149.0,
+            "endSeconds": 2221.0,
+            "sourceCueStart": 886,
+            "sourceCueEnd": 921
+          }
+        },
+        {
+          "id": "s2-1-10",
+          "question": "بعد تعريف function باستخدام def، إزاي تشغلها؟",
+          "options": [
+            {
+              "id": "w2",
+              "text": "تستخدم import دائمًا",
+              "feedback": "الدالة المحلية لا تحتاج import."
+            },
+            {
+              "id": "w3",
+              "text": "تعيد تعريفها كل مرة",
+              "feedback": "يمكن استدعاء التعريف الموجود."
+            },
+            {
+              "id": "correct",
+              "text": "تنادي عليها باسمها مع الأقواس",
+              "feedback": "تعريف الدالة لا ينفذ جسمها تلقائيًا."
+            },
+            {
+              "id": "w1",
+              "text": "تكتب اسمها فقط",
+              "feedback": "ده يشير للدالة بدون استدعاء."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "تعريف الدالة لا ينفذ جسمها تلقائيًا.",
+          "review": {
+            "startSeconds": 2319.0,
+            "endSeconds": 2395.0,
+            "sourceCueStart": 971,
+            "sourceCueEnd": 1006
+          }
+        },
+        {
+          "id": "s2-1-11",
+          "question": "لو الكود ممكن يرفع exception، إيه التركيب اللي يساعدك تتعامل معها؟",
+          "options": [
+            {
+              "id": "w3",
+              "text": "print فقط",
+              "feedback": "الطباعة لا تلتقط الاستثناء."
+            },
+            {
+              "id": "correct",
+              "text": "try / except",
+              "feedback": "يسمح بمعالجة الاستثناء المتوقع بدل تركه يوقف المسار دون معالجة."
+            },
+            {
+              "id": "w1",
+              "text": "list",
+              "feedback": "بنية بيانات."
+            },
+            {
+              "id": "w2",
+              "text": "class فقط",
+              "feedback": "تعريف class لا يعالج الاستثناء تلقائيًا."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "يسمح بمعالجة الاستثناء المتوقع بدل تركه يوقف المسار دون معالجة.",
+          "review": {
+            "startSeconds": 2551.0,
+            "endSeconds": 2682.84,
+            "sourceCueStart": 1081,
+            "sourceCueEnd": 1134
+          }
+        },
+        {
+          "id": "s2-1-12",
+          "question": "إيه الفرق بين class وinstance؟",
+          "options": [
+            {
+              "id": "correct",
+              "text": "class نموذج وinstance كائن مبني عليه",
+              "feedback": "زي نموذج بيانات الطالب وكل طالب كائن مستقل."
+            },
+            {
+              "id": "w1",
+              "text": "الاتنين نفس الكائن دائمًا",
+              "feedback": "النموذج يمكن إنشاء عدة كائنات منه."
+            },
+            {
+              "id": "w2",
+              "text": "instance مكتبة خارجية",
+              "feedback": "هو كائن من class."
+            },
+            {
+              "id": "w3",
+              "text": "class مجرد رقم",
+              "feedback": "هو تعريف لبنية وسلوك."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "زي نموذج بيانات الطالب وكل طالب كائن مستقل.",
+          "review": {
+            "startSeconds": 2709.0,
+            "endSeconds": 2986.0,
+            "sourceCueStart": 1141,
+            "sourceCueEnd": 1226
+          }
+        }
+      ]
+    },
+    {
+      "id": "section-2-lesson-2.3-v1",
+      "version": 1,
+      "websiteLessonTitle": "2.3 API",
+      "sourceFile": "2 - API.mp4.srt",
+      "questions": [
+        {
+          "id": "s2-2-01",
+          "question": "ليه تطبيق مطعم يستخدم API للخرائط؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "عشان يمتلك كود جوجل",
+              "feedback": "استخدام الواجهة لا يمنح الكود الداخلي."
+            },
+            {
+              "id": "w2",
+              "text": "عشان يلغي السيرفر",
+              "feedback": "الخدمة قد تعمل على سيرفر خارجي."
+            },
+            {
+              "id": "w3",
+              "text": "عشان كل الخدمات مجانية",
+              "feedback": "الأسعار تختلف حسب الخدمة."
+            },
+            {
+              "id": "correct",
+              "text": "يستفيد من خدمة موجودة دون بناء الخرائط من الصفر",
+              "feedback": "API يسمح للتطبيقات بالتواصل وفق واجهة محددة."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "API يسمح للتطبيقات بالتواصل وفق واجهة محددة.",
+          "review": {
+            "startSeconds": 27.0,
+            "endSeconds": 201.0,
+            "sourceCueStart": 9,
+            "sourceCueEnd": 29
+          }
+        },
+        {
+          "id": "s2-2-02",
+          "question": "قبل إرسال request لخدمة جديدة، تراجع إيه؟",
+          "options": [
+            {
+              "id": "w2",
+              "text": "اسم ملف Python فقط",
+              "feedback": "لا يوضح واجهة الخدمة."
+            },
+            {
+              "id": "w3",
+              "text": "أي URL عشوائي",
+              "feedback": "لازم تستخدم العنوان الصحيح."
+            },
+            {
+              "id": "correct",
+              "text": "API documentation",
+              "feedback": "التوثيق يوضح العناوين وطريقة الطلب والبيانات."
+            },
+            {
+              "id": "w1",
+              "text": "لون واجهة الموقع",
+              "feedback": "لا يحدد عقد API."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "التوثيق يوضح العناوين وطريقة الطلب والبيانات.",
+          "review": {
+            "startSeconds": 360.0,
+            "endSeconds": 480.84,
+            "sourceCueStart": 102,
+            "sourceCueEnd": 131
+          }
+        },
+        {
+          "id": "s2-2-03",
+          "question": "في مثال بيانات المنيو، أي method تجيب بيانات؟",
+          "options": [
+            {
+              "id": "w3",
+              "text": "DELETE",
+              "feedback": "يستخدم للحذف."
+            },
+            {
+              "id": "correct",
+              "text": "GET",
+              "feedback": "GET مخصص لاسترجاع البيانات في المثال."
+            },
+            {
+              "id": "w1",
+              "text": "POST",
+              "feedback": "يستخدم للإرسال أو الإنشاء في المثال."
+            },
+            {
+              "id": "w2",
+              "text": "PUT",
+              "feedback": "يستخدم للتعديل أو الاستبدال."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "GET مخصص لاسترجاع البيانات في المثال.",
+          "review": {
+            "startSeconds": 480.84,
+            "endSeconds": 553.84,
+            "sourceCueStart": 132,
+            "sourceCueEnd": 165
+          }
+        },
+        {
+          "id": "s2-2-04",
+          "question": "لو مطلوب حذف عنصر من المنيو حسب الواجهة الموضحة، تختار؟",
+          "options": [
+            {
+              "id": "correct",
+              "text": "DELETE",
+              "feedback": "DELETE يطلب حذف المورد."
+            },
+            {
+              "id": "w1",
+              "text": "GET",
+              "feedback": "يقرأ المورد."
+            },
+            {
+              "id": "w2",
+              "text": "POST",
+              "feedback": "يرسل بيانات للمعالجة أو الإنشاء."
+            },
+            {
+              "id": "w3",
+              "text": "PUT",
+              "feedback": "يعدل أو يستبدل المورد."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "DELETE يطلب حذف المورد.",
+          "review": {
+            "startSeconds": 480.84,
+            "endSeconds": 553.84,
+            "sourceCueStart": 132,
+            "sourceCueEnd": 165
+          }
+        },
+        {
+          "id": "s2-2-05",
+          "question": "فين تحط category=phones كفلتر لو التوثيق طالب query parameter؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "في اسم المكتبة",
+              "feedback": "اسم المكتبة ليس parameter."
+            },
+            {
+              "id": "w2",
+              "text": "في status code",
+              "feedback": "ده جزء من الرد."
+            },
+            {
+              "id": "w3",
+              "text": "في اسم method",
+              "feedback": "الـmethod يحدد نوع العملية."
+            },
+            {
+              "id": "correct",
+              "text": "في query string بعد ?",
+              "feedback": "الـquery parameters جزء من URL وتستخدم مثلًا للفلاتر."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الـquery parameters جزء من URL وتستخدم مثلًا للفلاتر.",
+          "review": {
+            "startSeconds": 653.84,
+            "endSeconds": 715.84,
+            "sourceCueStart": 216,
+            "sourceCueEnd": 244
+          }
+        },
+        {
+          "id": "s2-2-06",
+          "question": "لو التوثيق طالب API key في Authorization header، تحطه فين؟",
+          "options": [
+            {
+              "id": "w2",
+              "text": "في اسم النموذج",
+              "feedback": "اسم النموذج ليس مفتاحًا."
+            },
+            {
+              "id": "w3",
+              "text": "في URL رغم أن التوثيق يطلب header",
+              "feedback": "اتبع المكان المحدد في التوثيق."
+            },
+            {
+              "id": "correct",
+              "text": "Request headers",
+              "feedback": "الهيدر يحمل بيانات الاعتماد حسب عقد الخدمة."
+            },
+            {
+              "id": "w1",
+              "text": "في نص الرد",
+              "feedback": "الرد يأتي بعد الطلب."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الهيدر يحمل بيانات الاعتماد حسب عقد الخدمة.",
+          "review": {
+            "startSeconds": 715.84,
+            "endSeconds": 769.84,
+            "sourceCueStart": 245,
+            "sourceCueEnd": 267
+          }
+        },
+        {
+          "id": "s2-2-07",
+          "question": "فين تحط JSON data المطلوبة لإنشاء سجل عبر POST حسب المثال؟",
+          "options": [
+            {
+              "id": "w3",
+              "text": "اسم السيرفر",
+              "feedback": "العنوان يحدد الوجهة."
+            },
+            {
+              "id": "correct",
+              "text": "Request body",
+              "feedback": "الـbody يحمل البيانات المرسلة."
+            },
+            {
+              "id": "w1",
+              "text": "Status code",
+              "feedback": "ده حالة الرد."
+            },
+            {
+              "id": "w2",
+              "text": "HTTP method name",
+              "feedback": "ده نوع العملية فقط."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الـbody يحمل البيانات المرسلة.",
+          "review": {
+            "startSeconds": 822.84,
+            "endSeconds": 856.84,
+            "sourceCueStart": 291,
+            "sourceCueEnd": 307
+          }
+        },
+        {
+          "id": "s2-2-08",
+          "question": "ظهور HTTP 404 غالبًا يعني إيه؟",
+          "options": [
+            {
+              "id": "correct",
+              "text": "المورد المطلوب غير موجود",
+              "feedback": "404 يشير إلى عدم العثور على المورد."
+            },
+            {
+              "id": "w1",
+              "text": "نجاح الطلب",
+              "feedback": "404 ليس حالة نجاح."
+            },
+            {
+              "id": "w2",
+              "text": "تم تدريب النموذج",
+              "feedback": "لا علاقة له بالتدريب."
+            },
+            {
+              "id": "w3",
+              "text": "لازم تغيّر لغة البرمجة",
+              "feedback": "راجع المورد والعنوان أولًا."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "404 يشير إلى عدم العثور على المورد.",
+          "review": {
+            "startSeconds": 777.84,
+            "endSeconds": 807.84,
+            "sourceCueStart": 271,
+            "sourceCueEnd": 283
+          }
+        },
+        {
+          "id": "s2-2-09",
+          "question": "لو مفيش integration جاهز لخدمة في n8n، تستخدم إيه وفق الدرس؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "تحذف الخدمة",
+              "feedback": "عدم وجود node جاهز لا يمنع API."
+            },
+            {
+              "id": "w2",
+              "text": "تكتب عنوان عشوائي",
+              "feedback": "لازم endpoint موثق."
+            },
+            {
+              "id": "w3",
+              "text": "تستغني عن بيانات الاعتماد",
+              "feedback": "قد تكون مطلوبة."
+            },
+            {
+              "id": "correct",
+              "text": "HTTP Request node",
+              "feedback": "يمكن تكوين طلب عام من توثيق الخدمة."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "يمكن تكوين طلب عام من توثيق الخدمة.",
+          "review": {
+            "startSeconds": 1251.84,
+            "endSeconds": 1358.84,
+            "sourceCueStart": 511,
+            "sourceCueEnd": 551
+          }
+        }
+      ]
+    },
+    {
+      "id": "section-2-lesson-2.4-v1",
+      "version": 1,
+      "websiteLessonTitle": "2.4 Environment",
+      "sourceFile": "3 - Environment.mp4.srt",
+      "questions": [
+        {
+          "id": "s2-3-01",
+          "question": "إيه وظيفة Cursor في الدرس؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "LLM API key",
+              "feedback": "المفتاح بيانات اعتماد."
+            },
+            {
+              "id": "w2",
+              "text": "ملف PDF",
+              "feedback": "مش مستند PDF."
+            },
+            {
+              "id": "w3",
+              "text": "قاعدة بيانات",
+              "feedback": "ليس قاعدة بيانات."
+            },
+            {
+              "id": "correct",
+              "text": "IDE لكتابة وإدارة الكود",
+              "feedback": "هو بيئة تطوير تساعد في كتابة الكود."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "هو بيئة تطوير تساعد في كتابة الكود.",
+          "review": {
+            "startSeconds": 26.0,
+            "endSeconds": 99.0,
+            "sourceCueStart": 10,
+            "sourceCueEnd": 43
+          }
+        },
+        {
+          "id": "s2-3-02",
+          "question": "ليه نستخدم virtual environment؟",
+          "options": [
+            {
+              "id": "w2",
+              "text": "لإلغاء Python",
+              "feedback": "ما زلنا نحتاج Python."
+            },
+            {
+              "id": "w3",
+              "text": "لرفع الملفات للإنترنت",
+              "feedback": "العزل لا يعني رفع الملفات."
+            },
+            {
+              "id": "correct",
+              "text": "لعزل اعتماديات بيئة Python للمشروع",
+              "feedback": "العزل يقلل تعارض الحزم؛ ليس حاجز أمان كاملًا."
+            },
+            {
+              "id": "w1",
+              "text": "لعزل أي كود ضار تمامًا",
+              "feedback": "البيئة الافتراضية ليست sandbox أمنيًا."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "العزل يقلل تعارض الحزم؛ ليس حاجز أمان كاملًا.",
+          "review": {
+            "startSeconds": 235.0,
+            "endSeconds": 374.2,
+            "sourceCueStart": 104,
+            "sourceCueEnd": 164
+          }
+        },
+        {
+          "id": "s2-3-03",
+          "question": "أي أمر يتحقق من وجود uv ويعرض الإصدار؟",
+          "options": [
+            {
+              "id": "w3",
+              "text": "print(uv)",
+              "feedback": "ليس أمر تحقق في الترمينال."
+            },
+            {
+              "id": "correct",
+              "text": "uv --version",
+              "feedback": "يعرض إصدار الأداة إذا كانت متاحة."
+            },
+            {
+              "id": "w1",
+              "text": "uv run first.py",
+              "feedback": "يشغل ملفًا."
+            },
+            {
+              "id": "w2",
+              "text": "uv sync",
+              "feedback": "يزامن الاعتماديات."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "يعرض إصدار الأداة إذا كانت متاحة.",
+          "review": {
+            "startSeconds": 324.2,
+            "endSeconds": 342.2,
+            "sourceCueStart": 141,
+            "sourceCueEnd": 149
+          }
+        },
+        {
+          "id": "s2-3-04",
+          "question": "إيه وظيفة uv sync في المشروع؟",
+          "options": [
+            {
+              "id": "correct",
+              "text": "مزامنة اعتماديات المشروع وتجهيز البيئة",
+              "feedback": "يجهز بيئة المشروع وفق إعداداته."
+            },
+            {
+              "id": "w1",
+              "text": "توليد API key",
+              "feedback": "لا يصدر مفاتيح."
+            },
+            {
+              "id": "w2",
+              "text": "رفع CV",
+              "feedback": "لا يرفع ملفات."
+            },
+            {
+              "id": "w3",
+              "text": "إرسال HTTP request للنموذج",
+              "feedback": "ليس استدعاء LLM."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "يجهز بيئة المشروع وفق إعداداته.",
+          "review": {
+            "startSeconds": 366.2,
+            "endSeconds": 402.2,
+            "sourceCueStart": 161,
+            "sourceCueEnd": 176
+          }
+        },
+        {
+          "id": "s2-3-05",
+          "question": "بعد حفظ first.py، إزاي تشغله زي الدرس؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "uv add first.py",
+              "feedback": "add لإضافة الاعتماديات."
+            },
+            {
+              "id": "w2",
+              "text": "first.pdf",
+              "feedback": "ده ليس أمر تشغيل Python."
+            },
+            {
+              "id": "w3",
+              "text": "uv --version",
+              "feedback": "يعرض الإصدار فقط."
+            },
+            {
+              "id": "correct",
+              "text": "uv run first.py",
+              "feedback": "يشغل السكربت داخل بيئة المشروع."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "يشغل السكربت داخل بيئة المشروع.",
+          "review": {
+            "startSeconds": 570.2,
+            "endSeconds": 604.2,
+            "sourceCueStart": 246,
+            "sourceCueEnd": 260
+          }
+        }
+      ]
+    },
+    {
+      "id": "section-2-lesson-2.5-v1",
+      "version": 1,
+      "websiteLessonTitle": "2.5 Google Colab",
+      "sourceFile": "6 - Google Colab Lec.mp4.srt",
+      "questions": [
+        {
+          "id": "s2-6-01",
+          "question": "ليه اتقدم Google Colab كبديل في الدرس؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "لأنه لا يحتاج أي مكتبات",
+              "feedback": "قد تحتاج تثبيت مكتبات."
+            },
+            {
+              "id": "w2",
+              "text": "لأنه يلغي API key",
+              "feedback": "الخدمات قد تحتاج مفتاحًا."
+            },
+            {
+              "id": "w3",
+              "text": "لأنه يحول كل notebook إلى production",
+              "feedback": "الدرس يفرّق بين التجربة والنشر."
+            },
+            {
+              "id": "correct",
+              "text": "بيئة سحابية تقلل مشاكل الإعداد المحلي",
+              "feedback": "يمكن تجربة الكود في notebook على السحابة."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "يمكن تجربة الكود في notebook على السحابة.",
+          "review": {
+            "startSeconds": 49.2,
+            "endSeconds": 134.1,
+            "sourceCueStart": 4,
+            "sourceCueEnd": 12
+          }
+        },
+        {
+          "id": "s2-6-02",
+          "question": "فين تخزن المفتاح في Colab حسب الدرس؟",
+          "options": [
+            {
+              "id": "w2",
+              "text": "في اسم notebook",
+              "feedback": "الاسم ليس مخزن أسرار."
+            },
+            {
+              "id": "w3",
+              "text": "داخل نص السؤال",
+              "feedback": "قد يرسل السر للنموذج."
+            },
+            {
+              "id": "correct",
+              "text": "Secrets مع منح notebook الوصول",
+              "feedback": "تستخدم مخزن الأسرار بدل وضع المفتاح في خلية مشتركة."
+            },
+            {
+              "id": "w1",
+              "text": "داخل print",
+              "feedback": "قد يكشف المفتاح."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "تستخدم مخزن الأسرار بدل وضع المفتاح في خلية مشتركة.",
+          "review": {
+            "startSeconds": 191.08,
+            "endSeconds": 281.08,
+            "sourceCueStart": 16,
+            "sourceCueEnd": 18
+          }
+        },
+        {
+          "id": "s2-6-03",
+          "question": "أي طريقة استخدمها الدرس لقراءة secret في Colab؟",
+          "options": [
+            {
+              "id": "w3",
+              "text": "PdfReader",
+              "feedback": "لقراءة PDF."
+            },
+            {
+              "id": "correct",
+              "text": "userdata.get(\"OPENAI_API_KEY\")",
+              "feedback": "بعد from google.colab import userdata وبالاسم الصحيح."
+            },
+            {
+              "id": "w1",
+              "text": "print(\"OPENAI_API_KEY\")",
+              "feedback": "يطبع الاسم فقط."
+            },
+            {
+              "id": "w2",
+              "text": "uv --version",
+              "feedback": "يفحص uv."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "بعد from google.colab import userdata وبالاسم الصحيح.",
+          "review": {
+            "startSeconds": 251.08,
+            "endSeconds": 311.08,
+            "sourceCueStart": 18,
+            "sourceCueEnd": 19
+          }
+        },
+        {
+          "id": "s2-6-04",
+          "question": "لو مكتبة pypdf غير موجودة في Colab، إيه طريقة التثبيت المعروضة؟",
+          "options": [
+            {
+              "id": "correct",
+              "text": "!pip install pypdf",
+              "feedback": "علامة ! تشغل أمر shell في notebook."
+            },
+            {
+              "id": "w1",
+              "text": "import فقط مهما كانت الحزمة غائبة",
+              "feedback": "الاستيراد لا يثبت الحزمة."
+            },
+            {
+              "id": "w2",
+              "text": "تغيير اسم CV",
+              "feedback": "لا يثبت المكتبة."
+            },
+            {
+              "id": "w3",
+              "text": "إلغاء الـAPI key",
+              "feedback": "لا يحل مشكلة الحزمة."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "علامة ! تشغل أمر shell في notebook.",
+          "review": {
+            "startSeconds": 311.08,
+            "endSeconds": 401.08,
+            "sourceCueStart": 20,
+            "sourceCueEnd": 22
+          }
+        },
+        {
+          "id": "s2-6-05",
+          "question": "لو الكود لا يجد mycv.pdf في Colab، تبدأ بإيه؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "تغيير model فقط",
+              "feedback": "المشكلة في الملف قبل النموذج."
+            },
+            {
+              "id": "w2",
+              "text": "إظهار المفتاح",
+              "feedback": "لا يساعد في العثور على الملف."
+            },
+            {
+              "id": "w3",
+              "text": "حذف كود القراءة",
+              "feedback": "الملف مطلوب للتطبيق."
+            },
+            {
+              "id": "correct",
+              "text": "ارفع الملف للبيئة وراجع الاسم والمسار",
+              "feedback": "لازم الملف يكون متاحًا في المسار الذي يقرأه الكود."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "لازم الملف يكون متاحًا في المسار الذي يقرأه الكود.",
+          "review": {
+            "startSeconds": 371.08,
+            "endSeconds": 433.58,
+            "sourceCueStart": 22,
+            "sourceCueEnd": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "section-2-lesson-2.6-v1",
+      "version": 1,
+      "websiteLessonTitle": "2.6 Your First GenAI Application",
+      "sourceFile": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+      "questions": [
+        {
+          "id": "s2-4-01",
+          "question": "إيه الفرق بين goal وscenario في Chat with CV؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "الاتنين اسم النموذج",
+              "feedback": "النموذج قرار منفصل."
+            },
+            {
+              "id": "w2",
+              "text": "goal هو API key",
+              "feedback": "المفتاح وسيلة وصول."
+            },
+            {
+              "id": "w3",
+              "text": "scenario هو السعر فقط",
+              "feedback": "السعر جزء من اختيار النموذج."
+            },
+            {
+              "id": "correct",
+              "text": "goal النتيجة المطلوبة وscenario خطوات الوصول لها",
+              "feedback": "الهدف الإجابة عن CV والسيناريو يحدد القراءة والسؤال والرد."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الهدف الإجابة عن CV والسيناريو يحدد القراءة والسؤال والرد.",
+          "review": {
+            "startSeconds": 72.0,
+            "endSeconds": 222.0,
+            "sourceCueStart": 24,
+            "sourceCueEnd": 69
+          }
+        },
+        {
+          "id": "s2-4-02",
+          "question": "لو التطبيق يقرأ نص CV ويجيب عنه، تختار الموديل بناءً على إيه؟",
+          "options": [
+            {
+              "id": "w2",
+              "text": "دعم الفيديو فقط",
+              "feedback": "المهمة نصية."
+            },
+            {
+              "id": "w3",
+              "text": "الاسم الأقصر",
+              "feedback": "لا يحدد الجودة."
+            },
+            {
+              "id": "correct",
+              "text": "دعم النص والسياق والتكلفة وجودة التجربة",
+              "feedback": "اختيار النموذج يعتمد على متطلبات المهمة."
+            },
+            {
+              "id": "w1",
+              "text": "أغلى موديل دائمًا",
+              "feedback": "التكلفة لا تضمن الملاءمة."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "اختيار النموذج يعتمد على متطلبات المهمة.",
+          "review": {
+            "startSeconds": 222.0,
+            "endSeconds": 298.0,
+            "sourceCueStart": 70,
+            "sourceCueEnd": 102
+          }
+        },
+        {
+          "id": "s2-4-03",
+          "question": "إيه أفضل تعامل مع API key؟",
+          "options": [
+            {
+              "id": "w3",
+              "text": "طباعته كاملًا للتجربة",
+              "feedback": "قد يتسرب عبر المخرجات."
+            },
+            {
+              "id": "correct",
+              "text": "حفظه بسرية وعدم مشاركته",
+              "feedback": "المفتاح يشبه كلمة مرور للوصول للخدمة."
+            },
+            {
+              "id": "w1",
+              "text": "نشره في الكود",
+              "feedback": "قد يسمح باستخدام حسابك."
+            },
+            {
+              "id": "w2",
+              "text": "إرساله مع سؤال CV",
+              "feedback": "ليس جزءًا من السؤال."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "المفتاح يشبه كلمة مرور للوصول للخدمة.",
+          "review": {
+            "startSeconds": 503.86,
+            "endSeconds": 544.86,
+            "sourceCueStart": 171,
+            "sourceCueEnd": 183
+          }
+        },
+        {
+          "id": "s2-4-04",
+          "question": "في التشغيل المحلي، إيه دور load_dotenv وos.getenv؟",
+          "options": [
+            {
+              "id": "correct",
+              "text": "تحميل إعدادات .env ثم قراءة قيمة المفتاح",
+              "feedback": "تفصل الإعدادات عن الكود؛ .env ليس تشفيرًا بحد ذاته."
+            },
+            {
+              "id": "w1",
+              "text": "تشفير PDF",
+              "feedback": "ليست أدوات تشفير."
+            },
+            {
+              "id": "w2",
+              "text": "تدريب LLM",
+              "feedback": "لا علاقة بالتدريب."
+            },
+            {
+              "id": "w3",
+              "text": "إرسال prompt",
+              "feedback": "قراءة المفتاح تسبق طلب النموذج."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "تفصل الإعدادات عن الكود؛ .env ليس تشفيرًا بحد ذاته.",
+          "review": {
+            "startSeconds": 832.86,
+            "endSeconds": 967.86,
+            "sourceCueStart": 326,
+            "sourceCueEnd": 391
+          }
+        },
+        {
+          "id": "s2-4-05",
+          "question": "إيه الفرق بين system وuser داخل messages؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "system هو كلمة المرور",
+              "feedback": "ليس بيانات اعتماد."
+            },
+            {
+              "id": "w2",
+              "text": "user اسم المكتبة",
+              "feedback": "هو دور رسالة."
+            },
+            {
+              "id": "w3",
+              "text": "الاتنين HTTP methods",
+              "feedback": "هما أدوار رسائل."
+            },
+            {
+              "id": "correct",
+              "text": "system يحدد الدور والتعليمات وuser يحمل طلب المستخدم",
+              "feedback": "كل رسالة لها role وcontent."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "كل رسالة لها role وcontent.",
+          "review": {
+            "startSeconds": 1210.86,
+            "endSeconds": 1348.86,
+            "sourceCueStart": 476,
+            "sourceCueEnd": 543
+          }
+        },
+        {
+          "id": "s2-4-06",
+          "question": "بعد تجهيز messages وmodel، إيه خطوة إرسالها في المثال؟",
+          "options": [
+            {
+              "id": "w2",
+              "text": "print(messages) فقط",
+              "feedback": "يعرض الرسائل دون إرسال."
+            },
+            {
+              "id": "w3",
+              "text": "uv sync فقط",
+              "feedback": "يجهز البيئة."
+            },
+            {
+              "id": "correct",
+              "text": "client.chat.completions.create(...)",
+              "feedback": "الاستدعاء يرسل النموذج والرسائل للخدمة."
+            },
+            {
+              "id": "w1",
+              "text": "PdfReader فقط",
+              "feedback": "يقرأ الملف وليس النموذج."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الاستدعاء يرسل النموذج والرسائل للخدمة.",
+          "review": {
+            "startSeconds": 1479.86,
+            "endSeconds": 1756.86,
+            "sourceCueStart": 591,
+            "sourceCueEnd": 701
+          }
+        },
+        {
+          "id": "s2-4-07",
+          "question": "في استجابة Chat Completions المعروضة، إزاي تستخرج نص أول إجابة؟",
+          "options": [
+            {
+              "id": "w3",
+              "text": "print(model)",
+              "feedback": "يطبع اسم النموذج فقط."
+            },
+            {
+              "id": "correct",
+              "text": "response.choices[0].message.content",
+              "feedback": "تصل إلى محتوى الرسالة في أول choice."
+            },
+            {
+              "id": "w1",
+              "text": "response[1] دائمًا",
+              "feedback": "لا يطابق بنية المثال."
+            },
+            {
+              "id": "w2",
+              "text": "response.api_key",
+              "feedback": "المفتاح ليس نص الإجابة."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "تصل إلى محتوى الرسالة في أول choice.",
+          "review": {
+            "startSeconds": 1804.86,
+            "endSeconds": 1852.86,
+            "sourceCueStart": 726,
+            "sourceCueEnd": 748
+          }
+        },
+        {
+          "id": "s2-4-08",
+          "question": "ليه نستخدم pypdf في التطبيق؟",
+          "options": [
+            {
+              "id": "correct",
+              "text": "استخراج النص من صفحات CV PDF",
+              "feedback": "النص المستخرج يدخل في سياق النموذج."
+            },
+            {
+              "id": "w1",
+              "text": "إصدار API key",
+              "feedback": "المكتبة لا تصدر مفاتيح."
+            },
+            {
+              "id": "w2",
+              "text": "إنشاء موديل جديد",
+              "feedback": "ليست مكتبة تدريب."
+            },
+            {
+              "id": "w3",
+              "text": "تشغيل uv",
+              "feedback": "ليست مدير حزم."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "النص المستخرج يدخل في سياق النموذج.",
+          "review": {
+            "startSeconds": 1896.86,
+            "endSeconds": 2271.86,
+            "sourceCueStart": 771,
+            "sourceCueEnd": 836
+          }
+        },
+        {
+          "id": "s2-4-09",
+          "question": "إزاي نخلي المستخدم يسأل أكتر من مرة؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "استدعاء واحد فقط",
+              "feedback": "يتيح سؤالًا واحدًا."
+            },
+            {
+              "id": "w2",
+              "text": "إعادة تثبيت المكتبات لكل سؤال",
+              "feedback": "غير مطلوب."
+            },
+            {
+              "id": "w3",
+              "text": "طباعة المفتاح كل مرة",
+              "feedback": "غير آمن ولا يكرر منطق المحادثة."
+            },
+            {
+              "id": "correct",
+              "text": "حلقة while مع شرط خروج واضح",
+              "feedback": "الحلقة تكرر استقبال السؤال وإرسال الرد حتى الخروج."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الحلقة تكرر استقبال السؤال وإرسال الرد حتى الخروج.",
+          "review": {
+            "startSeconds": 2468.86,
+            "endSeconds": 2670.86,
+            "sourceCueStart": 871,
+            "sourceCueEnd": 901
+          }
+        }
+      ]
+    },
+    {
+      "id": "section-2-lesson-2.7-v1",
+      "version": 1,
+      "websiteLessonTitle": "2.7 AI Generated Code",
+      "sourceFile": "5 - AI Generated Project Code.mp4.srt",
+      "questions": [
+        {
+          "id": "s2-5-01",
+          "question": "إيه الفكرة الأساسية من AI Generated Code؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "قبول أي كود دون فهم",
+              "feedback": "الدرس يوضح أهمية فهم المخرجات."
+            },
+            {
+              "id": "w2",
+              "text": "حفظ كل سطر",
+              "feedback": "الهدف تطبيق المفاهيم."
+            },
+            {
+              "id": "w3",
+              "text": "ترك الهدف للـAI بالكامل",
+              "feedback": "المهندس يحدد السيناريو."
+            },
+            {
+              "id": "correct",
+              "text": "تصميم الحل وفهمه ثم توجيه AI لكتابة الكود",
+              "feedback": "التركيز على التفكير الهندسي لا مجرد كتابة الأسطر."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "التركيز على التفكير الهندسي لا مجرد كتابة الأسطر.",
+          "review": {
+            "startSeconds": 9.0,
+            "endSeconds": 64.0,
+            "sourceCueStart": 4,
+            "sourceCueEnd": 24
+          }
+        },
+        {
+          "id": "s2-5-02",
+          "question": "أي طلب أفضل لتوليد التطبيق؟",
+          "options": [
+            {
+              "id": "w2",
+              "text": "اكتب أي كود",
+              "feedback": "لا يحدد الهدف."
+            },
+            {
+              "id": "w3",
+              "text": "اكتب اسم المكتبة فقط",
+              "feedback": "لا يصف التدفق المطلوب."
+            },
+            {
+              "id": "correct",
+              "text": "حدد قراءة PDF واستخراج النص والموديل والأسئلة وشكل الرد",
+              "feedback": "وصف السيناريو والمتطلبات يوجه توليد الكود."
+            },
+            {
+              "id": "w1",
+              "text": "اعمل حاجة AI",
+              "feedback": "طلب غامض."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "وصف السيناريو والمتطلبات يوجه توليد الكود.",
+          "review": {
+            "startSeconds": 66.0,
+            "endSeconds": 128.0,
+            "sourceCueStart": 26,
+            "sourceCueEnd": 55
+          }
+        },
+        {
+          "id": "s2-5-03",
+          "question": "لو AI حط المفتاح داخل الكود واستخدم pip بينما المشروع uv، تعمل إيه؟",
+          "options": [
+            {
+              "id": "w3",
+              "text": "احذف كل المكتبات",
+              "feedback": "التطبيق يحتاج اعتماديات."
+            },
+            {
+              "id": "correct",
+              "text": "اطلب .env واستخدام uv ومكتبة العميل المناسبة",
+              "feedback": "صحح الكود وفق متطلبات المشروع وأفضل الممارسات."
+            },
+            {
+              "id": "w1",
+              "text": "انشر المفتاح",
+              "feedback": "يعرض الاعتماد للخطر."
+            },
+            {
+              "id": "w2",
+              "text": "اترك كل شيء كما هو",
+              "feedback": "لا يطابق البيئة المطلوبة."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "صحح الكود وفق متطلبات المشروع وأفضل الممارسات.",
+          "review": {
+            "startSeconds": 194.0,
+            "endSeconds": 259.0,
+            "sourceCueStart": 89,
+            "sourceCueEnd": 121
+          }
+        },
+        {
+          "id": "s2-5-04",
+          "question": "ليه الكود يستخدم raise عند غياب المفتاح؟",
+          "options": [
+            {
+              "id": "correct",
+              "text": "يرفع استثناء واضح بدل متابعة طلب بلا اعتماد",
+              "feedback": "الاستثناء يوقف المسار ما لم تتم معالجته."
+            },
+            {
+              "id": "w1",
+              "text": "يخلق مفتاحًا تلقائيًا",
+              "feedback": "raise لا يصدر مفتاحًا."
+            },
+            {
+              "id": "w2",
+              "text": "يخفي الخطأ",
+              "feedback": "يعلن الخطأ."
+            },
+            {
+              "id": "w3",
+              "text": "يقرأ PDF",
+              "feedback": "لا علاقة له بقراءة الملف."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الاستثناء يوقف المسار ما لم تتم معالجته.",
+          "review": {
+            "startSeconds": 378.0,
+            "endSeconds": 446.0,
+            "sourceCueStart": 179,
+            "sourceCueEnd": 206
+          }
+        },
+        {
+          "id": "s2-5-05",
+          "question": "لو تستخدم OpenAI SDK مع OpenRouter وفق الدرس، إيه اللي يتحدد؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "مفتاح OpenAI لأي مزود دون تغيير",
+              "feedback": "المفاتيح مرتبطة بالمزود."
+            },
+            {
+              "id": "w2",
+              "text": "اسم CV فقط",
+              "feedback": "لا يحدد وجهة الاتصال."
+            },
+            {
+              "id": "w3",
+              "text": "درجة الحرارة فقط",
+              "feedback": "لا تحدد المصادقة أو العنوان."
+            },
+            {
+              "id": "correct",
+              "text": "base_url ومفتاح المزود ومعرف موديل متوافق",
+              "feedback": "العميل يتصل بعنوان المزود الصحيح مع اعتماداته."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "العميل يتصل بعنوان المزود الصحيح مع اعتماداته.",
+          "review": {
+            "startSeconds": 448.0,
+            "endSeconds": 537.0,
+            "sourceCueStart": 208,
+            "sourceCueEnd": 247
+          }
+        },
+        {
+          "id": "s2-5-06",
+          "question": "ليه فصل استخراج PDF في function مفيد؟",
+          "options": [
+            {
+              "id": "w2",
+              "text": "عشان تخزن المفتاح علنًا",
+              "feedback": "لا علاقة له بالأسرار."
+            },
+            {
+              "id": "w3",
+              "text": "عشان تضمن صحة كل إجابات AI",
+              "feedback": "لا يضمن دقة النموذج."
+            },
+            {
+              "id": "correct",
+              "text": "تنظيم الكود وإعادة استخدام خطوة القراءة",
+              "feedback": "الدالة تعزل مسؤولية واضحة يمكن اختبارها."
+            },
+            {
+              "id": "w1",
+              "text": "عشان تلغي الحاجة للملف",
+              "feedback": "ما زال الملف مطلوبًا."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الدالة تعزل مسؤولية واضحة يمكن اختبارها.",
+          "review": {
+            "startSeconds": 548.0,
+            "endSeconds": 612.0,
+            "sourceCueStart": 254,
+            "sourceCueEnd": 291
+          }
+        },
+        {
+          "id": "s2-5-07",
+          "question": "لو الرد مش بالشكل المطلوب، تعمل إيه زي الدرس؟",
+          "options": [
+            {
+              "id": "w3",
+              "text": "توقف حفظ الكود",
+              "feedback": "لا يساعد في اختبار التعديل."
+            },
+            {
+              "id": "correct",
+              "text": "اطلب تعديلًا محددًا ثم اختبر النسخة الجديدة",
+              "feedback": "تحسين المتطلبات والتجربة المتكررة جزء من العمل."
+            },
+            {
+              "id": "w1",
+              "text": "تعتبر أي رد صحيح",
+              "feedback": "الشكل والدقة يحتاجان تحققًا."
+            },
+            {
+              "id": "w2",
+              "text": "تغير كل المشروع بلا سبب",
+              "feedback": "التعديل المحدد أسهل للمراجعة."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "تحسين المتطلبات والتجربة المتكررة جزء من العمل.",
+          "review": {
+            "startSeconds": 697.0,
+            "endSeconds": 879.0,
+            "sourceCueStart": 331,
+            "sourceCueEnd": 391
+          }
+        }
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "websiteLessonTitle": "2.8 AI Agent Code",
+      "reason": "No transcript supplied; do not create or activate quiz."
+    },
+    {
+      "websiteLessonTitle": "2.1 (not shown)",
+      "reason": "Not visible or supplied; do not infer title or content."
+    }
+  ]
+}

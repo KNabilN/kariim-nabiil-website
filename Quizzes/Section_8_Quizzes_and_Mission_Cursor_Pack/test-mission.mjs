@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {chunkWords,parseSections,search,aligned,answer,validateStage,runCase} from './mission-engine.mjs';
+import {readFileSync} from 'node:fs';
+const m=JSON.parse(readFileSync(new URL('./section-8-story-mission.bilingual.json',import.meta.url)));
+const q=JSON.parse(readFileSync(new URL('./section-8-quizzes.ar.json',import.meta.url)));
+let count=0;const check=x=>{assert.ok(x);count++};
+check(q.questions.length===29);
+for(const x of q.questions){check(x.options.length===4&&x.options.filter(o=>o.isCorrect).length===1&&x.options.every(o=>o.feedback)&&x.options.find(o=>o.isCorrect).id===x.correctOptionId&&x.review.start<x.review.end)}
+for(const s of m.stages)for(const k of ['title','dialogue','instruction','hint','success','failure'])check(s[k].en&&s[k].ar);
+check(chunkWords('a b c d e',3,1).join('|')==='a b c|c d e');
+check(search([1,0],1)[0].id==='volunteer');
+check(search([1,0],2)[1].id==='education');
+check(answer('graduation',search([1,0],1)).status==='missing');
+check(answer('graduation',search([1,0],2)).status==='supported');
+check(aligned(['a'],['a'],['a']));
+check(parseSections(JSON.stringify(m.stages[4].config.input)).length===2);
+for(const [id,value] of [['prepare','markdown'],['index',['read','split','embed','add']],['retrieve',2],['semantic','semantic'],['schema',['education','skills']],['align',['volunteer','education','skills','summary']],['deliver',m.stages[6].config.cases]])check(validateStage(id,value));
+check(!validateStage('retrieve',1));check(!validateStage('prepare','flat'));check(!validateStage('deliver',[]));
+for(const c of m.stages[6].config.cases)check(runCase(c));
+console.log(`${count} assertions passed`);

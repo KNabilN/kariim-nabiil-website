@@ -1,0 +1,7 @@
+# Validation
+- 34 questions / 136 choices, five source pairs. 31 questions are not individually flagged; all eight questions for 7.5 require actual video mapping verification, three explicitly flagged for topic placement.
+- SRT start/end values extracted from actual cue boundaries; reviewed cue ranges for topical relevance, not playback. Some ranges broad due to noisy speech transcription.
+- Node reference logic test: 27 assertions passed. No live provider calls.
+- Bilingual stage titles, instructions, options, hints and feedback supplied. Final website localization, persistence, UI and database tests not run.
+- Technical distinctions: RAG is not retraining; injecting a whole CV is augmentation but not necessarily retrieval. RAG does not guarantee truth. Higher embedding dimension does not automatically mean better accuracy. Keyword/semantic mock scores are not real retrieval metrics. Fixed-size overlap must be smaller than size. Semantic splitting may incur preprocessing cost; savings are workload-specific. Reranking cannot recover missing candidates; date/region and supersession are explicit application rules. Abstention and citation checks are engineering extensions.
+- Source mapping: last file is named 7 Indexing and Reranking while website says 7.5 How Vector Database Works; the transcript contains both. Actual published video identity/coverage not independently confirmed.

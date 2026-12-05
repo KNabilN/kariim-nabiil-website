@@ -1,0 +1,1847 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "section-2-programming-v1",
+  "language": "en",
+  "direction": "ltr",
+  "courseTitle": "Agentic Engineering",
+  "sectionNumber": "2",
+  "sectionTitle": "Programming Basics",
+  "purpose": "formative_learning",
+  "lessons": [
+    {
+      "quizId": "s2-programming-basics",
+      "lessonId": null,
+      "title": "Programming Basics",
+      "kind": "formative",
+      "sourceVideoFilename": "1 - Programming Basics.mp4",
+      "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+      "questions": [
+        {
+          "id": "s2-1-01",
+          "type": "single_choice",
+          "prompt": "Why do we store a value in a variable?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To call an API",
+              "feedback": "An API is a communication interface, not the purpose of a variable."
+            },
+            {
+              "id": "b",
+              "text": "To repeat code",
+              "feedback": "Repeating code is the role of loops."
+            },
+            {
+              "id": "c",
+              "text": "To manually fix the type of every value",
+              "feedback": "Python usually infers the type from the value."
+            },
+            {
+              "id": "d",
+              "text": "To reuse it later through a clear name",
+              "feedback": "A variable is a name linked to a value that can be used later."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "A variable is a name linked to a value that can be used later.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 284,
+            "endSeconds": 385,
+            "displayRange": "04:44–06:25",
+            "buttonLabel": "Review this point at 04:44"
+          }
+        },
+        {
+          "id": "s2-1-02",
+          "type": "single_choice",
+          "prompt": "Which of these values is a Boolean in Python?",
+          "options": [
+            {
+              "id": "a",
+              "text": "1.5",
+              "feedback": "This is a float."
+            },
+            {
+              "id": "b",
+              "text": "[True]",
+              "feedback": "This is a list containing a Boolean, not a Boolean itself."
+            },
+            {
+              "id": "c",
+              "text": "True",
+              "feedback": "True and False are Boolean values and begin with a capital letter."
+            },
+            {
+              "id": "d",
+              "text": "\"True\"",
+              "feedback": "This is a string because it is inside quotation marks."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "True and False are Boolean values and begin with a capital letter.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 387,
+            "endSeconds": 553,
+            "displayRange": "06:27–09:13",
+            "buttonLabel": "Review this point at 06:27"
+          }
+        },
+        {
+          "id": "s2-1-03",
+          "type": "single_choice",
+          "prompt": "What should you use to store several people's names in order?",
+          "options": [
+            {
+              "id": "a",
+              "text": "API key",
+              "feedback": "An API key is an access credential, not a data structure."
+            },
+            {
+              "id": "b",
+              "text": "list",
+              "feedback": "A list is an ordered collection of items and can also contain other lists."
+            },
+            {
+              "id": "c",
+              "text": "boolean",
+              "feedback": "A boolean is one logical value."
+            },
+            {
+              "id": "d",
+              "text": "float",
+              "feedback": "A float is a decimal number."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "A list is an ordered collection of items and can also contain other lists.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 563,
+            "endSeconds": 648,
+            "displayRange": "09:23–10:48",
+            "buttonLabel": "Review this point at 09:23"
+          }
+        },
+        {
+          "id": "s2-1-04",
+          "type": "single_choice",
+          "prompt": "What is an advantage of using a dictionary for a person's data?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Linking each value to a key such as name or age",
+              "feedback": "Keys explain what values mean instead of relying only on their order."
+            },
+            {
+              "id": "b",
+              "text": "All values must be numbers",
+              "feedback": "Dictionary values can have different types."
+            },
+            {
+              "id": "c",
+              "text": "It has no keys",
+              "feedback": "That is the opposite of how a dictionary works."
+            },
+            {
+              "id": "d",
+              "text": "It runs code automatically",
+              "feedback": "A dictionary is a data structure, not an execution mechanism."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Keys explain what values mean instead of relying only on their order.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 746,
+            "endSeconds": 883,
+            "displayRange": "12:26–14:43",
+            "buttonLabel": "Review this point at 12:26"
+          }
+        },
+        {
+          "id": "s2-1-05",
+          "type": "single_choice",
+          "prompt": "Given tools = [\"calculator\", \"screen\", \"laptop\"], what is tools[1]?",
+          "options": [
+            {
+              "id": "a",
+              "text": "calculator",
+              "feedback": "That is at index 0."
+            },
+            {
+              "id": "b",
+              "text": "laptop",
+              "feedback": "That is at index 2."
+            },
+            {
+              "id": "c",
+              "text": "An error",
+              "feedback": "Index 1 exists."
+            },
+            {
+              "id": "d",
+              "text": "screen",
+              "feedback": "Indexing starts at zero."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Indexing starts at zero.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 1261,
+            "endSeconds": 1323,
+            "displayRange": "21:01–22:03",
+            "buttonLabel": "Review this point at 21:01"
+          }
+        },
+        {
+          "id": "s2-1-06",
+          "type": "single_choice",
+          "prompt": "Which expression checks whether temperature equals 30?",
+          "options": [
+            {
+              "id": "a",
+              "text": "temperature > 30",
+              "feedback": "This only checks whether it is greater than 30."
+            },
+            {
+              "id": "b",
+              "text": "temperature != 30",
+              "feedback": "This checks for inequality."
+            },
+            {
+              "id": "c",
+              "text": "temperature == 30",
+              "feedback": "Two equals signs are used for comparison."
+            },
+            {
+              "id": "d",
+              "text": "temperature = 30",
+              "feedback": "This is an assignment."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Two equals signs are used for comparison.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 1437,
+            "endSeconds": 1491,
+            "displayRange": "23:57–24:51",
+            "buttonLabel": "Review this point at 23:57"
+          }
+        },
+        {
+          "id": "s2-1-07",
+          "type": "single_choice",
+          "prompt": "What do you use for another condition after an if statement?",
+          "options": [
+            {
+              "id": "a",
+              "text": "print",
+              "feedback": "print displays output."
+            },
+            {
+              "id": "b",
+              "text": "elif",
+              "feedback": "elif checks an alternative condition when the previous one is false."
+            },
+            {
+              "id": "c",
+              "text": "def",
+              "feedback": "def defines a function."
+            },
+            {
+              "id": "d",
+              "text": "import",
+              "feedback": "import loads a library or module."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "elif checks an alternative condition when the previous one is false.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 1576,
+            "endSeconds": 1687,
+            "displayRange": "26:16–28:07",
+            "buttonLabel": "Review this point at 26:16"
+          }
+        },
+        {
+          "id": "s2-1-08",
+          "type": "single_choice",
+          "prompt": "Which values does for i in range(3) iterate over?",
+          "options": [
+            {
+              "id": "a",
+              "text": "0, 1, 2",
+              "feedback": "range(3) starts at zero and does not include 3."
+            },
+            {
+              "id": "b",
+              "text": "1, 2, 3",
+              "feedback": "The default starting value is zero."
+            },
+            {
+              "id": "c",
+              "text": "0, 1, 2, 3",
+              "feedback": "The ending value is not included."
+            },
+            {
+              "id": "d",
+              "text": "3 only",
+              "feedback": "range produces a sequence."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "range(3) starts at zero and does not include 3.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 1961,
+            "endSeconds": 2019,
+            "displayRange": "32:41–33:39",
+            "buttonLabel": "Review this point at 32:41"
+          }
+        },
+        {
+          "id": "s2-1-09",
+          "type": "single_choice",
+          "prompt": "With x = 0, what happens in while x < 5 if x never changes?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The loop runs once",
+              "feedback": "Nothing makes the condition become false."
+            },
+            {
+              "id": "b",
+              "text": "x increases automatically",
+              "feedback": "A while loop does not increment a variable automatically."
+            },
+            {
+              "id": "c",
+              "text": "It changes into a for loop",
+              "feedback": "The loop type does not change."
+            },
+            {
+              "id": "d",
+              "text": "The condition stays true, so the loop may run forever",
+              "feedback": "The condition must change or the program must exit the loop."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "The condition must change or the program must exit the loop.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 2149,
+            "endSeconds": 2221,
+            "displayRange": "35:49–37:01",
+            "buttonLabel": "Review this point at 35:49"
+          }
+        },
+        {
+          "id": "s2-1-10",
+          "type": "single_choice",
+          "prompt": "After defining a function with def, how do you run it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Always use import",
+              "feedback": "A local function does not need to be imported."
+            },
+            {
+              "id": "b",
+              "text": "Define it again each time",
+              "feedback": "You can call the existing definition."
+            },
+            {
+              "id": "c",
+              "text": "Call it by name followed by parentheses",
+              "feedback": "Defining a function does not automatically run its body."
+            },
+            {
+              "id": "d",
+              "text": "Write only its name",
+              "feedback": "Writing only the name refers to the function without calling it."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Call the function by name followed by parentheses; defining it does not run its body.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 2319,
+            "endSeconds": 2395,
+            "displayRange": "38:39–39:55",
+            "buttonLabel": "Review this point at 38:39"
+          }
+        },
+        {
+          "id": "s2-1-11",
+          "type": "single_choice",
+          "prompt": "Which structure helps you handle code that may raise an exception?",
+          "options": [
+            {
+              "id": "a",
+              "text": "print only",
+              "feedback": "Printing does not catch an exception."
+            },
+            {
+              "id": "b",
+              "text": "try / except",
+              "feedback": "It lets you handle an expected exception instead of leaving it unhandled."
+            },
+            {
+              "id": "c",
+              "text": "list",
+              "feedback": "A list is a data structure."
+            },
+            {
+              "id": "d",
+              "text": "class only",
+              "feedback": "Defining a class does not automatically handle exceptions."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "try / except lets you handle an expected exception instead of leaving it unhandled.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 2551,
+            "endSeconds": 2682.84,
+            "displayRange": "42:31–44:42",
+            "buttonLabel": "Review this point at 42:31"
+          }
+        },
+        {
+          "id": "s2-1-12",
+          "type": "single_choice",
+          "prompt": "What is the difference between a class and an instance?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A class is a blueprint, and an instance is an object built from it",
+              "feedback": "Think of a student data blueprint and separate objects for individual students."
+            },
+            {
+              "id": "b",
+              "text": "They are always the same object",
+              "feedback": "A blueprint can be used to create many objects."
+            },
+            {
+              "id": "c",
+              "text": "An instance is an external library",
+              "feedback": "An instance is an object created from a class."
+            },
+            {
+              "id": "d",
+              "text": "A class is only a number",
+              "feedback": "A class defines structure and behavior."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "A class is a blueprint, and each instance is a separate object built from it.",
+          "review": {
+            "sourceVideoFilename": "1 - Programming Basics.mp4",
+            "sourceSrtFilename": "1 - Programming Basics.mp4.srt",
+            "startSeconds": 2709,
+            "endSeconds": 2986,
+            "displayRange": "45:09–49:46",
+            "buttonLabel": "Review this point at 45:09"
+          }
+        }
+      ],
+      "lessonNumber": "2.2",
+      "displayTitle": "Programming Basics",
+      "sectionNumber": "2",
+      "sectionTitle": "Programming Basics",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s2-api",
+      "lessonId": null,
+      "title": "API",
+      "kind": "formative",
+      "sourceVideoFilename": "2 - API.mp4",
+      "sourceSrtFilename": "2 - API.mp4.srt",
+      "questions": [
+        {
+          "id": "s2-2-01",
+          "type": "single_choice",
+          "prompt": "Why would a restaurant app use a maps API?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To own Google's source code",
+              "feedback": "Using an interface does not provide the service's internal source code."
+            },
+            {
+              "id": "b",
+              "text": "To remove the need for a server",
+              "feedback": "The service may run on an external server."
+            },
+            {
+              "id": "c",
+              "text": "Because all services are free",
+              "feedback": "Pricing varies by service."
+            },
+            {
+              "id": "d",
+              "text": "To use an existing service without building maps from scratch",
+              "feedback": "An API lets applications communicate through a defined interface."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "An API lets applications use an existing service through a defined interface.",
+          "review": {
+            "sourceVideoFilename": "2 - API.mp4",
+            "sourceSrtFilename": "2 - API.mp4.srt",
+            "startSeconds": 27,
+            "endSeconds": 201,
+            "displayRange": "00:27–03:21",
+            "buttonLabel": "Review this point at 00:27"
+          }
+        },
+        {
+          "id": "s2-2-02",
+          "type": "single_choice",
+          "prompt": "What should you review before sending a request to a new service?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the Python filename",
+              "feedback": "A filename does not describe the service interface."
+            },
+            {
+              "id": "b",
+              "text": "Any random URL",
+              "feedback": "You must use the correct endpoint."
+            },
+            {
+              "id": "c",
+              "text": "API documentation",
+              "feedback": "Documentation explains endpoints, request methods, and data."
+            },
+            {
+              "id": "d",
+              "text": "The website interface color",
+              "feedback": "Interface colors do not define an API contract."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "API documentation explains endpoints, request methods, and data.",
+          "review": {
+            "sourceVideoFilename": "2 - API.mp4",
+            "sourceSrtFilename": "2 - API.mp4.srt",
+            "startSeconds": 360,
+            "endSeconds": 480.84,
+            "displayRange": "06:00–08:00",
+            "buttonLabel": "Review this point at 06:00"
+          }
+        },
+        {
+          "id": "s2-2-03",
+          "type": "single_choice",
+          "prompt": "In the menu-data example, which method retrieves data?",
+          "options": [
+            {
+              "id": "a",
+              "text": "DELETE",
+              "feedback": "DELETE is used to remove data."
+            },
+            {
+              "id": "b",
+              "text": "GET",
+              "feedback": "GET retrieves data in this example."
+            },
+            {
+              "id": "c",
+              "text": "POST",
+              "feedback": "POST is used to send or create data in this example."
+            },
+            {
+              "id": "d",
+              "text": "PUT",
+              "feedback": "PUT is used to update or replace data."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "GET retrieves data in this example.",
+          "review": {
+            "sourceVideoFilename": "2 - API.mp4",
+            "sourceSrtFilename": "2 - API.mp4.srt",
+            "startSeconds": 480.84,
+            "endSeconds": 553.84,
+            "displayRange": "08:00–09:13",
+            "buttonLabel": "Review this point at 08:00"
+          }
+        },
+        {
+          "id": "s2-2-04",
+          "type": "single_choice",
+          "prompt": "Which method would you choose to remove a menu item through the shown API?",
+          "options": [
+            {
+              "id": "a",
+              "text": "DELETE",
+              "feedback": "DELETE requests removal of the resource."
+            },
+            {
+              "id": "b",
+              "text": "GET",
+              "feedback": "GET reads the resource."
+            },
+            {
+              "id": "c",
+              "text": "POST",
+              "feedback": "POST sends data for processing or creation."
+            },
+            {
+              "id": "d",
+              "text": "PUT",
+              "feedback": "PUT updates or replaces the resource."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "DELETE requests removal of the resource.",
+          "review": {
+            "sourceVideoFilename": "2 - API.mp4",
+            "sourceSrtFilename": "2 - API.mp4.srt",
+            "startSeconds": 480.84,
+            "endSeconds": 553.84,
+            "displayRange": "08:00–09:13",
+            "buttonLabel": "Review this point at 08:00"
+          }
+        },
+        {
+          "id": "s2-2-05",
+          "type": "single_choice",
+          "prompt": "Where do you put category=phones when the documentation requires a query parameter?",
+          "options": [
+            {
+              "id": "a",
+              "text": "In the library name",
+              "feedback": "A library name is not a parameter."
+            },
+            {
+              "id": "b",
+              "text": "In the status code",
+              "feedback": "A status code is part of the response."
+            },
+            {
+              "id": "c",
+              "text": "In the method name",
+              "feedback": "The method defines the type of operation."
+            },
+            {
+              "id": "d",
+              "text": "In the query string after ?",
+              "feedback": "Query parameters are part of the URL and can be used for filters."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Put query parameters in the URL query string, after ?.",
+          "review": {
+            "sourceVideoFilename": "2 - API.mp4",
+            "sourceSrtFilename": "2 - API.mp4.srt",
+            "startSeconds": 653.84,
+            "endSeconds": 715.84,
+            "displayRange": "10:53–11:55",
+            "buttonLabel": "Review this point at 10:53"
+          }
+        },
+        {
+          "id": "s2-2-06",
+          "type": "single_choice",
+          "prompt": "Where should you put an API key when the documentation requires an Authorization header?",
+          "options": [
+            {
+              "id": "a",
+              "text": "In the model name",
+              "feedback": "A model name is not an API key."
+            },
+            {
+              "id": "b",
+              "text": "In the URL even though the documentation requires a header",
+              "feedback": "Follow the location specified by the documentation."
+            },
+            {
+              "id": "c",
+              "text": "In the request headers",
+              "feedback": "The header carries credentials according to the service contract."
+            },
+            {
+              "id": "d",
+              "text": "In the response body",
+              "feedback": "The response arrives after the request."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Put the API key in the request headers as specified by the documentation.",
+          "review": {
+            "sourceVideoFilename": "2 - API.mp4",
+            "sourceSrtFilename": "2 - API.mp4.srt",
+            "startSeconds": 715.84,
+            "endSeconds": 769.84,
+            "displayRange": "11:55–12:49",
+            "buttonLabel": "Review this point at 11:55"
+          }
+        },
+        {
+          "id": "s2-2-07",
+          "type": "single_choice",
+          "prompt": "Where do you put the JSON data needed to create a record with POST?",
+          "options": [
+            {
+              "id": "a",
+              "text": "In the server name",
+              "feedback": "The address identifies the destination."
+            },
+            {
+              "id": "b",
+              "text": "In the request body",
+              "feedback": "The request body carries the data being sent."
+            },
+            {
+              "id": "c",
+              "text": "In the status code",
+              "feedback": "The status code describes the response."
+            },
+            {
+              "id": "d",
+              "text": "In the HTTP method name",
+              "feedback": "The method name only identifies the operation type."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The request body carries the data being sent.",
+          "review": {
+            "sourceVideoFilename": "2 - API.mp4",
+            "sourceSrtFilename": "2 - API.mp4.srt",
+            "startSeconds": 822.84,
+            "endSeconds": 856.84,
+            "displayRange": "13:42–14:16",
+            "buttonLabel": "Review this point at 13:42"
+          }
+        },
+        {
+          "id": "s2-2-08",
+          "type": "single_choice",
+          "prompt": "What does an HTTP 404 response usually mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The requested resource was not found",
+              "feedback": "404 means the resource could not be found."
+            },
+            {
+              "id": "b",
+              "text": "The request succeeded",
+              "feedback": "404 is not a success status."
+            },
+            {
+              "id": "c",
+              "text": "The model was trained",
+              "feedback": "It is unrelated to model training."
+            },
+            {
+              "id": "d",
+              "text": "You must change programming languages",
+              "feedback": "Check the resource and endpoint first."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "HTTP 404 means the requested resource was not found.",
+          "review": {
+            "sourceVideoFilename": "2 - API.mp4",
+            "sourceSrtFilename": "2 - API.mp4.srt",
+            "startSeconds": 777.84,
+            "endSeconds": 807.84,
+            "displayRange": "12:57–13:27",
+            "buttonLabel": "Review this point at 12:57"
+          }
+        },
+        {
+          "id": "s2-2-09",
+          "type": "single_choice",
+          "prompt": "According to the lesson, what can you use if n8n has no ready-made integration for a service?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Remove the service",
+              "feedback": "A missing ready-made node does not prevent API use."
+            },
+            {
+              "id": "b",
+              "text": "Enter a random address",
+              "feedback": "You need a documented endpoint."
+            },
+            {
+              "id": "c",
+              "text": "Skip the credentials",
+              "feedback": "Credentials may still be required."
+            },
+            {
+              "id": "d",
+              "text": "HTTP Request node",
+              "feedback": "You can configure a general request using the service documentation."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Use an HTTP Request node and configure it from the service documentation.",
+          "review": {
+            "sourceVideoFilename": "2 - API.mp4",
+            "sourceSrtFilename": "2 - API.mp4.srt",
+            "startSeconds": 1251.84,
+            "endSeconds": 1358.84,
+            "displayRange": "20:51–22:38",
+            "buttonLabel": "Review this point at 20:51"
+          }
+        }
+      ],
+      "lessonNumber": "2.3",
+      "displayTitle": "API",
+      "sectionNumber": "2",
+      "sectionTitle": "Programming Basics",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s2-environment",
+      "lessonId": null,
+      "title": "Environment",
+      "kind": "formative",
+      "sourceVideoFilename": "3 - Environment.mp4",
+      "sourceSrtFilename": "3 - Environment.mp4.srt",
+      "questions": [
+        {
+          "id": "s2-3-01",
+          "type": "single_choice",
+          "prompt": "What is Cursor's role in the lesson?",
+          "options": [
+            {
+              "id": "a",
+              "text": "An LLM API key",
+              "feedback": "An API key is a credential."
+            },
+            {
+              "id": "b",
+              "text": "A PDF file",
+              "feedback": "Cursor is not a PDF document."
+            },
+            {
+              "id": "c",
+              "text": "A database",
+              "feedback": "Cursor is not a database."
+            },
+            {
+              "id": "d",
+              "text": "An IDE for writing and managing code",
+              "feedback": "It is a development environment that helps you write code."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Cursor is an IDE that helps you write and manage code.",
+          "review": {
+            "sourceVideoFilename": "3 - Environment.mp4",
+            "sourceSrtFilename": "3 - Environment.mp4.srt",
+            "startSeconds": 26,
+            "endSeconds": 99,
+            "displayRange": "00:26–01:39",
+            "buttonLabel": "Review this point at 00:26"
+          }
+        },
+        {
+          "id": "s2-3-02",
+          "type": "single_choice",
+          "prompt": "Why do we use a virtual environment?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To remove Python",
+              "feedback": "Python is still required."
+            },
+            {
+              "id": "b",
+              "text": "To upload files to the internet",
+              "feedback": "Dependency isolation does not upload files."
+            },
+            {
+              "id": "c",
+              "text": "To isolate the project's Python dependencies",
+              "feedback": "Isolation reduces package conflicts, but it is not a complete security boundary."
+            },
+            {
+              "id": "d",
+              "text": "To completely isolate any malicious code",
+              "feedback": "A virtual environment is not a security sandbox."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "A virtual environment isolates project dependencies and reduces package conflicts; it is not a security sandbox.",
+          "review": {
+            "sourceVideoFilename": "3 - Environment.mp4",
+            "sourceSrtFilename": "3 - Environment.mp4.srt",
+            "startSeconds": 235,
+            "endSeconds": 374.2,
+            "displayRange": "03:55–06:14",
+            "buttonLabel": "Review this point at 03:55"
+          }
+        },
+        {
+          "id": "s2-3-03",
+          "type": "single_choice",
+          "prompt": "Which command checks whether uv is available and displays its version?",
+          "options": [
+            {
+              "id": "a",
+              "text": "print(uv)",
+              "feedback": "This is not a terminal version check."
+            },
+            {
+              "id": "b",
+              "text": "uv --version",
+              "feedback": "This displays the tool's version when it is available."
+            },
+            {
+              "id": "c",
+              "text": "uv run first.py",
+              "feedback": "This runs a file."
+            },
+            {
+              "id": "d",
+              "text": "uv sync",
+              "feedback": "This synchronizes dependencies."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "uv --version displays the installed version when uv is available.",
+          "review": {
+            "sourceVideoFilename": "3 - Environment.mp4",
+            "sourceSrtFilename": "3 - Environment.mp4.srt",
+            "startSeconds": 324.2,
+            "endSeconds": 342.2,
+            "displayRange": "05:24–05:42",
+            "buttonLabel": "Review this point at 05:24"
+          }
+        },
+        {
+          "id": "s2-3-04",
+          "type": "single_choice",
+          "prompt": "What does uv sync do in a project?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Synchronizes project dependencies and prepares the environment",
+              "feedback": "It prepares the project environment from its configuration."
+            },
+            {
+              "id": "b",
+              "text": "Generates an API key",
+              "feedback": "It does not issue API keys."
+            },
+            {
+              "id": "c",
+              "text": "Uploads a CV",
+              "feedback": "It does not upload files."
+            },
+            {
+              "id": "d",
+              "text": "Sends an HTTP request to a model",
+              "feedback": "It is not an LLM call."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "uv sync prepares the environment and synchronizes the project's dependencies.",
+          "review": {
+            "sourceVideoFilename": "3 - Environment.mp4",
+            "sourceSrtFilename": "3 - Environment.mp4.srt",
+            "startSeconds": 366.2,
+            "endSeconds": 402.2,
+            "displayRange": "06:06–06:42",
+            "buttonLabel": "Review this point at 06:06"
+          }
+        },
+        {
+          "id": "s2-3-05",
+          "type": "single_choice",
+          "prompt": "After saving first.py, how do you run it as shown in the lesson?",
+          "options": [
+            {
+              "id": "a",
+              "text": "uv add first.py",
+              "feedback": "uv add is for adding dependencies."
+            },
+            {
+              "id": "b",
+              "text": "first.pdf",
+              "feedback": "This is not a Python execution command."
+            },
+            {
+              "id": "c",
+              "text": "uv --version",
+              "feedback": "This only displays the uv version."
+            },
+            {
+              "id": "d",
+              "text": "uv run first.py",
+              "feedback": "This runs the script inside the project environment."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "uv run first.py runs the script inside the project environment.",
+          "review": {
+            "sourceVideoFilename": "3 - Environment.mp4",
+            "sourceSrtFilename": "3 - Environment.mp4.srt",
+            "startSeconds": 570.2,
+            "endSeconds": 604.2,
+            "displayRange": "09:30–10:04",
+            "buttonLabel": "Review this point at 09:30"
+          }
+        }
+      ],
+      "lessonNumber": "2.4",
+      "displayTitle": "Environment",
+      "sectionNumber": "2",
+      "sectionTitle": "Programming Basics",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s2-google-colab",
+      "lessonId": null,
+      "title": "Google Colab",
+      "kind": "formative",
+      "sourceVideoFilename": "6 - Google Colab.mp4",
+      "sourceSrtFilename": "6 - Google Colab Lec.mp4.srt",
+      "questions": [
+        {
+          "id": "s2-6-01",
+          "type": "single_choice",
+          "prompt": "Why was Google Colab presented as an alternative in the lesson?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It never needs libraries",
+              "feedback": "You may still need to install libraries."
+            },
+            {
+              "id": "b",
+              "text": "It removes the need for an API key",
+              "feedback": "Services may still require an API key."
+            },
+            {
+              "id": "c",
+              "text": "It turns every notebook into production software",
+              "feedback": "The lesson distinguishes experimentation from production deployment."
+            },
+            {
+              "id": "d",
+              "text": "It is a cloud environment that reduces local setup problems",
+              "feedback": "You can try code in a cloud-hosted notebook."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Google Colab lets you try code in a cloud-hosted notebook with fewer local setup problems.",
+          "review": {
+            "sourceVideoFilename": "6 - Google Colab.mp4",
+            "sourceSrtFilename": "6 - Google Colab Lec.mp4.srt",
+            "startSeconds": 49.2,
+            "endSeconds": 134.1,
+            "displayRange": "00:49–02:14",
+            "buttonLabel": "Review this point at 00:49"
+          }
+        },
+        {
+          "id": "s2-6-02",
+          "type": "single_choice",
+          "prompt": "According to the lesson, where should you store a key in Colab?",
+          "options": [
+            {
+              "id": "a",
+              "text": "In the notebook name",
+              "feedback": "The notebook name is not secret storage."
+            },
+            {
+              "id": "b",
+              "text": "Inside the question text",
+              "feedback": "This could send the secret to the model."
+            },
+            {
+              "id": "c",
+              "text": "In Secrets, with notebook access enabled",
+              "feedback": "Use secret storage instead of putting the key in a shared cell."
+            },
+            {
+              "id": "d",
+              "text": "Inside a print statement",
+              "feedback": "Printing may expose the key."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Store the key in Colab Secrets and grant the notebook access.",
+          "review": {
+            "sourceVideoFilename": "6 - Google Colab.mp4",
+            "sourceSrtFilename": "6 - Google Colab Lec.mp4.srt",
+            "startSeconds": 191.08,
+            "endSeconds": 281.08,
+            "displayRange": "03:11–04:41",
+            "buttonLabel": "Review this point at 03:11"
+          }
+        },
+        {
+          "id": "s2-6-03",
+          "type": "single_choice",
+          "prompt": "Which method did the lesson use to read a secret in Colab?",
+          "options": [
+            {
+              "id": "a",
+              "text": "PdfReader",
+              "feedback": "PdfReader reads PDF files."
+            },
+            {
+              "id": "b",
+              "text": "userdata.get(\"OPENAI_API_KEY\")",
+              "feedback": "Use this after from google.colab import userdata and with the correct secret name."
+            },
+            {
+              "id": "c",
+              "text": "print(\"OPENAI_API_KEY\")",
+              "feedback": "This only prints the name."
+            },
+            {
+              "id": "d",
+              "text": "uv --version",
+              "feedback": "This checks the uv version."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Use userdata.get(\"OPENAI_API_KEY\") after importing userdata from google.colab.",
+          "review": {
+            "sourceVideoFilename": "6 - Google Colab.mp4",
+            "sourceSrtFilename": "6 - Google Colab Lec.mp4.srt",
+            "startSeconds": 251.08,
+            "endSeconds": 311.08,
+            "displayRange": "04:11–05:11",
+            "buttonLabel": "Review this point at 04:11"
+          }
+        },
+        {
+          "id": "s2-6-04",
+          "type": "single_choice",
+          "prompt": "If pypdf is not installed in Colab, which installation method was shown?",
+          "options": [
+            {
+              "id": "a",
+              "text": "!pip install pypdf",
+              "feedback": "The ! prefix runs a shell command in a notebook."
+            },
+            {
+              "id": "b",
+              "text": "Use import even when the package is missing",
+              "feedback": "Importing does not install a missing package."
+            },
+            {
+              "id": "c",
+              "text": "Change the CV filename",
+              "feedback": "Renaming the CV does not install a library."
+            },
+            {
+              "id": "d",
+              "text": "Remove the API key",
+              "feedback": "Removing the API key does not solve a missing-package problem."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "In a notebook, !pip install pypdf runs the shell installation command.",
+          "review": {
+            "sourceVideoFilename": "6 - Google Colab.mp4",
+            "sourceSrtFilename": "6 - Google Colab Lec.mp4.srt",
+            "startSeconds": 311.08,
+            "endSeconds": 401.08,
+            "displayRange": "05:11–06:41",
+            "buttonLabel": "Review this point at 05:11"
+          }
+        },
+        {
+          "id": "s2-6-05",
+          "type": "single_choice",
+          "prompt": "If the code cannot find mycv.pdf in Colab, what should you check first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Change only the model",
+              "feedback": "The file problem occurs before the model is used."
+            },
+            {
+              "id": "b",
+              "text": "Display the API key",
+              "feedback": "This does not help locate the file."
+            },
+            {
+              "id": "c",
+              "text": "Delete the file-reading code",
+              "feedback": "The application still needs the file."
+            },
+            {
+              "id": "d",
+              "text": "Upload the file, then check its name and path",
+              "feedback": "The file must be available at the path the code reads."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Upload the file and verify that its name and path match what the code reads.",
+          "review": {
+            "sourceVideoFilename": "6 - Google Colab.mp4",
+            "sourceSrtFilename": "6 - Google Colab Lec.mp4.srt",
+            "startSeconds": 371.08,
+            "endSeconds": 433.58,
+            "displayRange": "06:11–07:13",
+            "buttonLabel": "Review this point at 06:11"
+          }
+        }
+      ],
+      "lessonNumber": "2.5",
+      "displayTitle": "Google Colab",
+      "sectionNumber": "2",
+      "sectionTitle": "Programming Basics",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s2-first-genai-app",
+      "lessonId": null,
+      "title": "Your First GenAI Application",
+      "kind": "formative",
+      "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+      "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+      "questions": [
+        {
+          "id": "s2-4-01",
+          "type": "single_choice",
+          "prompt": "What is the difference between the goal and the scenario in Chat with CV?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Both are the model name",
+              "feedback": "Choosing the model is a separate decision."
+            },
+            {
+              "id": "b",
+              "text": "The goal is the API key",
+              "feedback": "The key is an access credential."
+            },
+            {
+              "id": "c",
+              "text": "The scenario is only the price",
+              "feedback": "Price is one factor in model selection."
+            },
+            {
+              "id": "d",
+              "text": "The goal is the desired result, and the scenario is the steps to reach it",
+              "feedback": "The goal is to answer questions about a CV; the scenario defines reading, asking, and responding."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "The goal is the desired result, while the scenario defines the steps needed to reach it.",
+          "review": {
+            "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+            "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+            "startSeconds": 72,
+            "endSeconds": 222,
+            "displayRange": "01:12–03:42",
+            "buttonLabel": "Review this point at 01:12"
+          }
+        },
+        {
+          "id": "s2-4-02",
+          "type": "single_choice",
+          "prompt": "If an app reads CV text and answers questions about it, what should guide your model choice?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Video support only",
+              "feedback": "The task is text-based."
+            },
+            {
+              "id": "b",
+              "text": "The shortest name",
+              "feedback": "Name length does not indicate quality."
+            },
+            {
+              "id": "c",
+              "text": "Text and context support, cost, and experiment quality",
+              "feedback": "Model selection depends on the task's requirements."
+            },
+            {
+              "id": "d",
+              "text": "Always choose the most expensive model",
+              "feedback": "Higher cost does not guarantee suitability."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Choose a model based on the task's text and context needs, cost, and experiment quality.",
+          "review": {
+            "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+            "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+            "startSeconds": 222,
+            "endSeconds": 298,
+            "displayRange": "03:42–04:58",
+            "buttonLabel": "Review this point at 03:42"
+          }
+        },
+        {
+          "id": "s2-4-03",
+          "type": "single_choice",
+          "prompt": "What is the best way to handle an API key?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Print the full key for testing",
+              "feedback": "The key could leak through output."
+            },
+            {
+              "id": "b",
+              "text": "Keep it secret and do not share it",
+              "feedback": "An API key is like a password for accessing a service."
+            },
+            {
+              "id": "c",
+              "text": "Publish it in the code",
+              "feedback": "Publishing it may let others use your account."
+            },
+            {
+              "id": "d",
+              "text": "Send it with the CV question",
+              "feedback": "It is not part of the user's question."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Treat an API key like a password: keep it secret and do not share it.",
+          "review": {
+            "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+            "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+            "startSeconds": 503.86,
+            "endSeconds": 544.86,
+            "displayRange": "08:23–09:04",
+            "buttonLabel": "Review this point at 08:23"
+          }
+        },
+        {
+          "id": "s2-4-04",
+          "type": "single_choice",
+          "prompt": "When running locally, what do load_dotenv and os.getenv do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Load .env settings, then read the key value",
+              "feedback": "They separate configuration from code, although .env is not encryption by itself."
+            },
+            {
+              "id": "b",
+              "text": "Encrypt the PDF",
+              "feedback": "They are not encryption tools."
+            },
+            {
+              "id": "c",
+              "text": "Train an LLM",
+              "feedback": "They are unrelated to training."
+            },
+            {
+              "id": "d",
+              "text": "Send a prompt",
+              "feedback": "Reading the key happens before making the model request."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "They load configuration from .env and read the key while keeping configuration separate from code.",
+          "review": {
+            "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+            "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+            "startSeconds": 832.86,
+            "endSeconds": 967.86,
+            "displayRange": "13:52–16:07",
+            "buttonLabel": "Review this point at 13:52"
+          }
+        },
+        {
+          "id": "s2-4-05",
+          "type": "single_choice",
+          "prompt": "What is the difference between system and user inside messages?",
+          "options": [
+            {
+              "id": "a",
+              "text": "system is the password",
+              "feedback": "It is not a credential."
+            },
+            {
+              "id": "b",
+              "text": "user is the library name",
+              "feedback": "user is a message role."
+            },
+            {
+              "id": "c",
+              "text": "Both are HTTP methods",
+              "feedback": "They are message roles, not HTTP methods."
+            },
+            {
+              "id": "d",
+              "text": "system sets the role and instructions; user contains the user's request",
+              "feedback": "Each message has a role and content."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "system defines the role and instructions, while user contains the user's request.",
+          "review": {
+            "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+            "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+            "startSeconds": 1210.86,
+            "endSeconds": 1348.86,
+            "displayRange": "20:10–22:28",
+            "buttonLabel": "Review this point at 20:10"
+          }
+        },
+        {
+          "id": "s2-4-06",
+          "type": "single_choice",
+          "prompt": "After preparing messages and model, how are they sent in the example?",
+          "options": [
+            {
+              "id": "a",
+              "text": "print(messages) only",
+              "feedback": "This displays the messages without sending them."
+            },
+            {
+              "id": "b",
+              "text": "uv sync only",
+              "feedback": "This prepares the environment."
+            },
+            {
+              "id": "c",
+              "text": "client.chat.completions.create(...)",
+              "feedback": "This call sends the model and messages to the service."
+            },
+            {
+              "id": "d",
+              "text": "PdfReader only",
+              "feedback": "This reads a file, not the model."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "client.chat.completions.create(...) sends the model and messages to the service.",
+          "review": {
+            "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+            "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+            "startSeconds": 1479.86,
+            "endSeconds": 1756.86,
+            "displayRange": "24:39–29:16",
+            "buttonLabel": "Review this point at 24:39"
+          }
+        },
+        {
+          "id": "s2-4-07",
+          "type": "single_choice",
+          "prompt": "In the shown Chat Completions response, how do you get the text of the first answer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "print(model)",
+              "feedback": "This only prints the model name."
+            },
+            {
+              "id": "b",
+              "text": "response.choices[0].message.content",
+              "feedback": "This accesses the message content in the first choice."
+            },
+            {
+              "id": "c",
+              "text": "Always use response[1]",
+              "feedback": "This does not match the example's response structure."
+            },
+            {
+              "id": "d",
+              "text": "response.api_key",
+              "feedback": "The API key is not the answer text."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Use response.choices[0].message.content to access the first answer's text.",
+          "review": {
+            "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+            "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+            "startSeconds": 1804.86,
+            "endSeconds": 1852.86,
+            "displayRange": "30:04–30:52",
+            "buttonLabel": "Review this point at 30:04"
+          }
+        },
+        {
+          "id": "s2-4-08",
+          "type": "single_choice",
+          "prompt": "Why does the application use pypdf?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To extract text from the CV's PDF pages",
+              "feedback": "The extracted text is included in the model's context."
+            },
+            {
+              "id": "b",
+              "text": "To issue an API key",
+              "feedback": "The library does not issue keys."
+            },
+            {
+              "id": "c",
+              "text": "To create a new model",
+              "feedback": "It is not a model-training library."
+            },
+            {
+              "id": "d",
+              "text": "To run uv",
+              "feedback": "It is not a package manager."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "pypdf extracts text from the CV's PDF pages for use in the model context.",
+          "review": {
+            "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+            "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+            "startSeconds": 1896.86,
+            "endSeconds": 2271.86,
+            "displayRange": "31:36–37:51",
+            "buttonLabel": "Review this point at 31:36"
+          }
+        },
+        {
+          "id": "s2-4-09",
+          "type": "single_choice",
+          "prompt": "How can the application let the user ask more than once?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Make only one call",
+              "feedback": "This allows only one question."
+            },
+            {
+              "id": "b",
+              "text": "Reinstall libraries for every question",
+              "feedback": "This is unnecessary."
+            },
+            {
+              "id": "c",
+              "text": "Print the key each time",
+              "feedback": "This is unsafe and does not repeat the conversation logic."
+            },
+            {
+              "id": "d",
+              "text": "Use a while loop with a clear exit condition",
+              "feedback": "The loop repeats receiving a question and sending a response until exit."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Use a while loop with a clear exit condition to repeat the question-and-response flow.",
+          "review": {
+            "sourceVideoFilename": "4 - Your First GenAI Application.mp4",
+            "sourceSrtFilename": "4 - GenAI Application 1 - Chat with CV.mp4.srt",
+            "startSeconds": 2468.86,
+            "endSeconds": 2670.86,
+            "displayRange": "41:08–44:30",
+            "buttonLabel": "Review this point at 41:08"
+          }
+        }
+      ],
+      "lessonNumber": "2.6",
+      "displayTitle": "Your First GenAI Application",
+      "sectionNumber": "2",
+      "sectionTitle": "Programming Basics",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s2-ai-generated-code",
+      "lessonId": null,
+      "title": "AI Generated Code",
+      "kind": "formative",
+      "sourceVideoFilename": "5 - AI Generated Code.mp4",
+      "sourceSrtFilename": "5 - AI Generated Project Code.mp4.srt",
+      "questions": [
+        {
+          "id": "s2-5-01",
+          "type": "single_choice",
+          "prompt": "What is the main idea behind AI Generated Code?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Accept any code without understanding it",
+              "feedback": "The lesson emphasizes understanding the output."
+            },
+            {
+              "id": "b",
+              "text": "Memorize every line",
+              "feedback": "The goal is to apply concepts."
+            },
+            {
+              "id": "c",
+              "text": "Let AI decide the entire goal",
+              "feedback": "The engineer defines the scenario."
+            },
+            {
+              "id": "d",
+              "text": "Design and understand the solution, then guide AI to write the code",
+              "feedback": "The focus is engineering thinking, not merely writing lines of code."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Focus on engineering thinking: design and understand the solution, then guide AI to write it.",
+          "review": {
+            "sourceVideoFilename": "5 - AI Generated Code.mp4",
+            "sourceSrtFilename": "5 - AI Generated Project Code.mp4.srt",
+            "startSeconds": 9,
+            "endSeconds": 64,
+            "displayRange": "00:09–01:04",
+            "buttonLabel": "Review this point at 00:09"
+          }
+        },
+        {
+          "id": "s2-5-02",
+          "type": "single_choice",
+          "prompt": "Which request is better for generating the application?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Write any code",
+              "feedback": "This does not define the goal."
+            },
+            {
+              "id": "b",
+              "text": "Write only the library name",
+              "feedback": "This does not describe the required flow."
+            },
+            {
+              "id": "c",
+              "text": "Specify PDF reading, text extraction, the model, questions, and response format",
+              "feedback": "Describing the scenario and requirements guides code generation."
+            },
+            {
+              "id": "d",
+              "text": "Make something with AI",
+              "feedback": "This request is too vague."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "A clear scenario and specific requirements guide better code generation.",
+          "review": {
+            "sourceVideoFilename": "5 - AI Generated Code.mp4",
+            "sourceSrtFilename": "5 - AI Generated Project Code.mp4.srt",
+            "startSeconds": 66,
+            "endSeconds": 128,
+            "displayRange": "01:06–02:08",
+            "buttonLabel": "Review this point at 01:06"
+          }
+        },
+        {
+          "id": "s2-5-03",
+          "type": "single_choice",
+          "prompt": "If AI puts the key in the code and uses pip while the project uses uv, what should you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Delete all libraries",
+              "feedback": "The application still needs dependencies."
+            },
+            {
+              "id": "b",
+              "text": "Ask it to use .env, uv, and the appropriate client library",
+              "feedback": "Correct the code to match project requirements and good practices."
+            },
+            {
+              "id": "c",
+              "text": "Publish the key",
+              "feedback": "This exposes the credential."
+            },
+            {
+              "id": "d",
+              "text": "Leave everything unchanged",
+              "feedback": "This does not match the required environment."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Correct the generated code to use .env, uv, and the appropriate client library.",
+          "review": {
+            "sourceVideoFilename": "5 - AI Generated Code.mp4",
+            "sourceSrtFilename": "5 - AI Generated Project Code.mp4.srt",
+            "startSeconds": 194,
+            "endSeconds": 259,
+            "displayRange": "03:14–04:19",
+            "buttonLabel": "Review this point at 03:14"
+          }
+        },
+        {
+          "id": "s2-5-04",
+          "type": "single_choice",
+          "prompt": "Why does the code use raise when the key is missing?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To raise a clear exception instead of continuing without credentials",
+              "feedback": "The exception stops the flow unless it is handled."
+            },
+            {
+              "id": "b",
+              "text": "To create a key automatically",
+              "feedback": "raise does not issue a key."
+            },
+            {
+              "id": "c",
+              "text": "To hide the error",
+              "feedback": "It reports the error."
+            },
+            {
+              "id": "d",
+              "text": "To read the PDF",
+              "feedback": "It is unrelated to reading the file."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "raise reports a clear exception and stops the flow unless the exception is handled.",
+          "review": {
+            "sourceVideoFilename": "5 - AI Generated Code.mp4",
+            "sourceSrtFilename": "5 - AI Generated Project Code.mp4.srt",
+            "startSeconds": 378,
+            "endSeconds": 446,
+            "displayRange": "06:18–07:26",
+            "buttonLabel": "Review this point at 06:18"
+          }
+        },
+        {
+          "id": "s2-5-05",
+          "type": "single_choice",
+          "prompt": "When using the OpenAI SDK with OpenRouter as shown, what must be configured?",
+          "options": [
+            {
+              "id": "a",
+              "text": "An OpenAI key for any provider with no changes",
+              "feedback": "Keys belong to their providers."
+            },
+            {
+              "id": "b",
+              "text": "Only the CV filename",
+              "feedback": "This does not define the connection destination."
+            },
+            {
+              "id": "c",
+              "text": "Only the temperature",
+              "feedback": "This does not define authentication or the endpoint."
+            },
+            {
+              "id": "d",
+              "text": "The base_url, provider key, and a compatible model identifier",
+              "feedback": "The client must connect to the correct provider endpoint with its credentials."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Configure the provider's base_url and key, plus a compatible model identifier.",
+          "review": {
+            "sourceVideoFilename": "5 - AI Generated Code.mp4",
+            "sourceSrtFilename": "5 - AI Generated Project Code.mp4.srt",
+            "startSeconds": 448,
+            "endSeconds": 537,
+            "displayRange": "07:28–08:57",
+            "buttonLabel": "Review this point at 07:28"
+          }
+        },
+        {
+          "id": "s2-5-06",
+          "type": "single_choice",
+          "prompt": "Why is it useful to put PDF extraction in a function?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To store the key publicly",
+              "feedback": "This is unrelated to secrets."
+            },
+            {
+              "id": "b",
+              "text": "To guarantee every AI answer is correct",
+              "feedback": "A function cannot guarantee model accuracy."
+            },
+            {
+              "id": "c",
+              "text": "To organize the code and reuse the reading step",
+              "feedback": "The function isolates a clear responsibility that can be tested."
+            },
+            {
+              "id": "d",
+              "text": "To remove the need for the file",
+              "feedback": "The file is still required."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "A function organizes the code and isolates a reusable, testable responsibility.",
+          "review": {
+            "sourceVideoFilename": "5 - AI Generated Code.mp4",
+            "sourceSrtFilename": "5 - AI Generated Project Code.mp4.srt",
+            "startSeconds": 548,
+            "endSeconds": 612,
+            "displayRange": "09:08–10:12",
+            "buttonLabel": "Review this point at 09:08"
+          }
+        },
+        {
+          "id": "s2-5-07",
+          "type": "single_choice",
+          "prompt": "If the response is not in the required format, what should you do?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stop saving the code",
+              "feedback": "This does not help test the change."
+            },
+            {
+              "id": "b",
+              "text": "Request a specific change, then test the new version",
+              "feedback": "Refining requirements and testing repeatedly are part of the workflow."
+            },
+            {
+              "id": "c",
+              "text": "Treat every response as correct",
+              "feedback": "Format and accuracy still need verification."
+            },
+            {
+              "id": "d",
+              "text": "Change the entire project for no reason",
+              "feedback": "A focused change is easier to review."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Request a specific change and test the updated version; iterative refinement is part of the workflow.",
+          "review": {
+            "sourceVideoFilename": "5 - AI Generated Code.mp4",
+            "sourceSrtFilename": "5 - AI Generated Project Code.mp4.srt",
+            "startSeconds": 697,
+            "endSeconds": 879,
+            "displayRange": "11:37–14:39",
+            "buttonLabel": "Review this point at 11:37"
+          }
+        }
+      ],
+      "lessonNumber": "2.7",
+      "displayTitle": "AI Generated Code",
+      "sectionNumber": "2",
+      "sectionTitle": "Programming Basics",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    }
+  ]
+}

@@ -1,0 +1,701 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "section-8-rag-in-code-v1",
+  "language": "en",
+  "direction": "ltr",
+  "courseTitle": "Agentic Engineering",
+  "sectionNumber": "8",
+  "sectionTitle": "RAG in Code",
+  "purpose": "formative_learning",
+  "lessons": [
+    {
+      "quizId": "s8-pre-processing",
+      "lessonId": null,
+      "title": "Pre-processing",
+      "kind": "formative",
+      "sourceVideoFilename": "10 Pre Processing.mp4",
+      "sourceSrtFilename": "10 Pre Processing.mp4.srt",
+      "questions": [
+        {
+          "id": "s8-l1-q01",
+          "type": "single_choice",
+          "prompt": "Before chunking a PDF that contains tables, what should you start with?",
+          "options": [
+            {"id": "1", "text": "Preparing and cleaning the data", "feedback": "Step zero is to prepare the data so the content is understandable."},
+            {"id": "2", "text": "Increasing Top K", "feedback": "That is a retrieval setting, not a way to extract tables."},
+            {"id": "3", "text": "Generating the answer", "feedback": "The answer source has not been prepared yet."},
+            {"id": "4", "text": "Changing the Temperature", "feedback": "That does not address the file's structure."}
+          ],
+          "correctOptionId": "1",
+          "explanation": "Step zero is to prepare the data so the content is understandable.",
+          "review": {
+            "sourceVideoFilename": "10 Pre Processing.mp4",
+            "sourceSrtFilename": "10 Pre Processing.mp4.srt",
+            "startSeconds": 564,
+            "endSeconds": 614,
+            "displayRange": "09:24–10:14",
+            "buttonLabel": "Review this point at 09:24–09:24"
+          }
+        },
+        {
+          "id": "s8-l1-q02",
+          "type": "single_choice",
+          "prompt": "What does LlamaParse do in the example?",
+          "options": [
+            {"id": "1", "text": "Converts the file into a suitable text format such as Markdown", "feedback": "The lesson uses it to parse the PDF and prepare its content."},
+            {"id": "2", "text": "Selects Top K", "feedback": "That is part of the search configuration."},
+            {"id": "3", "text": "Trains an LLM", "feedback": "Conversion is not training."},
+            {"id": "4", "text": "Creates Embeddings", "feedback": "That is a separate stage after chunking."}
+          ],
+          "correctOptionId": "1",
+          "explanation": "The lesson uses it to parse the PDF and prepare its content.",
+          "review": {
+            "sourceVideoFilename": "10 Pre Processing.mp4",
+            "sourceSrtFilename": "10 Pre Processing.mp4.srt",
+            "startSeconds": 609,
+            "endSeconds": 649,
+            "displayRange": "10:09–10:49",
+            "buttonLabel": "Review this point at 10:09–10:09"
+          }
+        },
+        {
+          "id": "s8-l1-q03",
+          "type": "single_choice",
+          "prompt": "Why is Markdown preferred in the table example?",
+          "options": [
+            {"id": "1", "text": "It completely prevents hallucinations", "feedback": "Formatting improves understanding, but it is not a guarantee."},
+            {"id": "2", "text": "It clarifies the table structure and how values relate to headings", "feedback": "A structured representation helps the model understand the data."},
+            {"id": "3", "text": "It removes all numbers", "feedback": "The numbers are part of the required information."},
+            {"id": "4", "text": "It automatically converts the table into a vector", "feedback": "Embedding is a separate step."}
+          ],
+          "correctOptionId": "2",
+          "explanation": "A structured representation helps the model understand the data.",
+          "review": {
+            "sourceVideoFilename": "10 Pre Processing.mp4",
+            "sourceSrtFilename": "10 Pre Processing.mp4.srt",
+            "startSeconds": 704,
+            "endSeconds": 777,
+            "displayRange": "11:44–12:57",
+            "buttonLabel": "Review this point at 11:44–11:44"
+          }
+        },
+        {
+          "id": "s8-l1-q04",
+          "type": "single_choice",
+          "prompt": "After extracting the Markdown, what should you review?",
+          "options": [
+            {"id": "1", "text": "Ignore the original file", "feedback": "The original is the reference for reviewing the extraction."},
+            {"id": "2", "text": "Assume all values are correct", "feedback": "Extraction can contain errors."},
+            {"id": "3", "text": "Verify that the extracted content is correct", "feedback": "Data cleanliness and quality affect RAG performance."},
+            {"id": "4", "text": "Remove all headings", "feedback": "Headings provide context."}
+          ],
+          "correctOptionId": "3",
+          "explanation": "Data cleanliness and quality affect RAG performance.",
+          "review": {
+            "sourceVideoFilename": "10 Pre Processing.mp4",
+            "sourceSrtFilename": "10 Pre Processing.mp4.srt",
+            "startSeconds": 777,
+            "endSeconds": 805,
+            "displayRange": "12:57–13:25",
+            "buttonLabel": "Review this point at 12:57–12:57"
+          }
+        }
+      ],
+      "lessonNumber": "8.1",
+      "displayTitle": "8.1 Pre-processing",
+      "sectionNumber": "8",
+      "sectionTitle": "RAG in Code",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s8-rag-coding-part-1",
+      "lessonId": null,
+      "title": "RAG Coding - Part 1",
+      "kind": "formative",
+      "sourceVideoFilename": "Indexing.mp4",
+      "sourceSrtFilename": "Indexing.mp4.srt",
+      "questions": [
+        {
+          "id": "s8-l2-q01",
+          "type": "single_choice",
+          "prompt": "What is the output of the PDF reading stage in the code?",
+          "options": [
+            {"id": "1", "text": "Ready-to-use vectors", "feedback": "Vectors are generated after chunking."},
+            {"id": "2", "text": "CV text combined from the pages", "feedback": "The PDF reader combines the text before it is chunked."},
+            {"id": "3", "text": "A list of user questions", "feedback": "The input here is a file, not questions."},
+            {"id": "4", "text": "The final search result", "feedback": "The search has not happened yet."}
+          ],
+          "correctOptionId": "2",
+          "explanation": "The PDF reader combines the text before it is chunked.",
+          "review": {
+            "sourceVideoFilename": "Indexing.mp4",
+            "sourceSrtFilename": "Indexing.mp4.srt",
+            "startSeconds": 396.72,
+            "endSeconds": 463.72,
+            "displayRange": "06:36–07:43",
+            "buttonLabel": "Review this point at 06:36–06:36"
+          }
+        },
+        {
+          "id": "s8-l2-q02",
+          "type": "single_choice",
+          "prompt": "What does RecursiveCharacterTextSplitter do?",
+          "options": [
+            {"id": "1", "text": "Converts JSON to PDF", "feedback": "That is not its purpose."},
+            {"id": "2", "text": "Generates answers", "feedback": "It is a splitting tool."},
+            {"id": "3", "text": "Stores vectors", "feedback": "That is the index's role."},
+            {"id": "4", "text": "Splits text while considering separators, size, and overlap", "feedback": "It tries to choose suitable boundaries instead of splitting randomly."}
+          ],
+          "correctOptionId": "4",
+          "explanation": "It tries to choose suitable boundaries instead of splitting randomly.",
+          "review": {
+            "sourceVideoFilename": "Indexing.mp4",
+            "sourceSrtFilename": "Indexing.mp4.srt",
+            "startSeconds": 594.02,
+            "endSeconds": 629.02,
+            "displayRange": "09:54–10:29",
+            "buttonLabel": "Review this point at 09:54–09:54"
+          }
+        },
+        {
+          "id": "s8-l2-q03",
+          "type": "single_choice",
+          "prompt": "If length_function is Python's len, what unit is used to measure size?",
+          "options": [
+            {"id": "1", "text": "The number of PDF pages", "feedback": "The measurement is applied to the text."},
+            {"id": "2", "text": "The number of characters in the text", "feedback": "len on a string counts characters, not model tokens."},
+            {"id": "3", "text": "The number of vectors", "feedback": "This is still the text stage."},
+            {"id": "4", "text": "Necessarily the number of model tokens", "feedback": "len is not a tokenizer."}
+          ],
+          "correctOptionId": "2",
+          "explanation": "len on a string counts characters, not model tokens.",
+          "review": {
+            "sourceVideoFilename": "Indexing.mp4",
+            "sourceSrtFilename": "Indexing.mp4.srt",
+            "startSeconds": 594.02,
+            "endSeconds": 661.02,
+            "displayRange": "09:54–11:01",
+            "buttonLabel": "Review this point at 09:54–09:54"
+          }
+        },
+        {
+          "id": "s8-l2-q04",
+          "type": "single_choice",
+          "prompt": "What do we pass to split_text?",
+          "options": [
+            {"id": "1", "text": "Top K", "feedback": "That is used for search."},
+            {"id": "2", "text": "An API key", "feedback": "That is for authentication, not splitting."},
+            {"id": "3", "text": "The text we want to split", "feedback": "The function applies the splitter settings to the CV text."},
+            {"id": "4", "text": "The question vector", "feedback": "That appears during retrieval."}
+          ],
+          "correctOptionId": "3",
+          "explanation": "The function applies the splitter settings to the CV text.",
+          "review": {
+            "sourceVideoFilename": "Indexing.mp4",
+            "sourceSrtFilename": "Indexing.mp4.srt",
+            "startSeconds": 667.02,
+            "endSeconds": 696.02,
+            "displayRange": "11:07–11:36",
+            "buttonLabel": "Review this point at 11:07–11:07"
+          }
+        },
+        {
+          "id": "s8-l2-q05",
+          "type": "single_choice",
+          "prompt": "Why do we loop over every Chunk when creating Embeddings?",
+          "options": [
+            {"id": "1", "text": "To delete the texts", "feedback": "The text is needed for retrieval."},
+            {"id": "2", "text": "To collect chat answers", "feedback": "This is the ingestion stage."},
+            {"id": "3", "text": "To change the model name each time", "feedback": "The model must remain compatible."},
+            {"id": "4", "text": "To create a vector for each chunk", "feedback": "Each chunk has its own independent numerical representation."}
+          ],
+          "correctOptionId": "4",
+          "explanation": "Each chunk has its own independent numerical representation.",
+          "review": {
+            "sourceVideoFilename": "Indexing.mp4",
+            "sourceSrtFilename": "Indexing.mp4.srt",
+            "startSeconds": 1102.3,
+            "endSeconds": 1167.3,
+            "displayRange": "18:22–19:27",
+            "buttonLabel": "Review this point at 18:22–18:22"
+          }
+        },
+        {
+          "id": "s8-l2-q06",
+          "type": "single_choice",
+          "prompt": "After preparing the Embeddings list, what is the role of the FAISS index?",
+          "options": [
+            {"id": "1", "text": "Writing the System Prompt", "feedback": "That is not the index's role."},
+            {"id": "2", "text": "Adding the vectors to the index so they can be searched later", "feedback": "The lesson creates an index and adds the vectors to it."},
+            {"id": "3", "text": "Generating the response to the user", "feedback": "That is the LLM's role later."},
+            {"id": "4", "text": "Reading the PDF", "feedback": "The PDF was read earlier."}
+          ],
+          "correctOptionId": "2",
+          "explanation": "The lesson creates an index and adds the vectors to it.",
+          "review": {
+            "sourceVideoFilename": "Indexing.mp4",
+            "sourceSrtFilename": "Indexing.mp4.srt",
+            "startSeconds": 1333.86,
+            "endSeconds": 1423.86,
+            "displayRange": "22:13–23:43",
+            "buttonLabel": "Review this point at 22:13–22:13"
+          }
+        }
+      ],
+      "lessonNumber": "8.2",
+      "displayTitle": "8.2 RAG Coding - Part 1",
+      "sectionNumber": "8",
+      "sectionTitle": "RAG in Code",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s8-rag-coding-part-2",
+      "lessonId": null,
+      "title": "RAG Coding - Part 2",
+      "kind": "formative",
+      "sourceVideoFilename": "12 Part 2.mp4",
+      "sourceSrtFilename": "12 Part 2.mp4.srt",
+      "questions": [
+        {
+          "id": "s8-l3-q01",
+          "type": "single_choice",
+          "prompt": "If Top K = 3, what should the index return?",
+          "options": [
+            {"id": "1", "text": "Split the text into 3 chunks", "feedback": "That is a chunking setting."},
+            {"id": "2", "text": "Generate 3 answers", "feedback": "Retrieval returns evidence."},
+            {"id": "3", "text": "Select 3 models", "feedback": "This is not model selection."},
+            {"id": "4", "text": "Return the 3 closest available results for the question", "feedback": "Top K determines how many results to return."}
+          ],
+          "correctOptionId": "4",
+          "explanation": "Top K determines how many results to return.",
+          "review": {
+            "sourceVideoFilename": "12 Part 2.mp4",
+            "sourceSrtFilename": "12 Part 2.mp4.srt",
+            "startSeconds": 123.9,
+            "endSeconds": 185.9,
+            "displayRange": "02:03–03:05",
+            "buttonLabel": "Review this point at 02:03–02:03"
+          }
+        },
+        {
+          "id": "s8-l3-q02",
+          "type": "single_choice",
+          "prompt": "Before searching for the nearest vectors, what do we do with the query?",
+          "options": [
+            {"id": "1", "text": "Convert it into an embedding compatible with the index", "feedback": "The question must be compared in the same representation space."},
+            {"id": "2", "text": "Delete it", "feedback": "The question is the basis of the search."},
+            {"id": "3", "text": "Convert it into a PDF file", "feedback": "That is not required."},
+            {"id": "4", "text": "Send it to the index as a Top K number", "feedback": "Top K is the number of results, not the question's representation."}
+          ],
+          "correctOptionId": "1",
+          "explanation": "The question must be compared in the same representation space.",
+          "review": {
+            "sourceVideoFilename": "12 Part 2.mp4",
+            "sourceSrtFilename": "12 Part 2.mp4.srt",
+            "startSeconds": 143.9,
+            "endSeconds": 185.9,
+            "displayRange": "02:23–03:05",
+            "buttonLabel": "Review this point at 02:23–02:23"
+          }
+        },
+        {
+          "id": "s8-l3-q03",
+          "type": "single_choice",
+          "prompt": "Why can Top K = 1 fail?",
+          "options": [
+            {"id": "1", "text": "The closest chunk may be related to the topic but not contain the answer", "feedback": "The example shows that similarity does not guarantee the evidence is present."},
+            {"id": "2", "text": "Because search must return every file", "feedback": "That is not required."},
+            {"id": "3", "text": "Because the index stops at 1", "feedback": "The value is valid."},
+            {"id": "4", "text": "Because an LLM cannot read a single chunk", "feedback": "It can if the evidence is sufficient."}
+          ],
+          "correctOptionId": "1",
+          "explanation": "The example shows that similarity does not guarantee the evidence is present.",
+          "review": {
+            "sourceVideoFilename": "12 Part 2.mp4",
+            "sourceSrtFilename": "12 Part 2.mp4.srt",
+            "startSeconds": 325.9,
+            "endSeconds": 381.9,
+            "displayRange": "05:25–06:21",
+            "buttonLabel": "Review this point at 05:25–05:25"
+          }
+        },
+        {
+          "id": "s8-l3-q04",
+          "type": "single_choice",
+          "prompt": "What is sent to the model instead of the entire CV?",
+          "options": [
+            {"id": "1", "text": "An API key", "feedback": "That is not evidence."},
+            {"id": "2", "text": "All embeddings as numbers", "feedback": "In the example, the model receives text."},
+            {"id": "3", "text": "The text combined from the retrieved chunks", "feedback": "The context is built from the retriever results."},
+            {"id": "4", "text": "Only the index numbers", "feedback": "The model needs the content."}
+          ],
+          "correctOptionId": "3",
+          "explanation": "The context is built from the retriever results.",
+          "review": {
+            "sourceVideoFilename": "12 Part 2.mp4",
+            "sourceSrtFilename": "12 Part 2.mp4.srt",
+            "startSeconds": 387.9,
+            "endSeconds": 474.9,
+            "displayRange": "06:27–07:54",
+            "buttonLabel": "Review this point at 06:27–06:27"
+          }
+        },
+        {
+          "id": "s8-l3-q05",
+          "type": "single_choice",
+          "prompt": "What happened in the experiment when we increased Top K from 3 to 5?",
+          "options": [
+            {"id": "1", "text": "Every answer became correct every time", "feedback": "This is an experiment, not a guarantee."},
+            {"id": "2", "text": "The answer improved in the example, with a slightly higher cost", "feedback": "More context can help, but it increases cost."},
+            {"id": "3", "text": "The vector dimensions changed", "feedback": "Top K does not change dimensions."},
+            {"id": "4", "text": "The cost disappeared", "feedback": "Additional context has a cost."}
+          ],
+          "correctOptionId": "2",
+          "explanation": "More context can help, but it increases cost.",
+          "review": {
+            "sourceVideoFilename": "12 Part 2.mp4",
+            "sourceSrtFilename": "12 Part 2.mp4.srt",
+            "startSeconds": 669.9,
+            "endSeconds": 713.9,
+            "displayRange": "11:09–11:53",
+            "buttonLabel": "Review this point at 11:09–11:09"
+          }
+        }
+      ],
+      "lessonNumber": "8.3",
+      "displayTitle": "8.3 RAG Coding - Part 2",
+      "sectionNumber": "8",
+      "sectionTitle": "RAG in Code",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s8-rag-coding-part-3",
+      "lessonId": null,
+      "title": "RAG Coding - Part 3",
+      "kind": "formative",
+      "sourceVideoFilename": "Part 3.mp4",
+      "sourceSrtFilename": "Part 3.mp4.srt",
+      "questions": [
+        {
+          "id": "s8-l4-q01",
+          "type": "single_choice",
+          "prompt": "What is the problem with splitting a CV using a fixed list of headings?",
+          "options": [
+            {"id": "1", "text": "Headings vary across CVs", "feedback": "For example, Skills and Soft Skills may require different rules."},
+            {"id": "2", "text": "It generates embeddings automatically", "feedback": "Splitting is a separate process."},
+            {"id": "3", "text": "The code cannot read the text", "feedback": "The code can read it."},
+            {"id": "4", "text": "It always requires an LLM call", "feedback": "Regex runs locally here."}
+          ],
+          "correctOptionId": "1",
+          "explanation": "For example, Skills and Soft Skills may require different rules.",
+          "review": {
+            "sourceVideoFilename": "Part 3.mp4",
+            "sourceSrtFilename": "Part 3.mp4.srt",
+            "startSeconds": 86,
+            "endSeconds": 155.28,
+            "displayRange": "01:26–02:35",
+            "buttonLabel": "Review this point at 01:26–01:26"
+          }
+        },
+        {
+          "id": "s8-l4-q02",
+          "type": "single_choice",
+          "prompt": "Why did Regex split a Section at the wrong place in the example?",
+          "options": [
+            {"id": "1", "text": "One of the heading words appeared within the content itself", "feedback": "The simple match confused a heading with an ordinary word."},
+            {"id": "2", "text": "Because the JSON was invalid", "feedback": "The problem was with the split boundaries."},
+            {"id": "3", "text": "Because the vector was too long", "feedback": "The problem occurred before embedding."},
+            {"id": "4", "text": "Because Top K was too large", "feedback": "Search had not happened yet."}
+          ],
+          "correctOptionId": "1",
+          "explanation": "The simple match confused a heading with an ordinary word.",
+          "review": {
+            "sourceVideoFilename": "Part 3.mp4",
+            "sourceSrtFilename": "Part 3.mp4.srt",
+            "startSeconds": 347.28,
+            "endSeconds": 411.28,
+            "displayRange": "05:47–06:51",
+            "buttonLabel": "Review this point at 05:47–05:47"
+          }
+        },
+        {
+          "id": "s8-l4-q03",
+          "type": "single_choice",
+          "prompt": "What output format is required from the LLM chunker?",
+          "options": [
+            {"id": "1", "text": "An answer to a customer question", "feedback": "The task is to split the file."},
+            {"id": "2", "text": "Structured data containing section and content", "feedback": "This makes it easier for the code to process each section."},
+            {"id": "3", "text": "One vector for the entire file", "feedback": "Separate sections are required."},
+            {"id": "4", "text": "A list of API keys", "feedback": "Those are not CV data."}
+          ],
+          "correctOptionId": "2",
+          "explanation": "This makes it easier for the code to process each section.",
+          "review": {
+            "sourceVideoFilename": "Part 3.mp4",
+            "sourceSrtFilename": "Part 3.mp4.srt",
+            "startSeconds": 453.28,
+            "endSeconds": 495.28,
+            "displayRange": "07:33–08:15",
+            "buttonLabel": "Review this point at 07:33–07:33"
+          }
+        },
+        {
+          "id": "s8-l4-q04",
+          "type": "single_choice",
+          "prompt": "When do we run LLM chunking for a file that does not change?",
+          "options": [
+            {"id": "1", "text": "After generating every answer", "feedback": "Chunking happens before retrieval."},
+            {"id": "2", "text": "During preparation, then we reuse the stored chunks", "feedback": "There is no need to split the file again for every question."},
+            {"id": "3", "text": "With every message, even if the file is unchanged", "feedback": "That repeats the preparation cost."},
+            {"id": "4", "text": "Only when the index is deleted", "feedback": "It is needed when building or updating the data."}
+          ],
+          "correctOptionId": "2",
+          "explanation": "There is no need to split the file again for every question.",
+          "review": {
+            "sourceVideoFilename": "Part 3.mp4",
+            "sourceSrtFilename": "Part 3.mp4.srt",
+            "startSeconds": 513.28,
+            "endSeconds": 577.28,
+            "displayRange": "08:33–09:37",
+            "buttonLabel": "Review this point at 08:33–08:33"
+          }
+        },
+        {
+          "id": "s8-l4-q05",
+          "type": "single_choice",
+          "prompt": "If the model returns text instead of the expected JSON, what do we need?",
+          "options": [
+            {"id": "1", "text": "Define the output format, then attempt parsing and validation", "feedback": "The code must handle readable, structured data."},
+            {"id": "2", "text": "Remove the chunking stage", "feedback": "The output can be corrected."},
+            {"id": "3", "text": "Increase Top K", "feedback": "This is not a retrieval problem."},
+            {"id": "4", "text": "Use the text directly as a numerical vector", "feedback": "Text is not a vector."}
+          ],
+          "correctOptionId": "1",
+          "explanation": "The code must handle readable, structured data.",
+          "review": {
+            "sourceVideoFilename": "Part 3.mp4",
+            "sourceSrtFilename": "Part 3.mp4.srt",
+            "startSeconds": 589.28,
+            "endSeconds": 665.28,
+            "displayRange": "09:49–11:05",
+            "buttonLabel": "Review this point at 09:49–09:49"
+          }
+        },
+        {
+          "id": "s8-l4-q06",
+          "type": "single_choice",
+          "prompt": "What trade-off should you consider when choosing LLM chunking?",
+          "options": [
+            {"id": "1", "text": "Quality, time, and cost", "feedback": "The example compares chunking quality with the time and cost of the call."},
+            {"id": "2", "text": "It is always free", "feedback": "The call may have a cost."},
+            {"id": "3", "text": "Only the number of users", "feedback": "That is not enough to evaluate the method."},
+            {"id": "4", "text": "Color and font size", "feedback": "Those are not chunking criteria."}
+          ],
+          "correctOptionId": "1",
+          "explanation": "The example compares chunking quality with the time and cost of the call.",
+          "review": {
+            "sourceVideoFilename": "Part 3.mp4",
+            "sourceSrtFilename": "Part 3.mp4.srt",
+            "startSeconds": 665.28,
+            "endSeconds": 693.28,
+            "displayRange": "11:05–11:33",
+            "buttonLabel": "Review this point at 11:05–11:05"
+          }
+        }
+      ],
+      "lessonNumber": "8.4",
+      "displayTitle": "8.4 RAG Coding - Part 3",
+      "sectionNumber": "8",
+      "sectionTitle": "RAG in Code",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s8-rag-coding-part-4",
+      "lessonId": null,
+      "title": "RAG Coding - Part 4",
+      "kind": "formative",
+      "sourceVideoFilename": "part 4.mp4",
+      "sourceSrtFilename": "part 4.mp4.srt",
+      "questions": [
+        {
+          "id": "s8-l5-q01",
+          "type": "single_choice",
+          "prompt": "In the sections JSON, what is the difference between section and content?",
+          "options": [
+            {"id": "1", "text": "section is the heading, while content contains the section details", "feedback": "The code extracts the two fields for different purposes."},
+            {"id": "2", "text": "content is Top K", "feedback": "The content is not a search setting."},
+            {"id": "3", "text": "section is the vector", "feedback": "The heading is text."},
+            {"id": "4", "text": "Both are API keys", "feedback": "They are data fields."}
+          ],
+          "correctOptionId": "1",
+          "explanation": "The code extracts the two fields for different purposes.",
+          "review": {
+            "sourceVideoFilename": "part 4.mp4",
+            "sourceSrtFilename": "part 4.mp4.srt",
+            "startSeconds": 110,
+            "endSeconds": 188,
+            "displayRange": "01:50–03:08",
+            "buttonLabel": "Review this point at 01:50–01:50"
+          }
+        },
+        {
+          "id": "s8-l5-q02",
+          "type": "single_choice",
+          "prompt": "In the example, what do we do if content is empty inside the for loop?",
+          "options": [
+            {"id": "1", "text": "Stop all indexing", "feedback": "continue is not break."},
+            {"id": "2", "text": "continue to the next item", "feedback": "We should not create an embedding for empty content."},
+            {"id": "3", "text": "Add a random vector", "feedback": "That would pollute the index."},
+            {"id": "4", "text": "Delete all sections", "feedback": "That is unnecessary."}
+          ],
+          "correctOptionId": "2",
+          "explanation": "We should not create an embedding for empty content.",
+          "review": {
+            "sourceVideoFilename": "part 4.mp4",
+            "sourceSrtFilename": "part 4.mp4.srt",
+            "startSeconds": 188,
+            "endSeconds": 229,
+            "displayRange": "03:08–03:49",
+            "buttonLabel": "Review this point at 03:08–03:08"
+          }
+        },
+        {
+          "id": "s8-l5-q03",
+          "type": "single_choice",
+          "prompt": "Why do we use json.dumps when content is a list or object?",
+          "options": [
+            {"id": "1", "text": "To convert the vector into a PDF", "feedback": "That is not its purpose."},
+            {"id": "2", "text": "To parse a JSON string into an object", "feedback": "That is the role of json.loads."},
+            {"id": "3", "text": "To increase Top K", "feedback": "It is unrelated to search."},
+            {"id": "4", "text": "To convert it into text before embedding", "feedback": "The lesson prepares complex content as a text representation."}
+          ],
+          "correctOptionId": "4",
+          "explanation": "The lesson prepares complex content as a text representation.",
+          "review": {
+            "sourceVideoFilename": "part 4.mp4",
+            "sourceSrtFilename": "part 4.mp4.srt",
+            "startSeconds": 444,
+            "endSeconds": 504,
+            "displayRange": "07:24–08:24",
+            "buttonLabel": "Review this point at 07:24–07:24"
+          }
+        },
+        {
+          "id": "s8-l5-q04",
+          "type": "single_choice",
+          "prompt": "What is an example of metadata stored in the code?",
+          "options": [
+            {"id": "1", "text": "All vectors instead of the text", "feedback": "The vectors are kept in a separate list."},
+            {"id": "2", "text": "The section name", "feedback": "It preserves the chunk's identity alongside its content and vector."},
+            {"id": "3", "text": "The final LLM answer", "feedback": "This is still the data preparation stage."},
+            {"id": "4", "text": "The user's password", "feedback": "That is not required metadata."}
+          ],
+          "correctOptionId": "2",
+          "explanation": "It preserves the chunk's identity alongside its content and vector.",
+          "review": {
+            "sourceVideoFilename": "part 4.mp4",
+            "sourceSrtFilename": "part 4.mp4.srt",
+            "startSeconds": 488,
+            "endSeconds": 544,
+            "displayRange": "08:08–09:04",
+            "buttonLabel": "Review this point at 08:08–08:08"
+          }
+        },
+        {
+          "id": "s8-l5-q05",
+          "type": "single_choice",
+          "prompt": "How is I, returned by the FAISS search, used?",
+          "options": [
+            {"id": "1", "text": "As the number of tokens", "feedback": "It is not a token count."},
+            {"id": "2", "text": "As the final answer text", "feedback": "I is not text."},
+            {"id": "3", "text": "As result IDs or positions used to retrieve the matching text and metadata", "feedback": "The record order must remain aligned."},
+            {"id": "4", "text": "As the embedding model name", "feedback": "It is not a model name."}
+          ],
+          "correctOptionId": "3",
+          "explanation": "The record order must remain aligned.",
+          "review": {
+            "sourceVideoFilename": "part 4.mp4",
+            "sourceSrtFilename": "part 4.mp4.srt",
+            "startSeconds": 594,
+            "endSeconds": 682,
+            "displayRange": "09:54–11:22",
+            "buttonLabel": "Review this point at 09:54–09:54"
+          }
+        },
+        {
+          "id": "s8-l5-q06",
+          "type": "single_choice",
+          "prompt": "If you change only the order of the text list after indexing, what is the risk?",
+          "options": [
+            {"id": "1", "text": "A search result may point to text that does not match the vector", "feedback": "The link to the index requires the records to remain aligned."},
+            {"id": "2", "text": "Everything necessarily remains correct", "feedback": "The positions are no longer aligned."},
+            {"id": "3", "text": "The vector dimensions increase", "feedback": "Text order does not change the dimensions."},
+            {"id": "4", "text": "Quality improves automatically", "feedback": "Reordering breaks the link."}
+          ],
+          "correctOptionId": "1",
+          "explanation": "The link to the index requires the records to remain aligned.",
+          "review": {
+            "sourceVideoFilename": "part 4.mp4",
+            "sourceSrtFilename": "part 4.mp4.srt",
+            "startSeconds": 594,
+            "endSeconds": 682,
+            "displayRange": "09:54–11:22",
+            "buttonLabel": "Review this point at 09:54–09:54"
+          }
+        },
+        {
+          "id": "s8-l5-q07",
+          "type": "single_choice",
+          "prompt": "At the end of the video, what is the difference between dense semantic search and keyword search?",
+          "options": [
+            {"id": "1", "text": "They always return the same results", "feedback": "Their rankings can differ."},
+            {"id": "2", "text": "The first relies on meaning, while the second relies on words", "feedback": "The lesson distinguishes semantic representation from lexical search."},
+            {"id": "3", "text": "The first deletes the text, while the second deletes the index", "feedback": "That is not the difference."},
+            {"id": "4", "text": "Both generate answers", "feedback": "They are retrieval methods."}
+          ],
+          "correctOptionId": "2",
+          "explanation": "The lesson distinguishes semantic representation from lexical search.",
+          "review": {
+            "sourceVideoFilename": "part 4.mp4",
+            "sourceSrtFilename": "part 4.mp4.srt",
+            "startSeconds": 1136,
+            "endSeconds": 1266,
+            "displayRange": "18:56–21:06",
+            "buttonLabel": "Review this point at 18:56–18:56"
+          }
+        },
+        {
+          "id": "s8-l5-q08",
+          "type": "single_choice",
+          "prompt": "What is the Hybrid Search concept introduced in preparation for the implementation?",
+          "options": [
+            {"id": "1", "text": "Choose the first result without comparison", "feedback": "Combining results requires a ranking mechanism."},
+            {"id": "2", "text": "Use an LLM without retrieval", "feedback": "That is not hybrid retrieval."},
+            {"id": "3", "text": "Combine semantic and keyword search results", "feedback": "Correct. Hybrid Search combines semantic and keyword signals so ranking can use both approaches."},
+            {"id": "4", "text": "Split the file exactly twice", "feedback": "The goal is to combine search methods."}
+          ],
+          "correctOptionId": "3",
+          "explanation": "Hybrid Search combines semantic and keyword results or scores instead of relying on only one retrieval method.",
+          "review": {
+            "sourceVideoFilename": "part 4.mp4",
+            "sourceSrtFilename": "part 4.mp4.srt",
+            "startSeconds": 1215,
+            "endSeconds": 1266,
+            "displayRange": "20:15–21:06",
+            "buttonLabel": "Review this point at 20:15–20:15"
+          }
+        }
+      ],
+      "lessonNumber": "8.5",
+      "displayTitle": "8.5 RAG Coding - Part 4",
+      "sectionNumber": "8",
+      "sectionTitle": "RAG in Code",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    }
+  ]
+}

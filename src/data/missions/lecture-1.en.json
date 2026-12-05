@@ -1,0 +1,485 @@
+{
+  "schemaVersion": 1,
+  "id": "lecture-1-first-client",
+  "version": "1.0.0",
+  "language": "en",
+  "direction": "ltr",
+  "title": "Your First Client",
+  "subtitle": "Set up the real-estate office assistant",
+  "targetDurationMinutes": {
+    "min": 7,
+    "max": 10,
+    "isEstimate": true
+  },
+  "placement": {
+    "chapterTitle": "Let's Learn More About AI!",
+    "afterLessonTitle": "LLMs Models",
+    "displayLessonNumber": "1.6",
+    "location": "synthetic_lesson_after_last_video",
+    "lessonId": null,
+    "chapterId": null,
+    "createExtraVideoLesson": false,
+    "gateNextChapter": false
+  },
+  "runtime": {
+    "mode": "authored_simulation",
+    "externalApiCalls": false,
+    "aiInference": false,
+    "newBackendRequired": false,
+    "storage": "local_only",
+    "displayNotice": "Educational simulation — situations and outcomes are pre-authored.",
+    "costExplanation": "No AI calls or in-activity payments. Page files still load through the site host as usual."
+  },
+  "story": {
+    "clientName": "Sara",
+    "clientRole": "Real-estate office manager",
+    "intro": "I have a new apartment and want a price estimate and an ad ready. Help me assign the work correctly, understand how the assistant works, and prepare the request and model before we try the system.",
+    "brief": [
+      "The apartment is 150 m² in Dokki with two bedrooms.",
+      "The trial includes a details file and photos; garage information is unavailable.",
+      "The price estimate is for training only, and the ad must use confirmed facts."
+    ],
+    "introCta": "Accept the mission",
+    "finishTitle": "Mission delivered to Sara",
+    "finishMessage": "You assigned the work, reduced estimate error, ordered the generation loop, defined the request, and chose a setup that matches the client needs. In a real project the next step is testing output quality on real examples.",
+    "finishNotice": "Results here are for the training simulation only. They are not a property appraisal or real model performance."
+  },
+  "stepIds": [
+    "route",
+    "fit",
+    "generation",
+    "prompt",
+    "model"
+  ],
+  "steps": [
+    {
+      "id": "route",
+      "title": "Assign the office work",
+      "clientMessage": "I have 3 tasks. Which tool fits each one?",
+      "instruction": "Connect each task to the most suitable approach for this scenario.",
+      "interaction": "task_routing",
+      "choices": [
+        {
+          "id": "rules",
+          "label": "Fixed rules calculation"
+        },
+        {
+          "id": "ml",
+          "label": "A model that learns from past prices"
+        },
+        {
+          "id": "llm",
+          "label": "A language model for generating text"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "commission",
+          "text": "Calculate a fixed commission: 2% of price",
+          "correct": "rules",
+          "feedback": "Commission has a clear formula: price × 0.02. That is a defined calculation task."
+        },
+        {
+          "id": "estimate",
+          "text": "Estimate an apartment price from past sales",
+          "correct": "ml",
+          "feedback": "In this scenario we have examples: area and price. We use them to learn an approximate relationship between input and output."
+        },
+        {
+          "id": "advert",
+          "text": "Draft an ad from the apartment details",
+          "correct": "llm",
+          "feedback": "Here we need to draft text from context and instructions — a suitable role for a language model."
+        }
+      ],
+      "hint": "Separate a known formula, a relationship learned from examples, and a text-generation task. An LLM is itself a kind of machine-learning model; here we separate tool roles in the project.",
+      "success": "Every task went to the right tool. Sara: let’s start estimating price from the data.",
+      "reviews": [
+        {
+          "lessonNumber": "1.2",
+          "lessonTitle": "Introduction to AI",
+          "sourceVideoFilename": "1 - Introduction to AI.mp4",
+          "startSeconds": 860,
+          "endSeconds": 903,
+          "displayRange": "14:20–15:03",
+          "topic": "Learning from examples"
+        },
+        {
+          "lessonNumber": "1.3",
+          "lessonTitle": "What are LLMs",
+          "sourceVideoFilename": "2 - LLMs.mp4",
+          "startSeconds": 1862.26,
+          "endSeconds": 1907.26,
+          "displayRange": "31:02–31:47",
+          "topic": "Next-token prediction"
+        }
+      ]
+    },
+    {
+      "id": "fit",
+      "title": "Tune the price estimate",
+      "clientMessage": "The current estimate fits one apartment but errs on the others. Can we reduce the error?",
+      "instruction": "Move M and K until mean absolute error is 12 or less on the three examples.",
+      "interaction": "parameter_adjustment",
+      "formula": "prediction = M + K * area",
+      "dataset": [
+        {
+          "area": 100,
+          "price": 80
+        },
+        {
+          "area": 170,
+          "price": 100
+        },
+        {
+          "area": 200,
+          "price": 150
+        }
+      ],
+      "parameterM": {
+        "min": -100,
+        "max": 100,
+        "step": 5,
+        "initial": -70
+      },
+      "parameterK": {
+        "min": 0.1,
+        "max": 1.3,
+        "step": 0.05,
+        "initial": 1
+      },
+      "successThresholdMae": 12,
+      "newArea": 150,
+      "priceUnit": "fictional price unit",
+      "hint": "M shifts the overall level of estimates, and K changes how much area matters. Look at all three errors together. A nearby starting point to try: M = 0 and K = 0.70.",
+      "success": "You reduced mean error on the training examples. That shows the goal of tuning parameters; any real model still needs testing on new data.",
+      "editorialNote": "The data comes from the spoken example. Using MAE and a success threshold of 12 is an educational choice for this activity, not a criterion attributed to the instructor or proof of generalization.",
+      "reviews": [
+        {
+          "lessonNumber": "1.2",
+          "lessonTitle": "Introduction to AI",
+          "sourceVideoFilename": "1 - Introduction to AI.mp4",
+          "startSeconds": 1518,
+          "endSeconds": 1599,
+          "displayRange": "25:18–26:39",
+          "topic": "Reducing error during training"
+        },
+        {
+          "lessonNumber": "1.2",
+          "lessonTitle": "Introduction to AI",
+          "sourceVideoFilename": "1 - Introduction to AI.mp4",
+          "startSeconds": 1896,
+          "endSeconds": 1959,
+          "displayRange": "31:36–32:39",
+          "topic": "Parameters and inputs"
+        }
+      ]
+    },
+    {
+      "id": "generation",
+      "title": "Assemble the ad-writing loop",
+      "clientMessage": "Does the assistant return a full ready-made ad, or generate the text step by step?",
+      "instruction": "Reorder the stages with the buttons, then try a short illustrative generation after the order is correct.",
+      "interaction": "sequence_and_sampling",
+      "cards": [
+        {
+          "id": "tokens",
+          "text": "Split the text into tokens"
+        },
+        {
+          "id": "process",
+          "text": "Turn tokens into numeric representations and process them with context and positions"
+        },
+        {
+          "id": "sample",
+          "text": "Compute next-token probabilities and choose a token"
+        },
+        {
+          "id": "append",
+          "text": "Append the token to the context and repeat generation until stopping"
+        }
+      ],
+      "initialOrder": [
+        "sample",
+        "tokens",
+        "append",
+        "process"
+      ],
+      "correctOrder": [
+        "tokens",
+        "process",
+        "sample",
+        "append"
+      ],
+      "samplingDemo": {
+        "prefix": "Apartment",
+        "tokens": [
+          "for sale",
+          "available",
+          "spacious"
+        ],
+        "logits": [
+          2.4,
+          1.8,
+          0.6
+        ],
+        "temperature": {
+          "min": 0.2,
+          "max": 1.8,
+          "step": 0.1,
+          "initial": 0.7
+        },
+        "draws": [
+          0.12,
+          0.84,
+          0.57,
+          0.98,
+          0.36,
+          0.72
+        ],
+        "notice": "Simulation with a fixed distribution and draw sequence for illustration; not a model output. Word splitting here is simplified.",
+        "takeaway": "Temperature changes the probability distribution; more variety does not mean more factual correctness."
+      },
+      "hint": "Start with tokens, then their representations and processing. After choosing the next token, it enters the context for the next step. These stages are a review simplification.",
+      "success": "You assembled the loop in the right order. Sara: now I see why I need to provide clear context and instructions.",
+      "reviews": [
+        {
+          "lessonNumber": "1.3",
+          "lessonTitle": "What are LLMs",
+          "sourceVideoFilename": "2 - LLMs.mp4",
+          "startSeconds": 825,
+          "endSeconds": 903,
+          "displayRange": "13:45–15:03",
+          "topic": "Tokens"
+        },
+        {
+          "lessonNumber": "1.3",
+          "lessonTitle": "What are LLMs",
+          "sourceVideoFilename": "2 - LLMs.mp4",
+          "startSeconds": 911,
+          "endSeconds": 995,
+          "displayRange": "15:11–16:35",
+          "topic": "Numeric representations"
+        },
+        {
+          "lessonNumber": "1.3",
+          "lessonTitle": "What are LLMs",
+          "sourceVideoFilename": "2 - LLMs.mp4",
+          "startSeconds": 2550.06,
+          "endSeconds": 2625.96,
+          "displayRange": "42:30–43:45",
+          "topic": "Continuing generation"
+        },
+        {
+          "lessonNumber": "1.3",
+          "lessonTitle": "What are LLMs",
+          "sourceVideoFilename": "2 - LLMs.mp4",
+          "startSeconds": 2491.36,
+          "endSeconds": 2520.96,
+          "displayRange": "41:31–42:00",
+          "topic": "Temperature"
+        }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "Prepare Sara’s request",
+      "clientMessage": "I want a short Arabic ad: title, description, and a call to contact. Use only the file details; we do not have garage information.",
+      "instruction": "Pick the instruction pieces that assemble the prompt, then preview the delivery.",
+      "interaction": "prompt_assembly",
+      "cards": [
+        {
+          "id": "role",
+          "label": "Role",
+          "text": "Act as a real-estate copywriter and use a clear, direct tone."
+        },
+        {
+          "id": "context",
+          "label": "Context",
+          "text": "Apartment for sale: 150 m² in Dokki with two bedrooms. Use only these facts and do not add an unstated feature."
+        },
+        {
+          "id": "task",
+          "label": "Task",
+          "text": "Write a short Arabic ad introducing the apartment and inviting interested people to get in touch."
+        },
+        {
+          "id": "format",
+          "label": "Delivery format",
+          "text": "Show the output in 3 fields: title, short description, and call to contact."
+        },
+        {
+          "id": "invent",
+          "label": "Add a feature",
+          "text": "Mention that the apartment has a private garage even if that information is missing."
+        },
+        {
+          "id": "poem",
+          "label": "Change the text type",
+          "text": "Turn the request into a long poem instead of a short ad."
+        }
+      ],
+      "requiredCardIds": [
+        "role",
+        "context",
+        "task",
+        "format"
+      ],
+      "forbiddenCardIds": [
+        "invent",
+        "poem"
+      ],
+      "authoredOutput": {
+        "title": "Apartment for sale in Dokki — 150 m²",
+        "description": "A 150 m² apartment in Dokki with two bedrooms.",
+        "cta": "Contact the office for details and to schedule a viewing."
+      },
+      "hint": "Define role, context, task, and delivery format. Any instruction that adds an unconfirmed fact or changes the client request needs fixing. Completing these pieces is an exercise condition, not a general prompt-quality score.",
+      "success": "The request is specific and matches the file facts. Sara: that is the shape I needed; now let’s pick a model setup for the task.",
+      "reviews": [
+        {
+          "lessonNumber": "1.4",
+          "lessonTitle": "Prompt Engineering",
+          "sourceVideoFilename": "4 - Prompt Engineering.mp4",
+          "startSeconds": 368,
+          "endSeconds": 463,
+          "displayRange": "06:08–07:43",
+          "topic": "Role"
+        },
+        {
+          "lessonNumber": "1.4",
+          "lessonTitle": "Prompt Engineering",
+          "sourceVideoFilename": "4 - Prompt Engineering.mp4",
+          "startSeconds": 483,
+          "endSeconds": 613.4,
+          "displayRange": "08:03–10:13",
+          "topic": "Context"
+        },
+        {
+          "lessonNumber": "1.4",
+          "lessonTitle": "Prompt Engineering",
+          "sourceVideoFilename": "4 - Prompt Engineering.mp4",
+          "startSeconds": 637.4,
+          "endSeconds": 685.4,
+          "displayRange": "10:37–11:25",
+          "topic": "Task"
+        },
+        {
+          "lessonNumber": "1.4",
+          "lessonTitle": "Prompt Engineering",
+          "sourceVideoFilename": "4 - Prompt Engineering.mp4",
+          "startSeconds": 740.4,
+          "endSeconds": 864.4,
+          "displayRange": "12:20–14:24",
+          "topic": "Output format"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "title": "Approve the task setup",
+      "clientMessage": "The version we try must accept the photos and the full file, and stay within the training budget.",
+      "instruction": "Compare the fictional model traits and choose a setup that meets all three requirements.",
+      "interaction": "model_selection",
+      "requirements": {
+        "needsImages": true,
+        "inputTokens": 12000,
+        "outputTokens": 2000,
+        "budgetUsdPerRequest": 0.04,
+        "imageTokensIncludedInInput": true,
+        "contextIncludesInputAndOutput": true
+      },
+      "models": [
+        {
+          "id": "text",
+          "name": "Text-only",
+          "supportsImages": false,
+          "contextTokens": 64000,
+          "inputUsdPerMillion": 0.5,
+          "outputUsdPerMillion": 1.5
+        },
+        {
+          "id": "small",
+          "name": "Small vision",
+          "supportsImages": true,
+          "contextTokens": 8000,
+          "inputUsdPerMillion": 0.8,
+          "outputUsdPerMillion": 2
+        },
+        {
+          "id": "vision",
+          "name": "Wide vision",
+          "supportsImages": true,
+          "contextTokens": 32000,
+          "inputUsdPerMillion": 2,
+          "outputUsdPerMillion": 6
+        }
+      ],
+      "notice": "Names and prices are fictional. The budget is part of the story; no real spend happens.",
+      "hint": "Check image support, then the required context size: 12k input + 2k output. Cost = (input tokens × input price + output tokens × output price) ÷ 1,000,000.",
+      "success": "The setup matches image support, context, and budget in the scenario. This is an initial choice; real model quality needs a separate trial.",
+      "reviews": [
+        {
+          "lessonNumber": "1.5",
+          "lessonTitle": "LLMs Models",
+          "sourceVideoFilename": "5 - Models.mp4",
+          "startSeconds": 71,
+          "endSeconds": 99,
+          "displayRange": "01:11–01:39",
+          "topic": "Input types"
+        },
+        {
+          "lessonNumber": "1.5",
+          "lessonTitle": "LLMs Models",
+          "sourceVideoFilename": "5 - Models.mp4",
+          "startSeconds": 123,
+          "endSeconds": 177,
+          "displayRange": "02:03–02:57",
+          "topic": "Input and output cost"
+        },
+        {
+          "lessonNumber": "1.5",
+          "lessonTitle": "LLMs Models",
+          "sourceVideoFilename": "5 - Models.mp4",
+          "startSeconds": 328,
+          "endSeconds": 365,
+          "displayRange": "05:28–06:05",
+          "topic": "Context window"
+        }
+      ]
+    }
+  ],
+  "completion": {
+    "kind": "practice_only",
+    "requireAllFiveStepsValidated": true,
+    "retryLimit": null,
+    "timer": false,
+    "leaderboard": false,
+    "awardCertificate": false,
+    "changeExistingQuizScores": false,
+    "completionText": "You finished the practice mission"
+  },
+  "sourceNotes": [
+    "The story and feedback wording are new, built on core ideas from the earlier transcripts; they are not a verbatim quote from the instructor.",
+    "1.1 Section Introduction is represented in the mission intro; no separate station is needed for the short opener video.",
+    "Timestamps come from the quiz pack based on SRT. Confirm the site video matches before seeking.",
+    "The mission covers the lecture’s core themes. Extra details such as Few-shot, System/User, OpenRouter, and Ollama stay in the quiz and review so the mission stays short.",
+    "Do not use a language model to grade this mission, and do not score free writing by keyword matching. The attached criteria apply to clearly defined interactions."
+  ],
+  "messages": {
+    "unknownStep": "This stage was not found.",
+    "missingRoute": "You still need to assign: {task}.",
+    "maeOutOfRange": "Pick values inside the shown parameter ranges.",
+    "maeTooHigh": "Mean error is still {mae}. Aim for 12 or less, and review all examples together.",
+    "orderWrong": "The loop is still out of order: prepare the text representation first, then choose the next token and append it to the context.",
+    "needSample": "The order is correct. Try \"Generate token\" once, then approve the stage.",
+    "inventCard": "Sara: we do not have private-garage information. Remove the instruction that adds an unconfirmed feature.",
+    "poemCard": "Sara asked for a short ad; a poem changes the delivery type.",
+    "missingCards": "The request still needs: {labels}.",
+    "unknownCard": "There is an unknown instruction piece.",
+    "pickModel": "Choose a model to compare first.",
+    "noImages": "Sara: the file includes photos, and this model does not support them.",
+    "contextShort": "Context capacity is not enough for 14k tokens of input and output in this scenario.",
+    "overBudget": "Estimated cost is above the training budget."
+  }
+}

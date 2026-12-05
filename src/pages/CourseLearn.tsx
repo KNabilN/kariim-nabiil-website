@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Award, BookOpen, ListVideo, Loader2, LogOut, User } from "lucide-react";
+import { ArrowLeft, ArrowRight, Award, BookOpen, ListVideo, Loader2, LogOut, User } from "lucide-react";
 import DeviceGate from "@/components/course/DeviceGate";
 import ChapterSidebar from "@/components/course/ChapterSidebar";
 import LessonViewer from "@/components/course/LessonViewer";
@@ -26,6 +26,22 @@ import {
   writeStudentSession,
   type StudentSession,
 } from "@/lib/studentSession";
+import { getQuizForLesson } from "@/lib/quizzes/registry";
+import { getMissionByLessonId, getMissionForLesson } from "@/lib/missions/registry";
+import { getSection2MissionByLessonId } from "@/lib/missions/s2/registry";
+import { getSection3MissionByLessonId } from "@/lib/missions/s3/registry";
+import { getSection4MissionByLessonId } from "@/lib/missions/s4/registry";
+import { getSection6MissionByLessonId } from "@/lib/missions/s6/registry";
+import { getSection7MissionByLessonId } from "@/lib/missions/s7/registry";
+import { getSection8MissionByLessonId } from "@/lib/missions/s8/registry";
+import { getSection11MissionByLessonId } from "@/lib/missions/s11/registry";
+import {
+  loadMissionLessonCompletions,
+  setMissionLessonComplete,
+} from "@/lib/missions/localCompletion";
+import { injectSyntheticMissionLessons, isMissionLessonId } from "@/lib/missions/syntheticLesson";
+import MissionLessonView from "@/components/course/mission/MissionLessonView";
+import { useLanguage } from "@/i18n/LanguageProvider";
 
 function feedbackDismissKey(courseId: string, stage: FeedbackStage) {
   return `course_feedback_dismissed_${courseId}_${stage}`;
@@ -57,12 +73,16 @@ interface CourseAccess {
 const CourseLearn = () => {
   const { courseId, lessonId } = useParams<{ courseId?: string; lessonId?: string }>();
   const navigate = useNavigate();
+  const { locale, setLocale, t, dir } = useLanguage();
+  const learn = t.course.learn;
   const [student, setStudent] = useState<StudentSession | null>(null);
   const [courses, setCourses] = useState<CourseAccess[]>([]);
   const [chapters, setChapters] = useState<Chapter[]>([]);
-  const [lessons, setLessons] = useState<Lesson[]>([]);
+  const [dbLessons, setDbLessons] = useState<Lesson[]>([]);
   const [completedLessonIds, setCompletedLessonIds] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadRetryToken, setLoadRetryToken] = useState(0);
   const [completing, setCompleting] = useState(false);
   const [certificate, setCertificate] = useState<CertificateView | null>(null);
   const [showCertificate, setShowCertificate] = useState(false);
@@ -72,10 +92,21 @@ const CourseLearn = () => {
   const [pendingCertificate, setPendingCertificate] = useState<CertificateView | null>(null);
   const [askQuestionOpen, setAskQuestionOpen] = useState(false);
   const [askQuestionScope, setAskQuestionScope] = useState<QuestionScope>("lesson");
+  const [missionReturn, setMissionReturn] = useState<{
+    missionLessonId: string;
+    range: string;
+  } | null>(null);
+  const [missionReturnFocus, setMissionReturnFocus] = useState(false);
 
   const handleAccess = useCallback((session: StudentSession) => {
     setStudent(session);
   }, []);
+
+  useEffect(() => {
+    if (!missionReturnFocus) return;
+    const timer = window.setTimeout(() => setMissionReturnFocus(false), 800);
+    return () => window.clearTimeout(timer);
+  }, [missionReturnFocus, lessonId]);
 
   const selectLesson = useCallback(
     (id: string, options?: { replace?: boolean }) => {
@@ -90,22 +121,40 @@ const CourseLearn = () => {
     let isCurrent = true;
     const fetchCourses = async () => {
       setLoading(true);
-      const { data: access } = await supabase
+      setLoadError(null);
+      const { data: access, error: accessError } = await supabase
         .from("course_student_access")
         .select("course_id")
         .eq("student_id", student.id);
 
+      if (!isCurrent) return;
+      if (accessError) {
+        setCourses([]);
+        setLoadError(accessError.message || learn.loadError);
+        setLoading(false);
+        return;
+      }
+
       const courseIds = access?.map((a) => a.course_id) || [];
       if (courseIds.length === 0) {
-        if (!isCurrent) return;
         setCourses([]);
         setLoading(false);
         return;
       }
 
-      const { data: coursesData } = await supabase.from("paid_courses").select("id, title").in("id", courseIds);
+      const { data: coursesData, error: coursesError } = await supabase
+        .from("paid_courses")
+        .select("id, title")
+        .in("id", courseIds);
 
       if (!isCurrent) return;
+      if (coursesError) {
+        setCourses([]);
+        setLoadError(coursesError.message || learn.loadError);
+        setLoading(false);
+        return;
+      }
+
       const mapped = (coursesData || []).map((c) => ({
         course_id: c.id,
         course_title: c.title,
@@ -121,21 +170,23 @@ const CourseLearn = () => {
     return () => {
       isCurrent = false;
     };
-  }, [student, courseId, navigate]);
+  }, [student, courseId, navigate, loadRetryToken, learn.loadError]);
 
   useEffect(() => {
     if (!student || !courseId || courses.length === 0) return;
     let isCurrent = true;
     if (!courses.some((course) => course.course_id === courseId)) {
       setChapters([]);
-      setLessons([]);
+      setDbLessons([]);
       setCompletedLessonIds(new Set());
+      setLoadError(null);
       setLoading(false);
       return;
     }
 
     const fetchChapters = async () => {
       setLoading(true);
+      setLoadError(null);
       const { data, error } = await supabase
         .from("course_chapters")
         .select("id, title, description, order_index, is_published")
@@ -145,7 +196,8 @@ const CourseLearn = () => {
       if (!isCurrent) return;
       if (error) {
         setChapters([]);
-        setLessons([]);
+        setDbLessons([]);
+        setLoadError(error.message || learn.loadError);
         setLoading(false);
         return;
       }
@@ -153,12 +205,12 @@ const CourseLearn = () => {
       const chaps = (data || []) as Chapter[];
       setChapters(chaps);
       if (chaps.length === 0) {
-        setLessons([]);
+        setDbLessons([]);
         setLoading(false);
         return;
       }
 
-      const { data: lessonData } = await supabase
+      const { data: lessonData, error: lessonError } = await supabase
         .from("course_lessons")
         .select("id, chapter_id, title, description, video_url, order_index, is_published")
         .in(
@@ -168,31 +220,48 @@ const CourseLearn = () => {
         .eq("is_published", true)
         .order("order_index");
       if (!isCurrent) return;
+      if (lessonError) {
+        setDbLessons([]);
+        setLoadError(lessonError.message || learn.loadError);
+        setLoading(false);
+        return;
+      }
       const courseLessons = (lessonData || []) as Lesson[];
-      setLessons(courseLessons);
+      setDbLessons(courseLessons);
 
-      const { data: progress } = await supabase
+      const { data: progress, error: progressError } = await supabase
         .from("lesson_progress")
         .select("lesson_id")
         .eq("student_id", student.id)
         .eq("course_id", courseId);
       if (!isCurrent) return;
+      if (progressError) {
+        setLoadError(progressError.message || learn.loadError);
+        setLoading(false);
+        return;
+      }
       const done = new Set((progress || []).map((row) => row.lesson_id));
+      for (const id of loadMissionLessonCompletions(courseId, student.id)) done.add(id);
       setCompletedLessonIds(done);
 
-      const { data: feedbackRows } = await supabase
+      const { data: feedbackRows, error: feedbackError } = await supabase
         .from("course_feedback")
         .select("stage")
         .eq("student_id", student.id)
         .eq("course_id", courseId);
       if (!isCurrent) return;
-      setSubmittedFeedbackStages(
-        new Set(
-          (feedbackRows || [])
-            .map((row) => row.stage)
-            .filter((stage): stage is FeedbackStage => stage === "mid" || stage === "end"),
-        ),
-      );
+      if (feedbackError) {
+        // Feedback is non-blocking — continue without stages rather than failing the whole course load.
+        console.warn("[course] feedback load failed", feedbackError);
+      } else {
+        setSubmittedFeedbackStages(
+          new Set(
+            (feedbackRows || [])
+              .map((row) => row.stage)
+              .filter((stage): stage is FeedbackStage => stage === "mid" || stage === "end"),
+          ),
+        );
+      }
 
       setLoading(false);
     };
@@ -200,7 +269,12 @@ const CourseLearn = () => {
     return () => {
       isCurrent = false;
     };
-  }, [student, courseId, courses]);
+  }, [student, courseId, courses, loadRetryToken, learn.loadError]);
+
+  const lessons = useMemo(
+    () => injectSyntheticMissionLessons(chapters, dbLessons, locale),
+    [chapters, dbLessons, locale],
+  );
 
   const orderedLessons = useMemo(() => {
     const chapterOrder = new Map(chapters.map((chapter, index) => [chapter.id, index]));
@@ -234,9 +308,15 @@ const CourseLearn = () => {
   const issueCertificateIfDone = async (doneIds: Set<string>) => {
     if (!student || !courseId) return null;
     if (orderedLessons.length === 0) return null;
-    if (!orderedLessons.every((lesson) => doneIds.has(lesson.id))) return null;
+    // Mission lessons are localStorage-only: require all video lessons, and only count
+    // mission lessons that the student has already marked complete on this device.
+    const requiredLessons = orderedLessons.filter(
+      (lesson) => !isMissionLessonId(lesson.id) || doneIds.has(lesson.id),
+    );
+    if (requiredLessons.length === 0) return null;
+    if (!requiredLessons.every((lesson) => doneIds.has(lesson.id))) return null;
 
-    const courseTitle = courses.find((c) => c.course_id === courseId)?.course_title || "Course";
+    const courseTitle = courses.find((c) => c.course_id === courseId)?.course_title || learn.course;
 
     // Always use the latest saved profile name from DB (not a stale session value).
     const { data: profile } = await supabase
@@ -285,7 +365,7 @@ const CourseLearn = () => {
       .select("student_name, course_title, certificate_code, issued_at")
       .single();
     if (error || !data) {
-      toast({ title: "Certificate could not be issued", description: error?.message, variant: "destructive" });
+      toast({ title: learn.certificateIssueFailed, description: error?.message, variant: "destructive" });
       return null;
     }
 
@@ -309,11 +389,16 @@ const CourseLearn = () => {
   };
 
   const afterProgressChange = async (nextDone: Set<string>, options?: { previousDoneCount?: number }) => {
-    const total = orderedLessons.length;
-    const doneCount = orderedLessons.filter((lesson) => nextDone.has(lesson.id)).length;
+    const videoLessons = orderedLessons.filter((lesson) => !isMissionLessonId(lesson.id));
+    const total = videoLessons.length || orderedLessons.length;
+    const doneCount = videoLessons.filter((lesson) => nextDone.has(lesson.id)).length;
     const previousDoneCount = options?.previousDoneCount ?? doneCount;
     const crossedMidpoint = total > 0 && doneCount / total >= 0.5 && previousDoneCount / total < 0.5;
-    const courseComplete = total > 0 && doneCount === total;
+    const required = orderedLessons.filter(
+      (lesson) => !isMissionLessonId(lesson.id) || nextDone.has(lesson.id),
+    );
+    const courseComplete =
+      required.length > 0 && required.every((lesson) => nextDone.has(lesson.id));
 
     if (crossedMidpoint && shouldAskFeedback("mid")) {
       setFeedbackPrompt("mid");
@@ -331,7 +416,7 @@ const CourseLearn = () => {
     if (cert) {
       setCertificate(cert);
       setShowCertificate(true);
-      toast({ title: "Congratulations!", description: "You've completed the course. Your certificate is ready." });
+      toast({ title: learn.congratulations, description: learn.courseCompleted });
     }
   };
 
@@ -340,7 +425,20 @@ const CourseLearn = () => {
     setCompleting(true);
 
     const alreadyDone = completedLessonIds.has(lessonId);
-    const previousDoneCount = orderedLessons.filter((lesson) => completedLessonIds.has(lesson.id)).length;
+    const previousDoneCount = orderedLessons
+      .filter((lesson) => !isMissionLessonId(lesson.id))
+      .filter((lesson) => completedLessonIds.has(lesson.id)).length;
+
+    if (isMissionLessonId(lessonId)) {
+      setMissionLessonComplete(courseId, student.id, lessonId, !alreadyDone);
+      const nextDone = new Set(completedLessonIds);
+      if (alreadyDone) nextDone.delete(lessonId);
+      else nextDone.add(lessonId);
+      setCompletedLessonIds(nextDone);
+      setCompleting(false);
+      if (!alreadyDone) await afterProgressChange(nextDone, { previousDoneCount });
+      return;
+    }
 
     if (alreadyDone) {
       const { error } = await supabase
@@ -350,7 +448,7 @@ const CourseLearn = () => {
         .eq("course_id", courseId)
         .eq("lesson_id", lessonId);
       if (error) {
-        toast({ title: "Could not update progress", description: error.message, variant: "destructive" });
+        toast({ title: learn.progressUpdateFailed, description: error.message, variant: "destructive" });
         setCompleting(false);
         return;
       }
@@ -367,7 +465,7 @@ const CourseLearn = () => {
       lesson_id: lessonId,
     });
     if (error && !/duplicate|unique/i.test(error.message)) {
-      toast({ title: "Could not save progress", description: error.message, variant: "destructive" });
+      toast({ title: learn.progressSaveFailed, description: error.message, variant: "destructive" });
       setCompleting(false);
       return;
     }
@@ -382,14 +480,16 @@ const CourseLearn = () => {
     if (!student || !courseId) return;
     if (completedLessonIds.has(targetLessonId)) return;
 
-    const previousDoneCount = orderedLessons.filter((lesson) => completedLessonIds.has(lesson.id)).length;
+    const previousDoneCount = orderedLessons
+      .filter((lesson) => !isMissionLessonId(lesson.id))
+      .filter((lesson) => completedLessonIds.has(lesson.id)).length;
     const { error } = await supabase.from("lesson_progress").insert({
       student_id: student.id,
       course_id: courseId,
       lesson_id: targetLessonId,
     });
     if (error && !/duplicate|unique/i.test(error.message)) {
-      toast({ title: "Could not save progress", description: error.message, variant: "destructive" });
+      toast({ title: learn.progressSaveFailed, description: error.message, variant: "destructive" });
       return;
     }
 
@@ -417,11 +517,11 @@ const CourseLearn = () => {
     if (leavingIncomplete) {
       const leftLessonId = lessonId;
       toast({
-        title: "Skipped without completing",
-        description: "You can mark the previous lesson complete anytime.",
+        title: learn.skippedIncomplete,
+        description: learn.skippedIncompleteBody,
         action: (
-          <ToastAction altText="Mark previous lesson complete" onClick={() => void markLessonComplete(leftLessonId)}>
-            Mark complete
+          <ToastAction altText={learn.markPreviousComplete} onClick={() => void markLessonComplete(leftLessonId)}>
+            {learn.markComplete}
           </ToastAction>
         ),
       });
@@ -433,7 +533,7 @@ const CourseLearn = () => {
     setCertificate(cert);
     setShowCertificate(true);
     setPendingCertificate(null);
-    toast({ title: "Congratulations!", description: "You've completed the course. Your certificate is ready." });
+    toast({ title: learn.congratulations, description: learn.courseCompleted });
   };
 
   const handleFeedbackClose = () => {
@@ -472,35 +572,40 @@ const CourseLearn = () => {
   const activeChapter = activeLesson ? chapters.find((chapter) => chapter.id === activeLesson.chapter_id) : undefined;
   const activeChapterIndex = activeChapter ? chapters.findIndex((chapter) => chapter.id === activeChapter.id) : -1;
   const chapterLabel =
-    activeChapter && activeChapterIndex >= 0 ? `Chapter ${activeChapterIndex + 1}: ${activeChapter.title}` : "";
+    activeChapter && activeChapterIndex >= 0
+      ? learn.chapterLabel
+          .replace("{number}", String(activeChapterIndex + 1))
+          .replace("{title}", activeChapter.title)
+      : "";
+  const BackIcon = dir === "rtl" ? ArrowRight : ArrowLeft;
 
   if (!courseId && courses.length > 0) {
     return (
       <div className="min-h-screen bg-background">
         <nav className="border-b border-border/50 px-6 py-4">
           <div className="container mx-auto flex items-center justify-between">
-            <Link to="/" className="flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground">
-              <ArrowLeft className="h-4 w-4" />
-              Back
+            <Link to="/" className="flex min-h-10 items-center gap-2 px-2 text-muted-foreground transition-colors hover:text-foreground">
+              <BackIcon className="h-4 w-4" />
+              {learn.back}
             </Link>
             <Button asChild variant="outline" size="sm">
               <Link to="/course/profile">
                 <User className="me-1 h-4 w-4" />
-                Profile
+                {learn.profile}
               </Link>
             </Button>
           </div>
         </nav>
         <div className="container mx-auto max-w-2xl px-6 py-16">
-          <h1 className="mb-2 text-3xl font-bold">Your Courses</h1>
-          <p className="mb-8 text-muted-foreground">Select a course to start learning</p>
+          <h1 className="mb-2 text-3xl font-bold">{learn.yourCourses}</h1>
+          <p className="mb-8 text-muted-foreground">{learn.selectCourse}</p>
           <div className="grid gap-4">
             {courses.map((c) => (
               <Button
                 variant="ghost"
                 key={c.course_id}
                 onClick={() => navigate(`/course/learn/${c.course_id}`)}
-                className="glass h-auto justify-start gap-4 rounded-xl p-6 text-left"
+                className="glass h-auto justify-start gap-4 rounded-xl p-6 text-start"
               >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10">
                   <BookOpen className="h-6 w-6 text-primary" />
@@ -517,26 +622,52 @@ const CourseLearn = () => {
   const totalLessonCount = lessons.length;
   const completedCount = [...completedLessonIds].filter((id) => lessons.some((lesson) => lesson.id === id)).length;
   const nextLessonTitle = hasNext ? orderedLessons[activeIndex + 1]?.title : null;
+  const activeQuiz =
+    activeLesson && !isMissionLessonId(activeLesson.id)
+      ? getQuizForLesson(activeChapter?.title, activeLesson.title, locale)
+      : null;
+  const activeMission = activeLesson
+    ? getSection11MissionByLessonId(activeLesson.id) ??
+      getSection8MissionByLessonId(activeLesson.id) ??
+      getSection7MissionByLessonId(activeLesson.id) ??
+      getSection6MissionByLessonId(activeLesson.id) ??
+      getSection4MissionByLessonId(activeLesson.id) ??
+      getSection3MissionByLessonId(activeLesson.id) ??
+      getSection2MissionByLessonId(activeLesson.id) ??
+      getMissionByLessonId(activeLesson.id, locale) ??
+      getMissionForLesson(activeChapter?.title, activeLesson.title, locale)
+    : null;
+  const isMissionLesson = Boolean(activeLesson && isMissionLessonId(activeLesson.id) && activeMission);
 
   return (
     <div className="min-h-screen bg-background" style={{ ["--nav-h" as string]: "3rem" }}>
-      <nav className="sticky top-0 z-30 h-12 border-b border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85 phoneLandscape:hidden">
+      <nav className="sticky top-0 z-30 h-12 border-b border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85 phoneLandscape:z-[70]">
         <div className="container mx-auto flex h-full items-center gap-2 px-4 sm:px-6">
           <Link
             to={courses.length > 1 ? "/course/learn" : "/"}
-            className="flex shrink-0 items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
-            aria-label={courses.length > 1 ? "My Courses" : "Back"}
+            className="flex min-h-10 shrink-0 items-center gap-1.5 px-2 text-muted-foreground transition-colors hover:text-foreground"
+            aria-label={courses.length > 1 ? learn.myCourses : learn.back}
           >
-            <ArrowLeft className="h-4 w-4" />
-            <span className="hidden text-sm sm:inline">{courses.length > 1 ? "My Courses" : "Back"}</span>
+            <BackIcon className="h-4 w-4" />
+            <span className="hidden text-sm sm:inline">{courses.length > 1 ? learn.myCourses : learn.back}</span>
           </Link>
           <div className="flex min-w-0 flex-1 items-center justify-center gap-2 px-1 text-primary">
             <BookOpen className="hidden h-4 w-4 shrink-0 sm:block" />
-            <span className="truncate text-sm font-semibold">{currentCourse?.course_title || "Course"}</span>
+            <span className="truncate text-sm font-semibold">{currentCourse?.course_title || learn.course}</span>
           </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="h-10 shrink-0 px-3.5 text-xs font-semibold"
+            onClick={() => setLocale(locale === "ar" ? "en" : "ar")}
+            aria-label={locale === "ar" ? learn.switchToEnglish : learn.switchToArabic}
+          >
+            {locale === "ar" ? "EN" : "ع"}
+          </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="icon" className="h-8 w-8 shrink-0" aria-label="Account menu">
+              <Button variant="outline" size="icon" className="h-10 w-10 shrink-0" aria-label={learn.accountMenu}>
                 <User className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
@@ -544,7 +675,7 @@ const CourseLearn = () => {
               <DropdownMenuItem asChild>
                 <Link to="/course/profile">
                   <User className="me-2 h-4 w-4" />
-                  Profile
+                  {learn.profile}
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem
@@ -554,7 +685,7 @@ const CourseLearn = () => {
                 }}
               >
                 <LogOut className="me-2 h-4 w-4" />
-                Sign out
+                {learn.signOut}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -565,20 +696,29 @@ const CourseLearn = () => {
         <div className="flex items-center justify-center py-32">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
+      ) : loadError ? (
+        <div className="space-y-4 py-32 text-center text-muted-foreground" dir={dir}>
+          <BookOpen className="mx-auto mb-4 h-12 w-12 opacity-50" />
+          <p className="font-medium text-foreground">{learn.loadError}</p>
+          <p className="mx-auto max-w-md text-sm break-words">{loadError}</p>
+          <Button type="button" onClick={() => setLoadRetryToken((n) => n + 1)}>
+            {learn.retry}
+          </Button>
+        </div>
       ) : (!courseId && courses.length === 0) || !hasCourseAccess ? (
         <div className="py-32 text-center text-muted-foreground">
           <BookOpen className="mx-auto mb-4 h-12 w-12 opacity-50" />
-          <p>You don&apos;t have access to this course yet.</p>
+          <p>{learn.noCourseAccess}</p>
         </div>
       ) : chapters.length === 0 ? (
         <div className="py-32 text-center text-muted-foreground">
           <BookOpen className="mx-auto mb-4 h-12 w-12 opacity-50" />
-          <p>No chapters available yet. Check back soon!</p>
+          <p>{learn.noChapters}</p>
         </div>
       ) : lessons.length === 0 ? (
         <div className="py-32 text-center text-muted-foreground">
           <BookOpen className="mx-auto mb-4 h-12 w-12 opacity-50" />
-          <p>No lessons have been published yet.</p>
+          <p>{learn.noLessons}</p>
         </div>
       ) : (
         <div className="container mx-auto px-4 py-3 sm:px-6 lg:flex lg:gap-8 lg:py-8 phoneLandscape:px-0 phoneLandscape:py-0">
@@ -593,7 +733,7 @@ const CourseLearn = () => {
             >
               <span className="inline-flex items-center gap-2 text-sm font-semibold">
                 <ListVideo className="h-3.5 w-3.5 text-primary" />
-                Course content
+                {learn.courseContent}
               </span>
               <span className="text-xs font-semibold text-primary">
                 {completedCount}/{totalLessonCount}
@@ -611,7 +751,54 @@ const CourseLearn = () => {
             />
           </div>
 
-          {activeLesson && (
+          {activeLesson && isMissionLesson && activeMission && student?.id && courseId ? (
+            <MissionLessonView
+              mission={activeMission}
+              studentId={student.id}
+              courseId={courseId}
+              title={activeLesson.title}
+              completed={completedLessonIds.has(activeLesson.id)}
+              hasPrev={hasPrev}
+              hasNext={hasNext}
+              completing={completing}
+              position={{
+                index: activeIndex + 1,
+                total: orderedLessons.length,
+                chapterLabel,
+                nextTitle: nextLessonTitle,
+              }}
+              returnFocus={missionReturnFocus && missionReturn?.missionLessonId === activeLesson.id}
+              onPrev={goPrev}
+              onNext={goNext}
+              onToggleComplete={() => void toggleComplete()}
+              onOpenOutline={() => setCurriculumOpen(true)}
+              onReviewRequest={(payload) => {
+                if (!activeChapter) return;
+                const target = orderedLessons.find(
+                  (lesson) =>
+                    lesson.chapter_id === activeChapter.id &&
+                    lesson.title.trim() === payload.lessonTitle.trim() &&
+                    !isMissionLessonId(lesson.id),
+                );
+                if (!target) {
+                  toast({
+                    title: learn.lessonNotFound,
+                    description: payload.lessonTitle,
+                    variant: "destructive",
+                  });
+                  return;
+                }
+                setMissionReturn({
+                  missionLessonId: activeLesson.id,
+                  range: payload.displayRange,
+                });
+                setMissionReturnFocus(false);
+                selectLesson(target.id);
+              }}
+            />
+          ) : null}
+
+          {activeLesson && !isMissionLesson ? (
             <LessonViewer
               lessonId={activeLesson.id}
               title={activeLesson.title}
@@ -640,8 +827,26 @@ const CourseLearn = () => {
                 setAskQuestionScope("general");
                 setAskQuestionOpen(true);
               }}
+              quiz={activeQuiz}
+              studentId={student?.id}
+              courseId={courseId}
+              missionReturnRange={
+                missionReturn && missionReturn.missionLessonId !== activeLesson.id
+                  ? missionReturn.range
+                  : null
+              }
+              onBackToMission={
+                missionReturn && missionReturn.missionLessonId !== activeLesson.id
+                  ? () => {
+                      const targetId = missionReturn.missionLessonId;
+                      setMissionReturn(null);
+                      setMissionReturnFocus(true);
+                      selectLesson(targetId);
+                    }
+                  : undefined
+              }
             />
-          )}
+          ) : null}
 
           <Sheet open={curriculumOpen} onOpenChange={setCurriculumOpen}>
             <SheetContent
@@ -649,7 +854,7 @@ const CourseLearn = () => {
               className="flex h-[85dvh] flex-col gap-0 p-0 pb-[env(safe-area-inset-bottom)] sm:max-w-none"
             >
               <SheetHeader className="border-b border-border px-4 py-3 text-start">
-                <SheetTitle>Course content</SheetTitle>
+                <SheetTitle>{learn.courseContent}</SheetTitle>
               </SheetHeader>
               <div className="min-h-0 flex-1 overflow-hidden p-3">
                 <ChapterSidebar
@@ -669,11 +874,11 @@ const CourseLearn = () => {
       )}
 
       <Dialog open={showCertificate} onOpenChange={setShowCertificate}>
-        <DialogContent className="max-h-[95vh] max-w-4xl overflow-y-auto">
+        <DialogContent className="max-h-[95dvh] max-w-4xl overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Award className="h-5 w-5 text-primary" />
-              Your certificate
+              {learn.yourCertificate}
             </DialogTitle>
           </DialogHeader>
           {certificate && <CertificateActions certificate={certificate} showProfileLink />}
@@ -688,13 +893,13 @@ const CourseLearn = () => {
           studentName={student.fullName.trim() || student.email}
           studentEmail={student.email}
           courseId={courseId}
-          courseTitle={currentCourse?.course_title || "Course"}
+          courseTitle={currentCourse?.course_title || learn.course}
           onClose={handleFeedbackClose}
           onSubmitted={handleFeedbackSubmitted}
         />
       )}
 
-      {student && courseId && activeLesson && (
+      {student && courseId && activeLesson && !isMissionLessonId(activeLesson.id) && (
         <AskQuestionSheet
           open={askQuestionOpen}
           onOpenChange={setAskQuestionOpen}
@@ -703,7 +908,7 @@ const CourseLearn = () => {
           studentName={student.fullName.trim() || student.email}
           studentEmail={student.email}
           courseId={courseId}
-          courseTitle={currentCourse?.course_title || "Course"}
+          courseTitle={currentCourse?.course_title || learn.course}
           lessonId={activeLesson.id}
           lessonTitle={activeLesson.title}
         />

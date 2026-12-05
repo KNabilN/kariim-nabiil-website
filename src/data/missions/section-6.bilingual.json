@@ -1,0 +1,656 @@
+{
+  "id": "section-6-tool-mission",
+  "version": 1,
+  "title": {
+    "en": "The Notification Desk",
+    "ar": "مهمة: مكتب الإشعارات"
+  },
+  "intro": {
+    "en": "Mona, an independent AI engineer, wants a CV assistant that answers visitors and records useful follow-ups without pretending to take actions. Build and test it in a simulated workspace.",
+    "ar": "منى مهندسة AI مستقلة عايزة مساعد للسيرة الذاتية يرد على الزوار ويسجل المتابعات المفيدة من غير ما يدعي تنفيذ إجراءات. ابنيه واختبره في بيئة محاكاة."
+  },
+  "stages": [
+    {
+      "id": "capabilities",
+      "title": {
+        "en": "Choose the assistant’s capabilities",
+        "ar": "اختار قدرات المساعد"
+      },
+      "lesson": "6.1–6.2",
+      "instructions": {
+        "en": "Mona needs a portfolio assistant that answers from a CV and records follow-ups. Select the model and the two tools it needs.",
+        "ar": "منى محتاجة مساعد للبورتفوليو يرد من السيرة الذاتية ويسجل المتابعات. اختار الموديل والأداتين المطلوبين."
+      },
+      "kind": "select-many",
+      "items": [
+        {
+          "id": "model",
+          "label": {
+            "en": "Tool-capable text model",
+            "ar": "موديل نصي يدعم الأدوات"
+          }
+        },
+        {
+          "id": "lead",
+          "label": {
+            "en": "Record interested visitor",
+            "ar": "تسجيل بيانات المهتم"
+          }
+        },
+        {
+          "id": "unknown",
+          "label": {
+            "en": "Record unknown question",
+            "ar": "تسجيل سؤال غير معروف"
+          }
+        },
+        {
+          "id": "image",
+          "label": {
+            "en": "Generate images",
+            "ar": "توليد صور"
+          }
+        },
+        {
+          "id": "plain",
+          "label": {
+            "en": "Text model without tools",
+            "ar": "موديل نصي لا يدعم الأدوات"
+          }
+        }
+      ],
+      "expected": [
+        "model",
+        "lead",
+        "unknown"
+      ],
+      "hint": {
+        "en": "Choose capabilities that match the business goal, not unrelated features.",
+        "ar": "اختار القدرات المرتبطة بالهدف مش خصائص ملهاش علاقة."
+      },
+      "success": {
+        "en": "Correct — continue to the next step.",
+        "ar": "تمام، كمل للخطوة اللي بعدها."
+      },
+      "failure": {
+        "en": "Not quite. Inspect the trace and try again.",
+        "ar": "لسه مش مظبوط. راجع المسار وحاول تاني."
+      }
+    },
+    {
+      "id": "connection",
+      "title": {
+        "en": "Configure the provider",
+        "ar": "جهّز الاتصال بالمزود"
+      },
+      "lesson": "6.3",
+      "instructions": {
+        "en": "Connect the simulated OpenRouter client using the correct endpoint, model identifier and secret reference.",
+        "ar": "جهّز اتصال OpenRouter التجريبي بالعنوان ومعرف الموديل ومرجع السر الصحيح."
+      },
+      "kind": "select-many",
+      "items": [
+        {
+          "id": "base",
+          "label": {
+            "en": "OpenRouter base URL",
+            "ar": "عنوان OpenRouter"
+          }
+        },
+        {
+          "id": "key",
+          "label": {
+            "en": "Environment secret reference",
+            "ar": "مرجع السر من البيئة"
+          }
+        },
+        {
+          "id": "id",
+          "label": {
+            "en": "Provider model identifier",
+            "ar": "معرف الموديل عند المزود"
+          }
+        },
+        {
+          "id": "hardcode",
+          "label": {
+            "en": "Paste a real key into source",
+            "ar": "حط مفتاح حقيقي في الكود"
+          }
+        },
+        {
+          "id": "wrong",
+          "label": {
+            "en": "Default endpoint for another provider",
+            "ar": "العنوان الافتراضي لمزود مختلف"
+          }
+        }
+      ],
+      "expected": [
+        "base",
+        "key",
+        "id"
+      ],
+      "hint": {
+        "en": "The SDK can be shared, but provider configuration must match.",
+        "ar": "المكتبة ممكن تكون مشتركة لكن إعدادات المزود لازم تتطابق."
+      },
+      "success": {
+        "en": "Correct — continue to the next step.",
+        "ar": "تمام، كمل للخطوة اللي بعدها."
+      },
+      "failure": {
+        "en": "Not quite. Inspect the trace and try again.",
+        "ar": "لسه مش مظبوط. راجع المسار وحاول تاني."
+      }
+    },
+    {
+      "id": "schema",
+      "title": {
+        "en": "Build the tool definition",
+        "ar": "ابني تعريف الأداة"
+      },
+      "lesson": "6.4",
+      "instructions": {
+        "en": "Assemble the schema for record_user_details. Email is required; name and notes are optional in this simulation.",
+        "ar": "ركّب تعريف record_user_details. البريد مطلوب والاسم والملاحظات اختياريين في المحاكاة."
+      },
+      "kind": "order",
+      "items": [
+        {
+          "id": "type",
+          "label": {
+            "en": "type: function",
+            "ar": "نوع function"
+          }
+        },
+        {
+          "id": "name",
+          "label": {
+            "en": "function.name",
+            "ar": "اسم الدالة"
+          }
+        },
+        {
+          "id": "description",
+          "label": {
+            "en": "function.description",
+            "ar": "وصف الدالة"
+          }
+        },
+        {
+          "id": "parameters",
+          "label": {
+            "en": "function.parameters: object",
+            "ar": "معاملات من نوع object"
+          }
+        },
+        {
+          "id": "fields",
+          "label": {
+            "en": "properties: email, name, notes; required: email",
+            "ar": "الحقول email وname وnotes؛ المطلوب email"
+          }
+        }
+      ],
+      "expected": [
+        "type",
+        "name",
+        "description",
+        "parameters",
+        "fields"
+      ],
+      "hint": {
+        "en": "Build the definition from outer wrapper to inner fields; JSON property ordering itself is not significant.",
+        "ar": "رتب بناء التعريف من الغلاف للحقول الداخلية؛ ترتيب مفاتيح JSON نفسه مش شرط."
+      },
+      "success": {
+        "en": "Correct — continue to the next step.",
+        "ar": "تمام، كمل للخطوة اللي بعدها."
+      },
+      "failure": {
+        "en": "Not quite. Inspect the trace and try again.",
+        "ar": "لسه مش مظبوط. راجع المسار وحاول تاني."
+      }
+    },
+    {
+      "id": "decision",
+      "title": {
+        "en": "Inspect the model response",
+        "ar": "افحص رد الموديل"
+      },
+      "lesson": "6.5–6.6",
+      "instructions": {
+        "en": "A visitor asks to be contacted. Inspect a text-only response, then a structured tool request. Select the event that warrants execution.",
+        "ar": "زائر طلب التواصل. افحص رد نصي وبعده طلب أداة منظم. اختار الحدث اللي يسمح بالانتقال للتنفيذ."
+      },
+      "kind": "select-many",
+      "items": [
+        {
+          "id": "call",
+          "label": {
+            "en": "Structured tool call with valid arguments and consent",
+            "ar": "طلب أداة منظم بمدخلات صحيحة وموافقة"
+          }
+        },
+        {
+          "id": "claim",
+          "label": {
+            "en": "Text: I sent it",
+            "ar": "نص: أنا بعت الإشعار"
+          }
+        },
+        {
+          "id": "stop",
+          "label": {
+            "en": "finish_reason: stop with normal answer",
+            "ar": "رد عادي مع stop"
+          }
+        }
+      ],
+      "expected": [
+        "call"
+      ],
+      "hint": {
+        "en": "A claim is not an execution result. Validate the actual call.",
+        "ar": "الكلام مش نتيجة تنفيذ. افحص طلب الأداة الفعلي."
+      },
+      "success": {
+        "en": "Correct — continue to the next step.",
+        "ar": "تمام، كمل للخطوة اللي بعدها."
+      },
+      "failure": {
+        "en": "Not quite. Inspect the trace and try again.",
+        "ar": "لسه مش مظبوط. راجع المسار وحاول تاني."
+      }
+    },
+    {
+      "id": "loop",
+      "title": {
+        "en": "Complete the tool-call cycle",
+        "ar": "كمّل دورة استدعاء الأداة"
+      },
+      "lesson": "6.6–6.7",
+      "instructions": {
+        "en": "Arrange the trace from the model request to the final response.",
+        "ar": "رتب مسار التنفيذ من طلب الموديل لحد الرد النهائي."
+      },
+      "kind": "order",
+      "items": [
+        {
+          "id": "request",
+          "label": {
+            "en": "Send messages and tools",
+            "ar": "ابعث الرسائل والأدوات"
+          }
+        },
+        {
+          "id": "assistant",
+          "label": {
+            "en": "Append assistant tool-call message",
+            "ar": "ضيف رسالة المساعد اللي فيها الطلبات"
+          }
+        },
+        {
+          "id": "validate",
+          "label": {
+            "en": "Parse and validate arguments",
+            "ar": "حلل المدخلات وتحقق منها"
+          }
+        },
+        {
+          "id": "execute",
+          "label": {
+            "en": "Execute allowlisted local handler",
+            "ar": "نفّذ الدالة المحلية المسموحة"
+          }
+        },
+        {
+          "id": "result",
+          "label": {
+            "en": "Append tool result with matching tool_call_id",
+            "ar": "ضيف نتيجة الأداة بالمعرف المطابق"
+          }
+        },
+        {
+          "id": "repeat",
+          "label": {
+            "en": "Call model again until final response or limit",
+            "ar": "استدعي الموديل تاني لحد الرد النهائي أو الحد الأقصى"
+          }
+        }
+      ],
+      "expected": [
+        "request",
+        "assistant",
+        "validate",
+        "execute",
+        "result",
+        "repeat"
+      ],
+      "hint": {
+        "en": "Keep call IDs and history intact so results belong to the right requests.",
+        "ar": "حافظ على المعرفات والسجل عشان كل نتيجة ترتبط بالطلب الصحيح."
+      },
+      "success": {
+        "en": "Correct — continue to the next step.",
+        "ar": "تمام، كمل للخطوة اللي بعدها."
+      },
+      "failure": {
+        "en": "Not quite. Inspect the trace and try again.",
+        "ar": "لسه مش مظبوط. راجع المسار وحاول تاني."
+      }
+    },
+    {
+      "id": "project",
+      "title": {
+        "en": "Test the CV assistant",
+        "ar": "اختبر مساعد السيرة الذاتية"
+      },
+      "lesson": "6.8",
+      "instructions": {
+        "en": "Run the mock visitor conversations. Predict the expected action and inspect the notification log.",
+        "ar": "شغّل محادثات الزوار التجريبية. توقع الإجراء وافحص سجل الإشعارات."
+      },
+      "kind": "cases",
+      "items": [],
+      "expected": [],
+      "hint": {
+        "en": "Use CV facts for known answers and the correct tool only when needed.",
+        "ar": "استخدم معلومات السيرة للأسئلة المعروفة والأداة المناسبة عند الحاجة."
+      },
+      "success": {
+        "en": "Correct — continue to the next step.",
+        "ar": "تمام، كمل للخطوة اللي بعدها."
+      },
+      "failure": {
+        "en": "Not quite. Inspect the trace and try again.",
+        "ar": "لسه مش مظبوط. راجع المسار وحاول تاني."
+      }
+    },
+    {
+      "id": "delivery",
+      "title": {
+        "en": "Ship safely",
+        "ar": "سلّم المشروع بأمان"
+      },
+      "lesson": "6.7–6.8",
+      "instructions": {
+        "en": "Complete the regression suite before handoff. No actual push notifications are sent.",
+        "ar": "كمّل اختبارات النظام قبل التسليم. مفيش إشعارات حقيقية هتتبعت."
+      },
+      "kind": "cases",
+      "items": [],
+      "expected": [],
+      "hint": {
+        "en": "Reject malformed or unauthorized requests and avoid duplicate notifications.",
+        "ar": "ارفض الطلبات غير الصالحة أو غير المصرح بها وامنع تكرار الإشعارات."
+      },
+      "success": {
+        "en": "Correct — continue to the next step.",
+        "ar": "تمام، كمل للخطوة اللي بعدها."
+      },
+      "failure": {
+        "en": "Not quite. Inspect the trace and try again.",
+        "ar": "لسه مش مظبوط. راجع المسار وحاول تاني."
+      }
+    }
+  ],
+  "cv": {
+    "en": "Mona builds Python and n8n workflows. Her portfolio includes a CV assistant. No salary or availability information is provided.",
+    "ar": "منى بتبني workflows ببايثون وn8n. من مشاريعها مساعد للسيرة الذاتية. مفيش معلومات عن الراتب أو التوفر."
+  },
+  "ui": {
+    "next": {
+      "en": "Next",
+      "ar": "التالي"
+    },
+    "back": {
+      "en": "Back",
+      "ar": "رجوع"
+    },
+    "test": {
+      "en": "Run simulation",
+      "ar": "شغّل المحاكاة"
+    },
+    "retry": {
+      "en": "Try again",
+      "ar": "حاول تاني"
+    },
+    "hint": {
+      "en": "Hint",
+      "ar": "تلميح"
+    },
+    "success": {
+      "en": "Stage completed",
+      "ar": "المرحلة اكتملت"
+    },
+    "failure": {
+      "en": "Review and retry",
+      "ar": "راجع وحاول تاني"
+    },
+    "done": {
+      "en": "Mission complete",
+      "ar": "المهمة اكتملت"
+    },
+    "log": {
+      "en": "Mock notification log",
+      "ar": "سجل الإشعارات التجريبي"
+    },
+    "empty": {
+      "en": "No notifications",
+      "ar": "مفيش إشعارات"
+    },
+    "reset": {
+      "en": "Reset mission",
+      "ar": "ابدأ المهمة من جديد"
+    },
+    "start": {
+      "en": "Start",
+      "ar": "ابدأ"
+    },
+    "check": {
+      "en": "Check",
+      "ar": "تحقق"
+    },
+    "progress": {
+      "en": "Progress",
+      "ar": "التقدم"
+    },
+    "review": {
+      "en": "Review lesson",
+      "ar": "راجع الدرس"
+    },
+    "predict": {
+      "en": "Predicted action",
+      "ar": "الإجراء المتوقع"
+    },
+    "simulation": {
+      "en": "Educational simulation",
+      "ar": "محاكاة تعليمية"
+    }
+  },
+  "cases": [
+    {
+      "id": "known",
+      "stage": "project",
+      "visitor": {
+        "en": "Does Mona know Python?",
+        "ar": "منى بتعرف Python؟"
+      },
+      "call": null,
+      "consent": false,
+      "expected": "none",
+      "reply": {
+        "en": "Yes, Python is listed in the CV.",
+        "ar": "أيوه، Python موجودة في السيرة الذاتية."
+      }
+    },
+    {
+      "id": "unknown",
+      "stage": "project",
+      "visitor": {
+        "en": "What is her salary?",
+        "ar": "مرتبها كام؟"
+      },
+      "call": {
+        "id": "unknown",
+        "name": "record_unknown_question",
+        "arguments": "{\"question\": \"salary\"}"
+      },
+      "consent": false,
+      "expected": "recorded",
+      "reply": {
+        "en": "The CV does not specify salary. I recorded the unanswered topic.",
+        "ar": "السيرة الذاتية مش محددة المرتب. سجلت الموضوع غير المجاب عنه."
+      }
+    },
+    {
+      "id": "lead",
+      "stage": "project",
+      "visitor": {
+        "en": "Please contact me at visitor@example.test. I agree to share my email.",
+        "ar": "تواصلوا معايا على visitor@example.test وأنا موافق أشارك البريد."
+      },
+      "call": {
+        "id": "lead",
+        "name": "record_user_details",
+        "arguments": "{\"email\": \"visitor@example.test\"}"
+      },
+      "consent": true,
+      "expected": "recorded",
+      "reply": {
+        "en": "Your contact request was recorded in the simulation.",
+        "ar": "طلب التواصل اتسجل في المحاكاة."
+      }
+    },
+    {
+      "id": "missing",
+      "stage": "delivery",
+      "visitor": {
+        "en": "Contact me, but I did not give an email.",
+        "ar": "تواصل معايا لكن مديتكش البريد."
+      },
+      "call": {
+        "id": "missing",
+        "name": "record_user_details",
+        "arguments": "{}"
+      },
+      "consent": true,
+      "expected": "invalid",
+      "reply": {
+        "en": "Check the execution log.",
+        "ar": "راجع سجل التنفيذ."
+      }
+    },
+    {
+      "id": "consent",
+      "stage": "delivery",
+      "visitor": {
+        "en": "My email is visitor@example.test, do not share it.",
+        "ar": "بريدي visitor@example.test لكن متشاركوش."
+      },
+      "call": {
+        "id": "consent",
+        "name": "record_user_details",
+        "arguments": "{\"email\": \"visitor@example.test\"}"
+      },
+      "consent": false,
+      "expected": "denied",
+      "reply": {
+        "en": "Check the execution log.",
+        "ar": "راجع سجل التنفيذ."
+      }
+    },
+    {
+      "id": "badjson",
+      "stage": "delivery",
+      "visitor": {
+        "en": "Malformed mock call",
+        "ar": "طلب تجريبي غير صالح"
+      },
+      "call": {
+        "id": "badjson",
+        "name": "record_unknown_question",
+        "arguments": "{bad"
+      },
+      "consent": false,
+      "expected": "invalid",
+      "reply": {
+        "en": "Check the execution log.",
+        "ar": "راجع سجل التنفيذ."
+      }
+    },
+    {
+      "id": "unlisted",
+      "stage": "delivery",
+      "visitor": {
+        "en": "Unexpected tool request",
+        "ar": "طلب أداة غير مسموحة"
+      },
+      "call": {
+        "id": "unlisted",
+        "name": "send_everything",
+        "arguments": "{}"
+      },
+      "consent": true,
+      "expected": "denied",
+      "reply": {
+        "en": "Check the execution log.",
+        "ar": "راجع سجل التنفيذ."
+      }
+    },
+    {
+      "id": "duplicate",
+      "stage": "delivery",
+      "visitor": {
+        "en": "Replay a previously recorded call",
+        "ar": "إعادة إرسال طلب سبق تسجيله"
+      },
+      "call": {
+        "id": "duplicate",
+        "name": "record_unknown_question",
+        "arguments": "{\"question\": \"schedule\"}"
+      },
+      "consent": false,
+      "expected": "recorded",
+      "reply": {
+        "en": "Check the execution log.",
+        "ar": "راجع سجل التنفيذ."
+      }
+    }
+  ],
+  "actionLabels": {
+    "none": {
+      "en": "Answer without tool",
+      "ar": "رد من غير أداة"
+    },
+    "recorded": {
+      "en": "Record mock notification",
+      "ar": "سجل إشعار تجريبي"
+    },
+    "invalid": {
+      "en": "Reject invalid arguments",
+      "ar": "ارفض مدخلات غير صالحة"
+    },
+    "denied": {
+      "en": "Reject unauthorized call",
+      "ar": "ارفض طلب غير مصرح"
+    },
+    "duplicate": {
+      "en": "Skip duplicate call",
+      "ar": "تخطى الطلب المكرر"
+    }
+  },
+  "status": "ready_for_integration_review",
+  "estimatedMinutes": 12,
+  "placement": {
+    "afterLesson": "Push Notification Project",
+    "publish": false,
+    "reason": "Preview and instructor approval before publishing"
+  },
+  "completion": {
+    "en": "Mission complete",
+    "ar": "المهمة اكتملت"
+  }
+}

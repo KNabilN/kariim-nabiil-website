@@ -1,0 +1,1456 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "lecture-1-ai-v2-website-names",
+  "language": "en",
+  "direction": "ltr",
+  "courseTitle": "Agentic Engineering",
+  "sectionNumber": "1",
+  "sectionTitle": "Let's Learn More About AI!",
+  "purpose": "formative_learning",
+  "lessonMappingStatus": "website_labels_matched_requires_existing_site_lesson_ids",
+  "websiteSections": [
+    {
+      "sectionNumber": "1",
+      "title": "Let's Learn More About AI!",
+      "lessons": [
+        {
+          "lessonNumber": "1.1",
+          "title": "Section Introduction",
+          "quizId": "l01-ai-preview",
+          "contentStatus": "quiz_available"
+        },
+        {
+          "lessonNumber": "1.2",
+          "title": "Introduction to AI",
+          "quizId": "l01-ai-foundations",
+          "contentStatus": "quiz_available"
+        },
+        {
+          "lessonNumber": "1.3",
+          "title": "What are LLMs",
+          "quizId": "l01-llms",
+          "contentStatus": "quiz_available"
+        },
+        {
+          "lessonNumber": "1.4",
+          "title": "Prompt Engineering",
+          "quizId": "l01-prompt-engineering",
+          "contentStatus": "quiz_available"
+        },
+        {
+          "lessonNumber": "1.5",
+          "title": "LLMs Models",
+          "quizId": "l01-models",
+          "contentStatus": "quiz_available"
+        }
+      ]
+    },
+    {
+      "sectionNumber": "2",
+      "title": "Programming Basics",
+      "lessons": [
+        {
+          "lessonNumber": "2.1",
+          "title": "Section Introduction",
+          "quizId": null,
+          "contentStatus": "transcript_not_supplied_no_quiz"
+        },
+        {
+          "lessonNumber": "2.2",
+          "title": "Programming Basics",
+          "quizId": null,
+          "contentStatus": "transcript_not_supplied_no_quiz"
+        },
+        {
+          "lessonNumber": "2.3",
+          "title": "API",
+          "quizId": null,
+          "contentStatus": "transcript_not_supplied_no_quiz"
+        },
+        {
+          "lessonNumber": "2.4",
+          "title": "Environment",
+          "quizId": null,
+          "contentStatus": "transcript_not_supplied_no_quiz"
+        },
+        {
+          "lessonNumber": "2.5",
+          "title": "Google Colab",
+          "quizId": null,
+          "contentStatus": "transcript_not_supplied_no_quiz"
+        },
+        {
+          "lessonNumber": "2.6",
+          "title": "Your First GenAI Application",
+          "quizId": null,
+          "contentStatus": "transcript_not_supplied_no_quiz"
+        },
+        {
+          "lessonNumber": "2.7",
+          "title": "AI Generated Code",
+          "quizId": null,
+          "contentStatus": "transcript_not_supplied_no_quiz"
+        },
+        {
+          "lessonNumber": "2.8",
+          "title": "AI Agent Code",
+          "quizId": null,
+          "contentStatus": "transcript_not_supplied_no_quiz"
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "mode": "first_submitted_answer_per_question",
+    "pointsPerQuestion": 1,
+    "retryAllowed": true,
+    "retryChangesFirstAttemptScore": false,
+    "completion": "all_questions_answered_correctly_after_feedback",
+    "gateNextLesson": false
+  },
+  "feedbackPolicy": {
+    "trigger": "after_submit",
+    "showSelectedOptionFeedback": true,
+    "showQuestionExplanation": true,
+    "showReviewButton": true,
+    "reviewPlayback": "seek_current_lesson_player_on_click",
+    "showRawAsrExcerptToStudent": false
+  },
+  "editorialNotes": [
+    "The questions and explanatory wording are written for studying; they are not literal quotes from the instructor.",
+    "Timestamps are local within each video, taken from the SRT and expanded to subtitle segment boundaries.",
+    "transcriptExcerpt is a raw review guide from the transcript; it contains ASR errors and is not shown to the student by default.",
+    "Current prices, unverified Parameter counts, and a fixed Arabic-words-to-tokens approximation were avoided as quiz targets.",
+    "The differences between Token and Embedding, between explaining solution steps and internal operations, and between message role and message order were clarified.",
+    "There are 28 active questions across 5 lessons matched to the website names. A Prompt Engineering intro question is kept and disabled in unassignedSources because no separate lesson appears for it.",
+    "The Programming Basics section and its lesson names are listed for structure only; their transcripts were not supplied and there are no quizzes for them in this package.",
+    "quizId must be linked to the real lesson id, and you should verify that the displayed video is the same version before relying on seek-to-timestamp."
+  ],
+  "lessons": [
+    {
+      "quizId": "l01-ai-preview",
+      "lessonId": null,
+      "title": "Section Introduction",
+      "kind": "intro",
+      "sourceVideoFilename": "00 - AI.MOV",
+      "sourceSrtFilename": "00 - AI.MOV.srt",
+      "sourceSrtSha256": "0091abd48c366f472093abb110e536850edfad6bac9c59ab5fe120608ced349a",
+      "sourceLastSubtitleEndSeconds": 26.7,
+      "questions": [
+        {
+          "id": "l01-ai-preview-q01",
+          "type": "single_choice",
+          "topic": "Section goal",
+          "level": "understand",
+          "prompt": "What does this video prepare you for in the upcoming parts?",
+          "options": [
+            {
+              "text": "Training a large language model from scratch right away.",
+              "feedback": "The introduction starts with the basics; training a large model from scratch is not the stated goal here.",
+              "id": "a"
+            },
+            {
+              "text": "Understanding AI fundamentals, then building up to Gen AI and LLMs.",
+              "feedback": "Correct. The instructor starts with why we use AI, then moves to Gen AI and LLMs, assuming the learner is new to the topic.",
+              "id": "b"
+            },
+            {
+              "text": "Memorizing every model's prices before understanding how they work.",
+              "feedback": "The introduction focuses on understanding and building up gradually, not memorizing price lists.",
+              "id": "c"
+            },
+            {
+              "text": "Learning website page design only.",
+              "feedback": "This part is about AI fundamentals, not website UI design.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The instructor starts with why we use AI, then moves to Gen AI and LLMs, assuming the learner is new to the topic.",
+          "review": {
+            "sourceVideoFilename": "00 - AI.MOV",
+            "sourceSrtFilename": "00 - AI.MOV.srt",
+            "startSeconds": 0.0,
+            "endSeconds": 26.7,
+            "displayRange": "00:00–00:26",
+            "buttonLabel": "Review this point at 00:00",
+            "transcriptExcerpt": "في الفيديو الجاي من الكورس هنتعلم عن الـ AI ايه ناشئة الـ AI؟ الـ AI موجود هنا ليه؟ ايه اللي خلناها نلجأ لحلول الـ AI والـ applications اللي بتستخدم AI نخش منها على الـ Gen AI معناه ايه بيشتغل ازاي؟ ايه اللي بيحصل جواه؟ نستفيد بيه ازاي عن ALM كلها حاجات بتفترض ان انت اول مرة تسمع عن الموضوع لك فنبدأ بالاساسيات كده ونتدرج فاستعادي الفيديو الجاي لانه هيبقى مدخل قوي جداً لك للـ LM",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        }
+      ],
+      "lessonNumber": "1.1",
+      "displayTitle": "1.1 Section Introduction",
+      "sectionNumber": "1",
+      "sectionTitle": "Let's Learn More About AI!",
+      "enabled": true,
+      "mappingStatus": "website_label_matched_internal_id_pending"
+    },
+    {
+      "quizId": "l01-ai-foundations",
+      "lessonId": null,
+      "title": "Introduction to AI",
+      "kind": "lesson",
+      "sourceVideoFilename": "1 - Introduction to AI.mp4",
+      "sourceSrtFilename": "1 - Introduction to AI.mp4.srt",
+      "sourceSrtSha256": "db66b9dc292ae0d4f863fd17cf724640755c43fa21a3067aafe6b47fa55db297",
+      "sourceLastSubtitleEndSeconds": 2349.5,
+      "questions": [
+        {
+          "id": "l01-ai-foundations-q01",
+          "type": "single_choice",
+          "topic": "Limits of hand-written rules",
+          "level": "understand",
+          "prompt": "In the chess example, what problem appeared when trying to write a rule for every possible situation?",
+          "options": [
+            {
+              "text": "if/then rules learn new cases automatically.",
+              "feedback": "A hand-written rule only runs the condition it was given; it does not automatically learn every new case.",
+              "id": "a"
+            },
+            {
+              "text": "The computer cannot execute if/then conditions.",
+              "feedback": "Executing conditions is possible; the problem is the huge number of possibilities and how hard they are to cover.",
+              "id": "b"
+            },
+            {
+              "text": "Any change in the game does not affect the old rules.",
+              "feedback": "Changing the game rules or facing uncovered cases can require updating the system.",
+              "id": "c"
+            },
+            {
+              "text": "The number of cases grows, and covering and updating them become difficult.",
+              "feedback": "Correct. The example shows how hard it is to enumerate every possibility by hand, especially as cases grow or change.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "The example shows how hard it is to enumerate every possibility by hand, especially as cases grow or change.",
+          "review": {
+            "sourceVideoFilename": "1 - Introduction to AI.mp4",
+            "sourceSrtFilename": "1 - Introduction to AI.mp4.srt",
+            "startSeconds": 90.0,
+            "endSeconds": 190.0,
+            "displayRange": "01:30–03:10",
+            "buttonLabel": "Review this point at 01:30",
+            "transcriptExcerpt": "هيبدئ قلو على فكرة درجات الحرارة دلوقتي عشرين درجى مقوي فيبدأ يبص على عشرين درجة مقويه دي يشوف المتغيرات القود اللي مكتوب ده يعني capitalize住 إبداة درجة الحرارة texture كأننا عدنا نعمل F Conditions كتير قوي لحالات مختلفة طب ده مشكلته ايه؟ ان الحالات بتكتر تعانى تخيال ان احنا بنعمل لعبة للشطرنج مثلا عايزين AI يلعب الناس شطرنج فبابدأ اقول له بص لو يتحرك اللعب اللي قدامك الحركة دي ابدأ انت حاول تختار حركة من الحركات دي بعد كده بعد ما تختار الحركات دي ابدأ اختار الحركة اللي بعدها ولو هو عمل كذا ابدأ اعمل كذا وابدأ احاول ارسله كل الاحتمالات اللي ممكن طب المشكلة في ايه؟ ان دي احتمالات كتيرة جدا ولو حصل تطور في اللعبة حصل تغيير في قاعدة معينة هبدأ امحتاج اعيد كل الـ rule based اللي انا بني عليها فبادأ يكون الموضوع ده مش عملي ابدا وحصل مشاكل كتير حاجة بيسموها الـ AI Winter شتاء الـ AI ان بقى التوقعات اللي تقالت ان الـ AI ده هيخلي المشين تفكر وهيخلي المشين تعمل حاجات كتير زي الانسان فجأة لقناها عبارة عن F Conditions ولو حصل تغيير في الـ F Conditions دي مش هتطلع عن الناتج اللي مطلوب مش تعمل العملية اللي الانسان كان مفروض يعملها هتخسر قدام لعب الشطرنجة عادي جدا فبدأ يحصل مشاكل كتير في الحدة دي بعد جدا بدأ الموضوع يتطور",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-ai-foundations-q02",
+          "type": "single_choice",
+          "topic": "Learning from examples",
+          "level": "understand",
+          "prompt": "In the supervised learning example from the lecture, what do we provide so the system can learn the relationship instead of writing it out fully?",
+          "options": [
+            {
+              "text": "Examples that include the inputs and their known matching outputs.",
+              "feedback": "Correct. The shift in the example is providing known Input and Output pairs, then learning the relationship between them from the data.",
+              "id": "a"
+            },
+            {
+              "text": "The desired output alone, without the inputs.",
+              "feedback": "The lecture example depends on pairing each input with its known output; outputs alone do not show that relationship.",
+              "id": "b"
+            },
+            {
+              "text": "All decision rules written in advance, with no data.",
+              "feedback": "That is closer to the traditional approach the instructor contrasts with learning from data.",
+              "id": "c"
+            },
+            {
+              "text": "Only the application name, and it invents the training data.",
+              "feedback": "The application name is not a substitute for the input-output examples needed for training in the example.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The shift in the example is providing known Input and Output pairs, then learning the relationship between them from the data.",
+          "review": {
+            "sourceVideoFilename": "1 - Introduction to AI.mp4",
+            "sourceSrtFilename": "1 - Introduction to AI.mp4.srt",
+            "startSeconds": 860.0,
+            "endSeconds": 903.0,
+            "displayRange": "14:20–15:03",
+            "buttonLabel": "Review this point at 14:20",
+            "transcriptExcerpt": "أو أعمل إيه عشان أخلي البرنامج بتاعي يقدر يحلل الداتا بتاعتي ويقول لي إذا كنتم مفروضة بيع الـ Stock بتاعي أو أحافظ عليه بدأ يكون فيه Conditions أو في تطبيقات كتير أو في الـ Business مش عارفين نستخدم فيها الطريقة التقليدية دي فقال لك طيب بص تعالوا نغير اللي إحنا بنعمله مش هان دلوقتي أنا بدي input وبكتب Processing عشان يديني output طب هل فيه طريقة إن أنا قدي الـ input ودي الـ output ويعمل هو الـ Processing لوحده يعرف هو يحدد تعالوا بقى ناخد مثال تكنيكا لشوي ونسيب المثال بتاعي إن هو بيعوم ولا لا ونرجع تعالوا صلى عندي",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-ai-foundations-q03",
+          "type": "single_choice",
+          "topic": "Parameters vs inputs",
+          "level": "understand",
+          "prompt": "In the house-price example, what do Parameters like M and K mean?",
+          "options": [
+            {
+              "text": "Each house's area and price as they appear in the data table.",
+              "feedback": "Those are input and output examples; Parameters are the values we tune to fit the relationship between them.",
+              "id": "a"
+            },
+            {
+              "text": "The house names we will show on screen.",
+              "feedback": "House names are not the mathematical values the model learns in the example.",
+              "id": "b"
+            },
+            {
+              "text": "Values the model learns to fit the relationship between area and price.",
+              "feedback": "Correct. M and K are coefficients of the learned relationship. House data goes into the relationship, while the coefficients themselves are determined during training.",
+              "id": "c"
+            },
+            {
+              "text": "How many questions the user is allowed to ask.",
+              "feedback": "That does not describe Parameters; here the discussion is about model coefficients.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "M and K are coefficients of the learned relationship. House data goes into the relationship, while the coefficients themselves are determined during training.",
+          "review": {
+            "sourceVideoFilename": "1 - Introduction to AI.mp4",
+            "sourceSrtFilename": "1 - Introduction to AI.mp4.srt",
+            "startSeconds": 1896.0,
+            "endSeconds": 1959.0,
+            "displayRange": "31:36–32:39",
+            "buttonLabel": "Review this point at 31:36",
+            "transcriptExcerpt": "يبدأ بقى يجرب لحد ما يلاقي لده في علاقة كده تديني العلاقة الصحة تديني Data الصحة تديني الحاجات الصحة تديني الحاجات الصحة تديني الحاجات دي بقى اسمها ايه؟ اللي هي الـ M و K اللي انا كنت عايز اعملهم دول small parameters وده مفهوم مهم جدا هنعرف يبقى الحاجات اللي بتربط الـ M و L output بتاعي small parameters ممكن تبقى parameter واحد ممكن تبقى اتنين زي ما شوفي ممكن تبقى اكتر تبقى اكتر في امتى؟ لو انا جيت اقولك بصه والموضوع مش X و Y بس ده X و Y و Z ده انا عايز اقولك لا هي مش علاقة اما بين المساحة والسعر بس ده علاقة اما بين المساحة وهو في الدور الكام وهل هو بحري ولا إبلي؟ يعني مش عارف بقى في الدول الخليج وورى مصر البحري وإبلي ده موجود ولا ده؟ ده هو موجود على نصية ولا على نصيتين مكانه فين في الشارع؟ وبدأت ننزل اجمع كل ده اقولك لو مساحته 150 متر موجود على نصيتين في الدور الثالث سعره كذا",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-ai-foundations-q04",
+          "type": "single_choice",
+          "topic": "Training goal",
+          "level": "apply",
+          "prompt": "If choosing values for M and K fits one house's price but is wrong on the other houses, what should we do?",
+          "options": [
+            {
+              "text": "Keep the values because one house came out correct.",
+              "feedback": "Matching the first example is not enough; the instructor also tests the relationship on the rest of the data.",
+              "id": "a"
+            },
+            {
+              "text": "Adjust the values and evaluate the error across the examples to reduce it.",
+              "feedback": "Correct. In the example, we adjust the coefficients and measure errors across the data to get a relationship that fits better overall—not one that only works on a single house.",
+              "id": "b"
+            },
+            {
+              "text": "Change the recorded house prices so they match the model's prediction.",
+              "feedback": "The goal is to learn the relationship from the data, not to edit known answers to hide the error.",
+              "id": "c"
+            },
+            {
+              "text": "Automatically delete any example that disagrees with the prediction.",
+              "feedback": "Deleting every disagreeing example does not achieve the goal the instructor explained: reducing error on the data.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "In the example, we adjust the coefficients and measure errors across the data to get a relationship that fits better overall—not one that only works on a single house.",
+          "review": {
+            "sourceVideoFilename": "1 - Introduction to AI.mp4",
+            "sourceSrtFilename": "1 - Introduction to AI.mp4.srt",
+            "startSeconds": 1518.0,
+            "endSeconds": 1599.0,
+            "displayRange": "25:18–26:39",
+            "buttonLabel": "Review this point at 25:18",
+            "transcriptExcerpt": "يعني لو كان خط مستقيم مزبوط خلاص هيبقوا النقط دي كلها على الخط ده اصلا كلهم موجودين على الخط ده بس انا لقيت ان انا مش عارف ارسم خط يجيب النقط كلها يعني جيت اعمل كده جاب لي النقطة دي جاب لي بي وما جابش سي وايه مش موجودين عليه جيت انزله التحت شوية كده عشان يجيب لي البي والايه لقيت السي مش موجود ويزبق على كده ان انا عندي مية بيت مثلا فبقى بيبدأ يعمل ايه البرنامج بتاعي يبدأ يلعب في قيمة الام وقيمة الكي يلعب فيهم شوية يغير دي شوية يغير دي شوية يغير دي شوية عندما يغير فيهم كده لحد ما يلاقي ان هو قادر يقلل نسبة الخطأ ايه نسبة الخطأ؟ لو انا جيت اعمل الخط المستقيم ده بتاعي قلت ان انا هدي زي ما انا عملت كده الام بسلب 70 وكيب واحد فجيت اجرب البيت سي ده البيت رقم بي ده طلعلي لا ده فيه فرق سلب 30 دي قيمة الخطأ جيت اجرب البيت اللي بعده طلعلي قيمة الخطأ 20 بدل ما يديني الوي بـ 80 ادهالي الوي مثلا بـ 60 او بـ 100 وده انتنا اجرب على كل البيانات اللي انا ادهاله اغير قيمة الام وغير قيمة الكي اقعد اغير فيهم والعب في قيامهم لحد ما مجموع الاخطاء دول يبقى اقل ما يمكن يبقى هنا مثلا بيطلعلي خطأ قيمته اثنين مثلا وهنا خطأ قيمته نص وهنا خطأ قيمته مش عارف ثلاثة لحد ما يطلع مجموع الاخطاء ده اقل ما يمكن يبقى هي دي الام والكل انا اعتمدها",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-ai-foundations-q05",
+          "type": "single_choice",
+          "topic": "Features vs Target",
+          "level": "apply",
+          "prompt": "If the inputs are apartment area, floor, and location, and the goal is to predict price: what does price represent here?",
+          "options": [
+            {
+              "text": "One of the fixed parameters the model learns.",
+              "feedback": "Price is the output we want to predict in the example; parameters are the values that link the features to the price.",
+              "id": "a"
+            },
+            {
+              "text": "The name of the training algorithm.",
+              "feedback": "Price is a value we try to predict, not the algorithm's name.",
+              "id": "b"
+            },
+            {
+              "text": "An input feature that is necessarily known for every new apartment.",
+              "feedback": "If the price were already known for the new apartment, we would not need to predict it; here it is the target.",
+              "id": "c"
+            },
+            {
+              "text": "The target output, while the other information is made up of input features.",
+              "feedback": "Correct. The instructor represents price as Y, and area, floor, and location as X1, X2, and X3: multiple features to predict one output.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "The instructor represents price as Y, and area, floor, and location as X1, X2, and X3: multiple features to predict one output.",
+          "review": {
+            "sourceVideoFilename": "1 - Introduction to AI.mp4",
+            "sourceSrtFilename": "1 - Introduction to AI.mp4.srt",
+            "startSeconds": 2007.0,
+            "endSeconds": 2042.0,
+            "displayRange": "33:27–34:02",
+            "buttonLabel": "Review this point at 33:27",
+            "transcriptExcerpt": "من عايز اديه لك ايه متغيرة، تخلىها ماشي X1 و X2 عشان بس منتلخبطش و X3 الـY بتعبر عن الـPrice، X1 بتعبر عن المساحة، X2 بتعبر عن هو في الدور الكام، X3 بتعبر عن مكانه في الشارع على أنه ينصي كل واحدة من دول مفروض يبقى جنبها رقم عشان يربط الربطة كلها A و B و C مثلا، فأنا دلوقتي عايز اطلع A و B و C small parameters عايز اطلع قيمهم عشان الـData-Site اللي انا هدربه عليها تطلع مظبوطة أو أقرب ما يكون للصواب",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-ai-foundations-q06",
+          "type": "single_choice",
+          "topic": "Labeled data",
+          "level": "apply",
+          "prompt": "In the smartwatch example, why do we record readings while knowing whether the person is walking, running, or swimming?",
+          "options": [
+            {
+              "text": "So we can link the reading patterns to the known activity during training.",
+              "feedback": "Correct. Knowing the activity while collecting readings provides the label for each example; the model learns to map readings to activity.",
+              "id": "a"
+            },
+            {
+              "text": "So one reading is enough for all people and activities.",
+              "feedback": "The instructor collects many readings from different people; a single reading is not the idea.",
+              "id": "b"
+            },
+            {
+              "text": "So we can find the right price for the watch.",
+              "feedback": "The task here is activity classification, not pricing the watch.",
+              "id": "c"
+            },
+            {
+              "text": "So the activity name replaces the sensor readings.",
+              "feedback": "The activity name is the known label; the sensor readings are the inputs—both have a role.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Knowing the activity while collecting readings provides the label for each example; the model learns to map readings to activity.",
+          "review": {
+            "sourceVideoFilename": "1 - Introduction to AI.mp4",
+            "sourceSrtFilename": "1 - Introduction to AI.mp4.srt",
+            "startSeconds": 2149.0,
+            "endSeconds": 2205.0,
+            "displayRange": "35:49–36:45",
+            "buttonLabel": "Review this point at 35:49",
+            "transcriptExcerpt": "فأنا لبست الـ smartwatch بتاعتي ده، اللي أنا بجمع منها الإرايات، أنا دلوقتي أول خطوة إيه؟ عايز أجمع data، عشان أدرب المشين ليرننج موديل بتاعي، فهبدأ أجيب الإرايات دي إزاي؟ لبس الـ smartwatch اللي بني آدم، وقل له يالله بني آدم، اتحرك، امشي، يعني أنا عارف إيه الـ output دلوقتي، أنا فاهم إيه اللي بيحصل دلوقتي، أنا بقول له إيه؟ امشي، ووك، يبقى الإرايات دي، وقل عالف حالة إنه إيه؟ بيجوك، قادي الإرايات دي، ومشي تاني، فيطلع لي إرايات تاني، ولبس الساعة بتاعتي لمية واحد، وابدأ أجمع إرايات إرايات إرايات إرايات كتير قوي، كويس؟ ماشي، بعد كده عمل إيه؟ أقول له لا، إبدأ إجري بقى، وانت لو بسين الساعة دول، إبدأوا دلوقتي إجروا، فيبدأ يجيلي إرايات جديدة، والناس دي بتجري،",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        }
+      ],
+      "lessonNumber": "1.2",
+      "displayTitle": "1.2 Introduction to AI",
+      "sectionNumber": "1",
+      "sectionTitle": "Let's Learn More About AI!",
+      "enabled": true,
+      "mappingStatus": "website_label_matched_internal_id_pending"
+    },
+    {
+      "quizId": "l01-llms",
+      "lessonId": null,
+      "title": "What are LLMs",
+      "kind": "lesson",
+      "sourceVideoFilename": "2 - LLMs.mp4",
+      "sourceSrtFilename": "2 - LLMs.mp4.srt",
+      "sourceSrtSha256": "7e84ae36c8cbdd2cf227205fa48e4375f185927f00bece5ee6f88a05a643809e",
+      "sourceLastSubtitleEndSeconds": 2795.96,
+      "questions": [
+        {
+          "id": "l01-llms-q01",
+          "type": "single_choice",
+          "topic": "Tokenization",
+          "level": "understand",
+          "prompt": "If a new name such as Iworkspace is not present as a whole word in the Tokenizer vocabulary, how can the Tokenizer handle it?",
+          "options": [
+            {
+              "text": "Every new name must be added manually before using the model.",
+              "feedback": "The point of the example is that splitting into smaller pieces helps represent new words or names.",
+              "id": "a"
+            },
+            {
+              "text": "Every word must equal exactly one Token no matter its form.",
+              "feedback": "A word can be split into more than one Token; there is no fixed one-to-one match between word and token.",
+              "id": "b"
+            },
+            {
+              "text": "It can be split into smaller pieces the Tokenizer already represents.",
+              "feedback": "Correct. A token does not have to be a full word; one name can be split into parts. The actual split depends on the Tokenizer in use.",
+              "id": "c"
+            },
+            {
+              "text": "The model ignores any word that is not present as a whole.",
+              "feedback": "The example explains representing it with parts, not ignoring it.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "A token does not have to be a full word; one name can be split into parts. The actual split depends on the Tokenizer in use.",
+          "review": {
+            "sourceVideoFilename": "2 - LLMs.mp4",
+            "sourceSrtFilename": "2 - LLMs.mp4.srt",
+            "startSeconds": 825.0,
+            "endSeconds": 903.0,
+            "displayRange": "13:45–15:03",
+            "buttonLabel": "Review this point at 13:45",
+            "transcriptExcerpt": "من اللي فيهم ليه حاجة بتعبر عنه في القموس؟ فقاللك I موجودة في القموس بمتجه معين work موجودة في القموس كتب عاملها كلها لون واحد هنا بص عاملها كلها لون واحد إن لها كلمة في القموس لها متجهة في القموس A وهكذا كلها كلمات مشهورة طيب انا دلوقتي بيشتغل في مكان هنا اسمه I work space طيب هيخلي بقى المشكلة ازاي؟ ادي كلمة من المفروض ما هيش موجودة في القموس قالك اه لا تعال هقسملك I work space دي لتوكن لتوكن زي انا عارفها لحاجات موجودة هم قسمها I وهم قسمها Work وهم قسمها Space ودي فكرة عبقرية جدا لحلة المشكلة المشكلة ان انا كنت على level الكلمات عايزك تبقل كل الكلمات الموجودة في الدنيا قالك لا انزل level sina مش انزل قوي بس عاملها حاجة جديدة اسمها token التوكن دي بتعبر عن ايه؟ كل الكلام المشهور لتمثيل في القموس بتاعي والتمثيل ده بيخلي AI يسهل التعامل معي ونشوف دلوقتي بتعامل معي ازاي؟ طب جبتلك حاجة جديدة انا مختراحها ولا لك كلمة جديدة نزلة القموس هقسملك الكلمة دي لحاجات انا عارفة موجودة عندي في القموس وديك التوكن بتاع كل واحد فيه حلو؟ فموضوع التوكنيزيشن اللي احنا بنتكلم في ده دي اعمالي اسمها التوكنيزيشن ان هو عارف يحول الكلام لحاجة اسمها embedding",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-llms-q02",
+          "type": "single_choice",
+          "topic": "Embeddings",
+          "level": "understand",
+          "prompt": "After splitting text into Tokens, what role do Embeddings play in the explanation?",
+          "options": [
+            {
+              "text": "Showing an Arabic translation of each word to the user.",
+              "feedback": "An Embedding is a numeric representation, not a visible translation of the word.",
+              "id": "a"
+            },
+            {
+              "text": "Representing tokens numerically as vectors the model can process.",
+              "feedback": "Correct. Tokenization splits the text, then tokens get numeric representations called Embeddings. Splitting and numeric representation are two different steps.",
+              "id": "b"
+            },
+            {
+              "text": "Only splitting the text into parts, with no numeric representation.",
+              "feedback": "Splitting the text is Tokenization; this question is about representing tokens after the split.",
+              "id": "c"
+            },
+            {
+              "text": "Storing one ready-made answer for every possible question.",
+              "feedback": "Numeric token representations are not a list of ready answers for every question.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Tokenization splits the text, then tokens get numeric representations called Embeddings. Splitting and numeric representation are two different steps.",
+          "review": {
+            "sourceVideoFilename": "2 - LLMs.mp4",
+            "sourceSrtFilename": "2 - LLMs.mp4.srt",
+            "startSeconds": 911.0,
+            "endSeconds": 995.0,
+            "displayRange": "15:11–16:35",
+            "buttonLabel": "Review this point at 15:11",
+            "transcriptExcerpt": "embedding اشتكد بس ان انا هكتبها صح عشان تلغبط فيها كل مرة embedding ايه؟ embedding ده؟ vector ايه؟ vector ده؟ متجه يعني ايه متجه؟ xyz موجودين عندي هنا فبيحول الكلمة بيعمل لحاجة اسمها tokenization عشان يجيب التوكن بتاعها يحولها الاول ايسف عشان يحولها الاول لتوكن بعد كده بيعمل لحاجة اسمها vectorization عشان يحولها ال embedding تعالا كده نقول لنا الكلمتين ان انا قلتهم دو انا عندي words مش كلمة مكتوبة الword دي بيحصل لها ايه؟ بتحول يتعمل لها عملية tokenization يعملية tokenization دي؟ يحولها لتوكن او tokens زي ما شوفنا كلمة i work space اللي انا شغال فيها دي مش token واحد كلمة work بقى token واحد كلمة school token واحد بس i work space بقى tokens مجموعة tokens ليه؟ لانه ما عندوش حاجة في القاموس اسمها i work space بس عندو ال i وعندو ال work وعندو ال space ماشي ماشي؟ بعد كده ال token او tokens بيحصل لها ايه؟ بيحصل لها عملية vectorization اهه vector اللي هي بتحول ل ايه؟ ل embedding او vector بتحول لمتجها بتحول لمصفوفة ماشي؟ انا عيزة كتبقى فاهم الحتة دي اوي اوي اوي اوي اوي",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-llms-q03",
+          "type": "single_choice",
+          "topic": "Token position",
+          "level": "understand",
+          "prompt": "Why does the explanation take the position of each Token in the sentence into account?",
+          "options": [
+            {
+              "text": "Because word order sets the price of each Token.",
+              "feedback": "Position is about context and meaning, not setting a price for each token.",
+              "id": "a"
+            },
+            {
+              "text": "So the model is retrained from scratch with every sentence.",
+              "feedback": "Accounting for position while processing text is not retraining from scratch.",
+              "id": "b"
+            },
+            {
+              "text": "Because the same words must mean the same thing in any order.",
+              "feedback": "Changing the order can change the meaning, which is why representing position matters.",
+              "id": "c"
+            },
+            {
+              "text": "Because token order is an important part of understanding context.",
+              "feedback": "Correct. The instructor explains that representing text needs to account for token order, not only their content.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "The instructor explains that representing text needs to account for token order, not only their content.",
+          "review": {
+            "sourceVideoFilename": "2 - LLMs.mp4",
+            "sourceSrtFilename": "2 - LLMs.mp4.srt",
+            "startSeconds": 1592.0,
+            "endSeconds": 1679.0,
+            "displayRange": "26:32–27:59",
+            "buttonLabel": "Review this point at 26:32",
+            "transcriptExcerpt": "هدفها ان هي تحدد موقع الكلمة كلمة what دي في ايه هتة في الكلمة في ايه مكان ده الامبيدنج بتاعها وده الفيكتور اللي بيعبر عنها فيبدأ اول حاجة اول خطوة مش هزم اول خطوة مش هزم اول خطوة ام مش هزم اقولهم بالترتيب بس انا قصدي ان انا دي الحاجات اللي بتحصل جوه انا اول خطوة يبدأ ياخد يعني برضو بقول اول خطوة احد الاعتبارات انه هيبدأ يحدد ال position بتاع كل كلمة كل token من دول مش كل كلمة بقى كل token كل token ايه ال position بتاعه في الجملة وبناء على له يبدأ يعمل عملية ضرب كده تحدد من خلالها الفيكتور جديد بيطلع من هنا بيحدد موقع الكلمات دي فتلاقي دي مثلا كأنه ضرب في رقم معين حاجة معينة عمل عملية رياضية معينة تاخد الموقع في الاعتبار فنلاقي بعد العملية دي لا الفيكتور جديد غيرت بتعبر عن كلمة وات ومكان كلمة وات ماشي فنلاقي ايه حصل تغيير هنا كده هنعمل شوية حاجات بسرعة كده عشان بس ايه نقول انه حصل ايه تغيير فكده عمل ايه بقى شايف مواقع الكلام دي شايف مواقع الكلمات ماشي فهنقول انه دي بعد ما خد ال position في الاعتبار ده transformers بيعمل ايه دي ده بعد كده بدأ يبص",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-llms-q04",
+          "type": "single_choice",
+          "topic": "Relations and context",
+          "level": "apply",
+          "prompt": "In the tree-and-bird example, figuring out what a pronoun refers to highlights the importance of what?",
+          "options": [
+            {
+              "text": "Relationships between parts of the sentence for understanding context.",
+              "feedback": "Correct. The example shows why the model needs to consider how tokens relate to each other, not just the isolated meaning of each word.",
+              "id": "a"
+            },
+            {
+              "text": "Knowing each word in isolation from the rest of the sentence only.",
+              "feedback": "The point of the example is that knowing words separately is not enough to decide what a pronoun refers to.",
+              "id": "b"
+            },
+            {
+              "text": "Always choosing the nearest noun for the pronoun regardless of meaning.",
+              "feedback": "Understanding the relationship is not a fixed distance rule; the example links the pronoun to what fits the sentence meaning.",
+              "id": "c"
+            },
+            {
+              "text": "Adding more words without caring about their relationships.",
+              "feedback": "Simply adding more words does not determine the pronoun's referent; relationships and context are the point.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The example shows why the model needs to consider how tokens relate to each other, not just the isolated meaning of each word.",
+          "review": {
+            "sourceVideoFilename": "2 - LLMs.mp4",
+            "sourceSrtFilename": "2 - LLMs.mp4.srt",
+            "startSeconds": 1679.0,
+            "endSeconds": 1813.26,
+            "displayRange": "27:59–30:13",
+            "buttonLabel": "Review this point at 27:59",
+            "transcriptExcerpt": "طيب بيقوم عمل matrix بيقوم عمل علاقة ما بين الفيكتورز دي وبعضها توري له ايه الحاجات اللي لاها علاقة كبيرة ببعضها بمعنى ايه هيجي مثلا لكلمة كابيتل وكلمة ايجيبت يلاقي فيه علاقة كبيرة ما بين الحاجات دي اه ده هو الراجل اللي كتب الجملة دي او اللي بيسألني السؤال ده فيه حاجة مهمة تهمه ما بين كلمة كابيتل وكلمة ايجيبت ده كلمة كابيتل دي بتقود على ايجيبت بيعمل ده ازاي؟ بيعمل ده برضو من خلال معادلات رياضية تقدر تبحث عنها هي معقدة شويتين ثلاثة بس الموضوع مسل وممتع فنبدأ نقول هنا ان هو ايه؟ بيبدأ يشوف ال relations ما بين الكلمات وبعضها بمعنى تعال ديك مثال عربي لذيذ اجا اقول لك ايه مثلا اتنين افكر كده في المثال يعبر عن المعنى الشجر الشجر يقف عليها عصفور ماشي؟ او قلنا اه انا عايزهم بس بقول اتنين مذكري الشجر يقف عليه هي عصفور لديه اجنحة جميلة اول خطوة هيعمل ايه؟ يلا باشيشوف لي اسملي دي توكنز كده لقو بتاعكي هنشوف مش هانا شغال عربيا لقا او مش مش هانا عربيا ماشي؟ هيا بس هو في الوقع في الاول اكتبتع تشارجي بتيه هيا ليه توكنز للكلام دايه؟ الشجر يقف عليها عصفور لديه اجنحة جميلة عمل التوكنز عمل الامبيدكس ببدئ يحدد ان الكلمة دي ہے اول كلمه ودى ثاني كلمة او اندتشار جايبقة د spinach معا بس extent اود دي حيطي عزها بالأسفور كلمة عليه دي دماغش شغلة كده بالبديهية عليه هي متوض During leasing ماشيلم عز يفهم كلمة عليها تعاود للشجر ولا تعادى على العصفور كلمة لديه دي لا تعلاقه الاشعود الشجر وDSH اجنحة وجميلة دي بتاعت مين؟ تقبر عن مين؟ فده اللي بيحصل دلوقتي ان يبدأ يشوف العلاقات ما بين الكلام وبعض وبنان عليها يبدأ يعمل عمليات ضربة معينة",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-llms-q05",
+          "type": "single_choice",
+          "topic": "Next-token prediction",
+          "level": "understand",
+          "prompt": "At each generation step in the explanation, what is the model trying to predict?",
+          "options": [
+            {
+              "text": "The full reply in one step, with no sequential generation.",
+              "feedback": "The generation explained advances token by token, and the output is used in the context.",
+              "id": "a"
+            },
+            {
+              "text": "Only the original input, without adding any new content.",
+              "feedback": "The task here is completing the text with a next token, not merely copying the input.",
+              "id": "b"
+            },
+            {
+              "text": "The next token based on the available context.",
+              "feedback": "Correct. The model estimates probabilities for the next token from the context, then the next generation step is chosen from those probabilities.",
+              "id": "c"
+            },
+            {
+              "text": "Always a full word, even if it is split across more than one Token.",
+              "feedback": "The generation unit in the explanation is a Token; it does not have to match a full word.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "The model estimates probabilities for the next token from the context, then the next generation step is chosen from those probabilities.",
+          "review": {
+            "sourceVideoFilename": "2 - LLMs.mp4",
+            "sourceSrtFilename": "2 - LLMs.mp4.srt",
+            "startSeconds": 1862.26,
+            "endSeconds": 1907.26,
+            "displayRange": "31:02–31:47",
+            "buttonLabel": "Review this point at 31:02",
+            "transcriptExcerpt": "ايه اللي بيحصل دلوقتي؟ عايز دلوقتي يتنبأ بالكلمة اللي علاها الدور مش الكلمة برضو التوكن نجيب لي التوكن اللي علاها الدور ده بيحصل ازاي؟ هيجيب لي التوكن اللي علاها الدور ازاي؟ نرجع بقى للمشين ليرننج اللي احنا شوفناه الفيديو اللي فات هو في الاخر طلع لي بعلاقة المفروض والعلاقة دي بتقول لي باشا ايا دي اديني الامبوت قديك الاؤتبوت اديني الحاجات دي الى فيكتورز اللي عندك دي اديك ايه التوكن اللي علاها الدور؟ بمعنى تعالوا نرجع حتى هي هنلاقيها هنا احنا عملنا ايه في الاخر طلعنا بمعادلة المعادلة دي فيها براميترز براميترز بتربط الامبوت بالاوتبوت",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-llms-q06",
+          "type": "single_choice",
+          "topic": "Completing the answer",
+          "level": "understand",
+          "prompt": "After a new Token is generated, what is its role in generating what comes next?",
+          "options": [
+            {
+              "text": "It is deleted immediately so it does not affect the rest of the answer.",
+              "feedback": "The explanation adds the output to the context; deleting it is the opposite of the idea shown.",
+              "id": "a"
+            },
+            {
+              "text": "It joins the context used to continue building the answer.",
+              "feedback": "Correct. Generation is sequential: what has already been written becomes part of the context used to continue the reply.",
+              "id": "b"
+            },
+            {
+              "text": "It changes the model's parameters by training from scratch.",
+              "feedback": "Adding the token to the context during answering is not retraining the model.",
+              "id": "c"
+            },
+            {
+              "text": "It always stops generation after the first Token.",
+              "feedback": "The example continues with several tokens to form the answer; it does not always stop after the first one.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Generation is sequential: what has already been written becomes part of the context used to continue the reply.",
+          "review": {
+            "sourceVideoFilename": "2 - LLMs.mp4",
+            "sourceSrtFilename": "2 - LLMs.mp4.srt",
+            "startSeconds": 2550.06,
+            "endSeconds": 2625.96,
+            "displayRange": "42:30–43:45",
+            "buttonLabel": "Review this point at 42:30",
+            "transcriptExcerpt": "AI agents مع بعض اهو بص الضالف ذا capital of Egypt سكايرو عارف عمل ايه اول حاجة راح من هنا جاب اول token طول اول token هو ذا ده اللي علي الدور بالنسب والاحتمالات بالكل الحاجات اللي احنا عملنها ده لا اذال على الدور بعد كده امواخد الذا دي اللي هو جابها اللي هو جابها من عنده وعمل عليها كل العملية دي تاني كل العملية دي لقى ان التوكن اللي عليها الدور بعدها هيبقى capital بعد كده خذ capital دي ضمها على السؤال اللي مكتوب هنا ده يبقى هو عنده اي دلوقتي واتف capital وفي ايجبت علامة استفهام capital وقف خذ كل دول عملهم كل اللي انا حكيتولك في ده واجاب اللي عليها الدور بعدها لان اللي عليها الدور المفروض تبقى اوف دي اعلى نسبة مثلا او تاني اعلى نسبة يعني هو بيبدأ يختار مواضيع كده جاءوا بعد كده لان علاء ايجبت بعد كده از بعد كده كايرو حلو الكلام بعد كده طلع علي الاموجي الجريب ده هنا كده وحط نقطة وطلع علي الاموجي الجريب ده ده اللي حصل في الخلفية بيقعد ياخد كل ما بيجيب توكن بيبدأ يبني عليه يخزن فيه المعلومات بتاعت كل الحاجات اللي فاتت ويبدأ يشوف ايه اللي المفروض يكون بعضه طريقة بقى الامبادنجز واللي احنا كلامنا فيه",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-llms-q07",
+          "type": "single_choice",
+          "topic": "Temperature",
+          "level": "understand",
+          "prompt": "Temperature as a setting is tied to which part of the process that was explained?",
+          "options": [
+            {
+              "text": "The device temperature measured by a physical sensor.",
+              "feedback": "Here the name is a generation setting, not a hardware temperature reading.",
+              "id": "a"
+            },
+            {
+              "text": "The number of model parameters after training.",
+              "feedback": "Changing Temperature is not changing the number of Parameters.",
+              "id": "b"
+            },
+            {
+              "text": "How long a video we can upload.",
+              "feedback": "This setting is about choosing the output during generation, not video length.",
+              "id": "c"
+            },
+            {
+              "text": "How the next token is chosen among its probabilities.",
+              "feedback": "Correct. Temperature is a setting that affects choosing from the next-token probabilities; it is not the parameter count or device heat.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Temperature is a setting that affects choosing from the next-token probabilities; it is not the parameter count or device heat.",
+          "review": {
+            "sourceVideoFilename": "2 - LLMs.mp4",
+            "sourceSrtFilename": "2 - LLMs.mp4.srt",
+            "startSeconds": 2491.36,
+            "endSeconds": 2520.96,
+            "displayRange": "41:31–42:00",
+            "buttonLabel": "Review this point at 41:31",
+            "transcriptExcerpt": "محي لو الكلام فده اللي هو بيرجعلي بيه فياخد بناء على حاجة انا بحددها لها اسمها temperature ايه temperature دي بقول له بص هاتلي الحاجة ذات النسبة الاحدى او هاتلي حقا هنشوفها ان شاء الله في التطبيق بس temperature دي بتحددلي هو هيختار ايه من دوري او ممكن يختار الحاجة الاقل احتمال او ممكن بناء على انا بقول لهول لكن في العادي وفي الطبيعي هيجيب لي الحاجة دي فيقوم رجعلي بكلمة كاي",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-llms-q08",
+          "type": "single_choice",
+          "topic": "Context Window",
+          "level": "understand",
+          "prompt": "What does Context Window express in the concept that was explained?",
+          "options": [
+            {
+              "text": "The maximum context the model can handle, measured in tokens.",
+              "feedback": "Correct. The context window relates to how much context the model can handle in tokens; it is not the parameter count or file storage space.",
+              "id": "a"
+            },
+            {
+              "text": "How much storage all of the user's files have on a drive.",
+              "feedback": "That is file storage space, not the model's context window.",
+              "id": "b"
+            },
+            {
+              "text": "How many conversations the website UI can display.",
+              "feedback": "The number of conversations in the UI is different from the amount of context that goes into the model.",
+              "id": "c"
+            },
+            {
+              "text": "How many Parameters the model learned.",
+              "feedback": "Parameter count and context-window size are different specifications.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The context window relates to how much context the model can handle in tokens; it is not the parameter count or file storage space.",
+          "review": {
+            "sourceVideoFilename": "2 - LLMs.mp4",
+            "sourceSrtFilename": "2 - LLMs.mp4.srt",
+            "startSeconds": 2625.96,
+            "endSeconds": 2663.96,
+            "displayRange": "43:45–44:23",
+            "buttonLabel": "Review this point at 43:45",
+            "transcriptExcerpt": "طيب في حاجة في حاجة مهمة اوي اوي اوي اوي اوي تفرق المودل سحب بعضها اسمها الكنتكست ويندو ايه موضوع الكنتكست ويندو ده ماشي ده اقصى عدد توكنز اقدر تديه للمودل مرا احد ولمودل يقعد باقي يشتغل عليه ويعمل له امبادنجز ويعمل كل ده اقصى عدد اتشات جي بي تي بي يشتغل ازاي والموضوع ده كان واضح اوه في ديب سيك اما اجا اقول له دلوقتي",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        }
+      ],
+      "lessonNumber": "1.3",
+      "displayTitle": "1.3 What are LLMs",
+      "sectionNumber": "1",
+      "sectionTitle": "Let's Learn More About AI!",
+      "enabled": true,
+      "mappingStatus": "website_label_matched_internal_id_pending"
+    },
+    {
+      "quizId": "l01-prompt-engineering",
+      "lessonId": null,
+      "title": "Prompt Engineering",
+      "kind": "lesson",
+      "sourceVideoFilename": "4 - Prompt Engineering.mp4",
+      "sourceSrtFilename": "4 - Prompt Engineering.mp4.srt",
+      "sourceSrtSha256": "6be137a54bc961d9d8dc9acf717cc0b43ad6b104ef7a1583cc64fe9edbdf1e3e",
+      "sourceLastSubtitleEndSeconds": 1641.16,
+      "questions": [
+        {
+          "id": "l01-prompt-engineering-q01",
+          "type": "single_choice",
+          "topic": "Clarity and specificity",
+          "level": "apply",
+          "prompt": "Which request is clearer as a starting point for a marketing campaign?",
+          "options": [
+            {
+              "text": "Make something nice for marketing.",
+              "feedback": "The request is vague: it does not specify the channel, goal, or audience.",
+              "id": "a"
+            },
+            {
+              "text": "Create a Facebook campaign plan to increase awareness for an automation agency targeting Gulf companies.",
+              "feedback": "Correct. The example improves when we specify the task, channel, goal, and audience instead of a vague marketing request.",
+              "id": "b"
+            },
+            {
+              "text": "You are very smart; show me how good you are at marketing.",
+              "feedback": "Praising the model does not define the ask; the task, audience, and goal are still missing.",
+              "id": "c"
+            },
+            {
+              "text": "Write a long piece about any product you choose.",
+              "feedback": "Specifying length alone and leaving the product open does not clarify the marketing goal needed.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The example improves when we specify the task, channel, goal, and audience instead of a vague marketing request.",
+          "review": {
+            "sourceVideoFilename": "4 - Prompt Engineering.mp4",
+            "sourceSrtFilename": "4 - Prompt Engineering.mp4.srt",
+            "startSeconds": 218.0,
+            "endSeconds": 332.0,
+            "displayRange": "03:38–05:32",
+            "buttonLabel": "Review this point at 03:38",
+            "transcriptExcerpt": "يعني ايه كلير وسبسيفيك؟ ده انا باعرف انا جاي اعمل ايه اصلا لازم بقى محدد انا دلوقتي جاي انا راجل بتاع ماركتنج وجاي عشان نتكلم مع chat GPT كتمثيل للموديل chat GPT مش هو الموديل chat GPT هو الوجهة اللي باتشاد بها اللي باتكلم بها مع موديل اسمه GPT في الحال ان انا بتكلم معها ده اسمه GPT5 ده اسم الموديل اللي اتدرب زي ما احنا حكينا في الفيديوهات اللي فاتت طيب فأول حاجة لازم يبقى كلير وسبسيفيك اوه ده انا عايز ايه؟ نعم عايزه create marketing campaign for facebook to مثلا increase awareness about my fonction parag點 يجي انسي مسلا مجي؟ برضو خليه specifically which is called ويجي انسى إن انوذ كي targets وليكن GCC To Health Plan Not Automation هنا انا بعمل ايه؟ اول حاجة ببقى واضح ومحدد انا عايز اعمل marketing campaign للفيسبوك عشان اتارجت الناس اللي في الخليج عشان ازود الـ awareness عن الـ brand بتاعي او عن الـ agency بتاعتي اللي اسمها كذا كذا هنا تبدأ الاجابة تكون احسن ليه بقى؟ لانا لو فكرنا المفهوم التوكنز مفهوم الـ vectors انا كده عامل ايه؟ انا كده بقرب في الفراغ للحاجة الشبه اللي انا عايزه",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-prompt-engineering-q02",
+          "type": "single_choice",
+          "topic": "Role",
+          "level": "understand",
+          "prompt": "The phrase \"act as a marketing manager\" adds which element to the prompt?",
+          "options": [
+            {
+              "text": "The actual campaign budget.",
+              "feedback": "Setting a role does not set the budget; you still need to state that separately if it is required.",
+              "id": "a"
+            },
+            {
+              "text": "The complete final shape of the output.",
+              "feedback": "Role guides the perspective; specifying output headings or format is a different element.",
+              "id": "b"
+            },
+            {
+              "text": "Confirmed data about past campaign performance.",
+              "feedback": "Naming a role is not evidence of past campaign results or a source for that data.",
+              "id": "c"
+            },
+            {
+              "text": "The role or perspective you want from the assistant.",
+              "feedback": "Correct. Role clarifies the desired perspective, such as a marketing manager or product owner. You still need context, the task, and the output format.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Role clarifies the desired perspective, such as a marketing manager or product owner. You still need context, the task, and the output format.",
+          "review": {
+            "sourceVideoFilename": "4 - Prompt Engineering.mp4",
+            "sourceSrtFilename": "4 - Prompt Engineering.mp4.srt",
+            "startSeconds": 368.0,
+            "endSeconds": 463.0,
+            "displayRange": "06:08–07:43",
+            "buttonLabel": "Review this point at 06:08",
+            "transcriptExcerpt": "بعد كده عايزه يشتغل احسن ابدأ اديله hat يعني اديله hat نسميها كمان ان انا اديله rule كان يبقى يقول له بص انت عندك vectors كتير اوي وانت تعرف تعمل حاجات كتير اوي انت متدرب على data اللي علاقة بالطب الفضاء الهندسة التسويق finance كل ال data اللي موجودة في الكوكب كل ال data اللي موجودة على النت فانا عايزك تركز على vectors اللي علاقة بالmarketing فابدأ اقول له ايه act as our marketing manager هنا انا عملت ايه؟ عملت ايه هنا true فكر من وجهة نظر كده اللي يعني ايه فكر من وجهة نظر كده في الخلفية روح شوف vectors اللي علاقة بالجزء ده شوف vectors اللي موصلة بالجزء بتاع الماركتنج ركز على الماركتنج في الحيات تدي هاتي vectors بتاعت الماركتنج وشوف هي بتفكر ازاي حاجات كتير ممكن نفهم وانطبق من خدالة اللي تكلمنا فيه المرات اللي فادت على اللي بيحصل هنا فهاجي بقى اخد تاني المرات اللي انا كتبته فوق اللي كان specific واللي كان clear وابدأ اطبق هنا بس قلت له ايه في الاول زودت ايه act as our marketing manager بعد كده اقول له يلا اه يبدأ بقى تبتعالها بقى لا لها facebook marketing campaign فيها كذا كذا ولازم احط لها objectives كاي marketing manager هيبقى كذا بعد كده ايه ال core message اللي هنبعتها",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-prompt-engineering-q03",
+          "type": "single_choice",
+          "topic": "Context",
+          "level": "apply",
+          "prompt": "Saying \"We tried Instagram before and it did not hit the goal, and now we want to focus on Qatar\" represents what?",
+          "options": [
+            {
+              "text": "Context that helps the assistant understand the situation and need.",
+              "feedback": "Correct. Context explains the current situation, past attempts, and constraints or goals; that helps tailor the reply.",
+              "id": "a"
+            },
+            {
+              "text": "Complete examples of the final answer format.",
+              "feedback": "This is background about the situation, not samples of the desired answer.",
+              "id": "b"
+            },
+            {
+              "text": "A change in the model's Parameter count.",
+              "feedback": "Adding information to the prompt changes the available context, not the parameter count.",
+              "id": "c"
+            },
+            {
+              "text": "A guarantee that the new campaign will succeed.",
+              "feedback": "Context helps tailor suggestions, but it is not a guarantee of a business result.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Context explains the current situation, past attempts, and constraints or goals; that helps tailor the reply.",
+          "review": {
+            "sourceVideoFilename": "4 - Prompt Engineering.mp4",
+            "sourceSrtFilename": "4 - Prompt Engineering.mp4.srt",
+            "startSeconds": 483.0,
+            "endSeconds": 613.4,
+            "displayRange": "08:03–10:13",
+            "buttonLabel": "Review this point at 08:03",
+            "transcriptExcerpt": "ماشي ايه المقصود بال context افهمه اكتر عن السياق اللي هاصر احكيله الحدود بص بتاعوا اني جيب تاني ان انا هقوله نفس البرامت او بس هزود act as our marketing manager اخليها بقى في الاول كده acting context يعني بشرح له ايه اللي حاصل هاجه اقول له هنا هاجه اقول له تحت هنا او حتى اقول له قبله اشرح له الاول كده احن peace as a river patr انا هنا بعمل ايه بحكي له حدوتا بقول له بص هو اصلا الوضع اللي احنا فيه دلوقتي اول ده انا عايزه ان انا بعمل كذا كذا كذا عشان اوصل لكذا ويحقق لهدف كذا وبتاع فانا هنا بدي له context بشرح له الموضوع ماجيه واجه مسلا اقول له انا بدي له context بشرح له وضع عامل ازاي وانا مسلا اترايد اترايد اترايد اترايد انستجرام مسلا بس ما اضبطش فهنا اللي هيحصل اعديني احسن اقوله perfect احد بقوله market campaign plan هيبدأ بقى يحط campaign احسن يطور الobjectives بتاعته يخلى التارجيت احسن يركز اكتر على قطر عشان انا عايز اروح هناك",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-prompt-engineering-q04",
+          "type": "single_choice",
+          "topic": "Defining and splitting the task",
+          "level": "apply",
+          "prompt": "After requesting a large campaign, which step is closest to the method the instructor explained?",
+          "options": [
+            {
+              "text": "Repeat \"make it better\" with no clarification.",
+              "feedback": "That repetition does not specify what to improve; the instructor uses clearer actions and tasks.",
+              "id": "a"
+            },
+            {
+              "text": "Delete the goal and audience just to shorten the text.",
+              "feedback": "Shortening the text is not the goal if it drops essential information; splitting keeps the goal and clarifies the tasks.",
+              "id": "b"
+            },
+            {
+              "text": "Break it into clear tasks such as a content strategy and an ads plan.",
+              "feedback": "Correct. Use a clear action verb for the task, such as summarize or create, and split a broad task into parts you can request and review.",
+              "id": "c"
+            },
+            {
+              "text": "Ask for every company task in one message with no splitting.",
+              "feedback": "That widens the task further; the example explains splitting a large task into specific parts.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Use a clear action verb for the task, such as summarize or create, and split a broad task into parts you can request and review.",
+          "review": {
+            "sourceVideoFilename": "4 - Prompt Engineering.mp4",
+            "sourceSrtFilename": "4 - Prompt Engineering.mp4.srt",
+            "startSeconds": 637.4,
+            "endSeconds": 685.4,
+            "displayRange": "10:37–11:25",
+            "buttonLabel": "Review this point at 10:37",
+            "transcriptExcerpt": "you are كذا كذا كذا ال context بحك له ايه الموضوع وايه الحطوت اللي هاصله هنزود واحدة كمان هي التاسك حاول ان انا اوضح له بالزبط انت انا عايزك تعمل ايه زي ما انا قلت له مسلا create marketing campaign campaign اقوله summarize this text generate an image فعل قوي واضح بيقوله ايه التاسك اللي مطلوه منه وحاول ان انا صغر التاسكات بتاعتي انا ببدأ ب general task ماشي اعمل لي marketing campaign بعد كده ابدأ افصص marketing campaign دي اقوله create ads campaign create content strategy create مش عارف ايه فانا بعدما انا",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-prompt-engineering-q05",
+          "type": "single_choice",
+          "topic": "Output format",
+          "level": "apply",
+          "prompt": "If the answer's content is fine but its arrangement is not usable, what should you add to the prompt?",
+          "options": [
+            {
+              "text": "Change only the company name.",
+              "feedback": "The company name does not define how the answer should be organized.",
+              "id": "a"
+            },
+            {
+              "text": "Specify the output shape and the required headings.",
+              "feedback": "Correct. Specifying headings such as objectives, content, and audience—or a User Story template—clarifies the output shape you need.",
+              "id": "b"
+            },
+            {
+              "text": "Only say \"think like an expert\" without describing the format.",
+              "feedback": "Role alone is not a substitute for specifying the desired output format.",
+              "id": "c"
+            },
+            {
+              "text": "Repeat the same question word for word and assume the format will fix itself.",
+              "feedback": "Repeating the question does not clarify the missing format; it is better to specify it explicitly.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Specifying headings such as objectives, content, and audience—or a User Story template—clarifies the output shape you need.",
+          "review": {
+            "sourceVideoFilename": "4 - Prompt Engineering.mp4",
+            "sourceSrtFilename": "4 - Prompt Engineering.mp4.srt",
+            "startSeconds": 740.4,
+            "endSeconds": 864.4,
+            "displayRange": "12:20–14:24",
+            "buttonLabel": "Review this point at 12:20",
+            "transcriptExcerpt": "احسن. ودي مش دايما بنستخدمها ايني? بس هتكون مفيدة لك لو انت عايز حاجة بعينها ايني? بمعنى ايه الاوتبوت? ان انا اقول له كريت الستايل بتاع الاوتبوت بمعنى. تعالوا ناخد البرومت الكويس اللي احنا لسا كاتبيني. ماشي? واجه اقول له الاوتبوت هقول له اوبجيكتب هنا انا بقول له ايه الستايل او الشكل اللي انا عايزة تطلع في الاوتبوت بتاعي. فقول له اوبجيكتب اولس كونتنت اولياكن مثلا تارجت وقول له يلا شو كده اللي هيصل هيدديك اوبجيكتب بعد كده هيدديك جولز بعد كده هيدديك كونتنت بعد كده هيدديك تارج فانت لو عارف انت محتاج ايه بالزبط ابدأ ادهله كده. اقول له انا عايز الاوتبوت بتاعك يبقى في الشكل ده. تطلع له الحاجات دي. فهيبدأ يرفلكت على اللي انت محتاجه ده. يبقى احنا دلوقتي تعال هنا عملنا ايه عشان نعمل برومت كويس. مش مهم الترتيب بس الحاجات العناصر اللي مهم تكون موجودة في البرومت بتاعك هي الرول تقول له انت عايز ايه انا مسلا بشتغل في البرودكت مانجمينت. هيا اقول له. عشان يبدأ نشغل الاجابات بتاعته اللي هيطلعها لي من المنطلق ده. بدلو رول. بدلو كونتكست. بقول له انا شغال مسلا على ستارتب بتاعمل اي اي اي جنس بتشتغل في كذا كذا كذا. وحنا دلوقتي في المرحلة دي وخلصنا كذا ودخننا على كذا فابدأ وجهني. التاسك بتاعتك انت كريت لي مسلا يوزر ستوريز. كريت 7-10 يوزر ستوريز. فوكسنج وانكز. والاوتبود بتاعي ان انا عايز الوزر ستوري تيبقى في شكل از اكادي. يعني ليها شكل وستاندرد معي. عملت الكلام ده يبدأ يطلع لي نتائج ريزلت سكويس عيو. حلو كلام.",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-prompt-engineering-q06",
+          "type": "single_choice",
+          "topic": "Few-shot prompting",
+          "level": "apply",
+          "prompt": "You wrote \"Oman → Muscat, Saudi Arabia → Riyadh, Egypt → ?\". This is an example of what?",
+          "options": [
+            {
+              "text": "Zero-shot because you did not write Egypt's answer.",
+              "feedback": "Zero-shot means without examples; here there are two country-capital examples.",
+              "id": "a"
+            },
+            {
+              "text": "Retraining the model's parameters on countries.",
+              "feedback": "These are examples inside the prompt to clarify the task, not a parameter-training process.",
+              "id": "b"
+            },
+            {
+              "text": "Setting Temperature for the conversation.",
+              "feedback": "Providing examples is not a Temperature setting.",
+              "id": "c"
+            },
+            {
+              "text": "Few-shot: providing examples that show the desired pattern.",
+              "feedback": "Correct. The examples clarify the desired pattern. Zero-shot is without examples; Few-shot uses several examples inside the request.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "The examples clarify the desired pattern. Zero-shot is without examples; Few-shot uses several examples inside the request.",
+          "review": {
+            "sourceVideoFilename": "4 - Prompt Engineering.mp4",
+            "sourceSrtFilename": "4 - Prompt Engineering.mp4.srt",
+            "startSeconds": 921.4,
+            "endSeconds": 987.4,
+            "displayRange": "15:21–16:27",
+            "buttonLabel": "Review this point at 15:21",
+            "transcriptExcerpt": "هنا عشان كنا من الفيديو اللي فات قلنا له هل هي تقع في الشمال. شمال مصر فهنا هو فاكر السياق. زي ما قلنا بقى كل رسالة بقعت له بياخد كل الكلام اللي فات ده ويدخلو مرة. فالzero shot دي ان انا ما بديلوش امثلة. ما بقولوش حاجة. ما بخش اطلب منه الموضوع وخلاص. ال few shots دي ايه؟ باجا اقول له كده. بصوا كده. بدي له امثلة. اجا اقول له مثلا. مثلا شوف المثال ده لذيز. عمان. مسكت. مثلا سودي ريبيا. رياض. ايجبت. اداني كايرو. فهم السياق. بلانة عن امثلة لنا ادتاق. فال few shots هي عبارة عن انا بدي امثلة. في البرومت بتاعي عشان يديني نتيجة. شبهها عشان هو هيفهم الموضوع. لان انا ما بديله الحاجات دي زي ما اتفقنا.",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-prompt-engineering-q07",
+          "type": "single_choice",
+          "topic": "Reviewing solution steps",
+          "level": "apply",
+          "prompt": "In the arithmetic example, what is the practical benefit of asking for step-by-step reasoning?",
+          "options": [
+            {
+              "text": "We can review the shown steps and locate a possible mistake.",
+              "feedback": "Correct. The shown steps help review the calculation and spot errors. This is inspectable explanation—not a guarantee of correctness or a full reveal of the model's internal operations.",
+              "id": "a"
+            },
+            {
+              "text": "The result is guaranteed to be correct and needs no review.",
+              "feedback": "Having an explanation does not guarantee correctness; its value is that it lets us review the shown steps.",
+              "id": "b"
+            },
+            {
+              "text": "The model automatically becomes an external calculator.",
+              "feedback": "Asking for an explanation alone does not mean an external calculation tool is running.",
+              "id": "c"
+            },
+            {
+              "text": "The answer automatically uses information newer than the training cutoff.",
+              "feedback": "Showing calculation steps does not add newer sources or update training data.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The shown steps help review the calculation and spot errors. This is inspectable explanation—not a guarantee of correctness or a full reveal of the model's internal operations.",
+          "review": {
+            "sourceVideoFilename": "4 - Prompt Engineering.mp4",
+            "sourceSrtFilename": "4 - Prompt Engineering.mp4.srt",
+            "startSeconds": 1287.4,
+            "endSeconds": 1403.4,
+            "displayRange": "21:27–23:23",
+            "buttonLabel": "Review this point at 21:27",
+            "transcriptExcerpt": "وفي نفس الوقت بتساعدنا بعد كده في الجزء بتاعت. debugging. بتبان فين اكتر مش بس في حتة ال campaign. ممكن ما تبانش. يعني اوه عامل steps هيو عشان يبدأ يتحرك. بعد كده يدد اديني الايه. ال campaign بتاعتي. طيب. تعال نقول ان انا هي بتبان اوي في حتة المعادلات الرياضية والحاجات الرياضية والحاجات اللي فيها logic. مثلا. تعال نقول له كده الاول. ونشوف ايه الفرق. ايه 47 في 25 ادي هركب. تعال نقول له بقى تاني. ايه 47 في 25 ادي هركب. تعال نقول له بقى تاني. what is. 47 في 25. step by step. بص سيني بدأ ايه. بقول لك بقى هنا. هنا اللي بيحصل. هنا بيبدأ يفكر يعني يوريك وبيفكر ازاي. عملت كزا بعد كده عملت كزا. والstep اللي بعد كده عملت كزا. في الاخر وصلت للرقم اللي هو 1175. ماشي. هنا زي ما قلت لك الاكتيريسي اعلى. بيحط plan نفسه يبدأ يشتغل عليها. واهم من كده انه بنقدر نعمل حاجة اسمها debugging. ايه موضوع debugging ده لو انت مش مبرمج. debugging ان انا بحول بيحصل خطأ او حاجة. وانا عايز امشي كده خطوة خطوة عشان اشوف الخطأ ده. ايه السبب اللي وصلني ليه او ايه المشكلة اللي حصلت في جه الخطأ ده. فما بيتحرك لك واحدة واحدة ويوريك وبيفكر ازاي بتبدأ تشوف. لو الموضوع حصل خطأ يبقى في كزا. او ان انا عايز اطور العمل optimization اطور الطريقة اللي هو بيشتغل به. فلاقيته هنا ان هو الاول مش عارف اسم مثلا بعد كده اطرح بعد كده اضرب بعد كده. لا ابدأ اقول له لا ما تعملش كده اشتغل بالطريقة الفلانية. طلعلي نتيجة معينة بطريقة معينة. ما قلت له step by step وreason وشوية كلمات كده ممكن استخدامها. بتقول له انه هيفكر واحدة واحدة. take a deep breath حاجات كتير او. بيبدأ يوريني هو بيفكر ازاي. ما يوريني هو بيفكر ازاي. ده يبدأ يساعدني ان انا اشوف وبيفكر ازاي.",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-prompt-engineering-q08",
+          "type": "single_choice",
+          "topic": "General role instructions",
+          "level": "understand",
+          "prompt": "Defining the assistant's role, reply style, and general working rules connects to which concept in the final part?",
+          "options": [
+            {
+              "text": "Only the changing request each time, such as \"write this user story.\"",
+              "feedback": "That is an example of the current task; the question is about general instructions for role and style.",
+              "id": "a"
+            },
+            {
+              "text": "The price per million Tokens.",
+              "feedback": "Pricing is not what defines the assistant's role and speaking style.",
+              "id": "b"
+            },
+            {
+              "text": "System Prompt as general instructions for the assistant's behavior.",
+              "feedback": "Correct. General instructions define role, style, and rules, while the user request defines the current task. In a programmatic setup, message role is determined by the system mechanism—not merely by being the first message.",
+              "id": "c"
+            },
+            {
+              "text": "Only the number of examples in Few-shot.",
+              "feedback": "Examples can clarify a pattern, but the question is about general instructions for role and behavior.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "General instructions define role, style, and rules, while the user request defines the current task. In a programmatic setup, message role is determined by the system mechanism—not merely by being the first message.",
+          "review": {
+            "sourceVideoFilename": "4 - Prompt Engineering.mp4",
+            "sourceSrtFilename": "4 - Prompt Engineering.mp4.srt",
+            "startSeconds": 1416.4,
+            "endSeconds": 1446.4,
+            "displayRange": "23:36–24:06",
+            "buttonLabel": "Review this point at 23:36",
+            "transcriptExcerpt": "وحاجة اسمها user prompt. ايه system prompt ويه user prompt. system prompt هي ال prompt اللي بتبقى في الاول. اللي بشرح فيها للسيستم بتاعي. المفروض مطلوب منه ايه. المفروض يعمل ايه. المفروض يشتغل ازاي. هي اللي بكتب فيها الرول. وهي اللي بكتب فيها ال style بتاع الكلام. وهي اللي بكتب فيها الحاجات الاساسية للسيستم. انا دلوقتي بفتح نافذة جديدة. هنا في ال sharegbt. واعايز استخدمها بس للماركتين.",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        }
+      ],
+      "lessonNumber": "1.4",
+      "displayTitle": "1.4 Prompt Engineering",
+      "sectionNumber": "1",
+      "sectionTitle": "Let's Learn More About AI!",
+      "enabled": true,
+      "mappingStatus": "website_label_matched_internal_id_pending"
+    },
+    {
+      "quizId": "l01-models",
+      "lessonId": null,
+      "title": "LLMs Models",
+      "kind": "lesson",
+      "sourceVideoFilename": "5 - Models.mp4",
+      "sourceSrtFilename": "5 - Models.mp4.srt",
+      "sourceSrtSha256": "a5b223dfa970da047831ac5c2938a8d8a10776c409e7ea68c5f259b7752edfa9",
+      "sourceLastSubtitleEndSeconds": 533.0,
+      "questions": [
+        {
+          "id": "l01-models-q01",
+          "type": "single_choice",
+          "topic": "Supported inputs",
+          "level": "apply",
+          "prompt": "Your app needs image analysis. What is the first thing you should check about the model?",
+          "options": [
+            {
+              "text": "That it is text-only, because every model understands images automatically.",
+              "feedback": "The lecture distinguishes text-only models from others that support images or audio; support is not guaranteed for every model.",
+              "id": "a"
+            },
+            {
+              "text": "That it supports receiving images for the required task.",
+              "feedback": "Correct. Supported input types differ across models; you need to choose a model that matches the data type of the task.",
+              "id": "b"
+            },
+            {
+              "text": "That its name is famous only.",
+              "feedback": "A famous name does not prove support for the input type your app needs.",
+              "id": "c"
+            },
+            {
+              "text": "That it has the highest price among all alternatives.",
+              "feedback": "A higher price alone does not prove it supports images or fits the task.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Supported input types differ across models; you need to choose a model that matches the data type of the task.",
+          "review": {
+            "sourceVideoFilename": "5 - Models.mp4",
+            "sourceSrtFilename": "5 - Models.mp4.srt",
+            "startSeconds": 71.0,
+            "endSeconds": 99.0,
+            "displayRange": "01:11–01:39",
+            "buttonLabel": "Review this point at 01:11",
+            "transcriptExcerpt": "و ايه مميزاته بس هو خلونا نقول انه بيركز كمان مش بس على الـ Text لكن بيركز على حاجات كثيرة زي الـ Image و الفيديوز زي حاجات كثير قوي وشكده هنلاقي فيه مودلز بتعرف تتعامل مع الـ Image فيه مودل بتعامل مع الفيديوهات فيه مودلز بتعامل مع الـ Audio فيه مودلز تكست بس وانت تحديد كله راجع لانها مبنية على حاجات اللي هي علاقة بالـ Deep Learning فاهمت دلوقتي عايزين نبص بصة كده ازاي بقى مبنية نختار مودل",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-models-q02",
+          "type": "single_choice",
+          "topic": "Token cost calculation",
+          "level": "apply",
+          "prompt": "In the simplified API pricing example, how do we estimate the cost of text?",
+          "options": [
+            {
+              "text": "Count Input only and assume Output is always free.",
+              "feedback": "The instructor shows a price for inputs and a price for outputs; ignoring outputs changes the estimate.",
+              "id": "a"
+            },
+            {
+              "text": "Count the number of words and treat every word as always one Token.",
+              "feedback": "Words are not always equal to tokens; pricing in the example is based on token count.",
+              "id": "b"
+            },
+            {
+              "text": "Use one fixed monthly price for every model.",
+              "feedback": "This example is API usage pricing by tokens, not a single subscription for every model.",
+              "id": "c"
+            },
+            {
+              "text": "Price Input at its rate and Output at its rate, then add the two costs.",
+              "feedback": "Correct. The simplified estimate adds the cost of input tokens and the cost of output tokens based on the model's pricing. The numbers shown in the video are examples from the time of recording.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "The simplified estimate adds the cost of input tokens and the cost of output tokens based on the model's pricing. The numbers shown in the video are examples from the time of recording.",
+          "review": {
+            "sourceVideoFilename": "5 - Models.mp4",
+            "sourceSrtFilename": "5 - Models.mp4.srt",
+            "startSeconds": 123.0,
+            "endSeconds": 177.0,
+            "displayRange": "02:03–02:57",
+            "buttonLabel": "Review this point at 02:03",
+            "transcriptExcerpt": "صاحبة تشات جي بيتي صاحبة الجي بيتيز المودلز وتبدل تشوف اسعار الجي بيتي فايف مثلا احدث حاجة موجود دلوقتي بالـ Input بكزا والـ Output بكزا بكزا ده الكل قد ايه لكل مليون توكن لكل مليون توكن يعني حوالي من 750 الف كلمة وانت طالع شوية زي ما تكلمنا وزي ما اتفعلنا فهو بيقولك كل مليون توكن وده يعتبر رقم مش غالي قوي على مليون توكن تكلم المليون توكن بتبقى بدولار وربع للـ Input اللي هو انت بتدخله واللي هو بقى بيجنراته وبيطلهولك بيبقى لكل مليون توكن بعشرة دولار كويس تنزل بقى مع الموديل تشوف الموديلز المختلفة اسعارها تقيماتها وكده عشان تتعامل معها بتتعامل معها من خلال حاجة اسمها API",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-models-q03",
+          "type": "single_choice",
+          "topic": "OpenRouter",
+          "level": "understand",
+          "prompt": "What advantage does the instructor explain for using OpenRouter in a system that uses more than one model?",
+          "options": [
+            {
+              "text": "A unified interface and one key to reach models available from different providers.",
+              "feedback": "Correct. In the explanation, OpenRouter makes it easier to work with available models through one access point, instead of managing a separate integration with each provider.",
+              "id": "a"
+            },
+            {
+              "text": "It trains every model from scratch on your machine.",
+              "feedback": "The service explained here is a gateway to access models, not training them locally from scratch.",
+              "id": "b"
+            },
+            {
+              "text": "Every model becomes free with no limits.",
+              "feedback": "Aggregating access to models does not mean all usage is free or unlimited.",
+              "id": "c"
+            },
+            {
+              "text": "Choosing the right model for the task no longer matters.",
+              "feedback": "A unified interface makes access easier, but you still need to choose a model that fits the task.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "In the explanation, OpenRouter makes it easier to work with available models through one access point, instead of managing a separate integration with each provider.",
+          "review": {
+            "sourceVideoFilename": "5 - Models.mp4",
+            "sourceSrtFilename": "5 - Models.mp4.srt",
+            "startSeconds": 201.0,
+            "endSeconds": 231.0,
+            "displayRange": "03:21–03:51",
+            "buttonLabel": "Review this point at 03:21",
+            "transcriptExcerpt": "هروح اخد API من جي ميناي وابدأ اتعامل معي طيب فببدأ ان انا اخد حاجة اسمها API key من هنا ومن هنا ومن هنا ومن هنا ومن ديب سيك ومن كذا ومن كذا طب انا عايز في الاجنتيك AI system بتاعي بستخدم كذا موديل مش لازم ان انا كل مرة اروح اجيب key من البروفايدر بتاع الموديل ده ممكن اعمل key واحد على OpenRouter وهو بيسمح لي ان انا استخدم اي موديل بقى بعد جدا يعني مكان واحد بتجمع فيه كل الموديلز حلو كده",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-models-q04",
+          "type": "single_choice",
+          "topic": "Choosing Context Window",
+          "level": "apply",
+          "prompt": "If the app needs to handle long text, which specification should you review along with cost?",
+          "options": [
+            {
+              "text": "The model's Parameter count alone.",
+              "feedback": "Parameter count alone does not determine how much context is supported; you still need to review the Context Window itself.",
+              "id": "a"
+            },
+            {
+              "text": "Output price alone, without reviewing context limits.",
+              "feedback": "Price matters, but it does not guarantee that the required text will fit the context window.",
+              "id": "b"
+            },
+            {
+              "text": "Context Window size and how well it fits the needed context.",
+              "feedback": "Correct. Choosing a context window is tied to how much data the app needs to pass to the model, along with the rest of the task requirements.",
+              "id": "c"
+            },
+            {
+              "text": "Whether the model has open weights alone.",
+              "feedback": "Having open weights does not determine context size; you still need to review that model's limit.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Choosing a context window is tied to how much data the app needs to pass to the model, along with the rest of the task requirements.",
+          "review": {
+            "sourceVideoFilename": "5 - Models.mp4",
+            "sourceSrtFilename": "5 - Models.mp4.srt",
+            "startSeconds": 328.0,
+            "endSeconds": 365.0,
+            "displayRange": "05:28–06:05",
+            "buttonLabel": "Review this point at 05:28",
+            "transcriptExcerpt": "الcontext length عايزه قديه فيه حاجة بتوصل فيها الcontext length لمليون ماشي؟ زي gemini 2.5 pro أو context window المليون كزا حاجة هوا تقريبا جميناي وفيه quen كمان فهنا بيبدأ يقول لك إيه الموديلز اللي فيها كده فنحن رأى عادي انه يبقى كده حسب لها محتاج context window قديه وده بيبقى ليه علاقة بنعم يعني الapplication بتاع بيعمل ايه تحديدا ايه؟ هل بيبقى حاجات كبيرة ضخمة فيها tokens كتير ولا بقى؟ ماشي؟ هنا بيقول لك الpricing بتاع التوكن فلو انت عايزه يبقى free هتقوم صاحب دي كده هيجيب لك الحاجات free",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        },
+        {
+          "id": "l01-models-q05",
+          "type": "single_choice",
+          "topic": "Local running",
+          "level": "apply",
+          "prompt": "Before running a model locally with Ollama, what basic consideration did the instructor warn about?",
+          "options": [
+            {
+              "text": "Local running needs no compute resources at all.",
+              "feedback": "The instructor notes that the machine needs suitable capacity; local running uses its resources.",
+              "id": "a"
+            },
+            {
+              "text": "Machine resources that fit the model, such as memory and storage space.",
+              "feedback": "Correct. Local running depends on model size and machine capacity. Having the tool available does not mean every model fits every machine.",
+              "id": "b"
+            },
+            {
+              "text": "Any model of any size will run at the same speed on any laptop.",
+              "feedback": "Model size and machine capacity affect whether it can run and how it performs.",
+              "id": "c"
+            },
+            {
+              "text": "Downloading Ollama alone replaces choosing and downloading a model.",
+              "feedback": "Ollama is a running tool; you still need to choose an available model that fits the machine.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Local running depends on model size and machine capacity. Having the tool available does not mean every model fits every machine.",
+          "review": {
+            "sourceVideoFilename": "5 - Models.mp4",
+            "sourceSrtFilename": "5 - Models.mp4.srt",
+            "startSeconds": 420.0,
+            "endSeconds": 521.0,
+            "displayRange": "07:00–08:41",
+            "buttonLabel": "Review this point at 07:00",
+            "transcriptExcerpt": "الابليكيشنز المبنيه عليه الAPI تستخدمه ازاي وهكذا ماشي فطريقة تعاملي مع الموديلز قدامي سكتين يقم من خلال الAPI وده في الغالب اللي بيصل يقم من انا بجيب الموديل ده اشغله local عندي طب اشغل الموديل ده local ازاي يعني اشغله على الجهاز بتاعي بروح لحاجة اسمه أولاما طريقة O L L A O L A اللي قدامي دي بتدون لود O L A For Free بعد كده بتبدأ تستخدم من خلال O L A دي model free تيجي كده تفتح ال CM دي عندك تكتب هنا CMD بعد ما تنزل O L A ومن خلال CMD و O L A تقدر انت تستطب تستطب model open source الموديل الفري زي الحاجات بتاعة Facebook متاس مع الاما زي الحاجات زي الموديل الجديد بتاع OpenAI اللي قلنا عليه بتقدر تستخدم O SS زي حاجات كتير او موجودة على الانترنت دلوقتي موديلز تقدر تستخدم ولكن المشكلة بتبقي ان ده بيحتاج امكانيات جهاز يعني انت عشان تشغل موديل مثلا سبعة مليار برامتر بس احنا قلنا في حاجات يوصل لتريليون برامتر بتحتاج بقى اقرامات عالية بتحتاج امكانيات مساحة على الجهاز فده لو جهازك هيساعدك في كده بيبقى option انت تستخدم الحاجة ده فري وتجرب فري ولكن في الغالب عشان انت مش كلنا عندنا جهزة انا جربت اولى ما قبل كده وكان بيتقل الجهاز جدا يعني فعشان تستخدم من غير المشاكل دي بتستخدم API زي ما هنتعلم ان شاء الله في الفيديوهات الجاي",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        }
+      ],
+      "lessonNumber": "1.5",
+      "displayTitle": "1.5 LLMs Models",
+      "sectionNumber": "1",
+      "sectionTitle": "Let's Learn More About AI!",
+      "enabled": true,
+      "mappingStatus": "website_label_matched_internal_id_pending"
+    }
+  ],
+  "unassignedSources": [
+    {
+      "quizId": "l01-prompt-preview",
+      "lessonId": null,
+      "title": "Prompt Engineering Preview",
+      "kind": "intro",
+      "sourceVideoFilename": "3 - Prompt Engineering Intro.MOV",
+      "sourceSrtFilename": "3 - Prompt Engineering Intro.MOV.srt",
+      "sourceSrtSha256": "4359dd39263184163b67aa936dc2dde64a860c6d56c6f395f4e8c7a37715fd0b",
+      "sourceLastSubtitleEndSeconds": 35.38,
+      "questions": [
+        {
+          "id": "l01-prompt-preview-q01",
+          "type": "single_choice",
+          "topic": "Moving from understanding to use",
+          "level": "understand",
+          "prompt": "After understanding LLMs, what is the goal of the Prompt Engineering part that the introduction announces?",
+          "options": [
+            {
+              "text": "Manually change the model's parameters with every message.",
+              "feedback": "Crafting the request is not manually editing parameters; the goal here is better communication with the model.",
+              "id": "a"
+            },
+            {
+              "text": "Drop defining the required task entirely.",
+              "feedback": "Prompt engineering helps clarify the task, not remove it.",
+              "id": "b"
+            },
+            {
+              "text": "Learn how to shape communication and requests to get a more suitable output.",
+              "feedback": "Correct. The introduction moves us from understanding how LLMs work to how to communicate with them so we get a more suitable result.",
+              "id": "c"
+            },
+            {
+              "text": "Choose a new graphics card for every question.",
+              "feedback": "Hardware choice is not the goal the introduction is talking about.",
+              "id": "d"
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "The introduction moves us from understanding how LLMs work to how to communicate with them so we get a more suitable result.",
+          "review": {
+            "sourceVideoFilename": "3 - Prompt Engineering Intro.MOV",
+            "sourceSrtFilename": "3 - Prompt Engineering Intro.MOV.srt",
+            "startSeconds": 2.9,
+            "endSeconds": 35.38,
+            "displayRange": "00:02–00:35",
+            "buttonLabel": "Review this point at 00:02",
+            "transcriptExcerpt": "تعلمنا يعني ايه جن اي اي وبيعمل ايه في الكوكب دلوقتي تعال نبدأ في الفيديو الجاي نتعلم ازاي نتواصل معي ازاي نتكلم مع اللم بخلال يمكن حاجة نتعرفها كويس وسمعتها كتير وهي الـ Prompt Engineering وفتكر انها مش Prompt مش Brombit هي Prompt Engineering فتعال نتعلم في الفيديو الجاي نتكلم ازاي مع الجن اي اي نتكلم ازاي مع اللم لكي تضينا أحسن نتيجة أعلى قواليتي ممكن تفرق معنا في كل الـ اللي احنا بنبنيها فجاهز؟ يلا بينا",
+            "excerptType": "verbatim_asr",
+            "explanationType": "editorial_paraphrase"
+          }
+        }
+      ],
+      "enabled": false,
+      "mappingStatus": "no_separate_website_lesson_visible",
+      "mappingNote": "الفيديو 3 - Prompt Engineering Intro.MOV ليس له درس مستقل ظاهر في الصورة. احتفظ بالسؤال معطّلًا ولا تربطه تلقائيًا بـ1.4، ولا تجمع توقيتاته مع توقيتات الفيديو الرئيسي. افحص إعداد الفيديو الحقيقي في المشروع أولًا."
+    }
+  ]
+}

@@ -1,0 +1,1165 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "section-8-rag-in-code-v1",
+  "language": "ar-EG",
+  "direction": "rtl",
+  "courseTitle": "Agentic Engineering",
+  "sectionNumber": "8",
+  "sectionTitle": "RAG in Code",
+  "purpose": "formative_learning",
+  "lessons": [
+    {
+      "quizId": "s8-pre-processing",
+      "lessonId": null,
+      "title": "Pre-processing",
+      "kind": "formative",
+      "sourceVideoFilename": "10 Pre Processing.mp4",
+      "sourceSrtFilename": "10 Pre Processing.mp4.srt",
+      "questions": [
+        {
+          "id": "s8-l1-q01",
+          "type": "single_choice",
+          "prompt": "قبل ما تعمل Chunking لملف PDF فيه جداول، تبدأ بإيه؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "تجهيز وتنظيف البيانات",
+              "feedback": "الخطوة صفر هي تجهيز البيانات عشان المحتوى يبقى قابل للفهم."
+            },
+            {
+              "id": "2",
+              "text": "زيادة Top K",
+              "feedback": "ده إعداد للاسترجاع مش لاستخراج الجداول."
+            },
+            {
+              "id": "3",
+              "text": "توليد الإجابة",
+              "feedback": "لسه ما جهزتش مصدر الإجابة."
+            },
+            {
+              "id": "4",
+              "text": "تغيير Temperature",
+              "feedback": "مش بيعالج تركيب الملف."
+            }
+          ],
+          "correctOptionId": "1",
+          "explanation": "الخطوة صفر هي تجهيز البيانات عشان المحتوى يبقى قابل للفهم.",
+          "review": {
+            "sourceVideoFilename": "10 Pre Processing.mp4",
+            "sourceSrtFilename": "10 Pre Processing.mp4.srt",
+            "startSeconds": 564,
+            "endSeconds": 614,
+            "displayRange": "09:24–10:14",
+            "buttonLabel": "راجع النقطة دي عند 09:24–09:24"
+          }
+        },
+        {
+          "id": "s8-l1-q02",
+          "type": "single_choice",
+          "prompt": "إيه وظيفة LlamaParse في المثال؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "تحويل الملف لصيغة نصية مناسبة زي Markdown",
+              "feedback": "المحاضرة بتستخدمه لتحليل PDF وتجهيز محتواه."
+            },
+            {
+              "id": "2",
+              "text": "اختيار Top K",
+              "feedback": "ده دور إعداد البحث."
+            },
+            {
+              "id": "3",
+              "text": "تدريب LLM",
+              "feedback": "التحويل مش تدريب."
+            },
+            {
+              "id": "4",
+              "text": "إنشاء Embeddings",
+              "feedback": "دي مرحلة منفصلة بعد التقسيم."
+            }
+          ],
+          "correctOptionId": "1",
+          "explanation": "المحاضرة بتستخدمه لتحليل PDF وتجهيز محتواه.",
+          "review": {
+            "sourceVideoFilename": "10 Pre Processing.mp4",
+            "sourceSrtFilename": "10 Pre Processing.mp4.srt",
+            "startSeconds": 609,
+            "endSeconds": 649,
+            "displayRange": "10:09–10:49",
+            "buttonLabel": "راجع النقطة دي عند 10:09–10:09"
+          }
+        },
+        {
+          "id": "s8-l1-q03",
+          "type": "single_choice",
+          "prompt": "ليه بنفضل Markdown في مثال الجدول؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "بيمنع الهلوسة تمامًا",
+              "feedback": "التنسيق يحسن الفهم لكنه مش ضمان."
+            },
+            {
+              "id": "2",
+              "text": "بيوضح بنية الجدول وعلاقة القيم بالعناوين",
+              "feedback": "التمثيل المنظم بيساعد الموديل يفهم البيانات."
+            },
+            {
+              "id": "3",
+              "text": "بيحذف كل الأرقام",
+              "feedback": "الأرقام جزء من المعلومات المطلوبة."
+            },
+            {
+              "id": "4",
+              "text": "بيحول الجدول لمتجه تلقائيًا",
+              "feedback": "الـ embedding خطوة تانية."
+            }
+          ],
+          "correctOptionId": "2",
+          "explanation": "التمثيل المنظم بيساعد الموديل يفهم البيانات.",
+          "review": {
+            "sourceVideoFilename": "10 Pre Processing.mp4",
+            "sourceSrtFilename": "10 Pre Processing.mp4.srt",
+            "startSeconds": 704,
+            "endSeconds": 777,
+            "displayRange": "11:44–12:57",
+            "buttonLabel": "راجع النقطة دي عند 11:44–11:44"
+          }
+        },
+        {
+          "id": "s8-l1-q04",
+          "type": "single_choice",
+          "prompt": "بعد استخراج Markdown، إيه المراجعة المطلوبة؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "تجاهل الملف الأصلي",
+              "feedback": "الأصل مرجع لمراجعة الاستخراج."
+            },
+            {
+              "id": "2",
+              "text": "افتراض إن كل القيم صحيحة",
+              "feedback": "الاستخراج ممكن يخطئ."
+            },
+            {
+              "id": "3",
+              "text": "التأكد إن المحتوى المستخرج صحيح",
+              "feedback": "تنظيف البيانات وجودتها بيأثروا على أداء RAG."
+            },
+            {
+              "id": "4",
+              "text": "حذف العناوين كلها",
+              "feedback": "العناوين بتوضح السياق."
+            }
+          ],
+          "correctOptionId": "3",
+          "explanation": "تنظيف البيانات وجودتها بيأثروا على أداء RAG.",
+          "review": {
+            "sourceVideoFilename": "10 Pre Processing.mp4",
+            "sourceSrtFilename": "10 Pre Processing.mp4.srt",
+            "startSeconds": 777,
+            "endSeconds": 805,
+            "displayRange": "12:57–13:25",
+            "buttonLabel": "راجع النقطة دي عند 12:57–12:57"
+          }
+        }
+      ],
+      "lessonNumber": "8.1",
+      "displayTitle": "8.1 Pre-processing",
+      "sectionNumber": "8",
+      "sectionTitle": "RAG in Code",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s8-rag-coding-part-1",
+      "lessonId": null,
+      "title": "RAG Coding - Part 1",
+      "kind": "formative",
+      "sourceVideoFilename": "Indexing.mp4",
+      "sourceSrtFilename": "Indexing.mp4.srt",
+      "questions": [
+        {
+          "id": "s8-l2-q01",
+          "type": "single_choice",
+          "prompt": "إيه ناتج مرحلة قراءة PDF في الكود؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "متجهات جاهزة",
+              "feedback": "المتجهات بتتولد بعد التقسيم."
+            },
+            {
+              "id": "2",
+              "text": "نص CV مجمع من الصفحات",
+              "feedback": "الـ PDF reader بيجمع النص قبل تقسيمه."
+            },
+            {
+              "id": "3",
+              "text": "قائمة أسئلة المستخدمين",
+              "feedback": "المدخل هنا ملف مش أسئلة."
+            },
+            {
+              "id": "4",
+              "text": "نتيجة البحث النهائية",
+              "feedback": "البحث لسه ما حصلش."
+            }
+          ],
+          "correctOptionId": "2",
+          "explanation": "الـ PDF reader بيجمع النص قبل تقسيمه.",
+          "review": {
+            "sourceVideoFilename": "Indexing.mp4",
+            "sourceSrtFilename": "Indexing.mp4.srt",
+            "startSeconds": 396.72,
+            "endSeconds": 463.72,
+            "displayRange": "06:36–07:43",
+            "buttonLabel": "راجع النقطة دي عند 06:36–06:36"
+          }
+        },
+        {
+          "id": "s8-l2-q02",
+          "type": "single_choice",
+          "prompt": "إيه وظيفة RecursiveCharacterTextSplitter؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "تحويل JSON إلى PDF",
+              "feedback": "مش وظيفته."
+            },
+            {
+              "id": "2",
+              "text": "توليد إجابات",
+              "feedback": "هو أداة تقسيم."
+            },
+            {
+              "id": "3",
+              "text": "تخزين المتجهات",
+              "feedback": "ده دور الفهرس."
+            },
+            {
+              "id": "4",
+              "text": "تقسيم النص مع مراعاة الفواصل والحجم والـ overlap",
+              "feedback": "بيحاول يختار حدود مناسبة بدل القطع العشوائي."
+            }
+          ],
+          "correctOptionId": "4",
+          "explanation": "بيحاول يختار حدود مناسبة بدل القطع العشوائي.",
+          "review": {
+            "sourceVideoFilename": "Indexing.mp4",
+            "sourceSrtFilename": "Indexing.mp4.srt",
+            "startSeconds": 594.02,
+            "endSeconds": 629.02,
+            "displayRange": "09:54–10:29",
+            "buttonLabel": "راجع النقطة دي عند 09:54–09:54"
+          }
+        },
+        {
+          "id": "s8-l2-q03",
+          "type": "single_choice",
+          "prompt": "لو length_function هي len في Python، الحجم بيتقاس بإيه؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "عدد صفحات PDF",
+              "feedback": "القياس على النص."
+            },
+            {
+              "id": "2",
+              "text": "عدد محارف النص",
+              "feedback": "len على string بيحسب المحارف، مش توكنات الموديل."
+            },
+            {
+              "id": "3",
+              "text": "عدد المتجهات",
+              "feedback": "لسه في مرحلة النص."
+            },
+            {
+              "id": "4",
+              "text": "عدد توكنات الموديل بالضرورة",
+              "feedback": "len مش tokenizer."
+            }
+          ],
+          "correctOptionId": "2",
+          "explanation": "len على string بيحسب المحارف، مش توكنات الموديل.",
+          "review": {
+            "sourceVideoFilename": "Indexing.mp4",
+            "sourceSrtFilename": "Indexing.mp4.srt",
+            "startSeconds": 594.02,
+            "endSeconds": 661.02,
+            "displayRange": "09:54–11:01",
+            "buttonLabel": "راجع النقطة دي عند 09:54–09:54"
+          }
+        },
+        {
+          "id": "s8-l2-q04",
+          "type": "single_choice",
+          "prompt": "إيه اللي بنمرره إلى split_text؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "Top K",
+              "feedback": "ده للبحث."
+            },
+            {
+              "id": "2",
+              "text": "API key",
+              "feedback": "ده للاعتماد مش التقسيم."
+            },
+            {
+              "id": "3",
+              "text": "النص اللي عايزين نقسمه",
+              "feedback": "الدالة بتطبق إعدادات الـ splitter على CV text."
+            },
+            {
+              "id": "4",
+              "text": "متجه السؤال",
+              "feedback": "ده بيظهر وقت الاسترجاع."
+            }
+          ],
+          "correctOptionId": "3",
+          "explanation": "الدالة بتطبق إعدادات الـ splitter على CV text.",
+          "review": {
+            "sourceVideoFilename": "Indexing.mp4",
+            "sourceSrtFilename": "Indexing.mp4.srt",
+            "startSeconds": 667.02,
+            "endSeconds": 696.02,
+            "displayRange": "11:07–11:36",
+            "buttonLabel": "راجع النقطة دي عند 11:07–11:07"
+          }
+        },
+        {
+          "id": "s8-l2-q05",
+          "type": "single_choice",
+          "prompt": "ليه بنلف على كل Chunk عند إنشاء Embeddings؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "عشان نحذف النصوص",
+              "feedback": "النص مطلوب للاسترجاع."
+            },
+            {
+              "id": "2",
+              "text": "عشان نجمع إجابات الشات",
+              "feedback": "دي مرحلة ingestion."
+            },
+            {
+              "id": "3",
+              "text": "عشان نغير اسم الموديل كل مرة",
+              "feedback": "الموديل لازم يكون متوافق."
+            },
+            {
+              "id": "4",
+              "text": "عشان ننشئ متجه لكل قطعة",
+              "feedback": "كل قطعة ليها تمثيل رقمي مستقل."
+            }
+          ],
+          "correctOptionId": "4",
+          "explanation": "كل قطعة ليها تمثيل رقمي مستقل.",
+          "review": {
+            "sourceVideoFilename": "Indexing.mp4",
+            "sourceSrtFilename": "Indexing.mp4.srt",
+            "startSeconds": 1102.3,
+            "endSeconds": 1167.3,
+            "displayRange": "18:22–19:27",
+            "buttonLabel": "راجع النقطة دي عند 18:22–18:22"
+          }
+        },
+        {
+          "id": "s8-l2-q06",
+          "type": "single_choice",
+          "prompt": "بعد تجهيز قائمة Embeddings، إيه دور FAISS index؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "كتابة System Prompt",
+              "feedback": "ده مش دور الفهرس."
+            },
+            {
+              "id": "2",
+              "text": "إضافة المتجهات للفهرس عشان نبحث فيها بعدين",
+              "feedback": "الشرح بينشئ index ويضيف له المتجهات."
+            },
+            {
+              "id": "3",
+              "text": "توليد رد المستخدم",
+              "feedback": "ده دور LLM لاحقًا."
+            },
+            {
+              "id": "4",
+              "text": "قراءة PDF",
+              "feedback": "القراءة حصلت قبل كده."
+            }
+          ],
+          "correctOptionId": "2",
+          "explanation": "الشرح بينشئ index ويضيف له المتجهات.",
+          "review": {
+            "sourceVideoFilename": "Indexing.mp4",
+            "sourceSrtFilename": "Indexing.mp4.srt",
+            "startSeconds": 1333.86,
+            "endSeconds": 1423.86,
+            "displayRange": "22:13–23:43",
+            "buttonLabel": "راجع النقطة دي عند 22:13–22:13"
+          }
+        }
+      ],
+      "lessonNumber": "8.2",
+      "displayTitle": "8.2 RAG Coding - Part 1",
+      "sectionNumber": "8",
+      "sectionTitle": "RAG in Code",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s8-rag-coding-part-2",
+      "lessonId": null,
+      "title": "RAG Coding - Part 2",
+      "kind": "formative",
+      "sourceVideoFilename": "12 Part 2.mp4",
+      "sourceSrtFilename": "12 Part 2.mp4.srt",
+      "questions": [
+        {
+          "id": "s8-l3-q01",
+          "type": "single_choice",
+          "prompt": "لو Top K = 3، إيه المطلوب من الفهرس؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "تقسيم النص إلى 3 قطع",
+              "feedback": "ده إعداد chunking."
+            },
+            {
+              "id": "2",
+              "text": "توليد 3 إجابات",
+              "feedback": "الاسترجاع بيرجع أدلة."
+            },
+            {
+              "id": "3",
+              "text": "اختيار 3 موديلات",
+              "feedback": "ده مش اختيار موديلات."
+            },
+            {
+              "id": "4",
+              "text": "إرجاع أقرب 3 نتائج متاحة للسؤال",
+              "feedback": "Top K بيحدد عدد النتائج المطلوبة."
+            }
+          ],
+          "correctOptionId": "4",
+          "explanation": "Top K بيحدد عدد النتائج المطلوبة.",
+          "review": {
+            "sourceVideoFilename": "12 Part 2.mp4",
+            "sourceSrtFilename": "12 Part 2.mp4.srt",
+            "startSeconds": 123.9,
+            "endSeconds": 185.9,
+            "displayRange": "02:03–03:05",
+            "buttonLabel": "راجع النقطة دي عند 02:03–02:03"
+          }
+        },
+        {
+          "id": "s8-l3-q02",
+          "type": "single_choice",
+          "prompt": "قبل البحث عن أقرب المتجهات، نعمل إيه بالـ query؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "نحولها إلى embedding متوافق مع الفهرس",
+              "feedback": "السؤال لازم يتقارن في نفس فضاء التمثيل."
+            },
+            {
+              "id": "2",
+              "text": "نحذفها",
+              "feedback": "السؤال أساس البحث."
+            },
+            {
+              "id": "3",
+              "text": "نحولها لملف PDF",
+              "feedback": "غير مطلوب."
+            },
+            {
+              "id": "4",
+              "text": "نرسلها للفهرس كرقم Top K",
+              "feedback": "Top K عدد النتائج مش تمثيل السؤال."
+            }
+          ],
+          "correctOptionId": "1",
+          "explanation": "السؤال لازم يتقارن في نفس فضاء التمثيل.",
+          "review": {
+            "sourceVideoFilename": "12 Part 2.mp4",
+            "sourceSrtFilename": "12 Part 2.mp4.srt",
+            "startSeconds": 143.9,
+            "endSeconds": 185.9,
+            "displayRange": "02:23–03:05",
+            "buttonLabel": "راجع النقطة دي عند 02:23–02:23"
+          }
+        },
+        {
+          "id": "s8-l3-q03",
+          "type": "single_choice",
+          "prompt": "ليه Top K = 1 ممكن يفشل؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "أقرب قطعة ممكن تكون مرتبطة بالموضوع لكن لا تحتوي الإجابة",
+              "feedback": "المثال يوضح إن التشابه مش ضمان لوجود الدليل."
+            },
+            {
+              "id": "2",
+              "text": "لأن البحث لازم يرجع كل الملفات",
+              "feedback": "مش شرط."
+            },
+            {
+              "id": "3",
+              "text": "لأن الفهرس يتوقف عند 1",
+              "feedback": "القيمة صالحة."
+            },
+            {
+              "id": "4",
+              "text": "لأن LLM لا يقرأ قطعة واحدة",
+              "feedback": "يقدر لو الدليل كافٍ."
+            }
+          ],
+          "correctOptionId": "1",
+          "explanation": "المثال يوضح إن التشابه مش ضمان لوجود الدليل.",
+          "review": {
+            "sourceVideoFilename": "12 Part 2.mp4",
+            "sourceSrtFilename": "12 Part 2.mp4.srt",
+            "startSeconds": 325.9,
+            "endSeconds": 381.9,
+            "displayRange": "05:25–06:21",
+            "buttonLabel": "راجع النقطة دي عند 05:25–05:25"
+          }
+        },
+        {
+          "id": "s8-l3-q04",
+          "type": "single_choice",
+          "prompt": "إيه اللي بيتبعت للموديل بدل CV كامل؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "API key",
+              "feedback": "مش دليل."
+            },
+            {
+              "id": "2",
+              "text": "كل embeddings كأرقام",
+              "feedback": "الموديل في المثال بياخد النص."
+            },
+            {
+              "id": "3",
+              "text": "النص المجمع من القطع المسترجعة",
+              "feedback": "الـ context بيتكون من نتائج retriever."
+            },
+            {
+              "id": "4",
+              "text": "أرقام الفهرس فقط",
+              "feedback": "الموديل يحتاج المحتوى."
+            }
+          ],
+          "correctOptionId": "3",
+          "explanation": "الـ context بيتكون من نتائج retriever.",
+          "review": {
+            "sourceVideoFilename": "12 Part 2.mp4",
+            "sourceSrtFilename": "12 Part 2.mp4.srt",
+            "startSeconds": 387.9,
+            "endSeconds": 474.9,
+            "displayRange": "06:27–07:54",
+            "buttonLabel": "راجع النقطة دي عند 06:27–06:27"
+          }
+        },
+        {
+          "id": "s8-l3-q05",
+          "type": "single_choice",
+          "prompt": "لما زودنا Top K من 3 إلى 5 في التجربة، إيه اللي حصل؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "كل الإجابات أصبحت صحيحة دائمًا",
+              "feedback": "دي تجربة مش ضمان."
+            },
+            {
+              "id": "2",
+              "text": "الإجابة اتحسنت في المثال مع تكلفة أعلى شوية",
+              "feedback": "زيادة السياق ممكن تساعد لكن بتزود التكلفة."
+            },
+            {
+              "id": "3",
+              "text": "اتغيرت أبعاد المتجه",
+              "feedback": "Top K لا يغير الأبعاد."
+            },
+            {
+              "id": "4",
+              "text": "التكلفة اختفت",
+              "feedback": "السياق الإضافي له تكلفة."
+            }
+          ],
+          "correctOptionId": "2",
+          "explanation": "زيادة السياق ممكن تساعد لكن بتزود التكلفة.",
+          "review": {
+            "sourceVideoFilename": "12 Part 2.mp4",
+            "sourceSrtFilename": "12 Part 2.mp4.srt",
+            "startSeconds": 669.9,
+            "endSeconds": 713.9,
+            "displayRange": "11:09–11:53",
+            "buttonLabel": "راجع النقطة دي عند 11:09–11:09"
+          }
+        }
+      ],
+      "lessonNumber": "8.3",
+      "displayTitle": "8.3 RAG Coding - Part 2",
+      "sectionNumber": "8",
+      "sectionTitle": "RAG in Code",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s8-rag-coding-part-3",
+      "lessonId": null,
+      "title": "RAG Coding - Part 3",
+      "kind": "formative",
+      "sourceVideoFilename": "Part 3.mp4",
+      "sourceSrtFilename": "Part 3.mp4.srt",
+      "questions": [
+        {
+          "id": "s8-l4-q01",
+          "type": "single_choice",
+          "prompt": "إيه مشكلة تقسيم CV باستخدام قائمة عناوين ثابتة؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "العناوين بتختلف بين السير الذاتية",
+              "feedback": "Skills وSoft Skills مثلًا ممكن يحتاجوا قواعد مختلفة."
+            },
+            {
+              "id": "2",
+              "text": "يولد embeddings تلقائيًا",
+              "feedback": "التقسيم منفصل."
+            },
+            {
+              "id": "3",
+              "text": "لا يمكن للكود قراءة النص",
+              "feedback": "الكود قادر يقرأه."
+            },
+            {
+              "id": "4",
+              "text": "يحتاج دائمًا استدعاء LLM",
+              "feedback": "Regex هنا محلي."
+            }
+          ],
+          "correctOptionId": "1",
+          "explanation": "Skills وSoft Skills مثلًا ممكن يحتاجوا قواعد مختلفة.",
+          "review": {
+            "sourceVideoFilename": "Part 3.mp4",
+            "sourceSrtFilename": "Part 3.mp4.srt",
+            "startSeconds": 86,
+            "endSeconds": 155.28,
+            "displayRange": "01:26–02:35",
+            "buttonLabel": "راجع النقطة دي عند 01:26–01:26"
+          }
+        },
+        {
+          "id": "s8-l4-q02",
+          "type": "single_choice",
+          "prompt": "ليه Regex قطع Section في مكان غلط في المثال؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "كلمة من العناوين ظهرت داخل المحتوى نفسه",
+              "feedback": "المطابقة البسيطة خلطت بين عنوان وكلمة عادية."
+            },
+            {
+              "id": "2",
+              "text": "لأن JSON غير صالح",
+              "feedback": "المشكلة في حدود التقسيم."
+            },
+            {
+              "id": "3",
+              "text": "لأن المتجه طويل",
+              "feedback": "المشكلة قبل embedding."
+            },
+            {
+              "id": "4",
+              "text": "لأن Top K كبير",
+              "feedback": "البحث لسه ما حصلش."
+            }
+          ],
+          "correctOptionId": "1",
+          "explanation": "المطابقة البسيطة خلطت بين عنوان وكلمة عادية.",
+          "review": {
+            "sourceVideoFilename": "Part 3.mp4",
+            "sourceSrtFilename": "Part 3.mp4.srt",
+            "startSeconds": 347.28,
+            "endSeconds": 411.28,
+            "displayRange": "05:47–06:51",
+            "buttonLabel": "راجع النقطة دي عند 05:47–05:47"
+          }
+        },
+        {
+          "id": "s8-l4-q03",
+          "type": "single_choice",
+          "prompt": "إيه شكل الإخراج المطلوب من LLM chunker؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "إجابة عن سؤال عميل",
+              "feedback": "المهمة تقسيم الملف."
+            },
+            {
+              "id": "2",
+              "text": "بيانات منظمة تحتوي section وcontent",
+              "feedback": "ده بيسهل معالجة كل قسم بالكود."
+            },
+            {
+              "id": "3",
+              "text": "متجه واحد لكل الملف",
+              "feedback": "المطلوب أقسام منفصلة."
+            },
+            {
+              "id": "4",
+              "text": "قائمة API keys",
+              "feedback": "مش بيانات CV."
+            }
+          ],
+          "correctOptionId": "2",
+          "explanation": "ده بيسهل معالجة كل قسم بالكود.",
+          "review": {
+            "sourceVideoFilename": "Part 3.mp4",
+            "sourceSrtFilename": "Part 3.mp4.srt",
+            "startSeconds": 453.28,
+            "endSeconds": 495.28,
+            "displayRange": "07:33–08:15",
+            "buttonLabel": "راجع النقطة دي عند 07:33–07:33"
+          }
+        },
+        {
+          "id": "s8-l4-q04",
+          "type": "single_choice",
+          "prompt": "إمتى بننفذ LLM chunking للملف غير المتغير؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "بعد توليد كل إجابة",
+              "feedback": "التقسيم سابق للاسترجاع."
+            },
+            {
+              "id": "2",
+              "text": "عند التجهيز ثم نعيد استخدام القطع المخزنة",
+              "feedback": "مش لازم نعيد تقسيم الملف مع كل سؤال."
+            },
+            {
+              "id": "3",
+              "text": "مع كل رسالة حتى لو الملف ثابت",
+              "feedback": "ده بيكرر تكلفة التجهيز."
+            },
+            {
+              "id": "4",
+              "text": "فقط عند حذف الفهرس",
+              "feedback": "مطلوب عند بناء البيانات أو تحديثها."
+            }
+          ],
+          "correctOptionId": "2",
+          "explanation": "مش لازم نعيد تقسيم الملف مع كل سؤال.",
+          "review": {
+            "sourceVideoFilename": "Part 3.mp4",
+            "sourceSrtFilename": "Part 3.mp4.srt",
+            "startSeconds": 513.28,
+            "endSeconds": 577.28,
+            "displayRange": "08:33–09:37",
+            "buttonLabel": "راجع النقطة دي عند 08:33–08:33"
+          }
+        },
+        {
+          "id": "s8-l4-q05",
+          "type": "single_choice",
+          "prompt": "لو الموديل رجع نص بدل JSON المتوقع، إيه اللي نحتاجه؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "تحديد شكل الإخراج ثم محاولة parsing والتحقق",
+              "feedback": "الكود لازم يتعامل مع بيانات منظمة قابلة للقراءة."
+            },
+            {
+              "id": "2",
+              "text": "إلغاء مرحلة التقسيم",
+              "feedback": "ممكن إصلاح الإخراج."
+            },
+            {
+              "id": "3",
+              "text": "رفع Top K",
+              "feedback": "مش مشكلة استرجاع."
+            },
+            {
+              "id": "4",
+              "text": "استخدام النص كمتجه رقمي مباشرة",
+              "feedback": "النص مش متجه."
+            }
+          ],
+          "correctOptionId": "1",
+          "explanation": "الكود لازم يتعامل مع بيانات منظمة قابلة للقراءة.",
+          "review": {
+            "sourceVideoFilename": "Part 3.mp4",
+            "sourceSrtFilename": "Part 3.mp4.srt",
+            "startSeconds": 589.28,
+            "endSeconds": 665.28,
+            "displayRange": "09:49–11:05",
+            "buttonLabel": "راجع النقطة دي عند 09:49–09:49"
+          }
+        },
+        {
+          "id": "s8-l4-q06",
+          "type": "single_choice",
+          "prompt": "إيه المقايضة عند اختيار LLM chunking؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "الجودة والوقت والتكلفة",
+              "feedback": "المثال بيقارن جودة التقسيم بزمن وتكلفة الاستدعاء."
+            },
+            {
+              "id": "2",
+              "text": "إنه مجاني دائمًا",
+              "feedback": "الاستدعاء ممكن يكلف."
+            },
+            {
+              "id": "3",
+              "text": "عدد المستخدمين فقط",
+              "feedback": "مش كفاية لتقييم الطريقة."
+            },
+            {
+              "id": "4",
+              "text": "اللون وحجم الخط",
+              "feedback": "مش معيار التقسيم."
+            }
+          ],
+          "correctOptionId": "1",
+          "explanation": "المثال بيقارن جودة التقسيم بزمن وتكلفة الاستدعاء.",
+          "review": {
+            "sourceVideoFilename": "Part 3.mp4",
+            "sourceSrtFilename": "Part 3.mp4.srt",
+            "startSeconds": 665.28,
+            "endSeconds": 693.28,
+            "displayRange": "11:05–11:33",
+            "buttonLabel": "راجع النقطة دي عند 11:05–11:05"
+          }
+        }
+      ],
+      "lessonNumber": "8.4",
+      "displayTitle": "8.4 RAG Coding - Part 3",
+      "sectionNumber": "8",
+      "sectionTitle": "RAG in Code",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s8-rag-coding-part-4",
+      "lessonId": null,
+      "title": "RAG Coding - Part 4",
+      "kind": "formative",
+      "sourceVideoFilename": "part 4.mp4",
+      "sourceSrtFilename": "part 4.mp4.srt",
+      "questions": [
+        {
+          "id": "s8-l5-q01",
+          "type": "single_choice",
+          "prompt": "في sections JSON، إيه الفرق بين section وcontent؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "section عنوان وcontent تفاصيل القسم",
+              "feedback": "الكود يستخرج الحقلين لأدوار مختلفة."
+            },
+            {
+              "id": "2",
+              "text": "content هو Top K",
+              "feedback": "المحتوى مش إعداد البحث."
+            },
+            {
+              "id": "3",
+              "text": "section هو المتجه",
+              "feedback": "العنوان نص."
+            },
+            {
+              "id": "4",
+              "text": "الاتنين API keys",
+              "feedback": "دي حقول بيانات."
+            }
+          ],
+          "correctOptionId": "1",
+          "explanation": "الكود يستخرج الحقلين لأدوار مختلفة.",
+          "review": {
+            "sourceVideoFilename": "part 4.mp4",
+            "sourceSrtFilename": "part 4.mp4.srt",
+            "startSeconds": 110,
+            "endSeconds": 188,
+            "displayRange": "01:50–03:08",
+            "buttonLabel": "راجع النقطة دي عند 01:50–01:50"
+          }
+        },
+        {
+          "id": "s8-l5-q02",
+          "type": "single_choice",
+          "prompt": "لو content فاضي داخل for loop، نعمل إيه في المثال؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "نوقف كل الفهرسة",
+              "feedback": "continue مش break."
+            },
+            {
+              "id": "2",
+              "text": "continue للعنصر التالي",
+              "feedback": "ما نعملش embedding لمحتوى فاضي."
+            },
+            {
+              "id": "3",
+              "text": "نضيف متجه عشوائي",
+              "feedback": "ده يلوث الفهرس."
+            },
+            {
+              "id": "4",
+              "text": "نحذف كل الأقسام",
+              "feedback": "مش لازم."
+            }
+          ],
+          "correctOptionId": "2",
+          "explanation": "ما نعملش embedding لمحتوى فاضي.",
+          "review": {
+            "sourceVideoFilename": "part 4.mp4",
+            "sourceSrtFilename": "part 4.mp4.srt",
+            "startSeconds": 188,
+            "endSeconds": 229,
+            "displayRange": "03:08–03:49",
+            "buttonLabel": "راجع النقطة دي عند 03:08–03:08"
+          }
+        },
+        {
+          "id": "s8-l5-q03",
+          "type": "single_choice",
+          "prompt": "ليه بنستخدم json.dumps لو content عبارة عن list أو object؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "لتحويل المتجه إلى PDF",
+              "feedback": "مش وظيفتها."
+            },
+            {
+              "id": "2",
+              "text": "لتحليل JSON string إلى object",
+              "feedback": "ده دور json.loads."
+            },
+            {
+              "id": "3",
+              "text": "لزيادة Top K",
+              "feedback": "ملهاش علاقة بالبحث."
+            },
+            {
+              "id": "4",
+              "text": "لتحويله إلى نص قبل embedding",
+              "feedback": "الشرح بيجهز المحتوى المركب كتمثيل نصي."
+            }
+          ],
+          "correctOptionId": "4",
+          "explanation": "الشرح بيجهز المحتوى المركب كتمثيل نصي.",
+          "review": {
+            "sourceVideoFilename": "part 4.mp4",
+            "sourceSrtFilename": "part 4.mp4.srt",
+            "startSeconds": 444,
+            "endSeconds": 504,
+            "displayRange": "07:24–08:24",
+            "buttonLabel": "راجع النقطة دي عند 07:24–07:24"
+          }
+        },
+        {
+          "id": "s8-l5-q04",
+          "type": "single_choice",
+          "prompt": "إيه مثال metadata اللي بنخزنه في الكود؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "كل المتجهات بدل النص",
+              "feedback": "المتجهات قائمة منفصلة."
+            },
+            {
+              "id": "2",
+              "text": "اسم القسم",
+              "feedback": "بيحافظ على هوية القطعة بجانب محتواها ومتجهها."
+            },
+            {
+              "id": "3",
+              "text": "إجابة LLM النهائية",
+              "feedback": "لسه في تجهيز البيانات."
+            },
+            {
+              "id": "4",
+              "text": "كلمة مرور المستخدم",
+              "feedback": "مش metadata مطلوبة."
+            }
+          ],
+          "correctOptionId": "2",
+          "explanation": "بيحافظ على هوية القطعة بجانب محتواها ومتجهها.",
+          "review": {
+            "sourceVideoFilename": "part 4.mp4",
+            "sourceSrtFilename": "part 4.mp4.srt",
+            "startSeconds": 488,
+            "endSeconds": 544,
+            "displayRange": "08:08–09:04",
+            "buttonLabel": "راجع النقطة دي عند 08:08–08:08"
+          }
+        },
+        {
+          "id": "s8-l5-q05",
+          "type": "single_choice",
+          "prompt": "إيه استخدام I الناتج من بحث FAISS؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "عدد التوكنات",
+              "feedback": "مش قياس توكنات."
+            },
+            {
+              "id": "2",
+              "text": "نص الإجابة النهائية",
+              "feedback": "I مش نص."
+            },
+            {
+              "id": "3",
+              "text": "معرفات أو مواضع النتائج لاسترجاع النص والـ metadata المقابلين",
+              "feedback": "لازم ترتيب السجلات يفضل متطابق."
+            },
+            {
+              "id": "4",
+              "text": "اسم embedding model",
+              "feedback": "مش اسم موديل."
+            }
+          ],
+          "correctOptionId": "3",
+          "explanation": "لازم ترتيب السجلات يفضل متطابق.",
+          "review": {
+            "sourceVideoFilename": "part 4.mp4",
+            "sourceSrtFilename": "part 4.mp4.srt",
+            "startSeconds": 594,
+            "endSeconds": 682,
+            "displayRange": "09:54–11:22",
+            "buttonLabel": "راجع النقطة دي عند 09:54–09:54"
+          }
+        },
+        {
+          "id": "s8-l5-q06",
+          "type": "single_choice",
+          "prompt": "لو غيرت ترتيب قائمة النصوص وحدها بعد الفهرسة، إيه الخطر؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "نتيجة البحث تشير إلى نص غير مطابق للمتجه",
+              "feedback": "الربط بالـ index يتطلب الحفاظ على التطابق."
+            },
+            {
+              "id": "2",
+              "text": "كل شيء يظل صحيحًا بالضرورة",
+              "feedback": "المواضع لم تعد متطابقة."
+            },
+            {
+              "id": "3",
+              "text": "أبعاد المتجه تزيد",
+              "feedback": "ترتيب النص مش بيغير الأبعاد."
+            },
+            {
+              "id": "4",
+              "text": "الجودة تتحسن تلقائيًا",
+              "feedback": "إعادة الترتيب تكسر الربط."
+            }
+          ],
+          "correctOptionId": "1",
+          "explanation": "الربط بالـ index يتطلب الحفاظ على التطابق.",
+          "review": {
+            "sourceVideoFilename": "part 4.mp4",
+            "sourceSrtFilename": "part 4.mp4.srt",
+            "startSeconds": 594,
+            "endSeconds": 682,
+            "displayRange": "09:54–11:22",
+            "buttonLabel": "راجع النقطة دي عند 09:54–09:54"
+          }
+        },
+        {
+          "id": "s8-l5-q07",
+          "type": "single_choice",
+          "prompt": "إيه الفرق بين dense semantic search وkeyword search في نهاية الفيديو؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "الاتنين نفس النتائج دائمًا",
+              "feedback": "الترتيب ممكن يختلف."
+            },
+            {
+              "id": "2",
+              "text": "الأول يعتمد على المعنى والثاني على الكلمات",
+              "feedback": "المحاضرة تفرق بين التمثيل الدلالي والبحث اللفظي."
+            },
+            {
+              "id": "3",
+              "text": "الأول يحذف النص والثاني يحذف الفهرس",
+              "feedback": "ده مش الفرق."
+            },
+            {
+              "id": "4",
+              "text": "الاتنين توليد إجابات",
+              "feedback": "هما طرق استرجاع."
+            }
+          ],
+          "correctOptionId": "2",
+          "explanation": "المحاضرة تفرق بين التمثيل الدلالي والبحث اللفظي.",
+          "review": {
+            "sourceVideoFilename": "part 4.mp4",
+            "sourceSrtFilename": "part 4.mp4.srt",
+            "startSeconds": 1136,
+            "endSeconds": 1266,
+            "displayRange": "18:56–21:06",
+            "buttonLabel": "راجع النقطة دي عند 18:56–18:56"
+          }
+        },
+        {
+          "id": "s8-l5-q08",
+          "type": "single_choice",
+          "prompt": "إيه فكرة Hybrid Search اللي اتعرضت تمهيدًا للتطبيق؟",
+          "options": [
+            {
+              "id": "1",
+              "text": "اختيار أول نتيجة بدون مقارنة",
+              "feedback": "الدمج يحتاج آلية ترتيب."
+            },
+            {
+              "id": "2",
+              "text": "استخدام LLM بدون استرجاع",
+              "feedback": "ده مش hybrid retrieval."
+            },
+            {
+              "id": "3",
+              "text": "دمج نتائج البحث الدلالي واللفظي",
+              "feedback": "صح. Hybrid Search بيدمج إشارات البحث الدلالي والبحث بالكلمات عشان يرتب النتائج باستخدام الطريقتين."
+            },
+            {
+              "id": "4",
+              "text": "تقسيم الملف مرتين فقط",
+              "feedback": "المقصود دمج طرق البحث."
+            }
+          ],
+          "correctOptionId": "3",
+          "explanation": "Hybrid Search بيدمج نتائج أو درجات البحث الدلالي والبحث بالكلمات بدل الاعتماد على طريقة واحدة.",
+          "review": {
+            "sourceVideoFilename": "part 4.mp4",
+            "sourceSrtFilename": "part 4.mp4.srt",
+            "startSeconds": 1215,
+            "endSeconds": 1266,
+            "displayRange": "20:15–21:06",
+            "buttonLabel": "راجع النقطة دي عند 20:15–20:15"
+          }
+        }
+      ],
+      "lessonNumber": "8.5",
+      "displayTitle": "8.5 RAG Coding - Part 4",
+      "sectionNumber": "8",
+      "sectionTitle": "RAG in Code",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    }
+  ]
+}

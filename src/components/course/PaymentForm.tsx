@@ -118,7 +118,7 @@ const PaymentForm = () => {
                   window.open(m.link, "_blank", "noopener,noreferrer");
                 }
               }}
-              className={`p-4 rounded-xl border text-left transition-all ${
+              className={`p-4 rounded-xl border text-start transition-all ${
                 paymentMethod === m.value ? "border-primary bg-primary/10" : "border-border hover:border-primary/50"
               }`}
             >
@@ -148,7 +148,7 @@ const PaymentForm = () => {
       {error && <p className="text-destructive text-sm">{error}</p>}
 
       <Button type="submit" className="w-full" disabled={loading}>
-        {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+        {loading && <Loader2 className="w-4 h-4 me-2 animate-spin" />}
         Submit Payment
       </Button>
     </form>

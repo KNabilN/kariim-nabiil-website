@@ -1,0 +1,1186 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "section-3-agentic-system-v1",
+  "language": "ar-EG",
+  "direction": "rtl",
+  "courseTitle": "Agentic Engineering",
+  "sectionNumber": "3",
+  "sectionTitle": "Agentic System",
+  "purpose": "formative_learning",
+  "lessons": [
+    {
+      "quizId": "s3-code-flow",
+      "lessonId": null,
+      "title": "Code Flow",
+      "kind": "formative",
+      "sourceVideoFilename": "Lecture 2 - Code Flow.mp4",
+      "sourceSrtFilename": "Lecture 2 - Code Flow.mp4.srt",
+      "questions": [
+        {
+          "id": "s3-1-01",
+          "type": "single_choice",
+          "prompt": "إيه المقصود بالتحكم في Code Flow؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تغيير لغة البرمجة",
+              "feedback": "ممكن تتحكم في الفلو بنفس اللغة."
+            },
+            {
+              "id": "b",
+              "text": "تغيير ترتيب التنفيذ أو تكرار أجزاء أو اختيار مسار حسب شرط",
+              "feedback": "الـloops بتكرر خطوات والـconditions بتحدد المسار."
+            },
+            {
+              "id": "c",
+              "text": "تنفيذ كل السطور دائمًا",
+              "feedback": "الشروط ممكن تخلي بعض السطور ما تتنفذش."
+            },
+            {
+              "id": "d",
+              "text": "تغيير اسم الملف",
+              "feedback": "اسم الملف مش بيحدد المسار."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "الـloops بتكرر خطوات والـconditions بتحدد المسار.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Code Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Code Flow.mp4.srt",
+            "startSeconds": 130.68,
+            "endSeconds": 177.42000000000002,
+            "displayRange": "02:10–02:57",
+            "buttonLabel": "راجع النقطة دي عند 02:10–02:10"
+          }
+        },
+        {
+          "id": "s3-1-02",
+          "type": "single_choice",
+          "prompt": "في مثال الآلة الحاسبة، ليه بنعرّف أربع functions منفصلة؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "عشان كل العمليات تتنفذ مع بعض",
+              "feedback": "المطلوب اختيار واحدة فقط."
+            },
+            {
+              "id": "b",
+              "text": "عشان نستغنى عن المدخلات",
+              "feedback": "الدوال محتاجة الرقمين."
+            },
+            {
+              "id": "c",
+              "text": "عشان ندرب LLM",
+              "feedback": "الدوال هنا كود تقليدي."
+            },
+            {
+              "id": "d",
+              "text": "لكل عملية حسابية منطق مستقل نقدر نستدعيه",
+              "feedback": "كل function تستقبل x وy وتنفذ عملية محددة."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "كل function تستقبل x وy وتنفذ عملية محددة.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Code Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Code Flow.mp4.srt",
+            "startSeconds": 228.14,
+            "endSeconds": 281.74,
+            "displayRange": "03:48–04:41",
+            "buttonLabel": "راجع النقطة دي عند 03:48–03:48"
+          }
+        },
+        {
+          "id": "s3-1-03",
+          "type": "single_choice",
+          "prompt": "إيه دور function اسمها root في المثال التقليدي؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تدرّب الموديل",
+              "feedback": "مفيش موديل في المثال التقليدي."
+            },
+            {
+              "id": "b",
+              "text": "تختار الدالة المناسبة حسب request",
+              "feedback": "الـrouter يربط الطلب بالمسار المناسب."
+            },
+            {
+              "id": "c",
+              "text": "تخزن كل المحادثات",
+              "feedback": "ده مش دورها في المثال."
+            },
+            {
+              "id": "d",
+              "text": "تجمع الرقمين دائمًا",
+              "feedback": "الجمع مسار واحد فقط."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "الـrouter يربط الطلب بالمسار المناسب.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Code Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Code Flow.mp4.srt",
+            "startSeconds": 301.4,
+            "endSeconds": 365.52,
+            "displayRange": "05:01–06:05",
+            "buttonLabel": "راجع النقطة دي عند 05:01–05:01"
+          }
+        },
+        {
+          "id": "s3-1-04",
+          "type": "single_choice",
+          "prompt": "لو الطلب \"+\" والرقمين 5 و2، إيه اللي هيحصل؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "استدعاء كل الدوال",
+              "feedback": "الفرع المناسب فقط هو المطلوب."
+            },
+            {
+              "id": "b",
+              "text": "استدعاء add والناتج 7",
+              "feedback": "الشرط الخاص بالجمع يتحقق، والدالة تستقبل الرقمين."
+            },
+            {
+              "id": "c",
+              "text": "الناتج 52",
+              "feedback": "الدالة بتجمع رقمين مش بتدمج نصوص."
+            },
+            {
+              "id": "d",
+              "text": "استدعاء multiplication والناتج 10",
+              "feedback": "علامة الضرب مش موجودة."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "الشرط الخاص بالجمع يتحقق، والدالة تستقبل الرقمين.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Code Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Code Flow.mp4.srt",
+            "startSeconds": 392.46,
+            "endSeconds": 492.84,
+            "displayRange": "06:32–08:12",
+            "buttonLabel": "راجع النقطة دي عند 06:32–06:32"
+          }
+        },
+        {
+          "id": "s3-1-05",
+          "type": "single_choice",
+          "prompt": "لو subtraction بتطرح x - y وx=2 وy=5، إيه الناتج؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "-3",
+              "feedback": "ترتيب المدخلات مهم في الطرح."
+            },
+            {
+              "id": "b",
+              "text": "3",
+              "feedback": "ده ناتج 5 - 2."
+            },
+            {
+              "id": "c",
+              "text": "10",
+              "feedback": "ده ضرب."
+            },
+            {
+              "id": "d",
+              "text": "7",
+              "feedback": "ده جمع."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "ترتيب المدخلات مهم في الطرح.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Code Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Code Flow.mp4.srt",
+            "startSeconds": 495.5,
+            "endSeconds": 535.84,
+            "displayRange": "08:15–08:55",
+            "buttonLabel": "راجع النقطة دي عند 08:15–08:15"
+          }
+        },
+        {
+          "id": "s3-1-06",
+          "type": "single_choice",
+          "prompt": "ليه إرسال كلمة add بدل علامة + ممكن يسبب نتيجة غلط في الكود المعروض؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "كل else لازم يعمل جمع",
+              "feedback": "الـelse ينفذ المنطق المكتوب داخله."
+            },
+            {
+              "id": "b",
+              "text": "دالة الجمع لا تقبل الأرقام",
+              "feedback": "المشكلة في اختيار المسار."
+            },
+            {
+              "id": "c",
+              "text": "Python لا تقبل النصوص",
+              "feedback": "Python بتقبل strings."
+            },
+            {
+              "id": "d",
+              "text": "الـrouter بيدور على رموز محددة والـelse بيروح للقسمة",
+              "feedback": "الكود لا يفهم المعنى تلقائيًا، والـfallback هنا غير مناسب."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "الكود لا يفهم المعنى تلقائيًا، والـfallback هنا غير مناسب.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Code Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Code Flow.mp4.srt",
+            "startSeconds": 545.6,
+            "endSeconds": 591.22,
+            "displayRange": "09:05–09:51",
+            "buttonLabel": "راجع النقطة دي عند 09:05–09:05"
+          }
+        },
+        {
+          "id": "s3-1-07",
+          "type": "single_choice",
+          "prompt": "لو request رقم 10 بدل string، إيه المشكلة في اختبار وجود رمز داخل الطلب؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "الدوال تختفي من الذاكرة",
+              "feedback": "المشكلة في نوع المدخل."
+            },
+            {
+              "id": "b",
+              "text": "الرقم يتحول تلقائيًا إلى علامة +",
+              "feedback": "مفيش تحويل للمعنى ده."
+            },
+            {
+              "id": "c",
+              "text": "نوع البيانات غير مناسب للاختبار",
+              "feedback": "المثال يتوقع نصًا؛ الرقم مش iterable بالطريقة دي."
+            },
+            {
+              "id": "d",
+              "text": "الرقم دايمًا يعني قسمة",
+              "feedback": "النوع لا يحدد العملية."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "المثال يتوقع نصًا؛ الرقم مش iterable بالطريقة دي.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Code Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Code Flow.mp4.srt",
+            "startSeconds": 591.22,
+            "endSeconds": 640.96,
+            "displayRange": "09:51–10:40",
+            "buttonLabel": "راجع النقطة دي عند 09:51–09:51"
+          }
+        }
+      ],
+      "lessonNumber": "3.1",
+      "displayTitle": "3.1 Code Flow",
+      "sectionNumber": "3",
+      "sectionTitle": "Agentic System",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s3-llm-flow-part-1",
+      "lessonId": null,
+      "title": "LLM Flow Control - Part 1",
+      "kind": "formative",
+      "sourceVideoFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4",
+      "sourceSrtFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4.srt",
+      "questions": [
+        {
+          "id": "s3-2-01",
+          "type": "single_choice",
+          "prompt": "إيه التحسين الأساسي اللي المحاضرة بتقترحه على الـrouter التقليدي؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "استخدام LLM لفهم الطلب واختيار المسار",
+              "feedback": "الهدف التعامل مع صياغات متنوعة بدل التطابق الحرفي."
+            },
+            {
+              "id": "b",
+              "text": "تدريب نموذج من الصفر",
+              "feedback": "المثال يستخدم نموذجًا موجودًا."
+            },
+            {
+              "id": "c",
+              "text": "زيادة عدد if فقط",
+              "feedback": "ده مش التحسين المقصود."
+            },
+            {
+              "id": "d",
+              "text": "حذف كل الدوال",
+              "feedback": "الدوال تظل منفذة للعمليات."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "الهدف التعامل مع صياغات متنوعة بدل التطابق الحرفي.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4",
+            "sourceSrtFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4.srt",
+            "startSeconds": 0,
+            "endSeconds": 75.1,
+            "displayRange": "00:00–01:15",
+            "buttonLabel": "راجع النقطة دي عند 00:00–00:00"
+          }
+        },
+        {
+          "id": "s3-2-02",
+          "type": "single_choice",
+          "prompt": "ليه المثال بيستخدم LLM لاختيار function بدل ما يطلب منه يحسب الناتج مباشرة؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "عشان نتعلم توجيه الطلب لدوال تنفذ مهام فعلية",
+              "feedback": "الآلة الحاسبة مثال مبسط لفكرة أوسع زي إرسال إيميل أو تحديث بيانات."
+            },
+            {
+              "id": "b",
+              "text": "عشان نلغي الكود كله",
+              "feedback": "الكود ما زال ينفذ."
+            },
+            {
+              "id": "c",
+              "text": "عشان الدوال لازم تكون API",
+              "feedback": "ممكن تكون دوال محلية."
+            },
+            {
+              "id": "d",
+              "text": "عشان LLM ممنوع يجمع",
+              "feedback": "مش ده السبب."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "الآلة الحاسبة مثال مبسط لفكرة أوسع زي إرسال إيميل أو تحديث بيانات.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4",
+            "sourceSrtFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4.srt",
+            "startSeconds": 92.7,
+            "endSeconds": 207.96,
+            "displayRange": "01:32–03:27",
+            "buttonLabel": "راجع النقطة دي عند 01:32–01:32"
+          }
+        },
+        {
+          "id": "s3-2-03",
+          "type": "single_choice",
+          "prompt": "إيه الثلاث عناصر الأساسية لاستدعاء النموذج في المثال؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "CPU وRAM وDisk",
+              "feedback": "دي موارد جهاز."
+            },
+            {
+              "id": "b",
+              "text": "Model وSystem Prompt وUser Prompt",
+              "feedback": "الموديل المختار والتعليمات وطلب المستخدم هي مكونات الاستدعاء في الشرح."
+            },
+            {
+              "id": "c",
+              "text": "GET وPOST وDELETE",
+              "feedback": "دي HTTP methods."
+            },
+            {
+              "id": "d",
+              "text": "x وy وresult فقط",
+              "feedback": "دي بيانات العملية مش مكونات الاستدعاء."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "الموديل المختار والتعليمات وطلب المستخدم هي مكونات الاستدعاء في الشرح.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4",
+            "sourceSrtFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4.srt",
+            "startSeconds": 428.96,
+            "endSeconds": 496.96,
+            "displayRange": "07:08–08:16",
+            "buttonLabel": "راجع النقطة دي عند 07:08–07:08"
+          }
+        },
+        {
+          "id": "s3-2-04",
+          "type": "single_choice",
+          "prompt": "إيه معنى intent في الـrouter؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "اسم ملف Python",
+              "feedback": "ده مش معنى intent."
+            },
+            {
+              "id": "b",
+              "text": "تكلفة التوكن",
+              "feedback": "دي تكلفة استخدام."
+            },
+            {
+              "id": "c",
+              "text": "نتيجة الحساب دائمًا",
+              "feedback": "الـintent يحدد المطلوب قبل التنفيذ."
+            },
+            {
+              "id": "d",
+              "text": "المقصود من طلب المستخدم",
+              "feedback": "الـrouter يحاول يحدد العملية اللي المستخدم عايزها."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "الـrouter يحاول يحدد العملية اللي المستخدم عايزها.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4",
+            "sourceSrtFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4.srt",
+            "startSeconds": 544.74,
+            "endSeconds": 642.94,
+            "displayRange": "09:04–10:42",
+            "buttonLabel": "راجع النقطة دي عند 09:04–09:04"
+          }
+        },
+        {
+          "id": "s3-2-05",
+          "type": "single_choice",
+          "prompt": "لو المستخدم قال add two to three، إيه الـoutput المطلوب حسب المثال الأول؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "5 فقط",
+              "feedback": "ده الناتج وليس بيانات التوجيه."
+            },
+            {
+              "id": "b",
+              "text": "root = +، x = 2، y = 3",
+              "feedback": "المطلوب استخراج العملية والرقمين، مش الناتج فقط."
+            },
+            {
+              "id": "c",
+              "text": "x = 3 فقط",
+              "feedback": "الطلب فيه رقمين وعملية."
+            },
+            {
+              "id": "d",
+              "text": "root = divide",
+              "feedback": "الطلب جمع."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "المطلوب استخراج العملية والرقمين، مش الناتج فقط.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4",
+            "sourceSrtFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4.srt",
+            "startSeconds": 604.6,
+            "endSeconds": 713.38,
+            "displayRange": "10:04–11:53",
+            "buttonLabel": "راجع النقطة دي عند 10:04–10:04"
+          }
+        },
+        {
+          "id": "s3-2-06",
+          "type": "single_choice",
+          "prompt": "ليه بنضيف أمثلة للـSystem Prompt؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "عشان نوقف استقبال الطلبات",
+              "feedback": "الطلبات تظل مطلوبة."
+            },
+            {
+              "id": "b",
+              "text": "عشان نغير أوزان الموديل",
+              "feedback": "الأمثلة في البرومبت مش تدريب للأوزان."
+            },
+            {
+              "id": "c",
+              "text": "نوضح للنموذج العلاقة بين صياغة الطلب والشكل المتوقع",
+              "feedback": "الـshots أمثلة على المدخل والمخرج المطلوبين."
+            },
+            {
+              "id": "d",
+              "text": "عشان نلغي شكل الناتج",
+              "feedback": "الأمثلة تساعد توضيح الشكل."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "الـshots أمثلة على المدخل والمخرج المطلوبين.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4",
+            "sourceSrtFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4.srt",
+            "startSeconds": 642.94,
+            "endSeconds": 713.38,
+            "displayRange": "10:42–11:53",
+            "buttonLabel": "راجع النقطة دي عند 10:42–10:42"
+          }
+        },
+        {
+          "id": "s3-2-07",
+          "type": "single_choice",
+          "prompt": "ليه بنطلب JSON فيه root وx وy بدل رد حر؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "عشان الكود يقدر يستخدم حقول معروفة في الخطوات التالية",
+              "feedback": "الـstructured output يسهّل المعالجة، مع ضرورة التحقق منه."
+            },
+            {
+              "id": "b",
+              "text": "عشان نعرض نص أطول",
+              "feedback": "الهدف قابلية المعالجة."
+            },
+            {
+              "id": "c",
+              "text": "عشان نضمن صحة الحساب دائمًا",
+              "feedback": "الشكل وحده لا يضمن صحة القيم."
+            },
+            {
+              "id": "d",
+              "text": "عشان JSON ينفذ الدوال لوحده",
+              "feedback": "JSON بيانات مش تنفيذ."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "الـstructured output يسهّل المعالجة، مع ضرورة التحقق منه.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4",
+            "sourceSrtFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4.srt",
+            "startSeconds": 713.38,
+            "endSeconds": 801.76,
+            "displayRange": "11:53–13:21",
+            "buttonLabel": "راجع النقطة دي عند 11:53–11:53"
+          }
+        },
+        {
+          "id": "s3-2-08",
+          "type": "single_choice",
+          "prompt": "في المثال، لو علامة تنصيص داخل string بتقفل النص بالغلط، إيه الطريقة اللي شرحها؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تشغيل API مرتين",
+              "feedback": "ده مش حل syntax."
+            },
+            {
+              "id": "b",
+              "text": "استخدام backslash قبل علامة التنصيص الداخلية",
+              "feedback": "الـescaping يسمح بتمثيل علامة التنصيص داخل النص."
+            },
+            {
+              "id": "c",
+              "text": "تحويل النص لرقم",
+              "feedback": "ده مش مناسب للبرومبت."
+            },
+            {
+              "id": "d",
+              "text": "حذف كل الحروف",
+              "feedback": "ده يضيع المحتوى."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "الـescaping يسمح بتمثيل علامة التنصيص داخل النص.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4",
+            "sourceSrtFilename": "Lecture 2 - LLM Flow Control - Part 1.mp4.srt",
+            "startSeconds": 816.28,
+            "endSeconds": 870.42,
+            "displayRange": "13:36–14:30",
+            "buttonLabel": "راجع النقطة دي عند 13:36–13:36"
+          }
+        }
+      ],
+      "lessonNumber": "3.2",
+      "displayTitle": "3.2 LLM Flow Control - Part 1",
+      "sectionNumber": "3",
+      "sectionTitle": "Agentic System",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s3-llm-flow-part-2",
+      "lessonId": null,
+      "title": "LLM Flow Control - Part 2",
+      "kind": "formative",
+      "sourceVideoFilename": "Lecture 2 - Part 3 - LLM Flow.mp4",
+      "sourceSrtFilename": "Lecture 2 - Part 3 - LLM Flow.mp4.srt",
+      "questions": [
+        {
+          "id": "s3-3-01",
+          "type": "single_choice",
+          "prompt": "إيه اللي المفروض router function تستقبله في الجزء ده؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "ملف PDF إجباري",
+              "feedback": "المثال هنا طلب حسابي."
+            },
+            {
+              "id": "b",
+              "text": "الناتج النهائي فقط",
+              "feedback": "الناتج يأتي بعد المعالجة."
+            },
+            {
+              "id": "c",
+              "text": "اسم الدالة المختارة فقط",
+              "feedback": "لسه هنحدد الدالة."
+            },
+            {
+              "id": "d",
+              "text": "user_prompt",
+              "feedback": "الدالة تستقبل طلب المستخدم وترسله للنموذج مع التعليمات."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "الدالة تستقبل طلب المستخدم وترسله للنموذج مع التعليمات.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 3 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 3 - LLM Flow.mp4.srt",
+            "startSeconds": 30,
+            "endSeconds": 111,
+            "displayRange": "00:30–01:51",
+            "buttonLabel": "راجع النقطة دي عند 00:30–00:30"
+          }
+        },
+        {
+          "id": "s3-3-02",
+          "type": "single_choice",
+          "prompt": "ليه بنخزن اسم الموديل في variable مشتركة؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "عشان نغيّر الموديل من مكان واحد في الاستدعاءات اللي تستخدمها",
+              "feedback": "ده يقلل تكرار القيمة وييسر التعديل."
+            },
+            {
+              "id": "b",
+              "text": "عشان نضمن إن الموديل مجاني",
+              "feedback": "المتغير لا يحدد السعر."
+            },
+            {
+              "id": "c",
+              "text": "عشان نلغي API key",
+              "feedback": "المفتاح منفصل."
+            },
+            {
+              "id": "d",
+              "text": "عشان ندرّب الموديل",
+              "feedback": "ده مجرد إعداد."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "ده يقلل تكرار القيمة وييسر التعديل.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 3 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 3 - LLM Flow.mp4.srt",
+            "startSeconds": 229,
+            "endSeconds": 314,
+            "displayRange": "03:49–05:14",
+            "buttonLabel": "راجع النقطة دي عند 03:49–03:49"
+          }
+        },
+        {
+          "id": "s3-3-03",
+          "type": "single_choice",
+          "prompt": "إيه الفرق بين role=system وrole=user في messages؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "user اسم الموديل",
+              "feedback": "اسم الموديل حقل منفصل."
+            },
+            {
+              "id": "b",
+              "text": "الاتنين لازم يحتويوا نفس النص",
+              "feedback": "لكل منهما وظيفة مختلفة."
+            },
+            {
+              "id": "c",
+              "text": "system هو الناتج",
+              "feedback": "الناتج يأتي في response."
+            },
+            {
+              "id": "d",
+              "text": "system للتعليمات وuser لطلب المستخدم",
+              "feedback": "كل رسالة تحمل role وcontent حسب المثال."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "كل رسالة تحمل role وcontent حسب المثال.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 3 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 3 - LLM Flow.mp4.srt",
+            "startSeconds": 349,
+            "endSeconds": 441,
+            "displayRange": "05:49–07:21",
+            "buttonLabel": "راجع النقطة دي عند 05:49–05:49"
+          }
+        },
+        {
+          "id": "s3-3-04",
+          "type": "single_choice",
+          "prompt": "إيه فايدة response_format في الاستدعاء المعروض؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تنفيذ الدالة المطلوبة تلقائيًا",
+              "feedback": "الكود مسؤول عن التنفيذ."
+            },
+            {
+              "id": "b",
+              "text": "إلغاء الـsystem prompt",
+              "feedback": "التعليمات تظل مهمة."
+            },
+            {
+              "id": "c",
+              "text": "طلب إخراج JSON من النموذج الداعم لهذا الخيار",
+              "feedback": "الخيار يحدد شكل المخرج؛ لا يضمن صحة كل الحقول والقيم."
+            },
+            {
+              "id": "d",
+              "text": "تحويل النص في Python إلى dict تلقائيًا",
+              "feedback": "محتوى الرد يحتاج parsing في المثال."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "الخيار يحدد شكل المخرج؛ لا يضمن صحة كل الحقول والقيم.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 3 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 3 - LLM Flow.mp4.srt",
+            "startSeconds": 449,
+            "endSeconds": 567,
+            "displayRange": "07:29–09:27",
+            "buttonLabel": "راجع النقطة دي عند 07:29–07:29"
+          }
+        },
+        {
+          "id": "s3-3-05",
+          "type": "single_choice",
+          "prompt": "لو كتبنا اسم response_format غلط وظهر error، نبدأ منين؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "نحذف كل الدوال",
+              "feedback": "مش سبب الخطأ."
+            },
+            {
+              "id": "b",
+              "text": "نقرأ رسالة الخطأ ونراجع اسم المعامل",
+              "feedback": "المحاضر صحح خطأ كتابة المعامل بعد قراءة الخطأ."
+            },
+            {
+              "id": "c",
+              "text": "نغير العملية الحسابية",
+              "feedback": "المشكلة في اسم المعامل."
+            },
+            {
+              "id": "d",
+              "text": "نكرر نفس الطلب بلا تعديل",
+              "feedback": "الخطأ هيظل موجود."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "المحاضر صحح خطأ كتابة المعامل بعد قراءة الخطأ.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 3 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 3 - LLM Flow.mp4.srt",
+            "startSeconds": 659,
+            "endSeconds": 723,
+            "displayRange": "10:59–12:03",
+            "buttonLabel": "راجع النقطة دي عند 10:59–10:59"
+          }
+        },
+        {
+          "id": "s3-3-06",
+          "type": "single_choice",
+          "prompt": "في response.choices[0].message.content، إيه وظيفة [0]؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تحويل الرد إلى JSON",
+              "feedback": "الفهرس لا يعمل parsing."
+            },
+            {
+              "id": "b",
+              "text": "إجبار النموذج على المحاولة مرة واحدة",
+              "feedback": "عدد المخرجات لا يتحدد بفهرس القراءة."
+            },
+            {
+              "id": "c",
+              "text": "تحديد درجة الحرارة",
+              "feedback": "temperature إعداد منفصل."
+            },
+            {
+              "id": "d",
+              "text": "اختيار أول عنصر في choices",
+              "feedback": "تصحيح تقني: [0] فهرس أول عنصر، مش إعداد عدد محاولات النموذج."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "تصحيح تقني: [0] فهرس أول عنصر، مش إعداد عدد محاولات النموذج.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 3 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 3 - LLM Flow.mp4.srt",
+            "startSeconds": 595,
+            "endSeconds": 651,
+            "displayRange": "09:55–10:51",
+            "buttonLabel": "راجع النقطة دي عند 09:55–09:55"
+          }
+        },
+        {
+          "id": "s3-3-07",
+          "type": "single_choice",
+          "prompt": "لو answer_string شكله JSON، ليه answer_string[\"root\"] ممكن يفشل؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "لأن الموديل لم يرسل أي نص",
+              "feedback": "المشكلة في نوع النص المرسل."
+            },
+            {
+              "id": "b",
+              "text": "لأنه string وليس dictionary",
+              "feedback": "نستخدم json.loads لتحويل النص الصالح إلى كائن Python مناسب."
+            },
+            {
+              "id": "c",
+              "text": "لأن JSON لا يحتوي مفاتيح",
+              "feedback": "JSON object يحتوي مفاتيح."
+            },
+            {
+              "id": "d",
+              "text": "لأن root كلمة ممنوعة",
+              "feedback": "root اسم مفتاح عادي."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "نستخدم json.loads لتحويل النص الصالح إلى كائن Python مناسب.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 3 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 3 - LLM Flow.mp4.srt",
+            "startSeconds": 759,
+            "endSeconds": 871,
+            "displayRange": "12:39–14:31",
+            "buttonLabel": "راجع النقطة دي عند 12:39–12:39"
+          }
+        },
+        {
+          "id": "s3-3-08",
+          "type": "single_choice",
+          "prompt": "إيه وظيفة json.loads(answer_string)؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تشغيل الـLLM مرة أخرى",
+              "feedback": "دي عملية محلية."
+            },
+            {
+              "id": "b",
+              "text": "تحليل JSON text إلى Python object",
+              "feedback": "لو النص JSON object صالح، الناتج dict؛ لو غير صالح يظهر خطأ."
+            },
+            {
+              "id": "c",
+              "text": "تحويل كل الأرقام إلى strings",
+              "feedback": "يحافظ على أنواع JSON المناسبة."
+            },
+            {
+              "id": "d",
+              "text": "تشغيل الدالة الحسابية",
+              "feedback": "التحليل مش تنفيذ."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "لو النص JSON object صالح، الناتج dict؛ لو غير صالح يظهر خطأ.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 3 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 3 - LLM Flow.mp4.srt",
+            "startSeconds": 839,
+            "endSeconds": 911,
+            "displayRange": "13:59–15:11",
+            "buttonLabel": "راجع النقطة دي عند 13:59–13:59"
+          }
+        }
+      ],
+      "lessonNumber": "3.3",
+      "displayTitle": "3.3 LLM Flow Control - Part 2",
+      "sectionNumber": "3",
+      "sectionTitle": "Agentic System",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s3-llm-flow-part-3",
+      "lessonId": null,
+      "title": "LLM Flow Control - Part 3",
+      "kind": "formative",
+      "sourceVideoFilename": "Lecture 2 - Part 4 - LLM Flow.mp4",
+      "sourceSrtFilename": "Lecture 2 - Part 4 - LLM Flow.mp4.srt",
+      "questions": [
+        {
+          "id": "s3-4-01",
+          "type": "single_choice",
+          "prompt": "لو answer_json = {\"root\":\"+\",\"x\":2,\"y\":5}، إيه قيمة answer_json[\"x\"]؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "2",
+              "feedback": "بنقرأ القيمة المرتبطة بالمفتاح x."
+            },
+            {
+              "id": "b",
+              "text": "5",
+              "feedback": "دي قيمة y."
+            },
+            {
+              "id": "c",
+              "text": "+",
+              "feedback": "دي قيمة root."
+            },
+            {
+              "id": "d",
+              "text": "x",
+              "feedback": "ده اسم المفتاح مش قيمته."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "بنقرأ القيمة المرتبطة بالمفتاح x.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 4 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 4 - LLM Flow.mp4.srt",
+            "startSeconds": 0,
+            "endSeconds": 48,
+            "displayRange": "00:00–00:48",
+            "buttonLabel": "راجع النقطة دي عند 00:00–00:00"
+          }
+        },
+        {
+          "id": "s3-4-02",
+          "type": "single_choice",
+          "prompt": "إيه الفرق بين if في أول مثال وif بعد إدخال LLM؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "مبقاش فيه أي كود",
+              "feedback": "لسه فيه if ودوال."
+            },
+            {
+              "id": "b",
+              "text": "الـif الجديد يعتمد على root المستخرج من الطلب",
+              "feedback": "النموذج يفهم الطلب ويقترح المسار، والكود ينفذ الفرع."
+            },
+            {
+              "id": "c",
+              "text": "الـif الجديد بيدرب الموديل",
+              "feedback": "الـif شرط برمجي."
+            },
+            {
+              "id": "d",
+              "text": "كل الطلبات تروح للجمع",
+              "feedback": "الـroot يحدد المسار."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "النموذج يفهم الطلب ويقترح المسار، والكود ينفذ الفرع.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 4 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 4 - LLM Flow.mp4.srt",
+            "startSeconds": 76,
+            "endSeconds": 215,
+            "displayRange": "01:16–03:35",
+            "buttonLabel": "راجع النقطة دي عند 01:16–01:16"
+          }
+        },
+        {
+          "id": "s3-4-03",
+          "type": "single_choice",
+          "prompt": "بعد استلام النص من النموذج، إيه الترتيب الصحيح؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تنفيذ الدالة ثم parse",
+              "feedback": "المدخلات لم تُستخرج بعد."
+            },
+            {
+              "id": "b",
+              "text": "عرض النص فقط دائمًا",
+              "feedback": "الهدف تنفيذ دالة."
+            },
+            {
+              "id": "c",
+              "text": "حذف x وy",
+              "feedback": "الدوال تحتاج الرقمين."
+            },
+            {
+              "id": "d",
+              "text": "parse ثم استخراج root وx وy ثم اختيار الدالة وتنفيذها",
+              "feedback": "لازم نفهم البيانات قبل استخدامها في التنفيذ."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "لازم نفهم البيانات قبل استخدامها في التنفيذ.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 4 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 4 - LLM Flow.mp4.srt",
+            "startSeconds": 338.72,
+            "endSeconds": 439.74,
+            "displayRange": "05:38–07:19",
+            "buttonLabel": "راجع النقطة دي عند 05:38–05:38"
+          }
+        },
+        {
+          "id": "s3-4-04",
+          "type": "single_choice",
+          "prompt": "إيه التغيير في الـroot لما المحاضر انتقل لاستخدام أسماء الدوال؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "بقى API key",
+              "feedback": "المفتاح مش مسار."
+            },
+            {
+              "id": "b",
+              "text": "بقى رقم x",
+              "feedback": "x حقل منفصل."
+            },
+            {
+              "id": "c",
+              "text": "بقى اسم زي add أو multiplication بدل الرمز",
+              "feedback": "الاسم يساعد ربط المخرج بالدالة المقصودة."
+            },
+            {
+              "id": "d",
+              "text": "بقى الناتج الحسابي",
+              "feedback": "root يظل اسم مسار."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "الاسم يساعد ربط المخرج بالدالة المقصودة.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 4 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 4 - LLM Flow.mp4.srt",
+            "startSeconds": 573.74,
+            "endSeconds": 670.74,
+            "displayRange": "09:33–11:10",
+            "buttonLabel": "راجع النقطة دي عند 09:33–09:33"
+          }
+        },
+        {
+          "id": "s3-4-05",
+          "type": "single_choice",
+          "prompt": "ليه أسماء الدوال الواضحة والأمثلة مهمة؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "بتوضح للنموذج معنى كل مسار وإمتى يختاره",
+              "feedback": "التسمية والأمثلة تساعد فهم العلاقة بين الطلب والمسار."
+            },
+            {
+              "id": "b",
+              "text": "بتلغي الحاجة للمدخلات",
+              "feedback": "الدالة تحتاج parameters."
+            },
+            {
+              "id": "c",
+              "text": "بتنفذ الدالة بمجرد كتابة الاسم",
+              "feedback": "التنفيذ يحتاج كود."
+            },
+            {
+              "id": "d",
+              "text": "بتضمن عدم حدوث أي خطأ",
+              "feedback": "النموذج ممكن يخطئ."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "التسمية والأمثلة تساعد فهم العلاقة بين الطلب والمسار.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 4 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 4 - LLM Flow.mp4.srt",
+            "startSeconds": 624.74,
+            "endSeconds": 670.74,
+            "displayRange": "10:24–11:10",
+            "buttonLabel": "راجع النقطة دي عند 10:24–10:24"
+          }
+        },
+        {
+          "id": "s3-4-06",
+          "type": "single_choice",
+          "prompt": "بعد ما النموذج يرجع root باسم الدالة، مين بينفذ العملية فعليًا؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "JSON نفسه",
+              "feedback": "JSON بيانات."
+            },
+            {
+              "id": "b",
+              "text": "كود التطبيق اللي يستدعي الدالة بالرقمين",
+              "feedback": "النموذج يختار المسار والكود المحلي ينفذ."
+            },
+            {
+              "id": "c",
+              "text": "المستخدم يدويًا دائمًا",
+              "feedback": "التطبيق يستدعي الدالة."
+            },
+            {
+              "id": "d",
+              "text": "اسم الدالة كنص ينفذ نفسه",
+              "feedback": "لازم آلية dispatch."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "النموذج يختار المسار والكود المحلي ينفذ.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 4 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 4 - LLM Flow.mp4.srt",
+            "startSeconds": 708.74,
+            "endSeconds": 783.74,
+            "displayRange": "11:48–13:03",
+            "buttonLabel": "راجع النقطة دي عند 11:48–11:48"
+          }
+        },
+        {
+          "id": "s3-4-07",
+          "type": "single_choice",
+          "prompt": "إيه الموضوع اللي المحاضر بيقول إن المثال هيمهد له في المحاضرة التالية؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tools",
+              "feedback": "المثال تمهيد لفكرة استخدام الدوال كأدوات."
+            },
+            {
+              "id": "b",
+              "text": "تدريب Transformer من الصفر",
+              "feedback": "مش الموضوع المذكور."
+            },
+            {
+              "id": "c",
+              "text": "تسعير التوكن",
+              "feedback": "مش الموضوع المذكور."
+            },
+            {
+              "id": "d",
+              "text": "تغيير IDE",
+              "feedback": "مش الموضوع المذكور."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "المثال تمهيد لفكرة استخدام الدوال كأدوات.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Part 4 - LLM Flow.mp4",
+            "sourceSrtFilename": "Lecture 2 - Part 4 - LLM Flow.mp4.srt",
+            "startSeconds": 780.74,
+            "endSeconds": 799.74,
+            "displayRange": "13:00–13:19",
+            "buttonLabel": "راجع النقطة دي عند 13:00–13:00"
+          }
+        }
+      ],
+      "lessonNumber": "3.4",
+      "displayTitle": "3.4 LLM Flow Control - Part 3",
+      "sectionNumber": "3",
+      "sectionTitle": "Agentic System",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    }
+  ]
+}

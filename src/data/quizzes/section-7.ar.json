@@ -1,0 +1,1403 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "section-7-rag-v1",
+  "language": "ar-EG",
+  "direction": "rtl",
+  "courseTitle": "Agentic Engineering",
+  "sectionNumber": "7",
+  "sectionTitle": "RAG",
+  "purpose": "formative_learning",
+  "lessons": [
+    {
+      "quizId": "s7-rag-introduction",
+      "lessonId": null,
+      "title": "RAG Introduction",
+      "kind": "formative",
+      "sourceVideoFilename": "1 RAG Intro.mp4",
+      "sourceSrtFilename": "1 RAG Intro.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-1-q01",
+          "type": "single_choice",
+          "prompt": "ليه الـLLM لوحده ممكن يفشل في الرد عن أسعار منتجات شركتك؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "لأن كل الأسعار ثابتة",
+              "feedback": "الأسعار قد تتغير والموديل لا يعرفها تلقائياً."
+            },
+            {
+              "id": "b",
+              "text": "لأن API ممنوع",
+              "feedback": "استخدام API لا يعني وصوله لبيانات الشركة."
+            },
+            {
+              "id": "c",
+              "text": "البيانات الخاصة بالشركة مش بالضرورة ضمن تدريبه",
+              "feedback": "صحيح. البيانات الخاصة بالشركة مش بالضرورة ضمن تدريبه"
+            },
+            {
+              "id": "d",
+              "text": "لأنه لا يستطيع توليد نص",
+              "feedback": "هو قادر على توليد النص لكن قد لا يعرف البيانات الخاصة."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "البيانات الخاصة بالشركة مش بالضرورة ضمن تدريبه",
+          "review": {
+            "sourceVideoFilename": "1 RAG Intro.mp4",
+            "sourceSrtFilename": "1 RAG Intro.mp4.srt",
+            "startSeconds": 267.06,
+            "endSeconds": 317.06,
+            "displayRange": "04:27–05:17",
+            "buttonLabel": "راجع النقطة دي عند 04:27–04:27"
+          }
+        },
+        {
+          "id": "s7-1-q02",
+          "type": "single_choice",
+          "prompt": "إيه المقصود بـHallucination؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "ارتفاع عدد التوكنز فقط",
+              "feedback": "عدد التوكنز ليس تعريف الهلوسة."
+            },
+            {
+              "id": "b",
+              "text": "رد يبدو مقنعاً لكنه غير صحيح",
+              "feedback": "صحيح. رد يبدو مقنعاً لكنه غير صحيح"
+            },
+            {
+              "id": "c",
+              "text": "توقف الاتصال",
+              "feedback": "ده خطأ اتصال مش هلوسة."
+            },
+            {
+              "id": "d",
+              "text": "تجزئة الملف",
+              "feedback": "دي عملية Chunking."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "رد يبدو مقنعاً لكنه غير صحيح",
+          "review": {
+            "sourceVideoFilename": "1 RAG Intro.mp4",
+            "sourceSrtFilename": "1 RAG Intro.mp4.srt",
+            "startSeconds": 193.06,
+            "endSeconds": 217.06,
+            "displayRange": "03:13–03:37",
+            "buttonLabel": "راجع النقطة دي عند 03:13–03:13"
+          }
+        },
+        {
+          "id": "s7-1-q03",
+          "type": "single_choice",
+          "prompt": "إيه تأثير Knowledge Cutoff؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "الموديل يتحدث تلقائياً كل يوم",
+              "feedback": "التدريب لا يتحدث مع كل سؤال."
+            },
+            {
+              "id": "b",
+              "text": "الموديل لا يفهم الأسئلة القديمة",
+              "feedback": "المشكلة هنا حداثة المعرفة."
+            },
+            {
+              "id": "c",
+              "text": "الموديل لا يستطيع استخدام سياق جديد",
+              "feedback": "يمكن إمداده بسياق خارجي."
+            },
+            {
+              "id": "d",
+              "text": "الموديل قد لا يعرف أحداثاً بعد فترة بيانات تدريبه",
+              "feedback": "صحيح. الموديل قد لا يعرف أحداثاً بعد فترة بيانات تدريبه"
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "الموديل قد لا يعرف أحداثاً بعد فترة بيانات تدريبه",
+          "review": {
+            "sourceVideoFilename": "1 RAG Intro.mp4",
+            "sourceSrtFilename": "1 RAG Intro.mp4.srt",
+            "startSeconds": 217.06,
+            "endSeconds": 267.06,
+            "displayRange": "03:37–04:27",
+            "buttonLabel": "راجع النقطة دي عند 03:37–03:37"
+          }
+        },
+        {
+          "id": "s7-1-q04",
+          "type": "single_choice",
+          "prompt": "في مثال المكتبة، إيه دور Retrieval؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تدريب موديل جديد",
+              "feedback": "البحث لا يغير أوزان الموديل."
+            },
+            {
+              "id": "b",
+              "text": "إرسال كل كتب المكتبة",
+              "feedback": "المطلوب اختيار المعلومات المناسبة."
+            },
+            {
+              "id": "c",
+              "text": "كتابة البحث النهائي",
+              "feedback": "دي Generation."
+            },
+            {
+              "id": "d",
+              "text": "البحث عن المعلومات المرتبطة بالسؤال",
+              "feedback": "صحيح. البحث عن المعلومات المرتبطة بالسؤال"
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "البحث عن المعلومات المرتبطة بالسؤال",
+          "review": {
+            "sourceVideoFilename": "1 RAG Intro.mp4",
+            "sourceSrtFilename": "1 RAG Intro.mp4.srt",
+            "startSeconds": 544.06,
+            "endSeconds": 586.74,
+            "displayRange": "09:04–09:46",
+            "buttonLabel": "راجع النقطة دي عند 09:04–09:04"
+          }
+        },
+        {
+          "id": "s7-1-q05",
+          "type": "single_choice",
+          "prompt": "إيه المقصود بـAugmentation؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "إضافة المعلومات المسترجعة إلى سياق الطلب",
+              "feedback": "صحيح. إضافة المعلومات المسترجعة إلى سياق الطلب"
+            },
+            {
+              "id": "b",
+              "text": "حذف سؤال المستخدم",
+              "feedback": "لازم السؤال يظل موجوداً."
+            },
+            {
+              "id": "c",
+              "text": "توليد Embedding فقط",
+              "feedback": "الـEmbedding يمثل النص ولا يضيف السياق للمولد."
+            },
+            {
+              "id": "d",
+              "text": "تغيير أوزان الموديل",
+              "feedback": "إضافة السياق لا تعني تدريباً."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "إضافة المعلومات المسترجعة إلى سياق الطلب",
+          "review": {
+            "sourceVideoFilename": "1 RAG Intro.mp4",
+            "sourceSrtFilename": "1 RAG Intro.mp4.srt",
+            "startSeconds": 681.52,
+            "endSeconds": 801.52,
+            "displayRange": "11:21–13:21",
+            "buttonLabel": "راجع النقطة دي عند 11:21–11:21"
+          }
+        },
+        {
+          "id": "s7-1-q06",
+          "type": "single_choice",
+          "prompt": "إيه ترتيب RAG في مثال سياسة الاسترجاع؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تدريب الموديل مع كل سؤال",
+              "feedback": "المثال يعتمد على الاسترجاع لا التدريب."
+            },
+            {
+              "id": "b",
+              "text": "توليد الرد ثم البحث",
+              "feedback": "الأدلة مطلوب توفرها قبل التوليد."
+            },
+            {
+              "id": "c",
+              "text": "استرجاع المعلومات ثم إضافة السياق ثم توليد الرد",
+              "feedback": "صحيح. استرجاع المعلومات ثم إضافة السياق ثم توليد الرد"
+            },
+            {
+              "id": "d",
+              "text": "إرسال السؤال دون سياق",
+              "feedback": "ده مش المسار الموضح."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "استرجاع المعلومات ثم إضافة السياق ثم توليد الرد",
+          "review": {
+            "sourceVideoFilename": "1 RAG Intro.mp4",
+            "sourceSrtFilename": "1 RAG Intro.mp4.srt",
+            "startSeconds": 1317.72,
+            "endSeconds": 1438.72,
+            "displayRange": "21:57–23:58",
+            "buttonLabel": "راجع النقطة دي عند 21:57–21:57"
+          }
+        }
+      ],
+      "lessonNumber": "7.1",
+      "displayTitle": "7.1 RAG Introduction",
+      "sectionNumber": "7",
+      "sectionTitle": "RAG",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s7-retrieval",
+      "lessonId": null,
+      "title": "Retrieval",
+      "kind": "formative",
+      "sourceVideoFilename": "2 - Retrieval.mp4",
+      "sourceSrtFilename": "2 - Retrieval.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-2-q01",
+          "type": "single_choice",
+          "prompt": "الميتاداتا في مثال المكتبة بتشبه إيه؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "النص الكامل للكتاب فقط",
+              "feedback": "الميتاداتا حقول وصفية منفصلة."
+            },
+            {
+              "id": "b",
+              "text": "بطاقة تعريف الملف مثل المؤلف واللغة والتاريخ",
+              "feedback": "صحيح. بطاقة تعريف الملف مثل المؤلف واللغة والتاريخ"
+            },
+            {
+              "id": "c",
+              "text": "إجابة الـLLM",
+              "feedback": "دي نتيجة التوليد."
+            },
+            {
+              "id": "d",
+              "text": "أوزان الموديل",
+              "feedback": "الميتاداتا تصف المصدر وليس النموذج."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "بطاقة تعريف الملف مثل المؤلف واللغة والتاريخ",
+          "review": {
+            "sourceVideoFilename": "2 - Retrieval.mp4",
+            "sourceSrtFilename": "2 - Retrieval.mp4.srt",
+            "startSeconds": 90,
+            "endSeconds": 154,
+            "displayRange": "01:30–02:34",
+            "buttonLabel": "راجع النقطة دي عند 01:30–01:30"
+          }
+        },
+        {
+          "id": "s7-2-q02",
+          "type": "single_choice",
+          "prompt": "لو محتاج تذاكر دعم من شهر معين، إيه الحقل المهم؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "درجة حرارة الموديل",
+              "feedback": "لا تصلح كفلتر زمني."
+            },
+            {
+              "id": "b",
+              "text": "لون واجهة التطبيق",
+              "feedback": "لا يحدد وقت فتح التذكرة."
+            },
+            {
+              "id": "c",
+              "text": "عدد أبعاد الـEmbedding",
+              "feedback": "لا يحدد التاريخ."
+            },
+            {
+              "id": "d",
+              "text": "تاريخ فتح التذكرة",
+              "feedback": "صحيح. تاريخ فتح التذكرة"
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "تاريخ فتح التذكرة",
+          "review": {
+            "sourceVideoFilename": "2 - Retrieval.mp4",
+            "sourceSrtFilename": "2 - Retrieval.mp4.srt",
+            "startSeconds": 278,
+            "endSeconds": 370.66,
+            "displayRange": "04:38–06:10",
+            "buttonLabel": "راجع النقطة دي عند 04:38–04:38"
+          }
+        },
+        {
+          "id": "s7-2-q03",
+          "type": "single_choice",
+          "prompt": "في مثال مادة قانونية اتعدلت، إيه اللي يساعد في استرجاع المادة الجديدة؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "ربط المواد ذات العلاقة وتخزين التاريخ ضمن الميتاداتا",
+              "feedback": "صحيح. ربط المواد ذات العلاقة وتخزين التاريخ ضمن الميتاداتا"
+            },
+            {
+              "id": "b",
+              "text": "زيادة Temperature",
+              "feedback": "لا تحل مشكلة العلاقات بين المستندات."
+            },
+            {
+              "id": "c",
+              "text": "اختيار أول نتيجة فقط",
+              "feedback": "ممكن تكون المادة القديمة."
+            },
+            {
+              "id": "d",
+              "text": "حذف كل التواريخ",
+              "feedback": "ده يفقد القدرة على تحديد النسخة."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "ربط المواد ذات العلاقة وتخزين التاريخ ضمن الميتاداتا",
+          "review": {
+            "sourceVideoFilename": "2 - Retrieval.mp4",
+            "sourceSrtFilename": "2 - Retrieval.mp4.srt",
+            "startSeconds": 407.2,
+            "endSeconds": 564.64,
+            "displayRange": "06:47–09:24",
+            "buttonLabel": "راجع النقطة دي عند 06:47–06:47"
+          }
+        },
+        {
+          "id": "s7-2-q04",
+          "type": "single_choice",
+          "prompt": "إيه الفكرة الأساسية في Keyword Search؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تعديل الملف الأصلي",
+              "feedback": "البحث لا يعدل المستند."
+            },
+            {
+              "id": "b",
+              "text": "البحث عن المعنى فقط دون اعتبار الكلمات",
+              "feedback": "ده أقرب للـSemantic Search."
+            },
+            {
+              "id": "c",
+              "text": "توليد الرد قبل البحث",
+              "feedback": "البحث يسبق التوليد."
+            },
+            {
+              "id": "d",
+              "text": "مطابقة الكلمات الموجودة في السؤال والمستند",
+              "feedback": "صحيح. مطابقة الكلمات الموجودة في السؤال والمستند"
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "مطابقة الكلمات الموجودة في السؤال والمستند",
+          "review": {
+            "sourceVideoFilename": "2 - Retrieval.mp4",
+            "sourceSrtFilename": "2 - Retrieval.mp4.srt",
+            "startSeconds": 820.6,
+            "endSeconds": 936.6,
+            "displayRange": "13:40–15:36",
+            "buttonLabel": "راجع النقطة دي عند 13:40–13:40"
+          }
+        },
+        {
+          "id": "s7-2-q05",
+          "type": "single_choice",
+          "prompt": "ليه BM25 مش مجرد عدد مرات تكرار الكلمة؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "يأخذ في الاعتبار عوامل مثل طول المستند وأهمية المصطلح",
+              "feedback": "صحيح. يأخذ في الاعتبار عوامل مثل طول المستند وأهمية المصطلح"
+            },
+            {
+              "id": "b",
+              "text": "لأنه يحذف الكلمات المتكررة كلها",
+              "feedback": "التكرار يظل عاملاً في التقييم."
+            },
+            {
+              "id": "c",
+              "text": "لأنه يستخدم تاريخ الملف فقط",
+              "feedback": "التاريخ Metadata وليس أساس BM25."
+            },
+            {
+              "id": "d",
+              "text": "لأنه يترجم كل النصوص",
+              "feedback": "BM25 ليس مترجماً."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "يأخذ في الاعتبار عوامل مثل طول المستند وأهمية المصطلح",
+          "review": {
+            "sourceVideoFilename": "2 - Retrieval.mp4",
+            "sourceSrtFilename": "2 - Retrieval.mp4.srt",
+            "startSeconds": 936.6,
+            "endSeconds": 1031.6,
+            "displayRange": "15:36–17:11",
+            "buttonLabel": "راجع النقطة دي عند 15:36–15:36"
+          }
+        },
+        {
+          "id": "s7-2-q06",
+          "type": "single_choice",
+          "prompt": "إيه فائدة Semantic Search لو السؤال استخدم مرادفاً؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "لازم التطابق الحرفي دائماً",
+              "feedback": "ده قيد البحث بالكلمات."
+            },
+            {
+              "id": "b",
+              "text": "يضمن الإجابة الصحيحة دائماً",
+              "feedback": "تشابه المعنى لا يضمن كفاية الدليل."
+            },
+            {
+              "id": "c",
+              "text": "قد يسترجع نصاً قريباً في المعنى رغم اختلاف اللفظ",
+              "feedback": "صحيح. قد يسترجع نصاً قريباً في المعنى رغم اختلاف اللفظ"
+            },
+            {
+              "id": "d",
+              "text": "يغير النص المخزن",
+              "feedback": "الاسترجاع لا يستلزم تعديل المصدر."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "قد يسترجع نصاً قريباً في المعنى رغم اختلاف اللفظ",
+          "review": {
+            "sourceVideoFilename": "2 - Retrieval.mp4",
+            "sourceSrtFilename": "2 - Retrieval.mp4.srt",
+            "startSeconds": 1389.22,
+            "endSeconds": 1648.84,
+            "displayRange": "23:09–27:28",
+            "buttonLabel": "راجع النقطة دي عند 23:09–23:09"
+          }
+        },
+        {
+          "id": "s7-2-q07",
+          "type": "single_choice",
+          "prompt": "إيه فكرة Hybrid Search؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "استخدام الميتاداتا وحدها",
+              "feedback": "الفلاتر لا تمثل وحدها دمج الإشارتين."
+            },
+            {
+              "id": "b",
+              "text": "استخدام الكلمات فقط",
+              "feedback": "ده Keyword Search وحده."
+            },
+            {
+              "id": "c",
+              "text": "الجمع بين إشارات البحث بالكلمات والمعنى",
+              "feedback": "صحيح. الجمع بين إشارات البحث بالكلمات والمعنى"
+            },
+            {
+              "id": "d",
+              "text": "إرسال كل الملفات للموديل",
+              "feedback": "ده لا يحدد النتائج المرتبطة."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "الجمع بين إشارات البحث بالكلمات والمعنى",
+          "review": {
+            "sourceVideoFilename": "2 - Retrieval.mp4",
+            "sourceSrtFilename": "2 - Retrieval.mp4.srt",
+            "startSeconds": 1643.84,
+            "endSeconds": 1794.84,
+            "displayRange": "27:23–29:54",
+            "buttonLabel": "راجع النقطة دي عند 27:23–27:23"
+          }
+        },
+        {
+          "id": "s7-2-q08",
+          "type": "single_choice",
+          "prompt": "لو زودت وزن البحث الدلالي في الدمج، إيه المتوقع؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "كل النتائج تصبح صحيحة",
+              "feedback": "الوزن لا يضمن صحة النتائج."
+            },
+            {
+              "id": "b",
+              "text": "يزيد تأثير درجات التشابه الدلالي في الترتيب",
+              "feedback": "صحيح. يزيد تأثير درجات التشابه الدلالي في الترتيب"
+            },
+            {
+              "id": "c",
+              "text": "يتوقف البحث بالكلمات بالضرورة",
+              "feedback": "قد يظل له وزن غير صفري."
+            },
+            {
+              "id": "d",
+              "text": "يتغير محتوى الملفات",
+              "feedback": "الوزن يؤثر على الترتيب لا المحتوى."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "يزيد تأثير درجات التشابه الدلالي في الترتيب",
+          "review": {
+            "sourceVideoFilename": "2 - Retrieval.mp4",
+            "sourceSrtFilename": "2 - Retrieval.mp4.srt",
+            "startSeconds": 2038.24,
+            "endSeconds": 2113.32,
+            "displayRange": "33:58–35:13",
+            "buttonLabel": "راجع النقطة دي عند 33:58–33:58"
+          }
+        }
+      ],
+      "lessonNumber": "7.2",
+      "displayTitle": "7.2 Retrieval",
+      "sectionNumber": "7",
+      "sectionTitle": "RAG",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s7-fixed-size-chunking",
+      "lessonId": null,
+      "title": "Fixed Size Chunking",
+      "kind": "formative",
+      "sourceVideoFilename": "3 Fixed Size.mp4",
+      "sourceSrtFilename": "3 Fixed Size.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-3-q01",
+          "type": "single_choice",
+          "prompt": "إيه الـChunking؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تدريب موديل على الملف",
+              "feedback": "التقسيم ليس تدريباً."
+            },
+            {
+              "id": "b",
+              "text": "تقسيم المستند إلى أجزاء أصغر للتخزين والاسترجاع",
+              "feedback": "صحيح. تقسيم المستند إلى أجزاء أصغر للتخزين والاسترجاع"
+            },
+            {
+              "id": "c",
+              "text": "توليد إجابة نهائية",
+              "feedback": "دي مرحلة لاحقة."
+            },
+            {
+              "id": "d",
+              "text": "دمج كل المستندات في نص واحد",
+              "feedback": "ده عكس التقسيم."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "تقسيم المستند إلى أجزاء أصغر للتخزين والاسترجاع",
+          "review": {
+            "sourceVideoFilename": "3 Fixed Size.mp4",
+            "sourceSrtFilename": "3 Fixed Size.mp4.srt",
+            "startSeconds": 112.5,
+            "endSeconds": 223.7,
+            "displayRange": "01:52–03:43",
+            "buttonLabel": "راجع النقطة دي عند 01:52–01:52"
+          }
+        },
+        {
+          "id": "s7-3-q02",
+          "type": "single_choice",
+          "prompt": "Fixed Size Chunking بيعتمد على إيه؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "حجم محدد بوحدة مثل التوكن أو الحرف أو الكلمة",
+              "feedback": "صحيح. حجم محدد بوحدة مثل التوكن أو الحرف أو الكلمة"
+            },
+            {
+              "id": "b",
+              "text": "المعنى فقط",
+              "feedback": "ده أسلوب تقسيم دلالي."
+            },
+            {
+              "id": "c",
+              "text": "اسم صاحب الملف فقط",
+              "feedback": "ده Metadata."
+            },
+            {
+              "id": "d",
+              "text": "ترتيب نتائج البحث",
+              "feedback": "ده Ranking."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "حجم محدد بوحدة مثل التوكن أو الحرف أو الكلمة",
+          "review": {
+            "sourceVideoFilename": "3 Fixed Size.mp4",
+            "sourceSrtFilename": "3 Fixed Size.mp4.srt",
+            "startSeconds": 379.7,
+            "endSeconds": 417.7,
+            "displayRange": "06:19–06:57",
+            "buttonLabel": "راجع النقطة دي عند 06:19–06:19"
+          }
+        },
+        {
+          "id": "s7-3-q03",
+          "type": "single_choice",
+          "prompt": "إيه وظيفة الـOverlap؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تكرار جزء من نهاية Chunk في بداية التالية",
+              "feedback": "صحيح. تكرار جزء من نهاية Chunk في بداية التالية"
+            },
+            {
+              "id": "b",
+              "text": "حذف الجزء المشترك",
+              "feedback": "الهدف هو الاحتفاظ بسياق مشترك."
+            },
+            {
+              "id": "c",
+              "text": "منع أي فقد للسياق بشكل مضمون",
+              "feedback": "بيقلل المشكلة لكن لا يضمن حلها."
+            },
+            {
+              "id": "d",
+              "text": "تكبير أبعاد المتجه",
+              "feedback": "الـOverlap متعلق بالنص لا أبعاد الـEmbedding."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "تكرار جزء من نهاية Chunk في بداية التالية",
+          "review": {
+            "sourceVideoFilename": "3 Fixed Size.mp4",
+            "sourceSrtFilename": "3 Fixed Size.mp4.srt",
+            "startSeconds": 417.7,
+            "endSeconds": 469.7,
+            "displayRange": "06:57–07:49",
+            "buttonLabel": "راجع النقطة دي عند 06:57–06:57"
+          }
+        },
+        {
+          "id": "s7-3-q04",
+          "type": "single_choice",
+          "prompt": "إيه عيب التقسيم بحجم ثابت؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "لا يمكن تنفيذه بالكود",
+              "feedback": "هو من الطرق السهلة في التنفيذ."
+            },
+            {
+              "id": "b",
+              "text": "لا يمكن إرفاق Metadata",
+              "feedback": "يمكن إرفاقها بكل Chunk."
+            },
+            {
+              "id": "c",
+              "text": "لا يمكن تحديد حجمه",
+              "feedback": "الحجم هو أساس الطريقة."
+            },
+            {
+              "id": "d",
+              "text": "ممكن يفصل معلومة واحدة بين أجزاء مختلفة",
+              "feedback": "صحيح. ممكن يفصل معلومة واحدة بين أجزاء مختلفة"
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "ممكن يفصل معلومة واحدة بين أجزاء مختلفة",
+          "review": {
+            "sourceVideoFilename": "3 Fixed Size.mp4",
+            "sourceSrtFilename": "3 Fixed Size.mp4.srt",
+            "startSeconds": 599.7,
+            "endSeconds": 666.7,
+            "displayRange": "09:59–11:06",
+            "buttonLabel": "راجع النقطة دي عند 09:59–09:59"
+          }
+        },
+        {
+          "id": "s7-3-q05",
+          "type": "single_choice",
+          "prompt": "ليه فصل اسم الجامعة عن قسم التعليم ممكن يضر الاسترجاع؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "قد لا تظهر المعلومة ضمن الجزء الأكثر ارتباطاً بالسؤال",
+              "feedback": "صحيح. قد لا تظهر المعلومة ضمن الجزء الأكثر ارتباطاً بالسؤال"
+            },
+            {
+              "id": "b",
+              "text": "لأن اسم الجامعة يتحول تلقائياً إلى رقم خاطئ",
+              "feedback": "المشكلة هنا فقد السياق."
+            },
+            {
+              "id": "c",
+              "text": "لأن البحث يقرأ كل الأجزاء دائماً",
+              "feedback": "غالباً يرجع مجموعة محدودة."
+            },
+            {
+              "id": "d",
+              "text": "لأن كل Chunk لازم تكون صفحة",
+              "feedback": "لا يوجد شرط كهذا."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "قد لا تظهر المعلومة ضمن الجزء الأكثر ارتباطاً بالسؤال",
+          "review": {
+            "sourceVideoFilename": "3 Fixed Size.mp4",
+            "sourceSrtFilename": "3 Fixed Size.mp4.srt",
+            "startSeconds": 752.7,
+            "endSeconds": 865.7,
+            "displayRange": "12:32–14:25",
+            "buttonLabel": "راجع النقطة دي عند 12:32–12:32"
+          }
+        },
+        {
+          "id": "s7-3-q06",
+          "type": "single_choice",
+          "prompt": "إيه معنى Top K في الاسترجاع؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "عدد النتائج المطلوب إرجاعها",
+              "feedback": "صحيح. عدد النتائج المطلوب إرجاعها"
+            },
+            {
+              "id": "b",
+              "text": "نسبة الـOverlap",
+              "feedback": "ده مقدار التداخل."
+            },
+            {
+              "id": "c",
+              "text": "عدد أبعاد الـEmbedding",
+              "feedback": "الأبعاد خاصية للمتجه."
+            },
+            {
+              "id": "d",
+              "text": "حجم كل Chunk",
+              "feedback": "ده Chunk Size."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "عدد النتائج المطلوب إرجاعها",
+          "review": {
+            "sourceVideoFilename": "3 Fixed Size.mp4",
+            "sourceSrtFilename": "3 Fixed Size.mp4.srt",
+            "startSeconds": 914.7,
+            "endSeconds": 1011.54,
+            "displayRange": "15:14–16:51",
+            "buttonLabel": "راجع النقطة دي عند 15:14–15:14"
+          }
+        }
+      ],
+      "lessonNumber": "7.3",
+      "displayTitle": "7.3 Fixed Size Chunking",
+      "sectionNumber": "7",
+      "sectionTitle": "RAG",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s7-semantic-chunking",
+      "lessonId": null,
+      "title": "Semantic Chunking",
+      "kind": "formative",
+      "sourceVideoFilename": "4 Semantic Chunking.mp4",
+      "sourceSrtFilename": "4 Semantic Chunking.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-4-q01",
+          "type": "single_choice",
+          "prompt": "في مثال CV، إيه التقسيم المبني على المعنى؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "تقسيم كل 300 حرف دائماً",
+              "feedback": "ده Fixed Size."
+            },
+            {
+              "id": "b",
+              "text": "التعليم والخبرة والمهارات في أجزاء مستقلة بحسب الموضوع",
+              "feedback": "صحيح. التعليم والخبرة والمهارات في أجزاء مستقلة بحسب الموضوع"
+            },
+            {
+              "id": "c",
+              "text": "تقسيم حسب لون النص فقط",
+              "feedback": "اللون ليس المعنى."
+            },
+            {
+              "id": "d",
+              "text": "وضع كل الأقسام في كل Chunk",
+              "feedback": "ده يكرر معلومات غير لازمة."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "التعليم والخبرة والمهارات في أجزاء مستقلة بحسب الموضوع",
+          "review": {
+            "sourceVideoFilename": "4 Semantic Chunking.mp4",
+            "sourceSrtFilename": "4 Semantic Chunking.mp4.srt",
+            "startSeconds": 29,
+            "endSeconds": 159,
+            "displayRange": "00:29–02:39",
+            "buttonLabel": "راجع النقطة دي عند 00:29–00:29"
+          }
+        },
+        {
+          "id": "s7-4-q02",
+          "type": "single_choice",
+          "prompt": "في طريقة Language-based Chunking المشروحة، دور الـLLM إيه؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "الإجابة على سؤال العميل مباشرة",
+              "feedback": "المرحلة هنا تجهيز البيانات."
+            },
+            {
+              "id": "b",
+              "text": "حساب مسافة المتجهات فقط",
+              "feedback": "ده جزء من الاسترجاع."
+            },
+            {
+              "id": "c",
+              "text": "حذف كل عناوين المستند",
+              "feedback": "العناوين تساعد على فهم البنية."
+            },
+            {
+              "id": "d",
+              "text": "قراءة المحتوى وتقسيمه حسب الموضوع وإرجاع الأجزاء",
+              "feedback": "صحيح. قراءة المحتوى وتقسيمه حسب الموضوع وإرجاع الأجزاء"
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "قراءة المحتوى وتقسيمه حسب الموضوع وإرجاع الأجزاء",
+          "review": {
+            "sourceVideoFilename": "4 Semantic Chunking.mp4",
+            "sourceSrtFilename": "4 Semantic Chunking.mp4.srt",
+            "startSeconds": 171,
+            "endSeconds": 341,
+            "displayRange": "02:51–05:41",
+            "buttonLabel": "راجع النقطة دي عند 02:51–02:51"
+          }
+        },
+        {
+          "id": "s7-4-q03",
+          "type": "single_choice",
+          "prompt": "في مثال القوانين، إيه الوحدة المنطقية للتقسيم؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "خلط نصف مادة مع نصف أخرى دائماً",
+              "feedback": "ده يفقد حدود المواد."
+            },
+            {
+              "id": "b",
+              "text": "كل كلمة منفصلة",
+              "feedback": "ده يفقد سياق المادة."
+            },
+            {
+              "id": "c",
+              "text": "مادة كاملة كوحدة عندما يسمح حجمها",
+              "feedback": "صحيح. مادة كاملة كوحدة عندما يسمح حجمها"
+            },
+            {
+              "id": "d",
+              "text": "كل الملفات في Chunk واحدة",
+              "feedback": "ده يلغي فائدة التجزئة."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "مادة كاملة كوحدة عندما يسمح حجمها",
+          "review": {
+            "sourceVideoFilename": "4 Semantic Chunking.mp4",
+            "sourceSrtFilename": "4 Semantic Chunking.mp4.srt",
+            "startSeconds": 346,
+            "endSeconds": 403,
+            "displayRange": "05:46–06:43",
+            "buttonLabel": "راجع النقطة دي عند 05:46–05:46"
+          }
+        },
+        {
+          "id": "s7-4-q04",
+          "type": "single_choice",
+          "prompt": "إيه الإضافة في Context-aware Chunking بالمثال؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "وصف مختصر لسياق الجزء يساعد في فهم موضوعه",
+              "feedback": "صحيح. وصف مختصر لسياق الجزء يساعد في فهم موضوعه"
+            },
+            {
+              "id": "b",
+              "text": "حذف النص الأصلي",
+              "feedback": "الوصف إضافة وليس بديلاً عن المصدر."
+            },
+            {
+              "id": "c",
+              "text": "زيادة Top K فقط",
+              "feedback": "ده إعداد استرجاع."
+            },
+            {
+              "id": "d",
+              "text": "إعادة تدريب الموديل",
+              "feedback": "الوصف لا يتطلب تغيير الأوزان."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "وصف مختصر لسياق الجزء يساعد في فهم موضوعه",
+          "review": {
+            "sourceVideoFilename": "4 Semantic Chunking.mp4",
+            "sourceSrtFilename": "4 Semantic Chunking.mp4.srt",
+            "startSeconds": 428,
+            "endSeconds": 488,
+            "displayRange": "07:08–08:08",
+            "buttonLabel": "راجع النقطة دي عند 07:08–07:08"
+          }
+        },
+        {
+          "id": "s7-4-q05",
+          "type": "single_choice",
+          "prompt": "إيه المقايضة في تقسيم المحتوى باستخدام LLM؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "مجاني دائماً",
+              "feedback": "استدعاء الموديل قد يحاسب على التوكنز."
+            },
+            {
+              "id": "b",
+              "text": "أقل جودة دائماً",
+              "feedback": "قد يحافظ على المعنى بشكل أفضل."
+            },
+            {
+              "id": "c",
+              "text": "قد يحسن تماسك الأجزاء لكنه يضيف تكلفة معالجة",
+              "feedback": "صحيح. قد يحسن تماسك الأجزاء لكنه يضيف تكلفة معالجة"
+            },
+            {
+              "id": "d",
+              "text": "يلغي الحاجة للاسترجاع",
+              "feedback": "الأجزاء تظل تحتاج لاسترجاع."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "قد يحسن تماسك الأجزاء لكنه يضيف تكلفة معالجة",
+          "review": {
+            "sourceVideoFilename": "4 Semantic Chunking.mp4",
+            "sourceSrtFilename": "4 Semantic Chunking.mp4.srt",
+            "startSeconds": 521,
+            "endSeconds": 575,
+            "displayRange": "08:41–09:35",
+            "buttonLabel": "راجع النقطة دي عند 08:41–08:41"
+          }
+        },
+        {
+          "id": "s7-4-q06",
+          "type": "single_choice",
+          "prompt": "ليه ممكن التقسيم الدلالي يقلل عدد الأجزاء المطلوبة في مثال القوانين؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "المادة الكاملة تجمع سياقها فتقل الحاجة لاسترجاع أجزاء متفرقة",
+              "feedback": "صحيح. المادة الكاملة تجمع سياقها فتقل الحاجة لاسترجاع أجزاء متفرقة"
+            },
+            {
+              "id": "b",
+              "text": "لأنه يجعل كل المتجهات متطابقة",
+              "feedback": "المتجهات المتطابقة تعيق التمييز."
+            },
+            {
+              "id": "c",
+              "text": "لأنه يمنع جميع الأخطاء",
+              "feedback": "لا يوجد ضمان مطلق."
+            },
+            {
+              "id": "d",
+              "text": "لأنه يحذف المواد الطويلة",
+              "feedback": "المطلوب الحفاظ على محتواها."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "المادة الكاملة تجمع سياقها فتقل الحاجة لاسترجاع أجزاء متفرقة",
+          "review": {
+            "sourceVideoFilename": "4 Semantic Chunking.mp4",
+            "sourceSrtFilename": "4 Semantic Chunking.mp4.srt",
+            "startSeconds": 575,
+            "endSeconds": 632,
+            "displayRange": "09:35–10:32",
+            "buttonLabel": "راجع النقطة دي عند 09:35–09:35"
+          }
+        }
+      ],
+      "lessonNumber": "7.4",
+      "displayTitle": "7.4 Semantic Chunking",
+      "sectionNumber": "7",
+      "sectionTitle": "RAG",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s7-vector-database",
+      "lessonId": null,
+      "title": "How Vector Database Works",
+      "kind": "formative",
+      "sourceVideoFilename": "7 Indexing and Reranking.mp4",
+      "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-5-q01",
+          "type": "single_choice",
+          "prompt": "إيه وظيفة Embedding Model؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "توليد الرد النهائي للمستخدم",
+              "feedback": "دي وظيفة مولد الإجابة."
+            },
+            {
+              "id": "b",
+              "text": "تقسيم كل ملف حسب الحروف",
+              "feedback": "دي طريقة Chunking."
+            },
+            {
+              "id": "c",
+              "text": "تحديد تاريخ المستند تلقائياً دائماً",
+              "feedback": "التاريخ من المصدر أو الميتاداتا."
+            },
+            {
+              "id": "d",
+              "text": "تحويل النص إلى متجه عددي يمثل خصائصه الدلالية",
+              "feedback": "صحيح. تحويل النص إلى متجه عددي يمثل خصائصه الدلالية"
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "تحويل النص إلى متجه عددي يمثل خصائصه الدلالية",
+          "review": {
+            "sourceVideoFilename": "7 Indexing and Reranking.mp4",
+            "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt",
+            "startSeconds": 516,
+            "endSeconds": 573,
+            "displayRange": "08:36–09:33",
+            "buttonLabel": "راجع النقطة دي عند 08:36–08:36"
+          }
+        },
+        {
+          "id": "s7-5-q02",
+          "type": "single_choice",
+          "prompt": "ليه بنستخدم نفس نموذج الـEmbedding للسؤال والأجزاء في المثال؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "عشان المتجهات تكون في فضاء قابل للمقارنة",
+              "feedback": "صحيح. عشان المتجهات تكون في فضاء قابل للمقارنة"
+            },
+            {
+              "id": "b",
+              "text": "عشان نمنع كل الهلوسة",
+              "feedback": "توافق المتجهات لا يضمن صحة الرد."
+            },
+            {
+              "id": "c",
+              "text": "عشان كل المتجهات تكون متساوية",
+              "feedback": "المطلوب تمييز المعاني."
+            },
+            {
+              "id": "d",
+              "text": "عشان نمسح السؤال الأصلي",
+              "feedback": "السؤال يظل مطلوباً للتوليد."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "عشان المتجهات تكون في فضاء قابل للمقارنة",
+          "review": {
+            "sourceVideoFilename": "7 Indexing and Reranking.mp4",
+            "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt",
+            "startSeconds": 562,
+            "endSeconds": 635.5,
+            "displayRange": "09:22–10:35",
+            "buttonLabel": "راجع النقطة دي عند 09:22–09:22"
+          }
+        },
+        {
+          "id": "s7-5-q03",
+          "type": "single_choice",
+          "prompt": "إيه اللي بيرجعه البحث الدلالي من Vector Database؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "أوزان الموديل",
+              "feedback": "لا يرجع أوزان النموذج."
+            },
+            {
+              "id": "b",
+              "text": "كل الملفات مرتبة بالتاريخ فقط",
+              "feedback": "ده ترتيب مختلف."
+            },
+            {
+              "id": "c",
+              "text": "أجزاء مرتبة بحسب تشابه متجهاتها مع متجه السؤال",
+              "feedback": "صحيح. أجزاء مرتبة بحسب تشابه متجهاتها مع متجه السؤال"
+            },
+            {
+              "id": "d",
+              "text": "رد نهائي جاهز دائماً",
+              "feedback": "الاسترجاع يرجع أدلة للتوليد."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "أجزاء مرتبة بحسب تشابه متجهاتها مع متجه السؤال",
+          "review": {
+            "sourceVideoFilename": "7 Indexing and Reranking.mp4",
+            "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt",
+            "startSeconds": 655.5,
+            "endSeconds": 760.5,
+            "displayRange": "10:55–12:40",
+            "buttonLabel": "راجع النقطة دي عند 10:55–10:55"
+          }
+        },
+        {
+          "id": "s7-5-q04",
+          "type": "single_choice",
+          "prompt": "Cosine Similarity بتقيس إيه بصورة مبسطة؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "التشابه في اتجاه المتجهات",
+              "feedback": "صحيح. التشابه في اتجاه المتجهات"
+            },
+            {
+              "id": "b",
+              "text": "عدد صفحات المستند",
+              "feedback": "ليس مقياساً للاتجاه."
+            },
+            {
+              "id": "c",
+              "text": "سعر استدعاء الموديل",
+              "feedback": "ده مقياس تكلفة."
+            },
+            {
+              "id": "d",
+              "text": "تاريخ إنشاء الملف",
+              "feedback": "ده Metadata."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "التشابه في اتجاه المتجهات",
+          "review": {
+            "sourceVideoFilename": "7 Indexing and Reranking.mp4",
+            "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt",
+            "startSeconds": 848.5,
+            "endSeconds": 979.5,
+            "displayRange": "14:08–16:19",
+            "buttonLabel": "راجع النقطة دي عند 14:08–14:08"
+          }
+        },
+        {
+          "id": "s7-5-q05",
+          "type": "single_choice",
+          "prompt": "إيه معنى Top K = 3 في المثال؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "طلب أقرب ثلاث نتائج وفق ترتيب البحث",
+              "feedback": "صحيح. طلب أقرب ثلاث نتائج وفق ترتيب البحث"
+            },
+            {
+              "id": "b",
+              "text": "ثلاث محاولات لتوليد الرد",
+              "feedback": "ده ليس عداد المحاولات."
+            },
+            {
+              "id": "c",
+              "text": "ثلاثة أبعاد لكل متجه",
+              "feedback": "الأبعاد لا تتحدد بـTop K."
+            },
+            {
+              "id": "d",
+              "text": "ثلاث كلمات من السؤال",
+              "feedback": "ده ليس تقسيم السؤال."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "طلب أقرب ثلاث نتائج وفق ترتيب البحث",
+          "review": {
+            "sourceVideoFilename": "7 Indexing and Reranking.mp4",
+            "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt",
+            "startSeconds": 979.5,
+            "endSeconds": 1044.5,
+            "displayRange": "16:19–17:24",
+            "buttonLabel": "راجع النقطة دي عند 16:19–16:19"
+          }
+        }
+      ],
+      "lessonNumber": "7.5",
+      "displayTitle": "7.5 How Vector Database Works",
+      "sectionNumber": "7",
+      "sectionTitle": "RAG",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched_partial_video_review"
+    }
+  ],
+  "unassignedSources": [
+    {
+      "quizId": "s7-vector-database-held",
+      "lessonId": null,
+      "title": "How Vector Database Works (held)",
+      "kind": "formative",
+      "sourceVideoFilename": "7 Indexing and Reranking.mp4",
+      "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-5-q06",
+          "type": "single_choice",
+          "prompt": "ليه ممكن نستخدم Query Enhancement؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "استبدال كل مستندات القاعدة",
+              "feedback": "المطلوب تعديل صياغة البحث فقط."
+            },
+            {
+              "id": "b",
+              "text": "اختراع تفاصيل جديدة عن المستخدم",
+              "feedback": "ده يغير القصد ويضلل البحث."
+            },
+            {
+              "id": "c",
+              "text": "إلغاء تكلفة المعالجة",
+              "feedback": "الخطوة قد تضيف تكلفة."
+            },
+            {
+              "id": "d",
+              "text": "تحسين صياغة سؤال غير واضح قبل الاسترجاع مع الحفاظ على قصده",
+              "feedback": "صحيح. تحسين صياغة سؤال غير واضح قبل الاسترجاع مع الحفاظ على قصده"
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "تحسين صياغة سؤال غير واضح قبل الاسترجاع مع الحفاظ على قصده",
+          "review": {
+            "sourceVideoFilename": "7 Indexing and Reranking.mp4",
+            "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt",
+            "startSeconds": 1072.5,
+            "endSeconds": 1233.5,
+            "displayRange": "17:52–20:33",
+            "buttonLabel": "راجع النقطة دي عند 17:52–17:52"
+          }
+        }
+      ],
+      "lessonNumber": "7.5",
+      "displayTitle": "7.5 How Vector Database Works",
+      "sectionNumber": "7",
+      "sectionTitle": "RAG",
+      "enabled": false,
+      "mappingStatus": "review_video_mapping",
+      "mappingNote": "Inactive until video coverage is confirmed for query enhancement/reranking topics."
+    },
+    {
+      "quizId": "s7-vector-database-held",
+      "lessonId": null,
+      "title": "How Vector Database Works (held)",
+      "kind": "formative",
+      "sourceVideoFilename": "7 Indexing and Reranking.mp4",
+      "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-5-q07",
+          "type": "single_choice",
+          "prompt": "إيه دور Reranker بعد الاسترجاع الأولي؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "إعادة ترتيب مجموعة النتائج المرشحة واختيار الأكثر ارتباطاً",
+              "feedback": "صحيح. إعادة ترتيب مجموعة النتائج المرشحة واختيار الأكثر ارتباطاً"
+            },
+            {
+              "id": "b",
+              "text": "إعادة تقسيم الملفات كلها",
+              "feedback": "دي مرحلة تجهيز مختلفة."
+            },
+            {
+              "id": "c",
+              "text": "إنشاء أدلة غير موجودة",
+              "feedback": "لا يستطيع استرجاع دليل غائب عن المرشحين بمجرد إعادة الترتيب."
+            },
+            {
+              "id": "d",
+              "text": "إرسال كل المرشحين دون ترتيب",
+              "feedback": "ده عكس الهدف."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "إعادة ترتيب مجموعة النتائج المرشحة واختيار الأكثر ارتباطاً",
+          "review": {
+            "sourceVideoFilename": "7 Indexing and Reranking.mp4",
+            "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt",
+            "startSeconds": 1465.5,
+            "endSeconds": 1633.5,
+            "displayRange": "24:25–27:13",
+            "buttonLabel": "راجع النقطة دي عند 24:25–24:25"
+          }
+        }
+      ],
+      "lessonNumber": "7.5",
+      "displayTitle": "7.5 How Vector Database Works",
+      "sectionNumber": "7",
+      "sectionTitle": "RAG",
+      "enabled": false,
+      "mappingStatus": "review_video_mapping",
+      "mappingNote": "Inactive until video coverage is confirmed for query enhancement/reranking topics."
+    },
+    {
+      "quizId": "s7-vector-database-held",
+      "lessonId": null,
+      "title": "How Vector Database Works (held)",
+      "kind": "formative",
+      "sourceVideoFilename": "7 Indexing and Reranking.mp4",
+      "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt",
+      "questions": [
+        {
+          "id": "s7-5-q08",
+          "type": "single_choice",
+          "prompt": "إيه المقايضة عند إضافة Reranking؟",
+          "options": [
+            {
+              "id": "a",
+              "text": "قد يحسن اختيار الأدلة مقابل وقت وتكلفة إضافيين",
+              "feedback": "صحيح. قد يحسن اختيار الأدلة مقابل وقت وتكلفة إضافيين"
+            },
+            {
+              "id": "b",
+              "text": "يلغي تكلفة الاسترجاع",
+              "feedback": "الاسترجاع يظل مطلوباً."
+            },
+            {
+              "id": "c",
+              "text": "يزيد عدد الأجزاء النهائية بالضرورة",
+              "feedback": "يمكن تقليلها بعد إعادة الترتيب."
+            },
+            {
+              "id": "d",
+              "text": "يضمن صحة كل الإجابات",
+              "feedback": "لا يضمن صحة الأدلة أو التوليد."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "قد يحسن اختيار الأدلة مقابل وقت وتكلفة إضافيين",
+          "review": {
+            "sourceVideoFilename": "7 Indexing and Reranking.mp4",
+            "sourceSrtFilename": "7 Indexing and Reranking.mp4.srt",
+            "startSeconds": 1535.5,
+            "endSeconds": 1633.5,
+            "displayRange": "25:35–27:13",
+            "buttonLabel": "راجع النقطة دي عند 25:35–25:35"
+          }
+        }
+      ],
+      "lessonNumber": "7.5",
+      "displayTitle": "7.5 How Vector Database Works",
+      "sectionNumber": "7",
+      "sectionTitle": "RAG",
+      "enabled": false,
+      "mappingStatus": "review_video_mapping",
+      "mappingNote": "Inactive until video coverage is confirmed for query enhancement/reranking topics."
+    }
+  ]
+}

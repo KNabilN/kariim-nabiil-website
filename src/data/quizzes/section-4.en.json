@@ -1,0 +1,1726 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "section-4-design-patterns-v1",
+  "language": "en",
+  "direction": "ltr",
+  "courseTitle": "Agentic Engineering",
+  "sectionNumber": "4",
+  "sectionTitle": "Agentic Design Patterns",
+  "purpose": "formative_learning",
+  "lessons": [
+    {
+      "quizId": "s4-ai-agent",
+      "lessonId": null,
+      "title": "What is an AI Agent?",
+      "kind": "formative",
+      "sourceVideoFilename": "AI Agent.mp4",
+      "sourceSrtFilename": "AI Agent.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l1-q01",
+          "type": "single_choice",
+          "prompt": "What does hallucination mean?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The storage space is full",
+              "feedback": "That is a resource issue."
+            },
+            {
+              "id": "b",
+              "text": "The API connection fails",
+              "feedback": "That is a connection error, not a content error."
+            },
+            {
+              "id": "c",
+              "text": "The internet speed is low",
+              "feedback": "Speed does not indicate whether an answer is correct."
+            },
+            {
+              "id": "d",
+              "text": "The model produces convincing but incorrect information",
+              "feedback": "A confidently worded answer is not necessarily correct."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "A confidently worded answer is not necessarily correct.",
+          "review": {
+            "sourceVideoFilename": "AI Agent.mp4",
+            "sourceSrtFilename": "AI Agent.mp4.srt",
+            "startSeconds": 127,
+            "endSeconds": 193,
+            "displayRange": "02:07–03:13",
+            "buttonLabel": "Review this point at 02:07–02:07"
+          }
+        },
+        {
+          "id": "s4-l1-q02",
+          "type": "single_choice",
+          "prompt": "Why might a model without a current source fail to answer a question about today's price?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Because the model cannot read text",
+              "feedback": "Reading text is one of its core capabilities."
+            },
+            {
+              "id": "b",
+              "text": "Because JSON does not support prices",
+              "feedback": "JSON supports numbers."
+            },
+            {
+              "id": "c",
+              "text": "Its training knowledge may not be up to date",
+              "feedback": "The knowledge cutoff shows why a current source is needed; it does not guarantee knowledge of everything before that date."
+            },
+            {
+              "id": "d",
+              "text": "Because all prices are confidential",
+              "feedback": "Prices may be available from an external source."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "The knowledge cutoff shows why a current source is needed; it does not guarantee knowledge of everything before that date.",
+          "review": {
+            "sourceVideoFilename": "AI Agent.mp4",
+            "sourceSrtFilename": "AI Agent.mp4.srt",
+            "startSeconds": 199,
+            "endSeconds": 271,
+            "displayRange": "03:19–04:31",
+            "buttonLabel": "Review this point at 03:19–03:19"
+          }
+        },
+        {
+          "id": "s4-l1-q03",
+          "type": "single_choice",
+          "prompt": "With two independent LLM requests, how can the second request know the user's name from the first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Change only the model name",
+              "feedback": "Changing the name does not transfer context."
+            },
+            {
+              "id": "b",
+              "text": "Increase the Temperature",
+              "feedback": "That does not retrieve previous messages."
+            },
+            {
+              "id": "c",
+              "text": "Reuse the same API key",
+              "feedback": "The key is for authentication, not memory."
+            },
+            {
+              "id": "d",
+              "text": "Pass the conversation history or retrieve stored context",
+              "feedback": "Memory requires context management or storage and retrieval."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Memory requires context management or storage and retrieval.",
+          "review": {
+            "sourceVideoFilename": "AI Agent.mp4",
+            "sourceSrtFilename": "AI Agent.mp4.srt",
+            "startSeconds": 271,
+            "endSeconds": 327,
+            "displayRange": "04:31–05:27",
+            "buttonLabel": "Review this point at 04:31–04:31"
+          }
+        },
+        {
+          "id": "s4-l1-q04",
+          "type": "single_choice",
+          "prompt": "What is the role of citations and guardrails?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Guarantee that errors never occur",
+              "feedback": "There is no absolute guarantee."
+            },
+            {
+              "id": "b",
+              "text": "Train a new model for every request",
+              "feedback": "They do not retrain the model."
+            },
+            {
+              "id": "c",
+              "text": "Support source traceability and reduce output risks",
+              "feedback": "These techniques improve reliability, but they are not a guarantee."
+            },
+            {
+              "id": "d",
+              "text": "Remove the need to inspect results",
+              "feedback": "Inspection remains important."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "These techniques improve reliability, but they are not a guarantee.",
+          "review": {
+            "sourceVideoFilename": "AI Agent.mp4",
+            "sourceSrtFilename": "AI Agent.mp4.srt",
+            "startSeconds": 1081.48,
+            "endSeconds": 1178.28,
+            "displayRange": "18:01–19:38",
+            "buttonLabel": "Review this point at 18:01–18:01"
+          }
+        }
+      ],
+      "lessonNumber": "4.1",
+      "displayTitle": "4.1 What is an AI Agent?",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s4-mindset",
+      "lessonId": null,
+      "title": "Agentic System Mindset",
+      "kind": "formative",
+      "sourceVideoFilename": "Lecture 2 - Agentic System Mindset and Types.mp4",
+      "sourceSrtFilename": "Lecture 2 - Agentic System Mindset and Types.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l2-q01",
+          "type": "single_choice",
+          "prompt": "Why can splitting a large system into specialized components be useful?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It eliminates all tokens",
+              "feedback": "Every call has a context cost."
+            },
+            {
+              "id": "b",
+              "text": "It guarantees zero errors",
+              "feedback": "Splitting the system does not guarantee that."
+            },
+            {
+              "id": "c",
+              "text": "It makes every tool work automatically",
+              "feedback": "Clear definitions and connections are still required."
+            },
+            {
+              "id": "d",
+              "text": "It reduces the task and context complexity handled by each component",
+              "feedback": "Giving one component more tasks and tools can make the model's work more complex."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "When each component focuses on one responsibility, it handles fewer tasks, less context, and fewer tools.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Agentic System Mindset and Types.mp4",
+            "sourceSrtFilename": "Lecture 2 - Agentic System Mindset and Types.mp4.srt",
+            "startSeconds": 0,
+            "endSeconds": 143,
+            "displayRange": "00:00–02:23",
+            "buttonLabel": "Review this point at 00:00–00:00"
+          }
+        },
+        {
+          "id": "s4-l2-q02",
+          "type": "single_choice",
+          "prompt": "When designing an HR system, what should you start with?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Choose the largest model first",
+              "feedback": "The choice depends on the task."
+            },
+            {
+              "id": "b",
+              "text": "Give one model every tool",
+              "feedback": "That skips analysis of the work."
+            },
+            {
+              "id": "c",
+              "text": "Build the interface immediately",
+              "feedback": "The interface does not define the process."
+            },
+            {
+              "id": "d",
+              "text": "Understand the current workflow, tools, and inputs",
+              "feedback": "Understanding the business process comes before choosing the technology."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Understanding the business process comes before choosing the technology.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Agentic System Mindset and Types.mp4",
+            "sourceSrtFilename": "Lecture 2 - Agentic System Mindset and Types.mp4.srt",
+            "startSeconds": 220,
+            "endSeconds": 355.06,
+            "displayRange": "03:40–05:55",
+            "buttonLabel": "Review this point at 03:40–03:40"
+          }
+        },
+        {
+          "id": "s4-l2-q03",
+          "type": "single_choice",
+          "prompt": "Does every business process need Agentic AI?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only if it uses Gmail",
+              "feedback": "A tool alone is not a sufficient criterion."
+            },
+            {
+              "id": "b",
+              "text": "Yes, always",
+              "feedback": "Not every task needs a model to make decisions."
+            },
+            {
+              "id": "c",
+              "text": "No. Analysis may show that a traditional solution is more suitable",
+              "feedback": "The architecture choice depends on the nature of the problem."
+            },
+            {
+              "id": "d",
+              "text": "Only if it has an interface",
+              "feedback": "Having an interface is not a reason to use AI."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "The architecture choice depends on the nature of the problem.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Agentic System Mindset and Types.mp4",
+            "sourceSrtFilename": "Lecture 2 - Agentic System Mindset and Types.mp4.srt",
+            "startSeconds": 644.7,
+            "endSeconds": 935.7,
+            "displayRange": "10:44–15:35",
+            "buttonLabel": "Review this point at 10:44–10:44"
+          }
+        },
+        {
+          "id": "s4-l2-q04",
+          "type": "single_choice",
+          "prompt": "What is the best approach when designing a specialized component?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Include every task in the company",
+              "feedback": "That expands the context and complexity."
+            },
+            {
+              "id": "b",
+              "text": "Hide its output from the rest of the system",
+              "feedback": "Other components may need its output."
+            },
+            {
+              "id": "c",
+              "text": "Define a clear, limited responsibility",
+              "feedback": "The lesson connects specialization with separation of responsibilities."
+            },
+            {
+              "id": "d",
+              "text": "Remove the task description",
+              "feedback": "The component needs a goal."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "The lesson connects specialization with separation of responsibilities.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Agentic System Mindset and Types.mp4",
+            "sourceSrtFilename": "Lecture 2 - Agentic System Mindset and Types.mp4.srt",
+            "startSeconds": 954.7,
+            "endSeconds": 1100.7,
+            "displayRange": "15:54–18:20",
+            "buttonLabel": "Review this point at 15:54–15:54"
+          }
+        },
+        {
+          "id": "s4-l2-q05",
+          "type": "single_choice",
+          "prompt": "How does control differ between a fixed workflow and a more autonomous agent?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The first follows a programmatically defined path; the second chooses steps within its capabilities",
+              "feedback": "The difference is about what determines the path."
+            },
+            {
+              "id": "b",
+              "text": "A workflow contains no code",
+              "feedback": "A workflow may be implemented in code."
+            },
+            {
+              "id": "c",
+              "text": "Both must use the same model",
+              "feedback": "The model type is not the difference."
+            },
+            {
+              "id": "d",
+              "text": "The agent works without limits",
+              "feedback": "It still needs defined constraints and tools."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The difference is about what determines the path.",
+          "review": {
+            "sourceVideoFilename": "Lecture 2 - Agentic System Mindset and Types.mp4",
+            "sourceSrtFilename": "Lecture 2 - Agentic System Mindset and Types.mp4.srt",
+            "startSeconds": 1149.7,
+            "endSeconds": 1399.7,
+            "displayRange": "19:09–23:19",
+            "buttonLabel": "Review this point at 19:09–19:09"
+          }
+        }
+      ],
+      "lessonNumber": "4.2",
+      "displayTitle": "4.2 Agentic System Mindset",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s4-prompt-chaining",
+      "lessonId": null,
+      "title": "Prompt Chaining",
+      "kind": "formative",
+      "sourceVideoFilename": "Design Patterns - Prompt Chaining.mp4",
+      "sourceSrtFilename": "Design Patterns - Prompt Chaining.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l3-q01",
+          "type": "single_choice",
+          "prompt": "Must the system input be a chat message?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It must be a PDF",
+              "feedback": "That is only one possible input type."
+            },
+            {
+              "id": "b",
+              "text": "It must be output from another model",
+              "feedback": "That is not required."
+            },
+            {
+              "id": "c",
+              "text": "No. It can be an event, a button click, or a data change",
+              "feedback": "The input represents the start of the process."
+            },
+            {
+              "id": "d",
+              "text": "It must be a written message",
+              "feedback": "An event can start execution."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "The input represents the start of the process.",
+          "review": {
+            "sourceVideoFilename": "Design Patterns - Prompt Chaining.mp4",
+            "sourceSrtFilename": "Design Patterns - Prompt Chaining.mp4.srt",
+            "startSeconds": 46,
+            "endSeconds": 103,
+            "displayRange": "00:46–01:43",
+            "buttonLabel": "Review this point at 00:46–00:46"
+          }
+        },
+        {
+          "id": "s4-l3-q02",
+          "type": "single_choice",
+          "prompt": "What is the core idea of Prompt Chaining?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Run all independent steps together",
+              "feedback": "That is Parallelization."
+            },
+            {
+              "id": "b",
+              "text": "Run one path from several alternatives",
+              "feedback": "That is Routing."
+            },
+            {
+              "id": "c",
+              "text": "Train a model at every step",
+              "feedback": "Chaining does not require training."
+            },
+            {
+              "id": "d",
+              "text": "Split a task into steps that pass their outputs to one another",
+              "feedback": "Each step builds on the result of the previous one."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Each step builds on the result of the previous one.",
+          "review": {
+            "sourceVideoFilename": "Design Patterns - Prompt Chaining.mp4",
+            "sourceSrtFilename": "Design Patterns - Prompt Chaining.mp4.srt",
+            "startSeconds": 154,
+            "endSeconds": 243,
+            "displayRange": "02:34–04:03",
+            "buttonLabel": "Review this point at 02:34–02:34"
+          }
+        },
+        {
+          "id": "s4-l3-q03",
+          "type": "single_choice",
+          "prompt": "If the first stage of writing an article produces an outline, what should happen next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Delete all inputs",
+              "feedback": "The next step needs context."
+            },
+            {
+              "id": "b",
+              "text": "Send a final article before the outline",
+              "feedback": "That reverses the order."
+            },
+            {
+              "id": "c",
+              "text": "Ignore the outline",
+              "feedback": "That breaks the dependency."
+            },
+            {
+              "id": "d",
+              "text": "Use the outline to develop the content",
+              "feedback": "The outline output becomes input to the next stage."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "The outline output becomes input to the next stage.",
+          "review": {
+            "sourceVideoFilename": "Design Patterns - Prompt Chaining.mp4",
+            "sourceSrtFilename": "Design Patterns - Prompt Chaining.mp4.srt",
+            "startSeconds": 254,
+            "endSeconds": 302,
+            "displayRange": "04:14–05:02",
+            "buttonLabel": "Review this point at 04:14–04:14"
+          }
+        },
+        {
+          "id": "s4-l3-q04",
+          "type": "single_choice",
+          "prompt": "Must every step use a different model?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It must use a model without a System Prompt",
+              "feedback": "Each step can have its own instructions."
+            },
+            {
+              "id": "b",
+              "text": "Yes, always",
+              "feedback": "Specialization can be achieved through the prompt."
+            },
+            {
+              "id": "c",
+              "text": "No. The same model can perform different tasks",
+              "feedback": "What matters is separating responsibilities and connecting results."
+            },
+            {
+              "id": "d",
+              "text": "It must use only a local model",
+              "feedback": "The hosting location is not a requirement."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "What matters is separating responsibilities and connecting results.",
+          "review": {
+            "sourceVideoFilename": "Design Patterns - Prompt Chaining.mp4",
+            "sourceSrtFilename": "Design Patterns - Prompt Chaining.mp4.srt",
+            "startSeconds": 154,
+            "endSeconds": 174,
+            "displayRange": "02:34–02:54",
+            "buttonLabel": "Review this point at 02:34–02:34"
+          }
+        }
+      ],
+      "lessonNumber": "4.3",
+      "displayTitle": "4.3 Prompt Chaining",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s4-router",
+      "lessonId": null,
+      "title": "Router",
+      "kind": "formative",
+      "sourceVideoFilename": "Router.mp4",
+      "sourceSrtFilename": "Router.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l4-q01",
+          "type": "single_choice",
+          "prompt": "In the Routing example, what happens to the paths that are not selected?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They run after the selected path",
+              "feedback": "That would be a different sequence."
+            },
+            {
+              "id": "b",
+              "text": "They are converted into training",
+              "feedback": "No training occurs in this step."
+            },
+            {
+              "id": "c",
+              "text": "They all run",
+              "feedback": "That is not the pattern shown."
+            },
+            {
+              "id": "d",
+              "text": "They do not run",
+              "feedback": "The Router selects one path in this example."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "The Router selects one path in this example.",
+          "review": {
+            "sourceVideoFilename": "Router.mp4",
+            "sourceSrtFilename": "Router.mp4.srt",
+            "startSeconds": 0,
+            "endSeconds": 68,
+            "displayRange": "00:00–01:08",
+            "buttonLabel": "Review this point at 00:00–00:00"
+          }
+        },
+        {
+          "id": "s4-l4-q02",
+          "type": "single_choice",
+          "prompt": "If the input starts with `translate` under the example's rules, which path is selected?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The translation path",
+              "feedback": "The code classifies the input using the specified prefix."
+            },
+            {
+              "id": "b",
+              "text": "math",
+              "feedback": "That path is for mathematical input."
+            },
+            {
+              "id": "c",
+              "text": "All paths",
+              "feedback": "Only one path is selected."
+            },
+            {
+              "id": "d",
+              "text": "general",
+              "feedback": "That is the default path."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The code classifies the input using the specified prefix.",
+          "review": {
+            "sourceVideoFilename": "Router.mp4",
+            "sourceSrtFilename": "Router.mp4.srt",
+            "startSeconds": 184,
+            "endSeconds": 257,
+            "displayRange": "03:04–04:17",
+            "buttonLabel": "Review this point at 03:04–03:04"
+          }
+        },
+        {
+          "id": "s4-l4-q03",
+          "type": "single_choice",
+          "prompt": "Must the Router be an LLM?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It must have a Gradio interface",
+              "feedback": "The interface is independent of the routing decision."
+            },
+            {
+              "id": "b",
+              "text": "No. It can use code-based rules or an LLM",
+              "feedback": "The choice depends on the nature of the input."
+            },
+            {
+              "id": "c",
+              "text": "It must use a database",
+              "feedback": "A database is not required for classification."
+            },
+            {
+              "id": "d",
+              "text": "Yes, always",
+              "feedback": "The example also uses code."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The choice depends on the nature of the input.",
+          "review": {
+            "sourceVideoFilename": "Router.mp4",
+            "sourceSrtFilename": "Router.mp4.srt",
+            "startSeconds": 252,
+            "endSeconds": 314,
+            "displayRange": "04:12–05:14",
+            "buttonLabel": "Review this point at 04:12–04:12"
+          }
+        },
+        {
+          "id": "s4-l4-q04",
+          "type": "single_choice",
+          "prompt": "Why does each path have a suitable System Prompt?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To prevent the input from being passed in",
+              "feedback": "The path needs the input."
+            },
+            {
+              "id": "b",
+              "text": "To change the API key automatically",
+              "feedback": "A prompt is not an authentication mechanism."
+            },
+            {
+              "id": "c",
+              "text": "To make every output identical",
+              "feedback": "The tasks are different."
+            },
+            {
+              "id": "d",
+              "text": "To define the specialized component's role and instructions",
+              "feedback": "Each specialization needs its own instructions."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Each specialization needs its own instructions.",
+          "review": {
+            "sourceVideoFilename": "Router.mp4",
+            "sourceSrtFilename": "Router.mp4.srt",
+            "startSeconds": 226,
+            "endSeconds": 257,
+            "displayRange": "03:46–04:17",
+            "buttonLabel": "Review this point at 03:46–03:46"
+          }
+        }
+      ],
+      "lessonNumber": "4.4",
+      "displayTitle": "4.4 Router",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s4-parallelization",
+      "lessonId": null,
+      "title": "Parallelization",
+      "kind": "formative",
+      "sourceVideoFilename": "Parallelization.mp4",
+      "sourceSrtFilename": "Parallelization.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l5-q01",
+          "type": "single_choice",
+          "prompt": "What is the difference between Parallelization and Routing in the example?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Parallelization selects one branch",
+              "feedback": "That is Routing."
+            },
+            {
+              "id": "b",
+              "text": "Parallelization prevents aggregation",
+              "feedback": "The aggregator is part of the pattern."
+            },
+            {
+              "id": "c",
+              "text": "Parallelization runs independent branches and combines their results",
+              "feedback": "Independent branches run concurrently and are then combined."
+            },
+            {
+              "id": "d",
+              "text": "The Router runs every branch",
+              "feedback": "That is not the pattern shown."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Independent branches run concurrently and are then combined.",
+          "review": {
+            "sourceVideoFilename": "Parallelization.mp4",
+            "sourceSrtFilename": "Parallelization.mp4.srt",
+            "startSeconds": 0,
+            "endSeconds": 114,
+            "displayRange": "00:00–01:54",
+            "buttonLabel": "Review this point at 00:00–00:00"
+          }
+        },
+        {
+          "id": "s4-l5-q02",
+          "type": "single_choice",
+          "prompt": "What is the role of the Aggregator?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Train every model",
+              "feedback": "Aggregation is not training."
+            },
+            {
+              "id": "b",
+              "text": "Store the API key",
+              "feedback": "That is the role of secret management."
+            },
+            {
+              "id": "c",
+              "text": "Select only the first branch",
+              "feedback": "That would ignore the other results."
+            },
+            {
+              "id": "d",
+              "text": "Combine branch results into one output",
+              "feedback": "The final result depends on the branch outputs."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "The final result depends on the branch outputs.",
+          "review": {
+            "sourceVideoFilename": "Parallelization.mp4",
+            "sourceSrtFilename": "Parallelization.mp4.srt",
+            "startSeconds": 32,
+            "endSeconds": 114,
+            "displayRange": "00:32–01:54",
+            "buttonLabel": "Review this point at 00:32–00:32"
+          }
+        },
+        {
+          "id": "s4-l5-q03",
+          "type": "single_choice",
+          "prompt": "Why is uploading a file while continuing to use the interface a useful example?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It shows that other tasks can continue while one task is waiting",
+              "feedback": "Concurrency is especially useful while waiting for I/O."
+            },
+            {
+              "id": "b",
+              "text": "Because the file is not actually uploaded",
+              "feedback": "The upload happens in the background."
+            },
+            {
+              "id": "c",
+              "text": "Because every operation must use CPU parallelism",
+              "feedback": "Concurrency does not mean using multiple CPU cores."
+            },
+            {
+              "id": "d",
+              "text": "Because waiting disappears",
+              "feedback": "The wait still exists, but it does not have to block all other work."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Concurrency is especially useful while waiting for I/O.",
+          "review": {
+            "sourceVideoFilename": "Parallelization.mp4",
+            "sourceSrtFilename": "Parallelization.mp4.srt",
+            "startSeconds": 255,
+            "endSeconds": 340.24,
+            "displayRange": "04:15–05:40",
+            "buttonLabel": "Review this point at 04:15–04:15"
+          }
+        },
+        {
+          "id": "s4-l5-q04",
+          "type": "single_choice",
+          "prompt": "Before running learning-plan tasks together, what should you check?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Whether the tasks are independent or need one another's results",
+              "feedback": "Dependencies between tasks determine their execution order."
+            },
+            {
+              "id": "b",
+              "text": "Whether they use the same name",
+              "feedback": "Names do not determine dependencies."
+            },
+            {
+              "id": "c",
+              "text": "Whether every task takes the same amount of time",
+              "feedback": "Durations can differ."
+            },
+            {
+              "id": "d",
+              "text": "The number of letters in each task's name",
+              "feedback": "That is not a dependency criterion."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Dependencies between tasks determine their execution order.",
+          "review": {
+            "sourceVideoFilename": "Parallelization.mp4",
+            "sourceSrtFilename": "Parallelization.mp4.srt",
+            "startSeconds": 1280,
+            "endSeconds": 1362.98,
+            "displayRange": "21:20–22:42",
+            "buttonLabel": "Review this point at 21:20–21:20"
+          }
+        }
+      ],
+      "lessonNumber": "4.5",
+      "displayTitle": "4.5 Parallelization",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s4-orchestration",
+      "lessonId": null,
+      "title": "Orchestration",
+      "kind": "formative",
+      "sourceVideoFilename": "Orch.mp4",
+      "sourceSrtFilename": "Orch.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l6-q01",
+          "type": "single_choice",
+          "prompt": "What is the role of the Orchestrator?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Identify tasks and assign them to suitable components",
+              "feedback": "The Orchestrator acts like a manager who coordinates the work."
+            },
+            {
+              "id": "b",
+              "text": "Choose a model randomly",
+              "feedback": "Assignment should be based on the task."
+            },
+            {
+              "id": "c",
+              "text": "Only display an interface",
+              "feedback": "That is a different role."
+            },
+            {
+              "id": "d",
+              "text": "Necessarily execute every task itself",
+              "feedback": "It can delegate tasks."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The Orchestrator acts like a manager who coordinates the work.",
+          "review": {
+            "sourceVideoFilename": "Orch.mp4",
+            "sourceSrtFilename": "Orch.mp4.srt",
+            "startSeconds": 149.92000000000002,
+            "endSeconds": 199.54,
+            "displayRange": "02:29–03:19",
+            "buttonLabel": "Review this point at 02:29–02:29"
+          }
+        },
+        {
+          "id": "s4-l6-q02",
+          "type": "single_choice",
+          "prompt": "Must all Orchestrator tasks run in parallel?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, always",
+              "feedback": "Some steps depend on earlier ones."
+            },
+            {
+              "id": "b",
+              "text": "No task is executed",
+              "feedback": "The goal is to coordinate execution."
+            },
+            {
+              "id": "c",
+              "text": "They must all run sequentially",
+              "feedback": "Independent tasks may run concurrently."
+            },
+            {
+              "id": "d",
+              "text": "No. Execution depends on the plan and task dependencies",
+              "feedback": "Sequential and concurrent execution can be combined."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "Sequential and concurrent execution can be combined.",
+          "review": {
+            "sourceVideoFilename": "Orch.mp4",
+            "sourceSrtFilename": "Orch.mp4.srt",
+            "startSeconds": 90.52,
+            "endSeconds": 149.92000000000002,
+            "displayRange": "01:30–02:29",
+            "buttonLabel": "Review this point at 01:30–01:30"
+          }
+        },
+        {
+          "id": "s4-l6-q03",
+          "type": "single_choice",
+          "prompt": "What is the role of the Synthesizer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Handle login",
+              "feedback": "That is not its role."
+            },
+            {
+              "id": "b",
+              "text": "Choose an API key",
+              "feedback": "That does not combine results."
+            },
+            {
+              "id": "c",
+              "text": "Organize and combine the final outputs",
+              "feedback": "It combines the work into a usable result."
+            },
+            {
+              "id": "d",
+              "text": "Discard the workers' results",
+              "feedback": "That would lose information."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "It combines the work into a usable result.",
+          "review": {
+            "sourceVideoFilename": "Orch.mp4",
+            "sourceSrtFilename": "Orch.mp4.srt",
+            "startSeconds": 239.6,
+            "endSeconds": 253.3,
+            "displayRange": "03:59–04:13",
+            "buttonLabel": "Review this point at 03:59–03:59"
+          }
+        },
+        {
+          "id": "s4-l6-q04",
+          "type": "single_choice",
+          "prompt": "In the example that splits a request into Tasks, who executes the tasks after planning?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the interface",
+              "feedback": "The interface is not the worker."
+            },
+            {
+              "id": "b",
+              "text": "The workers",
+              "feedback": "The planner defines the tasks, then the workers execute them."
+            },
+            {
+              "id": "c",
+              "text": "The user writes all of them manually",
+              "feedback": "The goal is to delegate execution."
+            },
+            {
+              "id": "d",
+              "text": "The API key",
+              "feedback": "The key is used for authentication."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The planner defines the tasks, then the workers execute them.",
+          "review": {
+            "sourceVideoFilename": "Orch.mp4",
+            "sourceSrtFilename": "Orch.mp4.srt",
+            "startSeconds": 431.16,
+            "endSeconds": 711.16,
+            "displayRange": "07:11–11:51",
+            "buttonLabel": "Review this point at 07:11–07:11"
+          }
+        }
+      ],
+      "lessonNumber": "4.6",
+      "displayTitle": "4.6 Orchestration",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s4-reviewer-optimizer",
+      "lessonId": null,
+      "title": "Reviewer Optimizer",
+      "kind": "formative",
+      "sourceVideoFilename": "2 - Reviewer Optimizer.mp4",
+      "sourceSrtFilename": "2 - Reviewer Optimizer.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l7-q01",
+          "type": "single_choice",
+          "prompt": "What is the role of the Evaluator?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Create an API key",
+              "feedback": "That is not content evaluation."
+            },
+            {
+              "id": "b",
+              "text": "Choose a language randomly",
+              "feedback": "Evaluation uses criteria."
+            },
+            {
+              "id": "c",
+              "text": "Evaluate the draft and produce Feedback when there is a problem",
+              "feedback": "The reviewer decides whether to accept the output or request an improvement."
+            },
+            {
+              "id": "d",
+              "text": "Always discard the draft",
+              "feedback": "It may accept the draft."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "The reviewer decides whether to accept the output or request an improvement.",
+          "review": {
+            "sourceVideoFilename": "2 - Reviewer Optimizer.mp4",
+            "sourceSrtFilename": "2 - Reviewer Optimizer.mp4.srt",
+            "startSeconds": 34,
+            "endSeconds": 130,
+            "displayRange": "00:34–02:10",
+            "buttonLabel": "Review this point at 00:34–00:34"
+          }
+        },
+        {
+          "id": "s4-l7-q02",
+          "type": "single_choice",
+          "prompt": "What important input does the Optimizer need?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A final result with no critique",
+              "feedback": "Critique guides the improvement."
+            },
+            {
+              "id": "b",
+              "text": "Only the client's name",
+              "feedback": "That does not explain what needs improvement."
+            },
+            {
+              "id": "c",
+              "text": "Only an API key",
+              "feedback": "That is not enough to improve the draft."
+            },
+            {
+              "id": "d",
+              "text": "The draft and the feedback",
+              "feedback": "The improvement uses the reviewer's notes."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "The improvement uses the reviewer's notes.",
+          "review": {
+            "sourceVideoFilename": "2 - Reviewer Optimizer.mp4",
+            "sourceSrtFilename": "2 - Reviewer Optimizer.mp4.srt",
+            "startSeconds": 113,
+            "endSeconds": 181,
+            "displayRange": "01:53–03:01",
+            "buttonLabel": "Review this point at 01:53–01:53"
+          }
+        },
+        {
+          "id": "s4-l7-q03",
+          "type": "single_choice",
+          "prompt": "If the reviewer accepts the response according to the criteria, what happens next?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Continue optimizing forever",
+              "feedback": "No further improvement is needed after acceptance."
+            },
+            {
+              "id": "b",
+              "text": "Run all routers",
+              "feedback": "That is not directly related."
+            },
+            {
+              "id": "c",
+              "text": "Return the accepted response",
+              "feedback": "Acceptance is the condition for leaving the optimization loop."
+            },
+            {
+              "id": "d",
+              "text": "Delete the response",
+              "feedback": "That is the opposite of the goal."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Acceptance is the condition for leaving the optimization loop.",
+          "review": {
+            "sourceVideoFilename": "2 - Reviewer Optimizer.mp4",
+            "sourceSrtFilename": "2 - Reviewer Optimizer.mp4.srt",
+            "startSeconds": 54,
+            "endSeconds": 74,
+            "displayRange": "00:54–01:14",
+            "buttonLabel": "Review this point at 00:54–00:54"
+          }
+        },
+        {
+          "id": "s4-l7-q04",
+          "type": "single_choice",
+          "prompt": "Why should you define max loops?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To remove the reviewer",
+              "feedback": "The reviewer is part of the loop."
+            },
+            {
+              "id": "b",
+              "text": "To guarantee that the result is accepted",
+              "feedback": "Reaching the limit does not mean success."
+            },
+            {
+              "id": "c",
+              "text": "To avoid unlimited repetition and resource use",
+              "feedback": "The maximum protects the system from an endlessly continuing loop."
+            },
+            {
+              "id": "d",
+              "text": "To hide feedback",
+              "feedback": "The limit does not hide feedback."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "The maximum protects the system from an endlessly continuing loop.",
+          "review": {
+            "sourceVideoFilename": "2 - Reviewer Optimizer.mp4",
+            "sourceSrtFilename": "2 - Reviewer Optimizer.mp4.srt",
+            "startSeconds": 1014.82,
+            "endSeconds": 1090.82,
+            "displayRange": "16:54–18:10",
+            "buttonLabel": "Review this point at 16:54–16:54"
+          }
+        }
+      ],
+      "lessonNumber": "4.7",
+      "displayTitle": "4.7 Reviewer Optimizer",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s4-async",
+      "lessonId": null,
+      "title": "Async",
+      "kind": "formative",
+      "sourceVideoFilename": "3 - Async.mp4",
+      "sourceSrtFilename": "3 - Async.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l8-q01",
+          "type": "single_choice",
+          "prompt": "Two functions call time.sleep(5) sequentially. Approximately how long do they take?",
+          "options": [
+            {
+              "id": "a",
+              "text": "10 seconds",
+              "feedback": "The wait times add up during sequential execution."
+            },
+            {
+              "id": "b",
+              "text": "5 seconds",
+              "feedback": "Each wait starts after the previous one finishes."
+            },
+            {
+              "id": "c",
+              "text": "Zero seconds",
+              "feedback": "The waiting is real."
+            },
+            {
+              "id": "d",
+              "text": "20 seconds",
+              "feedback": "The two waits add up to ten seconds."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The wait times add up during sequential execution.",
+          "review": {
+            "sourceVideoFilename": "3 - Async.mp4",
+            "sourceSrtFilename": "3 - Async.mp4.srt",
+            "startSeconds": 31,
+            "endSeconds": 83,
+            "displayRange": "00:31–01:23",
+            "buttonLabel": "Review this point at 00:31–00:31"
+          }
+        },
+        {
+          "id": "s4-l8-q02",
+          "type": "single_choice",
+          "prompt": "What happens when you call an async function without await or scheduling it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A new Thread is created automatically",
+              "feedback": "async does not create one thread per function."
+            },
+            {
+              "id": "b",
+              "text": "It returns a Coroutine object without immediately running the function body",
+              "feedback": "Calling an async def creates a coroutine."
+            },
+            {
+              "id": "c",
+              "text": "The result is converted to JSON",
+              "feedback": "This has nothing to do with the data format."
+            },
+            {
+              "id": "d",
+              "text": "It executes fully and immediately",
+              "feedback": "It needs await or scheduling."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Calling an async def creates a coroutine.",
+          "review": {
+            "sourceVideoFilename": "3 - Async.mp4",
+            "sourceSrtFilename": "3 - Async.mp4.srt",
+            "startSeconds": 171,
+            "endSeconds": 213,
+            "displayRange": "02:51–03:33",
+            "buttonLabel": "Review this point at 02:51–02:51"
+          }
+        },
+        {
+          "id": "s4-l8-q03",
+          "type": "single_choice",
+          "prompt": "What happens if you await each function one after the other?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The two waits remain sequential in this example",
+              "feedback": "Sequential awaits do not provide the desired concurrency."
+            },
+            {
+              "id": "b",
+              "text": "The functions become sync",
+              "feedback": "The functions remain async."
+            },
+            {
+              "id": "c",
+              "text": "Neither function runs",
+              "feedback": "await runs them."
+            },
+            {
+              "id": "d",
+              "text": "They automatically run concurrently",
+              "feedback": "They need to be scheduled together."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "Sequential awaits do not provide the desired concurrency.",
+          "review": {
+            "sourceVideoFilename": "3 - Async.mp4",
+            "sourceSrtFilename": "3 - Async.mp4.srt",
+            "startSeconds": 213,
+            "endSeconds": 255,
+            "displayRange": "03:33–04:15",
+            "buttonLabel": "Review this point at 03:33–03:33"
+          }
+        },
+        {
+          "id": "s4-l8-q04",
+          "type": "single_choice",
+          "prompt": "Which construct is suitable for running both waits together?",
+          "options": [
+            {
+              "id": "a",
+              "text": "await asyncio.gather(...) with asyncio.sleep",
+              "feedback": "gather schedules the tasks, and non-blocking sleep allows them to overlap."
+            },
+            {
+              "id": "b",
+              "text": "time.sleep inside each coroutine",
+              "feedback": "That blocks the event loop."
+            },
+            {
+              "id": "c",
+              "text": "await the first one, then the second",
+              "feedback": "That is sequential."
+            },
+            {
+              "id": "d",
+              "text": "Only define the functions with async",
+              "feedback": "Defining them does not schedule execution."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "gather schedules the tasks, and non-blocking sleep allows them to overlap.",
+          "review": {
+            "sourceVideoFilename": "3 - Async.mp4",
+            "sourceSrtFilename": "3 - Async.mp4.srt",
+            "startSeconds": 243,
+            "endSeconds": 284,
+            "displayRange": "04:03–04:44",
+            "buttonLabel": "Review this point at 04:03–04:03"
+          }
+        }
+      ],
+      "lessonNumber": "4.8",
+      "displayTitle": "4.8 Async",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s4-gradio",
+      "lessonId": null,
+      "title": "Gradio",
+      "kind": "formative",
+      "sourceVideoFilename": "4 - gradio.mp4",
+      "sourceSrtFilename": "4 - gradio.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l9-q01",
+          "type": "single_choice",
+          "prompt": "What is Gradio used for in the lesson?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Train an LLM from scratch",
+              "feedback": "That is not the interface's function."
+            },
+            {
+              "id": "b",
+              "text": "Store every secret publicly",
+              "feedback": "That is insecure."
+            },
+            {
+              "id": "c",
+              "text": "Build a simple interface for interacting with a Python function",
+              "feedback": "Gradio connects application logic to an interface."
+            },
+            {
+              "id": "d",
+              "text": "Replace all application logic",
+              "feedback": "The logic remains in the function."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "Gradio connects application logic to an interface.",
+          "review": {
+            "sourceVideoFilename": "4 - gradio.mp4",
+            "sourceSrtFilename": "4 - gradio.mp4.srt",
+            "startSeconds": 7,
+            "endSeconds": 82,
+            "displayRange": "00:07–01:22",
+            "buttonLabel": "Review this point at 00:07–00:07"
+          }
+        },
+        {
+          "id": "s4-l9-q02",
+          "type": "single_choice",
+          "prompt": "What does fn specify in gr.Interface?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the model type",
+              "feedback": "The model may be used inside the function."
+            },
+            {
+              "id": "b",
+              "text": "The username",
+              "feedback": "That is an input."
+            },
+            {
+              "id": "c",
+              "text": "The function called by the interface",
+              "feedback": "fn connects the interface event to the logic."
+            },
+            {
+              "id": "d",
+              "text": "The API key address",
+              "feedback": "That is not the role of fn."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "fn connects the interface event to the logic.",
+          "review": {
+            "sourceVideoFilename": "4 - gradio.mp4",
+            "sourceSrtFilename": "4 - gradio.mp4.srt",
+            "startSeconds": 222.4,
+            "endSeconds": 292,
+            "displayRange": "03:42–04:52",
+            "buttonLabel": "Review this point at 03:42–03:42"
+          }
+        },
+        {
+          "id": "s4-l9-q03",
+          "type": "single_choice",
+          "prompt": "What is the role of inputs and outputs?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Train the model",
+              "feedback": "They are not used for training."
+            },
+            {
+              "id": "b",
+              "text": "Encrypt keys",
+              "feedback": "They do not manage secrets."
+            },
+            {
+              "id": "c",
+              "text": "Remove the need for a function",
+              "feedback": "The function executes the logic."
+            },
+            {
+              "id": "d",
+              "text": "Define components for entering and displaying data",
+              "feedback": "The lesson example uses text fields."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "inputs defines the data-entry components, while outputs defines the components that display the result.",
+          "review": {
+            "sourceVideoFilename": "4 - gradio.mp4",
+            "sourceSrtFilename": "4 - gradio.mp4.srt",
+            "startSeconds": 258.4,
+            "endSeconds": 292,
+            "displayRange": "04:18–04:52",
+            "buttonLabel": "Review this point at 04:18–04:18"
+          }
+        },
+        {
+          "id": "s4-l9-q04",
+          "type": "single_choice",
+          "prompt": "Why do we pass history in a chat application?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To change the Python language",
+              "feedback": "That is not the role of history."
+            },
+            {
+              "id": "b",
+              "text": "So the model can use previous messages",
+              "feedback": "Previous messages provide context for the response."
+            },
+            {
+              "id": "c",
+              "text": "To guarantee that every response is correct",
+              "feedback": "Context does not guarantee correctness."
+            },
+            {
+              "id": "d",
+              "text": "To store everything permanently without configuration",
+              "feedback": "Persistent storage is a separate concern."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "Previous messages provide context for the response.",
+          "review": {
+            "sourceVideoFilename": "4 - gradio.mp4",
+            "sourceSrtFilename": "4 - gradio.mp4.srt",
+            "startSeconds": 808.4,
+            "endSeconds": 892.4,
+            "displayRange": "13:28–14:52",
+            "buttonLabel": "Review this point at 13:28–13:28"
+          }
+        }
+      ],
+      "lessonNumber": "4.9",
+      "displayTitle": "4.9 Gradio",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s4-practice",
+      "lessonId": null,
+      "title": "Practice",
+      "kind": "formative",
+      "sourceVideoFilename": "5 - Practice.mp4",
+      "sourceSrtFilename": "5 - Practice.mp4.srt",
+      "questions": [
+        {
+          "id": "s4-l10-q01",
+          "type": "single_choice",
+          "prompt": "In the marketing campaign application, what is the first step in the design process?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Define the application's goal, then analyze the tasks",
+              "feedback": "The goal guides the flow design."
+            },
+            {
+              "id": "b",
+              "text": "Build an interface before understanding the goal",
+              "feedback": "The interface does not define the goal."
+            },
+            {
+              "id": "c",
+              "text": "Choose a pattern at random",
+              "feedback": "The pattern should follow the need."
+            },
+            {
+              "id": "d",
+              "text": "Run every model immediately",
+              "feedback": "You first need to determine what is required."
+            }
+          ],
+          "correctOptionId": "a",
+          "explanation": "The goal guides the flow design.",
+          "review": {
+            "sourceVideoFilename": "5 - Practice.mp4",
+            "sourceSrtFilename": "5 - Practice.mp4.srt",
+            "startSeconds": 18,
+            "endSeconds": 96,
+            "displayRange": "00:18–01:36",
+            "buttonLabel": "Review this point at 00:18–00:18"
+          }
+        },
+        {
+          "id": "s4-l10-q02",
+          "type": "single_choice",
+          "prompt": "Why place a Router at the start of the campaign application?",
+          "options": [
+            {
+              "id": "a",
+              "text": "To write all campaign content",
+              "feedback": "That is the work of other components."
+            },
+            {
+              "id": "b",
+              "text": "To classify the request and verify that it is within the application's scope",
+              "feedback": "The Router directs an appropriate request or rejects one that is out of scope."
+            },
+            {
+              "id": "c",
+              "text": "To guarantee absolute security",
+              "feedback": "Classification alone does not provide complete protection."
+            },
+            {
+              "id": "d",
+              "text": "To run every request without checking it",
+              "feedback": "That would remove filtering."
+            }
+          ],
+          "correctOptionId": "b",
+          "explanation": "The Router directs an appropriate request or rejects one that is out of scope.",
+          "review": {
+            "sourceVideoFilename": "5 - Practice.mp4",
+            "sourceSrtFilename": "5 - Practice.mp4.srt",
+            "startSeconds": 78,
+            "endSeconds": 140,
+            "displayRange": "01:18–02:20",
+            "buttonLabel": "Review this point at 01:18–01:18"
+          }
+        },
+        {
+          "id": "s4-l10-q03",
+          "type": "single_choice",
+          "prompt": "What are the core tasks in the campaign example?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only translate everything",
+              "feedback": "A campaign requires more than that."
+            },
+            {
+              "id": "b",
+              "text": "Only train a model and change the GPU",
+              "feedback": "Those are not campaign tasks."
+            },
+            {
+              "id": "c",
+              "text": "Only handle login",
+              "feedback": "That is not the campaign's goal."
+            },
+            {
+              "id": "d",
+              "text": "Research, Copywriting, and Planning",
+              "feedback": "The tasks are derived from the marketing process."
+            }
+          ],
+          "correctOptionId": "d",
+          "explanation": "The tasks are derived from the marketing process.",
+          "review": {
+            "sourceVideoFilename": "5 - Practice.mp4",
+            "sourceSrtFilename": "5 - Practice.mp4.srt",
+            "startSeconds": 166,
+            "endSeconds": 268,
+            "displayRange": "02:46–04:28",
+            "buttonLabel": "Review this point at 02:46–02:46"
+          }
+        },
+        {
+          "id": "s4-l10-q04",
+          "type": "single_choice",
+          "prompt": "Why might some campaign tasks run together?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Because parallelization prevents review",
+              "feedback": "The results can be reviewed after aggregation."
+            },
+            {
+              "id": "b",
+              "text": "Because all tasks are always independent",
+              "feedback": "Some tasks may depend on Research."
+            },
+            {
+              "id": "c",
+              "text": "Because they are independent in the selected design",
+              "feedback": "The lesson presents a design decision for the demo, not a general rule."
+            },
+            {
+              "id": "d",
+              "text": "Because async removes every dependency",
+              "feedback": "Dependencies are logical relationships."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "The lesson presents a design decision for the demo, not a general rule.",
+          "review": {
+            "sourceVideoFilename": "5 - Practice.mp4",
+            "sourceSrtFilename": "5 - Practice.mp4.srt",
+            "startSeconds": 228,
+            "endSeconds": 270,
+            "displayRange": "03:48–04:30",
+            "buttonLabel": "Review this point at 03:48–03:48"
+          }
+        },
+        {
+          "id": "s4-l10-q05",
+          "type": "single_choice",
+          "prompt": "After the campaign request is accepted, what is the Orchestrator's role in the example?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only display a message",
+              "feedback": "The work needs to be divided."
+            },
+            {
+              "id": "b",
+              "text": "Reject the accepted request without a reason",
+              "feedback": "Classification has already happened."
+            },
+            {
+              "id": "c",
+              "text": "Split the request into subtasks",
+              "feedback": "The component turns the general request into executable tasks."
+            },
+            {
+              "id": "d",
+              "text": "Delete the user's input",
+              "feedback": "The input is the basis for planning."
+            }
+          ],
+          "correctOptionId": "c",
+          "explanation": "The component turns the general request into executable tasks.",
+          "review": {
+            "sourceVideoFilename": "5 - Practice.mp4",
+            "sourceSrtFilename": "5 - Practice.mp4.srt",
+            "startSeconds": 1607.4,
+            "endSeconds": 1672.4,
+            "displayRange": "26:47–27:52",
+            "buttonLabel": "Review this point at 26:47–26:47"
+          }
+        }
+      ],
+      "lessonNumber": "4.10",
+      "displayTitle": "4.10 Practice",
+      "sectionNumber": "4",
+      "sectionTitle": "Agentic Design Patterns",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    }
+  ]
+}

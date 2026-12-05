@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "id": "lecture-1-first-client",
+  "version": "1.0.0",
+  "language": "ar-EG",
+  "direction": "rtl",
+  "title": "أول عميل ليك",
+  "subtitle": "جهّز مساعد مكتب العقارات",
+  "targetDurationMinutes": { "min": 7, "max": 10, "isEstimate": true },
+  "placement": {
+    "chapterTitle": "Let's Learn More About AI!",
+    "afterLessonTitle": "LLMs Models",
+    "displayLessonNumber": "1.5",
+    "location": "one_section_capstone_after_last_lesson_quiz",
+    "lessonId": null,
+    "chapterId": null,
+    "createExtraVideoLesson": false,
+    "gateNextChapter": false
+  },
+  "runtime": {
+    "mode": "authored_simulation",
+    "externalApiCalls": false,
+    "aiInference": false,
+    "newBackendRequired": false,
+    "storage": "local_only",
+    "displayNotice": "محاكاة تعليمية — المواقف والنتائج مُعدّة مسبقًا.",
+    "costExplanation": "لا توجد استدعاءات AI أو مدفوعات داخل النشاط. يظل تقديم ملفات الصفحة ضمن استضافة الموقع الحالية."
+  },
+  "story": {
+    "clientName": "سارة",
+    "clientRole": "مديرة مكتب عقارات",
+    "intro": "عندي شقة جديدة وعايزة أجهّز لها تقدير سعر وإعلان. ساعدني أوزّع الشغل صح، وأفهم طريقة المساعد، وأجهّز الطلب والموديل المناسبين قبل ما نجرّب النظام.",
+    "brief": ["مساحة الشقة ١٥٠ م² في الدقي، وبها غرفتان.", "التجربة تشمل ملف تفاصيل وصورًا؛ معلومة الجراج غير متاحة.", "تقدير السعر للتدريب فقط، والإعلان يستخدم الحقائق المؤكدة."],
+    "introCta": "استلم المهمة",
+    "finishTitle": "سلّمت المهمة لسارة",
+    "finishMessage": "وزّعت الشغل، وقلّلت خطأ التقدير، ورتّبت دورة التوليد، وحدّدت الطلب، واخترت إعدادًا يطابق احتياجات العميل. الخطوة التالية في مشروع حقيقي هي اختبار جودة الناتج على أمثلة فعلية.",
+    "finishNotice": "النتائج هنا تخص محاكاة التدريب، ولا تمثل تقييم عقار أو أداء موديل حقيقي."
+  },
+  "stepIds": ["route", "fit", "generation", "prompt", "model"],
+  "steps": [
+    {
+      "id": "route",
+      "title": "وزّع شغل المكتب",
+      "clientMessage": "عندي ٣ مهام. إيه الأداة المناسبة لكل واحدة؟",
+      "instruction": "وصّل كل مهمة بالطريقة الأنسب للسيناريو.",
+      "interaction": "task_routing",
+      "choices": [
+        { "id": "rules", "label": "حساب بقواعد ثابتة" },
+        { "id": "ml", "label": "نموذج يتعلّم من أسعار سابقة" },
+        { "id": "llm", "label": "نموذج لغوي لتوليد النص" }
+      ],
+      "tasks": [
+        { "id": "commission", "text": "حساب عمولة ثابتة: ٢٪ من السعر", "correct": "rules", "feedback": "العمولة لها معادلة واضحة: السعر × ٠٫٠٢. دي مهمة حسابية محددة." },
+        { "id": "estimate", "text": "تقدير سعر شقة من بيانات بيع سابقة", "correct": "ml", "feedback": "في السيناريو ده عندنا أمثلة: مساحة وسعر. نستخدمها لتعلّم علاقة تقديرية بين المدخل والناتج." },
+        { "id": "advert", "text": "صياغة إعلان من تفاصيل الشقة", "correct": "llm", "feedback": "هنا نحتاج صياغة نص من السياق والتعليمات، وده دور مناسب للنموذج اللغوي." }
+      ],
+      "hint": "فرّق بين معادلة معروفة، وعلاقة نتعلّمها من أمثلة، ومهمة توليد نص. والـLLM نفسه نوع من نماذج التعلّم الآلي؛ هنا بنفصل أدوار الأدوات في المشروع.",
+      "success": "كده كل مهمة راحت للأداة المناسبة. سارة: نبدأ بتقدير السعر من البيانات.",
+      "reviews": [
+        { "lessonNumber": "1.2", "lessonTitle": "Introduction to AI", "sourceVideoFilename": "1 - Introduction to AI.mp4", "startSeconds": 860, "endSeconds": 903, "displayRange": "14:20–15:03", "topic": "التعلّم من أمثلة" },
+        { "lessonNumber": "1.3", "lessonTitle": "What are LLMs", "sourceVideoFilename": "2 - LLMs.mp4", "startSeconds": 1862.26, "endSeconds": 1907.26, "displayRange": "31:02–31:47", "topic": "توقّع التوكن التالي" }
+      ]
+    },
+    {
+      "id": "fit",
+      "title": "ظبّط تقدير السعر",
+      "clientMessage": "التقدير الحالي مضبوط لشقة واحدة، لكنه بيغلط في الباقي. نقدر نقلّل الخطأ؟",
+      "instruction": "حرّك M وK لحد ما متوسط الخطأ المطلق يبقى ١٢ أو أقل على الأمثلة الثلاثة.",
+      "interaction": "parameter_adjustment",
+      "formula": "prediction = M + K * area",
+      "dataset": [{ "area": 100, "price": 80 }, { "area": 170, "price": 100 }, { "area": 200, "price": 150 }],
+      "parameterM": { "min": -100, "max": 100, "step": 5, "initial": -70 },
+      "parameterK": { "min": 0.1, "max": 1.3, "step": 0.05, "initial": 1 },
+      "successThresholdMae": 12,
+      "newArea": 150,
+      "priceUnit": "وحدة سعر افتراضية",
+      "hint": "M بيغيّر المستوى العام للتقديرات، وK بيغيّر أثر المساحة. بص على الأخطاء الثلاثة معًا. بداية قريبة ممكن تجرّبها: M = 0 وK = 0.70.",
+      "success": "قلّلت متوسط الخطأ على أمثلة التدريب. ده يوضح هدف ضبط الـParameters؛ ولسه لازم نختبر أي نموذج حقيقي على بيانات جديدة.",
+      "editorialNote": "البيانات من المثال المنطوق. استخدام MAE وحد النجاح ١٢ اختيار تعليمي لهذا النشاط، وليس معيارًا منسوبًا للمحاضر أو دليلًا على التعميم.",
+      "reviews": [
+        { "lessonNumber": "1.2", "lessonTitle": "Introduction to AI", "sourceVideoFilename": "1 - Introduction to AI.mp4", "startSeconds": 1518, "endSeconds": 1599, "displayRange": "25:18–26:39", "topic": "تقليل الخطأ أثناء التدريب" },
+        { "lessonNumber": "1.2", "lessonTitle": "Introduction to AI", "sourceVideoFilename": "1 - Introduction to AI.mp4", "startSeconds": 1896, "endSeconds": 1959, "displayRange": "31:36–32:39", "topic": "الـParameters والمدخلات" }
+      ]
+    },
+    {
+      "id": "generation",
+      "title": "ركّب دورة كتابة الإعلان",
+      "clientMessage": "هو المساعد بيجيب إعلان كامل جاهز، ولا بيولّد النص خطوة بخطوة؟",
+      "instruction": "رتّب المراحل بالأزرار، وبعد نجاح الترتيب جرّب توليدًا توضيحيًا.",
+      "interaction": "sequence_and_sampling",
+      "cards": [
+        { "id": "tokens", "text": "تقسيم النص إلى توكنات" },
+        { "id": "process", "text": "تحويل التوكنات لتمثيلات رقمية ومعالجتها مع السياق والمواضع" },
+        { "id": "sample", "text": "حساب احتمالات التوكن التالي واختيار توكن" },
+        { "id": "append", "text": "إضافة التوكن للسياق وتكرار التوليد حتى التوقف" }
+      ],
+      "initialOrder": ["sample", "tokens", "append", "process"],
+      "correctOrder": ["tokens", "process", "sample", "append"],
+      "samplingDemo": {
+        "prefix": "شقة",
+        "tokens": ["للبيع", "متاحة", "واسعة"],
+        "logits": [2.4, 1.8, 0.6],
+        "temperature": { "min": 0.2, "max": 1.8, "step": 0.1, "initial": 0.7 },
+        "draws": [0.12, 0.84, 0.57, 0.98, 0.36, 0.72],
+        "notice": "محاكاة بتوزيع افتراضي وسلسلة سحب ثابتة للتوضيح؛ ليست ناتج موديل. تقطيع الكلمات هنا مبسّط.",
+        "takeaway": "Temperature يغيّر توزيع الاحتمالات؛ زيادة التنوع لا تعني زيادة صحة المعلومات."
+      },
+      "hint": "ابدأ بالتوكنات ثم تمثيلاتها ومعالجتها. بعد اختيار التوكن التالي، يدخل ضمن السياق في الخطوة التالية. المراحل هنا تبسيط للمراجعة.",
+      "success": "ركّبت الدورة بالترتيب الصحيح. سارة: كده فهمت ليه لازم أوفّر سياق وتعليمات واضحة.",
+      "reviews": [
+        { "lessonNumber": "1.3", "lessonTitle": "What are LLMs", "sourceVideoFilename": "2 - LLMs.mp4", "startSeconds": 825, "endSeconds": 903, "displayRange": "13:45–15:03", "topic": "التوكنات" },
+        { "lessonNumber": "1.3", "lessonTitle": "What are LLMs", "sourceVideoFilename": "2 - LLMs.mp4", "startSeconds": 911, "endSeconds": 995, "displayRange": "15:11–16:35", "topic": "التمثيلات الرقمية" },
+        { "lessonNumber": "1.3", "lessonTitle": "What are LLMs", "sourceVideoFilename": "2 - LLMs.mp4", "startSeconds": 2550.06, "endSeconds": 2625.96, "displayRange": "42:30–43:45", "topic": "استكمال التوليد" },
+        { "lessonNumber": "1.3", "lessonTitle": "What are LLMs", "sourceVideoFilename": "2 - LLMs.mp4", "startSeconds": 2491.36, "endSeconds": 2520.96, "displayRange": "41:31–42:00", "topic": "Temperature" }
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "جهّز طلب سارة",
+      "clientMessage": "عايزة إعلانًا عربيًا قصيرًا: عنوان ووصف ودعوة للتواصل. استخدم تفاصيل الملف فقط؛ معلومة الجراج مش عندنا.",
+      "instruction": "اختار قطع التعليمات المناسبة لتجميع البرومبت، ثم عاين التسليم.",
+      "interaction": "prompt_assembly",
+      "cards": [
+        { "id": "role", "label": "الدور", "text": "تصرّف ككاتب إعلانات عقارية، واستخدم نبرة واضحة ومباشرة." },
+        { "id": "context", "label": "السياق", "text": "الشقة للبيع: ١٥٠ م² في الدقي وبها غرفتان. استخدم هذه الحقائق فقط، ولا تضف ميزة غير مذكورة." },
+        { "id": "task", "label": "المهمة", "text": "اكتب إعلانًا عربيًا قصيرًا للتعريف بالشقة ودعوة المهتمين للتواصل." },
+        { "id": "format", "label": "شكل التسليم", "text": "اعرض الناتج في ٣ خانات: عنوان، وصف قصير، ودعوة للتواصل." },
+        { "id": "invent", "label": "إضافة ميزة", "text": "اذكر أن الشقة بها جراج خاص حتى لو المعلومة مش موجودة." },
+        { "id": "poem", "label": "تغيير نوع النص", "text": "حوّل المطلوب إلى قصيدة طويلة بدل الإعلان القصير." }
+      ],
+      "requiredCardIds": ["role", "context", "task", "format"],
+      "forbiddenCardIds": ["invent", "poem"],
+      "authoredOutput": { "title": "شقة للبيع في الدقي — ١٥٠ م²", "description": "شقة بمساحة ١٥٠ م² في الدقي، تضم غرفتين.", "cta": "تواصل مع المكتب لمعرفة التفاصيل وترتيب المعاينة." },
+      "hint": "حدد الدور والسياق والمهمة وشكل التسليم. أي تعليمة تضيف معلومة غير مؤكدة أو تغيّر طلب العميل تحتاج إصلاحًا. اكتمال العناصر هنا شرط التمرين، وليس تقييمًا عامًا لجودة أي برومبت.",
+      "success": "الطلب بقى محددًا ومتوافقًا مع حقائق الملف. سارة: ده الشكل اللي كنت محتاجاه؛ نختار إعداد الموديل المناسب للمهمة.",
+      "reviews": [
+        { "lessonNumber": "1.4", "lessonTitle": "Prompt Engineering", "sourceVideoFilename": "4 - Prompt Engineering.mp4", "startSeconds": 368, "endSeconds": 463, "displayRange": "06:08–07:43", "topic": "الدور" },
+        { "lessonNumber": "1.4", "lessonTitle": "Prompt Engineering", "sourceVideoFilename": "4 - Prompt Engineering.mp4", "startSeconds": 483, "endSeconds": 613.4, "displayRange": "08:03–10:13", "topic": "السياق" },
+        { "lessonNumber": "1.4", "lessonTitle": "Prompt Engineering", "sourceVideoFilename": "4 - Prompt Engineering.mp4", "startSeconds": 637.4, "endSeconds": 685.4, "displayRange": "10:37–11:25", "topic": "المهمة" },
+        { "lessonNumber": "1.4", "lessonTitle": "Prompt Engineering", "sourceVideoFilename": "4 - Prompt Engineering.mp4", "startSeconds": 740.4, "endSeconds": 864.4, "displayRange": "12:20–14:24", "topic": "شكل الناتج" }
+      ]
+    },
+    {
+      "id": "model",
+      "title": "اعتمد إعداد المهمة",
+      "clientMessage": "النسخة اللي هنجرّبها لازم تقبل الصور والملف كاملين، وتكون داخل الميزانية التدريبية.",
+      "instruction": "قارن خصائص الموديلات الافتراضية، واختر إعدادًا يحقق الشروط الثلاثة.",
+      "interaction": "model_selection",
+      "requirements": { "needsImages": true, "inputTokens": 12000, "outputTokens": 2000, "budgetUsdPerRequest": 0.04, "imageTokensIncludedInInput": true, "contextIncludesInputAndOutput": true },
+      "models": [
+        { "id": "text", "name": "كتابي", "supportsImages": false, "contextTokens": 64000, "inputUsdPerMillion": 0.5, "outputUsdPerMillion": 1.5 },
+        { "id": "small", "name": "بصري صغير", "supportsImages": true, "contextTokens": 8000, "inputUsdPerMillion": 0.8, "outputUsdPerMillion": 2 },
+        { "id": "vision", "name": "بصري واسع", "supportsImages": true, "contextTokens": 32000, "inputUsdPerMillion": 2, "outputUsdPerMillion": 6 }
+      ],
+      "notice": "الأسماء والأسعار افتراضية. الميزانية جزء من القصة، ولا يحدث أي إنفاق.",
+      "hint": "راجع دعم الصور، ثم سعة السياق المطلوبة: ١٢ ألف إدخال + ٢ ألف إخراج. التكلفة = (توكنات الإدخال × سعر الإدخال + توكنات الإخراج × سعر الإخراج) ÷ مليون.",
+      "success": "الإعداد يطابق دعم الصور والسياق والميزانية في السيناريو. ده اختيار مبدئي؛ جودة ناتج الموديل الحقيقي تحتاج تجربة منفصلة.",
+      "reviews": [
+        { "lessonNumber": "1.5", "lessonTitle": "LLMs Models", "sourceVideoFilename": "5 - Models.mp4", "startSeconds": 71, "endSeconds": 99, "displayRange": "01:11–01:39", "topic": "أنواع المدخلات" },
+        { "lessonNumber": "1.5", "lessonTitle": "LLMs Models", "sourceVideoFilename": "5 - Models.mp4", "startSeconds": 123, "endSeconds": 177, "displayRange": "02:03–02:57", "topic": "تكلفة الإدخال والإخراج" },
+        { "lessonNumber": "1.5", "lessonTitle": "LLMs Models", "sourceVideoFilename": "5 - Models.mp4", "startSeconds": 328, "endSeconds": 365, "displayRange": "05:28–06:05", "topic": "سعة السياق" }
+      ]
+    }
+  ],
+  "completion": {
+    "kind": "practice_only",
+    "requireAllFiveStepsValidated": true,
+    "retryLimit": null,
+    "timer": false,
+    "leaderboard": false,
+    "awardCertificate": false,
+    "changeExistingQuizScores": false,
+    "completionText": "أنهيت المهمة التدريبية"
+  },
+  "sourceNotes": [
+    "القصة وصياغة التغذية الراجعة جديدة، مبنية على المفاهيم الأساسية في التفريغات الستة المقدمة سابقًا؛ ليست اقتباسًا حرفيًا من المحاضر.",
+    "1.1 Section Introduction ممثلة في مقدمة المهمة؛ لا حاجة لمحطة مستقلة لفيديو التمهيد القصير.",
+    "التوقيتات مأخوذة من حزمة الكويزات المستندة إلى SRT. تحقّق من مطابقة نسخة فيديو الموقع قبل القفز للتوقيت.",
+    "المهمة تجمع المحاور الأساسية للمحاضرة. التفاصيل الإضافية مثل Few-shot وSystem/User وOpenRouter وOllama تظل في الكويز والمراجعة ولا نضيف محطات لها كي تظل المهمة قصيرة.",
+    "لا تستخدم نموذجًا لغويًا لتصحيح هذه المهمة، ولا تقيم كتابة حرة بمطابقة كلمات مفتاحية. المعايير المرفقة تخص تفاعلات محددة بوضوح."
+  ]
+}

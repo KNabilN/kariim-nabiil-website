@@ -1,0 +1,1059 @@
+{
+  "sectionNumber": 3,
+  "chapterTitle": "Agentic System",
+  "locale": "ar",
+  "quizzes": [
+    {
+      "id": "section-3-lesson-3.1-v1",
+      "version": 1,
+      "websiteLessonTitle": "3.1 Code Flow",
+      "sourceFile": "Lecture 2 - Code Flow.mp4.srt",
+      "questions": [
+        {
+          "id": "s3-1-01",
+          "question": "إيه المقصود بالتحكم في Code Flow؟",
+          "options": [
+            {
+              "id": "w3",
+              "text": "تغيير لغة البرمجة",
+              "feedback": "ممكن تتحكم في الفلو بنفس اللغة."
+            },
+            {
+              "id": "correct",
+              "text": "تغيير ترتيب التنفيذ أو تكرار أجزاء أو اختيار مسار حسب شرط",
+              "feedback": "الـloops بتكرر خطوات والـconditions بتحدد المسار."
+            },
+            {
+              "id": "w2",
+              "text": "تنفيذ كل السطور دائمًا",
+              "feedback": "الشروط ممكن تخلي بعض السطور ما تتنفذش."
+            },
+            {
+              "id": "w1",
+              "text": "تغيير اسم الملف",
+              "feedback": "اسم الملف مش بيحدد المسار."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الـloops بتكرر خطوات والـconditions بتحدد المسار.",
+          "review": {
+            "startSeconds": 130.68,
+            "endSeconds": 177.42000000000002,
+            "sourceCueStart": 45,
+            "sourceCueEnd": 72
+          }
+        },
+        {
+          "id": "s3-1-02",
+          "question": "في مثال الآلة الحاسبة، ليه بنعرّف أربع functions منفصلة؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "عشان كل العمليات تتنفذ مع بعض",
+              "feedback": "المطلوب اختيار واحدة فقط."
+            },
+            {
+              "id": "w2",
+              "text": "عشان نستغنى عن المدخلات",
+              "feedback": "الدوال محتاجة الرقمين."
+            },
+            {
+              "id": "w3",
+              "text": "عشان ندرب LLM",
+              "feedback": "الدوال هنا كود تقليدي."
+            },
+            {
+              "id": "correct",
+              "text": "لكل عملية حسابية منطق مستقل نقدر نستدعيه",
+              "feedback": "كل function تستقبل x وy وتنفذ عملية محددة."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "كل function تستقبل x وy وتنفذ عملية محددة.",
+          "review": {
+            "startSeconds": 228.14,
+            "endSeconds": 281.74,
+            "sourceCueStart": 99,
+            "sourceCueEnd": 140
+          }
+        },
+        {
+          "id": "s3-1-03",
+          "question": "إيه دور function اسمها root في المثال التقليدي؟",
+          "options": [
+            {
+              "id": "w3",
+              "text": "تدرّب الموديل",
+              "feedback": "مفيش موديل في المثال التقليدي."
+            },
+            {
+              "id": "correct",
+              "text": "تختار الدالة المناسبة حسب request",
+              "feedback": "الـrouter يربط الطلب بالمسار المناسب."
+            },
+            {
+              "id": "w2",
+              "text": "تخزن كل المحادثات",
+              "feedback": "ده مش دورها في المثال."
+            },
+            {
+              "id": "w1",
+              "text": "تجمع الرقمين دائمًا",
+              "feedback": "الجمع مسار واحد فقط."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الـrouter يربط الطلب بالمسار المناسب.",
+          "review": {
+            "startSeconds": 301.4,
+            "endSeconds": 365.52,
+            "sourceCueStart": 158,
+            "sourceCueEnd": 201
+          }
+        },
+        {
+          "id": "s3-1-04",
+          "question": "لو الطلب \"+\" والرقمين 5 و2، إيه اللي هيحصل؟",
+          "options": [
+            {
+              "id": "w2",
+              "text": "استدعاء كل الدوال",
+              "feedback": "الفرع المناسب فقط هو المطلوب."
+            },
+            {
+              "id": "correct",
+              "text": "استدعاء add والناتج 7",
+              "feedback": "الشرط الخاص بالجمع يتحقق، والدالة تستقبل الرقمين."
+            },
+            {
+              "id": "w3",
+              "text": "الناتج 52",
+              "feedback": "الدالة بتجمع رقمين مش بتدمج نصوص."
+            },
+            {
+              "id": "w1",
+              "text": "استدعاء multiplication والناتج 10",
+              "feedback": "علامة الضرب مش موجودة."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الشرط الخاص بالجمع يتحقق، والدالة تستقبل الرقمين.",
+          "review": {
+            "startSeconds": 392.46,
+            "endSeconds": 492.84,
+            "sourceCueStart": 214,
+            "sourceCueEnd": 262
+          }
+        },
+        {
+          "id": "s3-1-05",
+          "question": "لو subtraction بتطرح x - y وx=2 وy=5، إيه الناتج؟",
+          "options": [
+            {
+              "id": "correct",
+              "text": "-3",
+              "feedback": "ترتيب المدخلات مهم في الطرح."
+            },
+            {
+              "id": "w1",
+              "text": "3",
+              "feedback": "ده ناتج 5 - 2."
+            },
+            {
+              "id": "w3",
+              "text": "10",
+              "feedback": "ده ضرب."
+            },
+            {
+              "id": "w2",
+              "text": "7",
+              "feedback": "ده جمع."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "ترتيب المدخلات مهم في الطرح.",
+          "review": {
+            "startSeconds": 495.5,
+            "endSeconds": 535.84,
+            "sourceCueStart": 265,
+            "sourceCueEnd": 294
+          }
+        },
+        {
+          "id": "s3-1-06",
+          "question": "ليه إرسال كلمة add بدل علامة + ممكن يسبب نتيجة غلط في الكود المعروض؟",
+          "options": [
+            {
+              "id": "w3",
+              "text": "كل else لازم يعمل جمع",
+              "feedback": "الـelse ينفذ المنطق المكتوب داخله."
+            },
+            {
+              "id": "w2",
+              "text": "دالة الجمع لا تقبل الأرقام",
+              "feedback": "المشكلة في اختيار المسار."
+            },
+            {
+              "id": "w1",
+              "text": "Python لا تقبل النصوص",
+              "feedback": "Python بتقبل strings."
+            },
+            {
+              "id": "correct",
+              "text": "الـrouter بيدور على رموز محددة والـelse بيروح للقسمة",
+              "feedback": "الكود لا يفهم المعنى تلقائيًا، والـfallback هنا غير مناسب."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الكود لا يفهم المعنى تلقائيًا، والـfallback هنا غير مناسب.",
+          "review": {
+            "startSeconds": 545.6,
+            "endSeconds": 591.22,
+            "sourceCueStart": 301,
+            "sourceCueEnd": 328
+          }
+        },
+        {
+          "id": "s3-1-07",
+          "question": "لو request رقم 10 بدل string، إيه المشكلة في اختبار وجود رمز داخل الطلب؟",
+          "options": [
+            {
+              "id": "w3",
+              "text": "الدوال تختفي من الذاكرة",
+              "feedback": "المشكلة في نوع المدخل."
+            },
+            {
+              "id": "w1",
+              "text": "الرقم يتحول تلقائيًا إلى علامة +",
+              "feedback": "مفيش تحويل للمعنى ده."
+            },
+            {
+              "id": "correct",
+              "text": "نوع البيانات غير مناسب للاختبار",
+              "feedback": "المثال يتوقع نصًا؛ الرقم مش iterable بالطريقة دي."
+            },
+            {
+              "id": "w2",
+              "text": "الرقم دايمًا يعني قسمة",
+              "feedback": "النوع لا يحدد العملية."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "المثال يتوقع نصًا؛ الرقم مش iterable بالطريقة دي.",
+          "review": {
+            "startSeconds": 591.22,
+            "endSeconds": 640.96,
+            "sourceCueStart": 329,
+            "sourceCueEnd": 342
+          }
+        }
+      ]
+    },
+    {
+      "id": "section-3-lesson-3.2-v1",
+      "version": 1,
+      "websiteLessonTitle": "3.2 LLM Flow Control - Part 1",
+      "sourceFile": "Lecture 2 - LLM Flow Control - Part 1.mp4.srt",
+      "questions": [
+        {
+          "id": "s3-2-01",
+          "question": "إيه التحسين الأساسي اللي المحاضرة بتقترحه على الـrouter التقليدي؟",
+          "options": [
+            {
+              "id": "correct",
+              "text": "استخدام LLM لفهم الطلب واختيار المسار",
+              "feedback": "الهدف التعامل مع صياغات متنوعة بدل التطابق الحرفي."
+            },
+            {
+              "id": "w3",
+              "text": "تدريب نموذج من الصفر",
+              "feedback": "المثال يستخدم نموذجًا موجودًا."
+            },
+            {
+              "id": "w2",
+              "text": "زيادة عدد if فقط",
+              "feedback": "ده مش التحسين المقصود."
+            },
+            {
+              "id": "w1",
+              "text": "حذف كل الدوال",
+              "feedback": "الدوال تظل منفذة للعمليات."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الهدف التعامل مع صياغات متنوعة بدل التطابق الحرفي.",
+          "review": {
+            "startSeconds": 0.0,
+            "endSeconds": 75.1,
+            "sourceCueStart": 1,
+            "sourceCueEnd": 26
+          }
+        },
+        {
+          "id": "s3-2-02",
+          "question": "ليه المثال بيستخدم LLM لاختيار function بدل ما يطلب منه يحسب الناتج مباشرة؟",
+          "options": [
+            {
+              "id": "correct",
+              "text": "عشان نتعلم توجيه الطلب لدوال تنفذ مهام فعلية",
+              "feedback": "الآلة الحاسبة مثال مبسط لفكرة أوسع زي إرسال إيميل أو تحديث بيانات."
+            },
+            {
+              "id": "w3",
+              "text": "عشان نلغي الكود كله",
+              "feedback": "الكود ما زال ينفذ."
+            },
+            {
+              "id": "w2",
+              "text": "عشان الدوال لازم تكون API",
+              "feedback": "ممكن تكون دوال محلية."
+            },
+            {
+              "id": "w1",
+              "text": "عشان LLM ممنوع يجمع",
+              "feedback": "مش ده السبب."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الآلة الحاسبة مثال مبسط لفكرة أوسع زي إرسال إيميل أو تحديث بيانات.",
+          "review": {
+            "startSeconds": 92.7,
+            "endSeconds": 207.96,
+            "sourceCueStart": 30,
+            "sourceCueEnd": 74
+          }
+        },
+        {
+          "id": "s3-2-03",
+          "question": "إيه الثلاث عناصر الأساسية لاستدعاء النموذج في المثال؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "CPU وRAM وDisk",
+              "feedback": "دي موارد جهاز."
+            },
+            {
+              "id": "correct",
+              "text": "Model وSystem Prompt وUser Prompt",
+              "feedback": "الموديل المختار والتعليمات وطلب المستخدم هي مكونات الاستدعاء في الشرح."
+            },
+            {
+              "id": "w2",
+              "text": "GET وPOST وDELETE",
+              "feedback": "دي HTTP methods."
+            },
+            {
+              "id": "w3",
+              "text": "x وy وresult فقط",
+              "feedback": "دي بيانات العملية مش مكونات الاستدعاء."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الموديل المختار والتعليمات وطلب المستخدم هي مكونات الاستدعاء في الشرح.",
+          "review": {
+            "startSeconds": 428.96,
+            "endSeconds": 496.96,
+            "sourceCueStart": 176,
+            "sourceCueEnd": 201
+          }
+        },
+        {
+          "id": "s3-2-04",
+          "question": "إيه معنى intent في الـrouter؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "اسم ملف Python",
+              "feedback": "ده مش معنى intent."
+            },
+            {
+              "id": "w2",
+              "text": "تكلفة التوكن",
+              "feedback": "دي تكلفة استخدام."
+            },
+            {
+              "id": "w3",
+              "text": "نتيجة الحساب دائمًا",
+              "feedback": "الـintent يحدد المطلوب قبل التنفيذ."
+            },
+            {
+              "id": "correct",
+              "text": "المقصود من طلب المستخدم",
+              "feedback": "الـrouter يحاول يحدد العملية اللي المستخدم عايزها."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الـrouter يحاول يحدد العملية اللي المستخدم عايزها.",
+          "review": {
+            "startSeconds": 544.74,
+            "endSeconds": 642.94,
+            "sourceCueStart": 219,
+            "sourceCueEnd": 236
+          }
+        },
+        {
+          "id": "s3-2-05",
+          "question": "لو المستخدم قال add two to three، إيه الـoutput المطلوب حسب المثال الأول؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "5 فقط",
+              "feedback": "ده الناتج وليس بيانات التوجيه."
+            },
+            {
+              "id": "correct",
+              "text": "root = +، x = 2، y = 3",
+              "feedback": "المطلوب استخراج العملية والرقمين، مش الناتج فقط."
+            },
+            {
+              "id": "w3",
+              "text": "x = 3 فقط",
+              "feedback": "الطلب فيه رقمين وعملية."
+            },
+            {
+              "id": "w2",
+              "text": "root = divide",
+              "feedback": "الطلب جمع."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "المطلوب استخراج العملية والرقمين، مش الناتج فقط.",
+          "review": {
+            "startSeconds": 604.6,
+            "endSeconds": 713.38,
+            "sourceCueStart": 230,
+            "sourceCueEnd": 251
+          }
+        },
+        {
+          "id": "s3-2-06",
+          "question": "ليه بنضيف أمثلة للـSystem Prompt؟",
+          "options": [
+            {
+              "id": "w2",
+              "text": "عشان نوقف استقبال الطلبات",
+              "feedback": "الطلبات تظل مطلوبة."
+            },
+            {
+              "id": "w1",
+              "text": "عشان نغير أوزان الموديل",
+              "feedback": "الأمثلة في البرومبت مش تدريب للأوزان."
+            },
+            {
+              "id": "correct",
+              "text": "نوضح للنموذج العلاقة بين صياغة الطلب والشكل المتوقع",
+              "feedback": "الـshots أمثلة على المدخل والمخرج المطلوبين."
+            },
+            {
+              "id": "w3",
+              "text": "عشان نلغي شكل الناتج",
+              "feedback": "الأمثلة تساعد توضيح الشكل."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الـshots أمثلة على المدخل والمخرج المطلوبين.",
+          "review": {
+            "startSeconds": 642.94,
+            "endSeconds": 713.38,
+            "sourceCueStart": 237,
+            "sourceCueEnd": 251
+          }
+        },
+        {
+          "id": "s3-2-07",
+          "question": "ليه بنطلب JSON فيه root وx وy بدل رد حر؟",
+          "options": [
+            {
+              "id": "correct",
+              "text": "عشان الكود يقدر يستخدم حقول معروفة في الخطوات التالية",
+              "feedback": "الـstructured output يسهّل المعالجة، مع ضرورة التحقق منه."
+            },
+            {
+              "id": "w3",
+              "text": "عشان نعرض نص أطول",
+              "feedback": "الهدف قابلية المعالجة."
+            },
+            {
+              "id": "w2",
+              "text": "عشان نضمن صحة الحساب دائمًا",
+              "feedback": "الشكل وحده لا يضمن صحة القيم."
+            },
+            {
+              "id": "w1",
+              "text": "عشان JSON ينفذ الدوال لوحده",
+              "feedback": "JSON بيانات مش تنفيذ."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الـstructured output يسهّل المعالجة، مع ضرورة التحقق منه.",
+          "review": {
+            "startSeconds": 713.38,
+            "endSeconds": 801.76,
+            "sourceCueStart": 252,
+            "sourceCueEnd": 271
+          }
+        },
+        {
+          "id": "s3-2-08",
+          "question": "في المثال، لو علامة تنصيص داخل string بتقفل النص بالغلط، إيه الطريقة اللي شرحها؟",
+          "options": [
+            {
+              "id": "w3",
+              "text": "تشغيل API مرتين",
+              "feedback": "ده مش حل syntax."
+            },
+            {
+              "id": "correct",
+              "text": "استخدام backslash قبل علامة التنصيص الداخلية",
+              "feedback": "الـescaping يسمح بتمثيل علامة التنصيص داخل النص."
+            },
+            {
+              "id": "w2",
+              "text": "تحويل النص لرقم",
+              "feedback": "ده مش مناسب للبرومبت."
+            },
+            {
+              "id": "w1",
+              "text": "حذف كل الحروف",
+              "feedback": "ده يضيع المحتوى."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الـescaping يسمح بتمثيل علامة التنصيص داخل النص.",
+          "review": {
+            "startSeconds": 816.28,
+            "endSeconds": 870.42,
+            "sourceCueStart": 276,
+            "sourceCueEnd": 296
+          }
+        }
+      ]
+    },
+    {
+      "id": "section-3-lesson-3.3-v1",
+      "version": 1,
+      "websiteLessonTitle": "3.3 LLM Flow Control - Part 2",
+      "sourceFile": "Lecture 2 - Part 3 - LLM Flow.mp4.srt",
+      "questions": [
+        {
+          "id": "s3-3-01",
+          "question": "إيه اللي المفروض router function تستقبله في الجزء ده؟",
+          "options": [
+            {
+              "id": "w3",
+              "text": "ملف PDF إجباري",
+              "feedback": "المثال هنا طلب حسابي."
+            },
+            {
+              "id": "w1",
+              "text": "الناتج النهائي فقط",
+              "feedback": "الناتج يأتي بعد المعالجة."
+            },
+            {
+              "id": "w2",
+              "text": "اسم الدالة المختارة فقط",
+              "feedback": "لسه هنحدد الدالة."
+            },
+            {
+              "id": "correct",
+              "text": "user_prompt",
+              "feedback": "الدالة تستقبل طلب المستخدم وترسله للنموذج مع التعليمات."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الدالة تستقبل طلب المستخدم وترسله للنموذج مع التعليمات.",
+          "review": {
+            "startSeconds": 30.0,
+            "endSeconds": 111.0,
+            "sourceCueStart": 8,
+            "sourceCueEnd": 19
+          }
+        },
+        {
+          "id": "s3-3-02",
+          "question": "ليه بنخزن اسم الموديل في variable مشتركة؟",
+          "options": [
+            {
+              "id": "correct",
+              "text": "عشان نغيّر الموديل من مكان واحد في الاستدعاءات اللي تستخدمها",
+              "feedback": "ده يقلل تكرار القيمة وييسر التعديل."
+            },
+            {
+              "id": "w1",
+              "text": "عشان نضمن إن الموديل مجاني",
+              "feedback": "المتغير لا يحدد السعر."
+            },
+            {
+              "id": "w2",
+              "text": "عشان نلغي API key",
+              "feedback": "المفتاح منفصل."
+            },
+            {
+              "id": "w3",
+              "text": "عشان ندرّب الموديل",
+              "feedback": "ده مجرد إعداد."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "ده يقلل تكرار القيمة وييسر التعديل.",
+          "review": {
+            "startSeconds": 229.0,
+            "endSeconds": 314.0,
+            "sourceCueStart": 41,
+            "sourceCueEnd": 56
+          }
+        },
+        {
+          "id": "s3-3-03",
+          "question": "إيه الفرق بين role=system وrole=user في messages؟",
+          "options": [
+            {
+              "id": "w2",
+              "text": "user اسم الموديل",
+              "feedback": "اسم الموديل حقل منفصل."
+            },
+            {
+              "id": "w1",
+              "text": "الاتنين لازم يحتويوا نفس النص",
+              "feedback": "لكل منهما وظيفة مختلفة."
+            },
+            {
+              "id": "w3",
+              "text": "system هو الناتج",
+              "feedback": "الناتج يأتي في response."
+            },
+            {
+              "id": "correct",
+              "text": "system للتعليمات وuser لطلب المستخدم",
+              "feedback": "كل رسالة تحمل role وcontent حسب المثال."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "كل رسالة تحمل role وcontent حسب المثال.",
+          "review": {
+            "startSeconds": 349.0,
+            "endSeconds": 441.0,
+            "sourceCueStart": 66,
+            "sourceCueEnd": 110
+          }
+        },
+        {
+          "id": "s3-3-04",
+          "question": "إيه فايدة response_format في الاستدعاء المعروض؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "تنفيذ الدالة المطلوبة تلقائيًا",
+              "feedback": "الكود مسؤول عن التنفيذ."
+            },
+            {
+              "id": "w2",
+              "text": "إلغاء الـsystem prompt",
+              "feedback": "التعليمات تظل مهمة."
+            },
+            {
+              "id": "correct",
+              "text": "طلب إخراج JSON من النموذج الداعم لهذا الخيار",
+              "feedback": "الخيار يحدد شكل المخرج؛ لا يضمن صحة كل الحقول والقيم."
+            },
+            {
+              "id": "w3",
+              "text": "تحويل النص في Python إلى dict تلقائيًا",
+              "feedback": "محتوى الرد يحتاج parsing في المثال."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الخيار يحدد شكل المخرج؛ لا يضمن صحة كل الحقول والقيم.",
+          "review": {
+            "startSeconds": 449.0,
+            "endSeconds": 567.0,
+            "sourceCueStart": 115,
+            "sourceCueEnd": 164
+          }
+        },
+        {
+          "id": "s3-3-05",
+          "question": "لو كتبنا اسم response_format غلط وظهر error، نبدأ منين؟",
+          "options": [
+            {
+              "id": "w2",
+              "text": "نحذف كل الدوال",
+              "feedback": "مش سبب الخطأ."
+            },
+            {
+              "id": "correct",
+              "text": "نقرأ رسالة الخطأ ونراجع اسم المعامل",
+              "feedback": "المحاضر صحح خطأ كتابة المعامل بعد قراءة الخطأ."
+            },
+            {
+              "id": "w1",
+              "text": "نغير العملية الحسابية",
+              "feedback": "المشكلة في اسم المعامل."
+            },
+            {
+              "id": "w3",
+              "text": "نكرر نفس الطلب بلا تعديل",
+              "feedback": "الخطأ هيظل موجود."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "المحاضر صحح خطأ كتابة المعامل بعد قراءة الخطأ.",
+          "review": {
+            "startSeconds": 659.0,
+            "endSeconds": 723.0,
+            "sourceCueStart": 206,
+            "sourceCueEnd": 234
+          }
+        },
+        {
+          "id": "s3-3-06",
+          "question": "في response.choices[0].message.content، إيه وظيفة [0]؟",
+          "options": [
+            {
+              "id": "w2",
+              "text": "تحويل الرد إلى JSON",
+              "feedback": "الفهرس لا يعمل parsing."
+            },
+            {
+              "id": "w1",
+              "text": "إجبار النموذج على المحاولة مرة واحدة",
+              "feedback": "عدد المخرجات لا يتحدد بفهرس القراءة."
+            },
+            {
+              "id": "w3",
+              "text": "تحديد درجة الحرارة",
+              "feedback": "temperature إعداد منفصل."
+            },
+            {
+              "id": "correct",
+              "text": "اختيار أول عنصر في choices",
+              "feedback": "تصحيح تقني: [0] فهرس أول عنصر، مش إعداد عدد محاولات النموذج."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "تصحيح تقني: [0] فهرس أول عنصر، مش إعداد عدد محاولات النموذج.",
+          "review": {
+            "startSeconds": 595.0,
+            "endSeconds": 651.0,
+            "sourceCueStart": 179,
+            "sourceCueEnd": 204
+          }
+        },
+        {
+          "id": "s3-3-07",
+          "question": "لو answer_string شكله JSON، ليه answer_string[\"root\"] ممكن يفشل؟",
+          "options": [
+            {
+              "id": "w3",
+              "text": "لأن الموديل لم يرسل أي نص",
+              "feedback": "المشكلة في نوع النص المرسل."
+            },
+            {
+              "id": "correct",
+              "text": "لأنه string وليس dictionary",
+              "feedback": "نستخدم json.loads لتحويل النص الصالح إلى كائن Python مناسب."
+            },
+            {
+              "id": "w2",
+              "text": "لأن JSON لا يحتوي مفاتيح",
+              "feedback": "JSON object يحتوي مفاتيح."
+            },
+            {
+              "id": "w1",
+              "text": "لأن root كلمة ممنوعة",
+              "feedback": "root اسم مفتاح عادي."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "نستخدم json.loads لتحويل النص الصالح إلى كائن Python مناسب.",
+          "review": {
+            "startSeconds": 759.0,
+            "endSeconds": 871.0,
+            "sourceCueStart": 252,
+            "sourceCueEnd": 300
+          }
+        },
+        {
+          "id": "s3-3-08",
+          "question": "إيه وظيفة json.loads(answer_string)؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "تشغيل الـLLM مرة أخرى",
+              "feedback": "دي عملية محلية."
+            },
+            {
+              "id": "correct",
+              "text": "تحليل JSON text إلى Python object",
+              "feedback": "لو النص JSON object صالح، الناتج dict؛ لو غير صالح يظهر خطأ."
+            },
+            {
+              "id": "w3",
+              "text": "تحويل كل الأرقام إلى strings",
+              "feedback": "يحافظ على أنواع JSON المناسبة."
+            },
+            {
+              "id": "w2",
+              "text": "تشغيل الدالة الحسابية",
+              "feedback": "التحليل مش تنفيذ."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "لو النص JSON object صالح، الناتج dict؛ لو غير صالح يظهر خطأ.",
+          "review": {
+            "startSeconds": 839.0,
+            "endSeconds": 911.0,
+            "sourceCueStart": 286,
+            "sourceCueEnd": 320
+          }
+        }
+      ]
+    },
+    {
+      "id": "section-3-lesson-3.4-v1",
+      "version": 1,
+      "websiteLessonTitle": "3.4 LLM Flow Control - Part 3",
+      "sourceFile": "Lecture 2 - Part 4 - LLM Flow.mp4.srt",
+      "questions": [
+        {
+          "id": "s3-4-01",
+          "question": "لو answer_json = {\"root\":\"+\",\"x\":2,\"y\":5}، إيه قيمة answer_json[\"x\"]؟",
+          "options": [
+            {
+              "id": "correct",
+              "text": "2",
+              "feedback": "بنقرأ القيمة المرتبطة بالمفتاح x."
+            },
+            {
+              "id": "w1",
+              "text": "5",
+              "feedback": "دي قيمة y."
+            },
+            {
+              "id": "w2",
+              "text": "+",
+              "feedback": "دي قيمة root."
+            },
+            {
+              "id": "w3",
+              "text": "x",
+              "feedback": "ده اسم المفتاح مش قيمته."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "بنقرأ القيمة المرتبطة بالمفتاح x.",
+          "review": {
+            "startSeconds": 0.0,
+            "endSeconds": 48.0,
+            "sourceCueStart": 1,
+            "sourceCueEnd": 21
+          }
+        },
+        {
+          "id": "s3-4-02",
+          "question": "إيه الفرق بين if في أول مثال وif بعد إدخال LLM؟",
+          "options": [
+            {
+              "id": "w2",
+              "text": "مبقاش فيه أي كود",
+              "feedback": "لسه فيه if ودوال."
+            },
+            {
+              "id": "correct",
+              "text": "الـif الجديد يعتمد على root المستخرج من الطلب",
+              "feedback": "النموذج يفهم الطلب ويقترح المسار، والكود ينفذ الفرع."
+            },
+            {
+              "id": "w1",
+              "text": "الـif الجديد بيدرب الموديل",
+              "feedback": "الـif شرط برمجي."
+            },
+            {
+              "id": "w3",
+              "text": "كل الطلبات تروح للجمع",
+              "feedback": "الـroot يحدد المسار."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "النموذج يفهم الطلب ويقترح المسار، والكود ينفذ الفرع.",
+          "review": {
+            "startSeconds": 76.0,
+            "endSeconds": 215.0,
+            "sourceCueStart": 32,
+            "sourceCueEnd": 50
+          }
+        },
+        {
+          "id": "s3-4-03",
+          "question": "بعد استلام النص من النموذج، إيه الترتيب الصحيح؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "تنفيذ الدالة ثم parse",
+              "feedback": "المدخلات لم تُستخرج بعد."
+            },
+            {
+              "id": "w2",
+              "text": "عرض النص فقط دائمًا",
+              "feedback": "الهدف تنفيذ دالة."
+            },
+            {
+              "id": "w3",
+              "text": "حذف x وy",
+              "feedback": "الدوال تحتاج الرقمين."
+            },
+            {
+              "id": "correct",
+              "text": "parse ثم استخراج root وx وy ثم اختيار الدالة وتنفيذها",
+              "feedback": "لازم نفهم البيانات قبل استخدامها في التنفيذ."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "لازم نفهم البيانات قبل استخدامها في التنفيذ.",
+          "review": {
+            "startSeconds": 338.72,
+            "endSeconds": 439.74,
+            "sourceCueStart": 101,
+            "sourceCueEnd": 124
+          }
+        },
+        {
+          "id": "s3-4-04",
+          "question": "إيه التغيير في الـroot لما المحاضر انتقل لاستخدام أسماء الدوال؟",
+          "options": [
+            {
+              "id": "w2",
+              "text": "بقى API key",
+              "feedback": "المفتاح مش مسار."
+            },
+            {
+              "id": "w3",
+              "text": "بقى رقم x",
+              "feedback": "x حقل منفصل."
+            },
+            {
+              "id": "correct",
+              "text": "بقى اسم زي add أو multiplication بدل الرمز",
+              "feedback": "الاسم يساعد ربط المخرج بالدالة المقصودة."
+            },
+            {
+              "id": "w1",
+              "text": "بقى الناتج الحسابي",
+              "feedback": "root يظل اسم مسار."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "الاسم يساعد ربط المخرج بالدالة المقصودة.",
+          "review": {
+            "startSeconds": 573.74,
+            "endSeconds": 670.74,
+            "sourceCueStart": 168,
+            "sourceCueEnd": 206
+          }
+        },
+        {
+          "id": "s3-4-05",
+          "question": "ليه أسماء الدوال الواضحة والأمثلة مهمة؟",
+          "options": [
+            {
+              "id": "correct",
+              "text": "بتوضح للنموذج معنى كل مسار وإمتى يختاره",
+              "feedback": "التسمية والأمثلة تساعد فهم العلاقة بين الطلب والمسار."
+            },
+            {
+              "id": "w3",
+              "text": "بتلغي الحاجة للمدخلات",
+              "feedback": "الدالة تحتاج parameters."
+            },
+            {
+              "id": "w2",
+              "text": "بتنفذ الدالة بمجرد كتابة الاسم",
+              "feedback": "التنفيذ يحتاج كود."
+            },
+            {
+              "id": "w1",
+              "text": "بتضمن عدم حدوث أي خطأ",
+              "feedback": "النموذج ممكن يخطئ."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "التسمية والأمثلة تساعد فهم العلاقة بين الطلب والمسار.",
+          "review": {
+            "startSeconds": 624.74,
+            "endSeconds": 670.74,
+            "sourceCueStart": 191,
+            "sourceCueEnd": 206
+          }
+        },
+        {
+          "id": "s3-4-06",
+          "question": "بعد ما النموذج يرجع root باسم الدالة، مين بينفذ العملية فعليًا؟",
+          "options": [
+            {
+              "id": "w1",
+              "text": "JSON نفسه",
+              "feedback": "JSON بيانات."
+            },
+            {
+              "id": "correct",
+              "text": "كود التطبيق اللي يستدعي الدالة بالرقمين",
+              "feedback": "النموذج يختار المسار والكود المحلي ينفذ."
+            },
+            {
+              "id": "w2",
+              "text": "المستخدم يدويًا دائمًا",
+              "feedback": "التطبيق يستدعي الدالة."
+            },
+            {
+              "id": "w3",
+              "text": "اسم الدالة كنص ينفذ نفسه",
+              "feedback": "لازم آلية dispatch."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "النموذج يختار المسار والكود المحلي ينفذ.",
+          "review": {
+            "startSeconds": 708.74,
+            "endSeconds": 783.74,
+            "sourceCueStart": 224,
+            "sourceCueEnd": 260
+          }
+        },
+        {
+          "id": "s3-4-07",
+          "question": "إيه الموضوع اللي المحاضر بيقول إن المثال هيمهد له في المحاضرة التالية؟",
+          "options": [
+            {
+              "id": "correct",
+              "text": "Tools",
+              "feedback": "المثال تمهيد لفكرة استخدام الدوال كأدوات."
+            },
+            {
+              "id": "w1",
+              "text": "تدريب Transformer من الصفر",
+              "feedback": "مش الموضوع المذكور."
+            },
+            {
+              "id": "w3",
+              "text": "تسعير التوكن",
+              "feedback": "مش الموضوع المذكور."
+            },
+            {
+              "id": "w2",
+              "text": "تغيير IDE",
+              "feedback": "مش الموضوع المذكور."
+            }
+          ],
+          "correctOptionId": "correct",
+          "explanation": "المثال تمهيد لفكرة استخدام الدوال كأدوات.",
+          "review": {
+            "startSeconds": 780.74,
+            "endSeconds": 799.74,
+            "sourceCueStart": 260,
+            "sourceCueEnd": 267
+          }
+        }
+      ]
+    }
+  ]
+}

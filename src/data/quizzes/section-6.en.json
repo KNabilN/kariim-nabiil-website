@@ -1,0 +1,588 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "section-6-agent-tools-v1",
+  "language": "en",
+  "direction": "ltr",
+  "courseTitle": "Agentic Engineering",
+  "sectionNumber": "6",
+  "sectionTitle": "Agent Tools",
+  "purpose": "formative_learning",
+  "lessons": [
+    {
+      "quizId": "s6-llm-limitations",
+      "lessonId": null,
+      "title": "LLMs Limitations and Tools Effect",
+      "kind": "formative",
+      "sourceVideoFilename": "1 - LLMs Limitation and Tools Effect.mp4",
+      "sourceSrtFilename": "1 - LLMs Limitation and Tools Effect.mp4.srt",
+      "questions": [
+        {
+          "id": "s6-l1-q1",
+          "type": "single_choice",
+          "prompt": "What is the difference between an LLM on its own and a system connected to an execution tool?",
+          "options": [
+            {"id": "w3", "text": "The system does not need inputs", "feedback": "It still needs context and a request"},
+            {"id": "w2", "text": "The tool eliminates the need for code", "feedback": "The tool needs actual implementation"},
+            {"id": "w1", "text": "The LLM publishes content automatically on its own", "feedback": "Writing content is not the same as publishing it"},
+            {"id": "correct", "text": "The system can request a real action through code", "feedback": "Correct. The system can request a real action through code"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: The system can request a real action through code",
+          "review": {"sourceVideoFilename": "1 - LLMs Limitation and Tools Effect.mp4", "sourceSrtFilename": "1 - LLMs Limitation and Tools Effect.mp4.srt", "startSeconds": 51.86, "endSeconds": 135.86, "displayRange": "00:51–02:15", "buttonLabel": "Review this point at 00:51–00:51"}
+        },
+        {
+          "id": "s6-l1-q2",
+          "type": "single_choice",
+          "prompt": "What does Hallucination mean?",
+          "options": [
+            {"id": "w1", "text": "An internet outage", "feedback": "That is a connection error"},
+            {"id": "w2", "text": "Increasing the number of tools", "feedback": "That is a design decision"},
+            {"id": "w3", "text": "Refusing a question", "feedback": "Refusal is not fabricating information"},
+            {"id": "correct", "text": "An incorrect answer that may sound confident", "feedback": "Correct. An incorrect answer that may sound confident"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: An incorrect answer that may sound confident",
+          "review": {"sourceVideoFilename": "1 - LLMs Limitation and Tools Effect.mp4", "sourceSrtFilename": "1 - LLMs Limitation and Tools Effect.mp4.srt", "startSeconds": 163.96, "endSeconds": 224.57999999999998, "displayRange": "02:43–03:44", "buttonLabel": "Review this point at 02:43–02:43"}
+        },
+        {
+          "id": "s6-l1-q3",
+          "type": "single_choice",
+          "prompt": "Why might a question about today's price require a data tool?",
+          "options": [
+            {"id": "correct", "text": "Training knowledge does not guarantee real-time information", "feedback": "Correct. Training knowledge does not guarantee real-time information"},
+            {"id": "w1", "text": "Every model knows today's price", "feedback": "The information may be outdated without a current source"},
+            {"id": "w2", "text": "Increasing the temperature produces the correct price", "feedback": "Temperature does not provide data"},
+            {"id": "w3", "text": "Changing a variable name updates the knowledge", "feedback": "The name does not change the knowledge"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: Training knowledge does not guarantee real-time information",
+          "review": {"sourceVideoFilename": "1 - LLMs Limitation and Tools Effect.mp4", "sourceSrtFilename": "1 - LLMs Limitation and Tools Effect.mp4.srt", "startSeconds": 226.54, "endSeconds": 340.58, "displayRange": "03:46–05:40", "buttonLabel": "Review this point at 03:46–03:46"}
+        },
+        {
+          "id": "s6-l1-q4",
+          "type": "single_choice",
+          "prompt": "In the analogy, what is the benefit of training an employee on the company's tools?",
+          "options": [
+            {"id": "w3", "text": "Eliminating business rules", "feedback": "The rules define how the tools are used"},
+            {"id": "w1", "text": "Changing all training data", "feedback": "The analogy is about adding capabilities"},
+            {"id": "correct", "text": "Defining how to use resources and complete required tasks", "feedback": "Correct. Defining how to use resources and complete required tasks"},
+            {"id": "w2", "text": "Eliminating the task description", "feedback": "The description is essential"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: Defining how to use resources and complete required tasks",
+          "review": {"sourceVideoFilename": "1 - LLMs Limitation and Tools Effect.mp4", "sourceSrtFilename": "1 - LLMs Limitation and Tools Effect.mp4.srt", "startSeconds": 614.28, "endSeconds": 775.3, "displayRange": "10:14–12:55", "buttonLabel": "Review this point at 10:14–10:14"}
+        }
+      ],
+      "lessonNumber": "6.1",
+      "displayTitle": "6.1 LLMs Limitations and Tools Effect",
+      "sectionNumber": "6",
+      "sectionTitle": "Agent Tools",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s6-what-are-tools",
+      "lessonId": null,
+      "title": "What are Tools?",
+      "kind": "formative",
+      "sourceVideoFilename": "2 - What are Tools.mp4",
+      "sourceSrtFilename": "2 - What are Tools.mp4.srt",
+      "questions": [
+        {
+          "id": "s6-l2-q1",
+          "type": "single_choice",
+          "prompt": "Before choosing a model for a Tool Calling system, what should you verify?",
+          "options": [
+            {"id": "w2", "text": "Only the lowest price", "feedback": "Price does not prove capability"},
+            {"id": "w1", "text": "Only the biggest brand name", "feedback": "The name does not prove support"},
+            {"id": "correct", "text": "It supports tool use", "feedback": "Correct. It supports tool use"},
+            {"id": "w3", "text": "It supports images only", "feedback": "Image support is not enough"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: It supports tool use",
+          "review": {"sourceVideoFilename": "2 - What are Tools.mp4", "sourceSrtFilename": "2 - What are Tools.mp4.srt", "startSeconds": 226.02, "endSeconds": 329.26, "displayRange": "03:46–05:29", "buttonLabel": "Review this point at 03:46–03:46"}
+        },
+        {
+          "id": "s6-l2-q2",
+          "type": "single_choice",
+          "prompt": "What is an appropriate factor when considering model cost?",
+          "options": [
+            {"id": "w2", "text": "The number of letters in its name", "feedback": "That is not a cost criterion"},
+            {"id": "w1", "text": "Always choosing the highest price", "feedback": "Not every task needs the most expensive model"},
+            {"id": "w3", "text": "The color of the provider's interface", "feedback": "That is unrelated"},
+            {"id": "correct", "text": "The task's complexity and business value", "feedback": "Correct. The task's complexity and business value"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: The task's complexity and business value",
+          "review": {"sourceVideoFilename": "2 - What are Tools.mp4", "sourceSrtFilename": "2 - What are Tools.mp4.srt", "startSeconds": 94.44, "endSeconds": 149.64, "displayRange": "01:34–02:29", "buttonLabel": "Review this point at 01:34–01:34"}
+        },
+        {
+          "id": "s6-l2-q3",
+          "type": "single_choice",
+          "prompt": "What do the Parameters in the description of an add-row tool represent?",
+          "options": [
+            {"id": "w3", "text": "Always the user's password", "feedback": "Not all inputs are secrets"},
+            {"id": "w2", "text": "Only the company name", "feedback": "That does not define the inputs"},
+            {"id": "w1", "text": "Only the final output", "feedback": "These are inputs, not outputs"},
+            {"id": "correct", "text": "The data the function needs to perform the task", "feedback": "Correct. The data the function needs to perform the task"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: The data the function needs to perform the task",
+          "review": {"sourceVideoFilename": "2 - What are Tools.mp4", "sourceSrtFilename": "2 - What are Tools.mp4.srt", "startSeconds": 474.46, "endSeconds": 518.06, "displayRange": "07:54–08:38", "buttonLabel": "Review this point at 07:54–07:54"}
+        },
+        {
+          "id": "s6-l2-q4",
+          "type": "single_choice",
+          "prompt": "Who executes the function after the model selects it?",
+          "options": [
+            {"id": "w3", "text": "The tool description itself", "feedback": "The description is not executable code"},
+            {"id": "w2", "text": "The user must write the function every time", "feedback": "The application executes it"},
+            {"id": "w1", "text": "The model automatically executes all internal code", "feedback": "The model requests execution"},
+            {"id": "correct", "text": "The application code that receives the tool request", "feedback": "Correct. The application code that receives the tool request"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: The application code that receives the tool request",
+          "review": {"sourceVideoFilename": "2 - What are Tools.mp4", "sourceSrtFilename": "2 - What are Tools.mp4.srt", "startSeconds": 583.4, "endSeconds": 664.74, "displayRange": "09:43–11:04", "buttonLabel": "Review this point at 09:43–09:43"}
+        }
+      ],
+      "lessonNumber": "6.2",
+      "displayTitle": "6.2 What are Tools?",
+      "sectionNumber": "6",
+      "sectionTitle": "Agent Tools",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s6-openrouter",
+      "lessonId": null,
+      "title": "OpenRouter",
+      "kind": "formative",
+      "sourceVideoFilename": "Use OpenRouter.mp4",
+      "sourceSrtFilename": "Use OpenRouter.mp4.srt",
+      "questions": [
+        {
+          "id": "s6-l3-q1",
+          "type": "single_choice",
+          "prompt": "What is an advantage of OpenRouter in the example?",
+          "options": [
+            {"id": "w3", "text": "Running every model locally", "feedback": "The example makes an API call"},
+            {"id": "correct", "text": "Using one key to access multiple models available through it", "feedback": "Correct. Using one key to access multiple models available through it"},
+            {"id": "w1", "text": "Training a new model for every request", "feedback": "It is an access gateway"},
+            {"id": "w2", "text": "Eliminating all usage costs", "feedback": "The cost depends on the model"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: Using one key to access multiple models available through it",
+          "review": {"sourceVideoFilename": "Use OpenRouter.mp4", "sourceSrtFilename": "Use OpenRouter.mp4.srt", "startSeconds": 161.02, "endSeconds": 248.68, "displayRange": "02:41–04:08", "buttonLabel": "Review this point at 02:41–02:41"}
+        },
+        {
+          "id": "s6-l3-q2",
+          "type": "single_choice",
+          "prompt": "When using the OpenAI library with OpenRouter, what must be customized?",
+          "options": [
+            {"id": "correct", "text": "The base_url and OpenRouter key", "feedback": "Correct. The base_url and OpenRouter key"},
+            {"id": "w3", "text": "Removing the client", "feedback": "It is still required"},
+            {"id": "w2", "text": "Only the System prompt", "feedback": "That does not change the provider endpoint"},
+            {"id": "w1", "text": "Only the Python filename", "feedback": "That does not change the connection target"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: The base_url and OpenRouter key",
+          "review": {"sourceVideoFilename": "Use OpenRouter.mp4", "sourceSrtFilename": "Use OpenRouter.mp4.srt", "startSeconds": 454.34000000000003, "endSeconds": 569.34, "displayRange": "07:34–09:29", "buttonLabel": "Review this point at 07:34–07:34"}
+        },
+        {
+          "id": "s6-l3-q3",
+          "type": "single_choice",
+          "prompt": "According to the lesson, where should the API key be stored in a local project?",
+          "options": [
+            {"id": "w1", "text": "Inside the user message", "feedback": "That exposes the secret"},
+            {"id": "w2", "text": "In a public repository", "feedback": "That exposes the secret"},
+            {"id": "w3", "text": "In every tool description", "feedback": "The description is sent to the model"},
+            {"id": "correct", "text": "In a .env file outside the shared code", "feedback": "Correct. In a .env file outside the shared code"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: In a .env file outside the shared code",
+          "review": {"sourceVideoFilename": "Use OpenRouter.mp4", "sourceSrtFilename": "Use OpenRouter.mp4.srt", "startSeconds": 116.92, "endSeconds": 248.68, "displayRange": "01:56–04:08", "buttonLabel": "Review this point at 01:56–01:56"}
+        },
+        {
+          "id": "s6-l3-q4",
+          "type": "single_choice",
+          "prompt": "How do you choose the model identifier in the call?",
+          "options": [
+            {"id": "w3", "text": "Use the API key's name", "feedback": "The key is for authentication"},
+            {"id": "correct", "text": "Use the model identifier specified on the provider's page", "feedback": "Correct. Use the model identifier specified on the provider's page"},
+            {"id": "w1", "text": "Use any random short name", "feedback": "It may not be a valid identifier"},
+            {"id": "w2", "text": "Use the project filename", "feedback": "That is not a model identifier"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: Use the model identifier specified on the provider's page",
+          "review": {"sourceVideoFilename": "Use OpenRouter.mp4", "sourceSrtFilename": "Use OpenRouter.mp4.srt", "startSeconds": 587.34, "endSeconds": 675.34, "displayRange": "09:47–11:15", "buttonLabel": "Review this point at 09:47–09:47"}
+        }
+      ],
+      "lessonNumber": "6.3",
+      "displayTitle": "6.3 OpenRouter",
+      "sectionNumber": "6",
+      "sectionTitle": "Agent Tools",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s6-tools-description",
+      "lessonId": null,
+      "title": "Tools Description",
+      "kind": "formative",
+      "sourceVideoFilename": "4 - Tools Description.mp4",
+      "sourceSrtFilename": "4 - Tools Description.mp4.srt",
+      "questions": [
+        {
+          "id": "s6-l4-q1",
+          "type": "single_choice",
+          "prompt": "What are the main components of a tool description?",
+          "options": [
+            {"id": "w3", "text": "Only the expected output", "feedback": "That does not explain the inputs"},
+            {"id": "w1", "text": "Only a name", "feedback": "That does not explain usage or inputs"},
+            {"id": "w2", "text": "Only the complete code", "feedback": "The model needs a structured definition"},
+            {"id": "correct", "text": "The name, description, and parameters", "feedback": "Correct. The name, description, and parameters"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: The name, description, and parameters",
+          "review": {"sourceVideoFilename": "4 - Tools Description.mp4", "sourceSrtFilename": "4 - Tools Description.mp4.srt", "startSeconds": 192.36, "endSeconds": 286.62, "displayRange": "03:12–04:46", "buttonLabel": "Review this point at 03:12–03:12"}
+        },
+        {
+          "id": "s6-l4-q2",
+          "type": "single_choice",
+          "prompt": "What is the role of the description?",
+          "options": [
+            {"id": "correct", "text": "Explaining when to use the tool and what it does", "feedback": "Correct. Explaining when to use the tool and what it does"},
+            {"id": "w3", "text": "Choosing the API endpoint", "feedback": "It is not the connection endpoint"},
+            {"id": "w2", "text": "Storing the key", "feedback": "Do not put secrets in it"},
+            {"id": "w1", "text": "Executing the function", "feedback": "The description is not an implementation"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: Explaining when to use the tool and what it does",
+          "review": {"sourceVideoFilename": "4 - Tools Description.mp4", "sourceSrtFilename": "4 - Tools Description.mp4.srt", "startSeconds": 259.02, "endSeconds": 366.54, "displayRange": "04:19–06:06", "buttonLabel": "Review this point at 04:19–04:19"}
+        },
+        {
+          "id": "s6-l4-q3",
+          "type": "single_choice",
+          "prompt": "What is the benefit of specifying the types of x and y and the required fields?",
+          "options": [
+            {"id": "w3", "text": "Replacing the function", "feedback": "The function is still required"},
+            {"id": "correct", "text": "Clarifying the input structure required by the tool", "feedback": "Correct. Clarifying the input structure required by the tool"},
+            {"id": "w1", "text": "Guaranteeing every calculation result is correct", "feedback": "It does not guarantee the calculation"},
+            {"id": "w2", "text": "Preventing the model call", "feedback": "The definition is used with the call"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: Clarifying the input structure required by the tool",
+          "review": {"sourceVideoFilename": "4 - Tools Description.mp4", "sourceSrtFilename": "4 - Tools Description.mp4.srt", "startSeconds": 366.54, "endSeconds": 503, "displayRange": "06:06–08:23", "buttonLabel": "Review this point at 06:06–06:06"}
+        },
+        {
+          "id": "s6-l4-q4",
+          "type": "single_choice",
+          "prompt": "How do you include more than one tool in a request?",
+          "options": [
+            {"id": "w1", "text": "Write their names in a numeric variable", "feedback": "That does not represent the definitions"},
+            {"id": "w3", "text": "Always use only one tool", "feedback": "You can pass a list"},
+            {"id": "w2", "text": "Send the output instead of the definition", "feedback": "The output comes at a later stage"},
+            {"id": "correct", "text": "Use a list of definitions where each item has type function and a function description", "feedback": "Correct. Use a list of definitions where each item has type function and a function description"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: Use a list of definitions where each item has type function and a function description",
+          "review": {"sourceVideoFilename": "4 - Tools Description.mp4", "sourceSrtFilename": "4 - Tools Description.mp4.srt", "startSeconds": 1543.8, "endSeconds": 1718.8, "displayRange": "25:43–28:38", "buttonLabel": "Review this point at 25:43–25:43"}
+        }
+      ],
+      "lessonNumber": "6.4",
+      "displayTitle": "6.4 Tools Description",
+      "sectionNumber": "6",
+      "sectionTitle": "Agent Tools",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s6-not-that-smart",
+      "lessonId": null,
+      "title": "Not That Smart",
+      "kind": "formative",
+      "sourceVideoFilename": "5 - Stupid AI.mp4",
+      "sourceSrtFilename": "5 - Stupid AI.mp4.srt",
+      "questions": [
+        {
+          "id": "s6-l5-q1",
+          "type": "single_choice",
+          "prompt": "Why do we explain tool usage in the System Prompt?",
+          "options": [
+            {"id": "w3", "text": "To guarantee there will never be an error", "feedback": "Guidance does not guarantee correctness"},
+            {"id": "w1", "text": "So the model executes the code itself", "feedback": "Execution is the application's responsibility"},
+            {"id": "w2", "text": "To hide all inputs", "feedback": "The inputs are required"},
+            {"id": "correct", "text": "To guide the model to choose the appropriate tool", "feedback": "Correct. To guide the model to choose the appropriate tool"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: To guide the model to choose the appropriate tool",
+          "review": {"sourceVideoFilename": "5 - Stupid AI.mp4", "sourceSrtFilename": "5 - Stupid AI.mp4.srt", "startSeconds": 56, "endSeconds": 197, "displayRange": "00:56–03:17", "buttonLabel": "Review this point at 00:56–00:56"}
+        },
+        {
+          "id": "s6-l5-q2",
+          "type": "single_choice",
+          "prompt": "After writing and describing the functions, what step does the lesson mention next?",
+          "options": [
+            {"id": "w1", "text": "Delete the functions", "feedback": "The functions are required"},
+            {"id": "correct", "text": "Collect the definitions in a tools list and prepare the instructions", "feedback": "Correct. Collect the definitions in a tools list and prepare the instructions"},
+            {"id": "w3", "text": "Always change number types to text", "feedback": "That is not always necessary"},
+            {"id": "w2", "text": "Send the result before the request", "feedback": "That order is incorrect"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: Collect the definitions in a tools list and prepare the instructions",
+          "review": {"sourceVideoFilename": "5 - Stupid AI.mp4", "sourceSrtFilename": "5 - Stupid AI.mp4.srt", "startSeconds": 206.44, "endSeconds": 239.34, "displayRange": "03:26–03:59", "buttonLabel": "Review this point at 03:26–03:26"}
+        },
+        {
+          "id": "s6-l5-q3",
+          "type": "single_choice",
+          "prompt": "If the model writes “I will use add tool,” does that prove it executed the tool?",
+          "options": [
+            {"id": "w2", "text": "Yes, if the answer is long", "feedback": "Length does not prove execution"},
+            {"id": "correct", "text": "No, that is a statement about the action, not actual execution", "feedback": "Correct. That is a statement about the action, not actual execution"},
+            {"id": "w1", "text": "Yes, because the name appeared", "feedback": "Mentioning the name is not enough"},
+            {"id": "w3", "text": "Yes, if it is in English", "feedback": "The language does not prove execution"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: No, that is a statement about the action, not actual execution",
+          "review": {"sourceVideoFilename": "5 - Stupid AI.mp4", "sourceSrtFilename": "5 - Stupid AI.mp4.srt", "startSeconds": 343.08, "endSeconds": 409.08, "displayRange": "05:43–06:49", "buttonLabel": "Review this point at 05:43–05:43"}
+        },
+        {
+          "id": "s6-l5-q4",
+          "type": "single_choice",
+          "prompt": "Why is it important to test the tool instead of trusting the model's answer?",
+          "options": [
+            {"id": "w3", "text": "Testing eliminates the need for instructions", "feedback": "Instructions and testing complement each other"},
+            {"id": "correct", "text": "The model may select or describe an action without executing it", "feedback": "Correct. The model may select or describe an action without executing it"},
+            {"id": "w2", "text": "All tools work automatically", "feedback": "They need to be integrated"},
+            {"id": "w1", "text": "All text answers are wrong", "feedback": "They may be correct without any execution"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: The model may select or describe an action without executing it",
+          "review": {"sourceVideoFilename": "5 - Stupid AI.mp4", "sourceSrtFilename": "5 - Stupid AI.mp4.srt", "startSeconds": 439.08, "endSeconds": 574.2, "displayRange": "07:19–09:34", "buttonLabel": "Review this point at 07:19–07:19"}
+        }
+      ],
+      "lessonNumber": "6.5",
+      "displayTitle": "6.5 Not That Smart",
+      "sectionNumber": "6",
+      "sectionTitle": "Agent Tools",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s6-tool-decision",
+      "lessonId": null,
+      "title": "Tool Decision",
+      "kind": "formative",
+      "sourceVideoFilename": "6 - Tool Decision.mp4",
+      "sourceSrtFilename": "6 - Tool Decision.mp4.srt",
+      "questions": [
+        {
+          "id": "s6-l6-q1",
+          "type": "single_choice",
+          "prompt": "What do we add to the model call so it knows which tools are available?",
+          "options": [
+            {"id": "w1", "text": "Only results", "feedback": "Those are results produced after execution"},
+            {"id": "w2", "text": "The Python filename", "feedback": "That does not describe the tools"},
+            {"id": "w3", "text": "A separate key for every function", "feedback": "That is not required in the example"},
+            {"id": "correct", "text": "tools with a list of tool definitions", "feedback": "Correct. tools with a list of tool definitions"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: tools with a list of tool definitions",
+          "review": {"sourceVideoFilename": "6 - Tool Decision.mp4", "sourceSrtFilename": "6 - Tool Decision.mp4.srt", "startSeconds": 115, "endSeconds": 155, "displayRange": "01:55–02:35", "buttonLabel": "Review this point at 01:55–01:55"}
+        },
+        {
+          "id": "s6-l6-q2",
+          "type": "single_choice",
+          "prompt": "In the example, what does finish_reason equal to tool_calls mean?",
+          "options": [
+            {"id": "w3", "text": "The model does not support tools", "feedback": "The request shows that the model requested them"},
+            {"id": "w1", "text": "The tools executed successfully", "feedback": "This is a request, not a result"},
+            {"id": "w2", "text": "All work is complete", "feedback": "Execution still remains"},
+            {"id": "correct", "text": "The model requested one or more tool calls", "feedback": "Correct. The model requested one or more tool calls"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: The model requested one or more tool calls",
+          "review": {"sourceVideoFilename": "6 - Tool Decision.mp4", "sourceSrtFilename": "6 - Tool Decision.mp4.srt", "startSeconds": 183, "endSeconds": 271, "displayRange": "03:03–04:31", "buttonLabel": "Review this point at 03:03–03:03"}
+        },
+        {
+          "id": "s6-l6-q3",
+          "type": "single_choice",
+          "prompt": "What is the role of while not done?",
+          "options": [
+            {"id": "correct", "text": "Continuing the loop as long as it is not done", "feedback": "Correct. Continuing the loop as long as it is not done"},
+            {"id": "w3", "text": "Forcing the model to add two numbers", "feedback": "The loop does not specify the operation"},
+            {"id": "w1", "text": "Always running exactly one iteration", "feedback": "The condition allows repetition"},
+            {"id": "w2", "text": "Deleting previous messages", "feedback": "That is not the loop's function"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: Continuing the loop as long as it is not done",
+          "review": {"sourceVideoFilename": "6 - Tool Decision.mp4", "sourceSrtFilename": "6 - Tool Decision.mp4.srt", "startSeconds": 275, "endSeconds": 319, "displayRange": "04:35–05:19", "buttonLabel": "Review this point at 04:35–04:35"}
+        },
+        {
+          "id": "s6-l6-q4",
+          "type": "single_choice",
+          "prompt": "Where can we find the tool requests themselves?",
+          "options": [
+            {"id": "w2", "text": "The model name", "feedback": "That is not the request list"},
+            {"id": "correct", "text": "message.tool_calls", "feedback": "Correct. message.tool_calls"},
+            {"id": "w1", "text": "Only message.content", "feedback": "The text differs from the structured requests"},
+            {"id": "w3", "text": "base_url", "feedback": "That is a connection endpoint"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: message.tool_calls",
+          "review": {"sourceVideoFilename": "6 - Tool Decision.mp4", "sourceSrtFilename": "6 - Tool Decision.mp4.srt", "startSeconds": 1067.6, "endSeconds": 1182.6, "displayRange": "17:47–19:42", "buttonLabel": "Review this point at 17:47–17:47"}
+        }
+      ],
+      "lessonNumber": "6.6",
+      "displayTitle": "6.6 Tool Decision",
+      "sectionNumber": "6",
+      "sectionTitle": "Agent Tools",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s6-tool-calling",
+      "lessonId": null,
+      "title": "Tool Calling",
+      "kind": "formative",
+      "sourceVideoFilename": "7 - Tool Calling.mp4",
+      "sourceSrtFilename": "7 - Tool Calling.mp4.srt",
+      "questions": [
+        {
+          "id": "s6-l7-q1",
+          "type": "single_choice",
+          "prompt": "Why do we loop over tool_calls?",
+          "options": [
+            {"id": "w1", "text": "Because every response contains exactly one tool", "feedback": "It may contain more than one"},
+            {"id": "w2", "text": "To retrain the model", "feedback": "No training happens here"},
+            {"id": "correct", "text": "Because the response may contain more than one tool request", "feedback": "Correct. The response may contain more than one tool request"},
+            {"id": "w3", "text": "To delete the results", "feedback": "The goal is to execute the requests"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: The response may contain more than one tool request",
+          "review": {"sourceVideoFilename": "7 - Tool Calling.mp4", "sourceSrtFilename": "7 - Tool Calling.mp4.srt", "startSeconds": 60.5, "endSeconds": 126.5, "displayRange": "01:00–02:06", "buttonLabel": "Review this point at 01:00–01:00"}
+        },
+        {
+          "id": "s6-l7-q2",
+          "type": "single_choice",
+          "prompt": "What does json.loads do to arguments?",
+          "options": [
+            {"id": "correct", "text": "Converts JSON text into usable data", "feedback": "Correct. Converts JSON text into usable data"},
+            {"id": "w1", "text": "Converts data into text", "feedback": "That is what dumps does"},
+            {"id": "w2", "text": "Executes the function automatically", "feedback": "Parsing is not execution"},
+            {"id": "w3", "text": "Creates an API key", "feedback": "That is unrelated"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: Converts JSON text into usable data",
+          "review": {"sourceVideoFilename": "7 - Tool Calling.mp4", "sourceSrtFilename": "7 - Tool Calling.mp4.srt", "startSeconds": 154.5, "endSeconds": 208.5, "displayRange": "02:34–03:28", "buttonLabel": "Review this point at 02:34–02:34"}
+        },
+        {
+          "id": "s6-l7-q3",
+          "type": "single_choice",
+          "prompt": "After extracting the name and inputs, what does the application do?",
+          "options": [
+            {"id": "w2", "text": "Redefines the model", "feedback": "That is not required"},
+            {"id": "w3", "text": "Uses every function at random", "feedback": "It chooses the matching function"},
+            {"id": "w1", "text": "Sends only the function name to the user", "feedback": "That does not complete execution"},
+            {"id": "correct", "text": "Calls the matching function and collects its result", "feedback": "Correct. Calls the matching function and collects its result"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: Calls the matching function and collects its result",
+          "review": {"sourceVideoFilename": "7 - Tool Calling.mp4", "sourceSrtFilename": "7 - Tool Calling.mp4.srt", "startSeconds": 208.5, "endSeconds": 307.5, "displayRange": "03:28–05:07", "buttonLabel": "Review this point at 03:28–03:28"}
+        },
+        {
+          "id": "s6-l7-q4",
+          "type": "single_choice",
+          "prompt": "Why do we link a tool message to the tool_call_id?",
+          "options": [
+            {"id": "w3", "text": "To delete the conversation history", "feedback": "The result is added to the history"},
+            {"id": "w1", "text": "To change the model name", "feedback": "That is unrelated"},
+            {"id": "w2", "text": "To store the password", "feedback": "It is not a secret"},
+            {"id": "correct", "text": "To associate the result with the correct tool request", "feedback": "Correct. To associate the result with the correct tool request"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: To associate the result with the correct tool request",
+          "review": {"sourceVideoFilename": "7 - Tool Calling.mp4", "sourceSrtFilename": "7 - Tool Calling.mp4.srt", "startSeconds": 307.5, "endSeconds": 487.5, "displayRange": "05:07–08:07", "buttonLabel": "Review this point at 05:07–05:07"}
+        }
+      ],
+      "lessonNumber": "6.7",
+      "displayTitle": "6.7 Tool Calling",
+      "sectionNumber": "6",
+      "sectionTitle": "Agent Tools",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    },
+    {
+      "quizId": "s6-push-notification",
+      "lessonId": null,
+      "title": "Push Notification Project",
+      "kind": "formative",
+      "sourceVideoFilename": "Push Notification.mp4",
+      "sourceSrtFilename": "Push Notification.mp4.srt",
+      "questions": [
+        {
+          "id": "s6-l8-q1",
+          "type": "single_choice",
+          "prompt": "What is the purpose of the two tools in the Chat with CV project?",
+          "options": [
+            {"id": "w2", "text": "Hiring employees automatically", "feedback": "The project is a communication assistant"},
+            {"id": "correct", "text": "Recording interested users' details and unanswered questions", "feedback": "Correct. Recording interested users' details and unanswered questions"},
+            {"id": "w1", "text": "Editing the CV automatically", "feedback": "That is not the goal"},
+            {"id": "w3", "text": "Publishing the CV online", "feedback": "That is not required"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: Recording interested users' details and unanswered questions",
+          "review": {"sourceVideoFilename": "Push Notification.mp4", "sourceSrtFilename": "Push Notification.mp4.srt", "startSeconds": 48, "endSeconds": 83, "displayRange": "00:48–01:23", "buttonLabel": "Review this point at 00:48–00:48"}
+        },
+        {
+          "id": "s6-l8-q2",
+          "type": "single_choice",
+          "prompt": "According to the lesson, what data is required to connect to Pushover?",
+          "options": [
+            {"id": "correct", "text": "A user key and application token", "feedback": "Correct. A user key and application token"},
+            {"id": "w2", "text": "Only an OpenRouter key", "feedback": "That belongs to a different provider"},
+            {"id": "w1", "text": "Only the username", "feedback": "That is not enough"},
+            {"id": "w3", "text": "Only the question title", "feedback": "That is not an API credential"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: A user key and application token",
+          "review": {"sourceVideoFilename": "Push Notification.mp4", "sourceSrtFilename": "Push Notification.mp4.srt", "startSeconds": 190, "endSeconds": 304, "displayRange": "03:10–05:04", "buttonLabel": "Review this point at 03:10–03:10"}
+        },
+        {
+          "id": "s6-l8-q3",
+          "type": "single_choice",
+          "prompt": "Why use record_user_details and record_unknown_question instead of giving the model a general push tool?",
+          "options": [
+            {"id": "w1", "text": "So the model performs the network request itself", "feedback": "The application executes it"},
+            {"id": "w2", "text": "So every message sends a notification", "feedback": "The goal is to handle specific cases"},
+            {"id": "correct", "text": "To define the use cases and inputs for each action", "feedback": "Correct. To define the use cases and inputs for each action"},
+            {"id": "w3", "text": "To eliminate tool descriptions", "feedback": "The description is essential"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: To define the use cases and inputs for each action",
+          "review": {"sourceVideoFilename": "Push Notification.mp4", "sourceSrtFilename": "Push Notification.mp4.srt", "startSeconds": 930.12, "endSeconds": 1108.12, "displayRange": "15:30–18:28", "buttonLabel": "Review this point at 15:30–15:30"}
+        },
+        {
+          "id": "s6-l8-q4",
+          "type": "single_choice",
+          "prompt": "What should the assistant do if it cannot find an answer in the CV?",
+          "options": [
+            {"id": "correct", "text": "Use the tool for recording an unknown question as instructed", "feedback": "Correct. Use the tool for recording an unknown question as instructed"},
+            {"id": "w3", "text": "Change the CV", "feedback": "That is not required"},
+            {"id": "w1", "text": "Invent an answer", "feedback": "That is a hallucination"},
+            {"id": "w2", "text": "Use the interested-user tool when no interest was expressed", "feedback": "That is a different use case"}
+          ],
+          "correctOptionId": "correct",
+          "explanation": "Correct answer: Use the tool for recording an unknown question as instructed",
+          "review": {"sourceVideoFilename": "Push Notification.mp4", "sourceSrtFilename": "Push Notification.mp4.srt", "startSeconds": 1478.12, "endSeconds": 1582.12, "displayRange": "24:38–26:22", "buttonLabel": "Review this point at 24:38–24:38"}
+        }
+      ],
+      "lessonNumber": "6.8",
+      "displayTitle": "6.8 Push Notification Project",
+      "sectionNumber": "6",
+      "sectionTitle": "Agent Tools",
+      "enabled": true,
+      "mappingStatus": "website_labels_matched"
+    }
+  ]
+}
