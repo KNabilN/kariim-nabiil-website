@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
+  ArrowDown,
+  ArrowUp,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
@@ -412,8 +414,26 @@ export function CourseContentEditor() {
     setBusy(false);
   };
 
-  const addLecture = async (chapterId: string) => {
+  const persistLessonOrder = async (orderedLessons: Lesson[]) => {
+    const results = await Promise.all(
+      orderedLessons.map((lesson, index) =>
+        supabase
+          .from("course_lessons")
+          .update({ order_index: index } as never)
+          .eq("id", lesson.id),
+      ),
+    );
+    return results.find((result) => result.error)?.error ?? null;
+  };
+
+  const addLecture = async (chapterId: string, afterLessonId?: string) => {
     const existing = lessonsByChapter.get(chapterId) || [];
+    let insertAt = existing.length;
+    if (afterLessonId) {
+      const afterIndex = existing.findIndex((lesson) => lesson.id === afterLessonId);
+      insertAt = afterIndex >= 0 ? afterIndex + 1 : existing.length;
+    }
+
     setBusy(true);
     const { data, error } = await supabase
       .from("course_lessons")
@@ -422,7 +442,7 @@ export function CourseContentEditor() {
         title: locale === "ar" ? "محاضرة جديدة" : "New lecture",
         description: null,
         video_url: null,
-        order_index: existing.length,
+        order_index: insertAt,
         is_published: true,
         is_preview: false,
       })
@@ -431,10 +451,20 @@ export function CourseContentEditor() {
     if (error) {
       toast({ title: "Lecture could not be added", description: error.message, variant: "destructive" });
     } else if (data) {
+      const created = {
+        ...(data as Lesson),
+        is_preview: Boolean((data as Lesson).is_preview),
+      };
+      const reordered = [...existing];
+      reordered.splice(insertAt, 0, created);
+      const orderError = await persistLessonOrder(reordered);
+      if (orderError) {
+        toast({ title: "Lecture order could not be updated", description: orderError.message, variant: "destructive" });
+      }
       await fetchAll(selectedCourseId, { silent: true });
-      setExpandedLessonId(data.id);
+      setExpandedLessonId(created.id);
       setLessonDraft({
-        title: data.title,
+        title: created.title,
         description: "",
         video_url: "",
         is_published: true,
@@ -445,8 +475,37 @@ export function CourseContentEditor() {
     setBusy(false);
   };
 
+  const moveLectureTo = async (chapterId: string, lessonId: string, toIndex: number) => {
+    const list = [...(lessonsByChapter.get(chapterId) || [])];
+    const fromIndex = list.findIndex((lesson) => lesson.id === lessonId);
+    if (fromIndex < 0 || toIndex < 0 || toIndex >= list.length || fromIndex === toIndex) return;
+
+    const [item] = list.splice(fromIndex, 1);
+    list.splice(toIndex, 0, item);
+
+    setBusy(true);
+    const error = await persistLessonOrder(list);
+    if (error) {
+      toast({ title: "Lecture could not be moved", description: error.message, variant: "destructive" });
+    } else {
+      setLessons((prev) => {
+        const other = prev.filter((lesson) => lesson.chapter_id !== chapterId);
+        return [...other, ...list.map((lesson, index) => ({ ...lesson, order_index: index }))];
+      });
+    }
+    setBusy(false);
+  };
+
+  const moveLecture = async (chapterId: string, lessonId: string, direction: -1 | 1) => {
+    const list = lessonsByChapter.get(chapterId) || [];
+    const fromIndex = list.findIndex((lesson) => lesson.id === lessonId);
+    if (fromIndex < 0) return;
+    await moveLectureTo(chapterId, lessonId, fromIndex + direction);
+  };
+
   const deleteLecture = async (lessonId: string) => {
     if (!window.confirm(t.admin.confirmDelete)) return;
+    const lesson = lessons.find((item) => item.id === lessonId);
     setBusy(true);
     const { error } = await supabase.from("course_lessons").delete().eq("id", lessonId);
     if (error) toast({ title: "Lecture could not be deleted", description: error.message, variant: "destructive" });
@@ -455,6 +514,10 @@ export function CourseContentEditor() {
         setExpandedLessonId(null);
         setLessonDraft(null);
         setLessonDirty(false);
+      }
+      if (lesson) {
+        const remaining = (lessonsByChapter.get(lesson.chapter_id) || []).filter((item) => item.id !== lessonId);
+        await persistLessonOrder(remaining);
       }
       await fetchAll(selectedCourseId, { silent: true });
     }
@@ -715,55 +778,83 @@ export function CourseContentEditor() {
                   {sectionLessons.map((lesson, lectureIndex) => {
                     const open = expandedLessonId === lesson.id;
                     const ready = Boolean(lesson.video_url) || lesson.is_published;
+                    const canMoveUp = lectureIndex > 0;
+                    const canMoveDown = lectureIndex < sectionLessons.length - 1;
                     return (
                       <div
                         key={lesson.id}
                         className="border border-[#d1d2e0] border-b-0 first:rounded-t-md last:rounded-b-md last:border-b"
                       >
-                        <button
-                          type="button"
-                          onClick={() => openLesson(lesson)}
-                          className="flex w-full items-center gap-3 px-3 py-3 text-start hover:bg-[#f7f9fa]"
-                        >
-                          {ready ? (
-                            <CheckCircle2 className="h-5 w-5 shrink-0 text-[#1e6055]" />
-                          ) : (
-                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#6a6f73] text-[10px] text-[#6a6f73]">
-                              {lectureIndex + 1}
-                            </span>
-                          )}
-                          <span className="text-sm font-semibold text-[#2d2f31]">
-                            {locale === "ar" ? `محاضرة ${lectureIndex + 1}:` : `Lecture ${lectureIndex + 1}:`}
-                          </span>
-                          <PlayCircle className="h-4 w-4 shrink-0 text-[#6a6f73]" />
-                          <span className="min-w-0 flex-1 truncate text-sm text-[#2d2f31]">{lesson.title}</span>
-                          <span
-                            className={cn(
-                              "rounded border px-2 py-0.5 text-[11px] font-semibold",
-                              lesson.is_published
-                                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700"
-                                : "border-border bg-muted text-muted-foreground",
-                            )}
+                        <div className="flex items-stretch hover:bg-[#f7f9fa]">
+                          <div className="flex shrink-0 flex-col border-e border-[#d1d2e0]">
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon"
+                              className="h-1/2 min-h-8 rounded-none"
+                              disabled={busy || !canMoveUp}
+                              aria-label={locale === "ar" ? "تحريك لأعلى" : "Move up"}
+                              onClick={() => void moveLecture(chapter.id, lesson.id, -1)}
+                            >
+                              <ArrowUp className="h-3.5 w-3.5" />
+                            </Button>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon"
+                              className="h-1/2 min-h-8 rounded-none"
+                              disabled={busy || !canMoveDown}
+                              aria-label={locale === "ar" ? "تحريك لأسفل" : "Move down"}
+                              onClick={() => void moveLecture(chapter.id, lesson.id, 1)}
+                            >
+                              <ArrowDown className="h-3.5 w-3.5" />
+                            </Button>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => openLesson(lesson)}
+                            className="flex min-w-0 flex-1 items-center gap-3 px-3 py-3 text-start"
                           >
-                            {lesson.is_published
-                              ? locale === "ar"
-                                ? "منشور"
-                                : "Published"
-                              : locale === "ar"
-                                ? "مسودة"
-                                : "Draft"}
-                          </span>
-                          {lesson.is_preview && (
-                            <span className="rounded border border-[#a435f0]/30 bg-[#a435f0]/10 px-2 py-0.5 text-[11px] font-semibold text-[#5624d0]">
-                              {locale === "ar" ? "بريفيو" : "Preview"}
+                            {ready ? (
+                              <CheckCircle2 className="h-5 w-5 shrink-0 text-[#1e6055]" />
+                            ) : (
+                              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#6a6f73] text-[10px] text-[#6a6f73]">
+                                {lectureIndex + 1}
+                              </span>
+                            )}
+                            <span className="text-sm font-semibold text-[#2d2f31]">
+                              {locale === "ar" ? `محاضرة ${lectureIndex + 1}:` : `Lecture ${lectureIndex + 1}:`}
                             </span>
-                          )}
-                          {open ? (
-                            <ChevronDown className="h-4 w-4 shrink-0 text-[#6a6f73]" />
-                          ) : (
-                            <ChevronRight className="h-4 w-4 shrink-0 text-[#6a6f73]" />
-                          )}
-                        </button>
+                            <PlayCircle className="h-4 w-4 shrink-0 text-[#6a6f73]" />
+                            <span className="min-w-0 flex-1 truncate text-sm text-[#2d2f31]">{lesson.title}</span>
+                            <span
+                              className={cn(
+                                "rounded border px-2 py-0.5 text-[11px] font-semibold",
+                                lesson.is_published
+                                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700"
+                                  : "border-border bg-muted text-muted-foreground",
+                              )}
+                            >
+                              {lesson.is_published
+                                ? locale === "ar"
+                                  ? "منشور"
+                                  : "Published"
+                                : locale === "ar"
+                                  ? "مسودة"
+                                  : "Draft"}
+                            </span>
+                            {lesson.is_preview && (
+                              <span className="rounded border border-[#a435f0]/30 bg-[#a435f0]/10 px-2 py-0.5 text-[11px] font-semibold text-[#5624d0]">
+                                {locale === "ar" ? "بريفيو" : "Preview"}
+                              </span>
+                            )}
+                            {open ? (
+                              <ChevronDown className="h-4 w-4 shrink-0 text-[#6a6f73]" />
+                            ) : (
+                              <ChevronRight className="h-4 w-4 shrink-0 text-[#6a6f73]" />
+                            )}
+                          </button>
+                        </div>
 
                         {open && lessonDraft && (
                           <div className="space-y-4 border-t border-[#d1d2e0] bg-[#f7f9fa] p-4">
@@ -797,6 +888,29 @@ export function CourseContentEditor() {
                                   placeholder={locale === "ar" ? "ملاحظات اختيارية" : "Optional lecture notes"}
                                 />
                               </div>
+                              <div>
+                                <Label>{locale === "ar" ? "الموضع في القسم" : "Position in section"}</Label>
+                                <select
+                                  aria-label={locale === "ar" ? "موضع المحاضرة" : "Lecture position"}
+                                  className="mt-1 flex h-10 w-full rounded-md border border-input bg-white px-3 py-2 text-sm"
+                                  value={lectureIndex}
+                                  disabled={busy || sectionLessons.length < 2}
+                                  onChange={(event) =>
+                                    void moveLectureTo(chapter.id, lesson.id, Number(event.target.value))
+                                  }
+                                >
+                                  {sectionLessons.map((item, index) => (
+                                    <option key={item.id} value={index}>
+                                      {locale === "ar" ? `محاضرة ${index + 1}` : `Lecture ${index + 1}`}
+                                      {item.id === lesson.id
+                                        ? locale === "ar"
+                                          ? " (الحالي)"
+                                          : " (current)"
+                                        : ""}
+                                    </option>
+                                  ))}
+                                </select>
+                              </div>
                             </div>
 
                             <div className="flex flex-col gap-2 sm:flex-row sm:gap-6">
@@ -823,10 +937,22 @@ export function CourseContentEditor() {
                             <LessonResourcesPanel lessonId={lesson.id} chapterId={chapter.id} />
 
                             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#d1d2e0] pt-3">
-                              <Button type="button" variant="ghost" size="sm" onClick={() => void deleteLecture(lesson.id)}>
-                                <Trash2 className="me-1 h-4 w-4 text-destructive" />
-                                {t.admin.delete}
-                              </Button>
+                              <div className="flex flex-wrap gap-2">
+                                <Button type="button" variant="ghost" size="sm" onClick={() => void deleteLecture(lesson.id)}>
+                                  <Trash2 className="me-1 h-4 w-4 text-destructive" />
+                                  {t.admin.delete}
+                                </Button>
+                                <Button
+                                  type="button"
+                                  variant="outline"
+                                  size="sm"
+                                  disabled={busy}
+                                  onClick={() => void addLecture(chapter.id, lesson.id)}
+                                >
+                                  <Plus className="me-1 h-4 w-4" />
+                                  {locale === "ar" ? "إضافة محاضرة بعدها" : "Add lecture after"}
+                                </Button>
+                              </div>
                               <div className="flex gap-2">
                                 <Button
                                   type="button"
