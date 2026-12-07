@@ -5,13 +5,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { getDeviceFingerprint, getDeviceName, MAX_STUDENT_DEVICES } from "@/lib/deviceFingerprint";
+import { provisionStudentAuth } from "@/lib/studentAuth";
 import {
-  hasUsableAccessToken,
   readStudentSession,
   writeStudentSession,
   type StudentSession,
 } from "@/lib/studentSession";
-import { withAccessToken } from "@/lib/studentAccessToken";
 import StudentDevicesPanel from "@/components/course/StudentDevicesPanel";
 import { toast } from "@/hooks/use-toast";
 import { Loader2, ShieldAlert, Mail, ArrowLeft, ArrowRight } from "lucide-react";
@@ -25,6 +24,7 @@ const DeviceGate = ({ onAccess }: DeviceGateProps) => {
   const { t, dir, locale } = useLanguage();
   const copy = t.course.learn.device;
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [restoring, setRestoring] = useState(true);
   const [error, setError] = useState("");
@@ -33,8 +33,11 @@ const DeviceGate = ({ onAccess }: DeviceGateProps) => {
   useEffect(() => {
     let mounted = true;
     const restore = async () => {
-      const saved = readStudentSession();
-      if (!saved) {
+      const {
+        data: { session: authSession },
+      } = await supabase.auth.getSession();
+
+      if (!authSession?.user) {
         if (mounted) setRestoring(false);
         return;
       }
@@ -42,31 +45,23 @@ const DeviceGate = ({ onAccess }: DeviceGateProps) => {
       const { data: student } = await supabase
         .from("course_students")
         .select("id, email, full_name, is_active")
-        .eq("id", saved.id)
+        .eq("auth_user_id", authSession.user.id)
         .maybeSingle();
 
       if (!mounted) return;
 
       if (student?.is_active) {
-        let session: StudentSession = {
+        const session: StudentSession = {
           id: student.id,
           email: student.email,
-          fullName: student.full_name || saved.fullName || "",
-          accessToken: saved.accessToken,
-          accessTokenExpiresAt: saved.accessTokenExpiresAt,
+          fullName: student.full_name || readStudentSession()?.fullName || "",
         };
-        try {
-          if (!hasUsableAccessToken(session)) {
-            session = await withAccessToken(session);
-          }
-        } catch {
-          // Fall through without quiz token; learn page still works for video/progress.
-        }
         writeStudentSession(session);
         onAccess(session);
         return;
       }
 
+      await supabase.auth.signOut();
       setRestoring(false);
     };
     void restore();
@@ -75,73 +70,116 @@ const DeviceGate = ({ onAccess }: DeviceGateProps) => {
     };
   }, [onAccess]);
 
+  const registerDevice = async (studentId: string) => {
+    const fingerprint = getDeviceFingerprint();
+    const deviceName = getDeviceName();
+
+    const { data: devices, error: devicesError } = await supabase
+      .from("student_devices")
+      .select("id, device_fingerprint")
+      .eq("student_id", studentId);
+
+    if (devicesError) throw devicesError;
+
+    const existingDevice = devices?.find((d) => d.device_fingerprint === fingerprint);
+
+    if (!existingDevice) {
+      if (devices && devices.length >= MAX_STUDENT_DEVICES) {
+        setBlockedStudentId(studentId);
+        setError(copy.deviceLimit.replace("{count}", String(MAX_STUDENT_DEVICES)));
+        return false;
+      }
+      const { error: insertError } = await supabase.from("student_devices").insert({
+        student_id: studentId,
+        device_fingerprint: fingerprint,
+        device_name: deviceName,
+      });
+      if (insertError) throw insertError;
+    } else {
+      const { error: updateError } = await supabase
+        .from("student_devices")
+        .update({ last_seen_at: new Date().toISOString() })
+        .eq("id", existingDevice.id);
+      if (updateError) throw updateError;
+    }
+    return true;
+  };
+
+  const loadStudentAfterAuth = async (authUserId: string) => {
+    const { data: student, error: fetchErr } = await supabase
+      .from("course_students")
+      .select("id, email, full_name, is_active")
+      .eq("auth_user_id", authUserId)
+      .maybeSingle();
+
+    if (fetchErr) throw fetchErr;
+    if (!student) {
+      setError(copy.emailNotRegistered);
+      await supabase.auth.signOut();
+      return null;
+    }
+    if (!student.is_active) {
+      setError(copy.accessDeactivated);
+      await supabase.auth.signOut();
+      return null;
+    }
+    return student;
+  };
+
+  const signInWithPassword = async (emailValue: string, passwordValue: string) => {
+    return supabase.auth.signInWithPassword({
+      email: emailValue,
+      password: passwordValue,
+    });
+  };
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError("");
     setBlockedStudentId(null);
 
+    const emailValue = email.trim().toLowerCase();
+    const passwordValue = password;
+
     try {
-      const { data: student, error: fetchErr } = await supabase
-        .from("course_students")
-        .select("id, email, full_name, is_active")
-        .eq("email", email.trim().toLowerCase())
-        .maybeSingle();
+      let { data: authData, error: authError } = await signInWithPassword(emailValue, passwordValue);
 
-      if (fetchErr) throw fetchErr;
-      if (!student) {
-        setError(copy.emailNotRegistered);
-        return;
-      }
-      if (!student.is_active) {
-        setError(copy.accessDeactivated);
-        return;
-      }
-
-      const fingerprint = getDeviceFingerprint();
-      const deviceName = getDeviceName();
-
-      const { data: devices } = await supabase
-        .from("student_devices")
-        .select("id, device_fingerprint")
-        .eq("student_id", student.id);
-
-      const existingDevice = devices?.find((d) => d.device_fingerprint === fingerprint);
-
-      if (!existingDevice) {
-        if (devices && devices.length >= MAX_STUDENT_DEVICES) {
-          setBlockedStudentId(student.id);
-          setError(
-            copy.deviceLimit.replace("{count}", String(MAX_STUDENT_DEVICES)),
-          );
+      // First-time students: provision auth user (default password 123456) then retry once.
+      if (authError) {
+        const provision = await provisionStudentAuth(emailValue);
+        if (provision.error) {
+          setError(provision.error);
           return;
         }
-        await supabase.from("student_devices").insert({
-          student_id: student.id,
-          device_fingerprint: fingerprint,
-          device_name: deviceName,
-        });
-      } else {
-        await supabase
-          .from("student_devices")
-          .update({ last_seen_at: new Date().toISOString() })
-          .eq("id", existingDevice.id);
+        const retry = await signInWithPassword(emailValue, passwordValue);
+        authData = retry.data;
+        authError = retry.error;
+        if (authError && !provision.created) {
+          setError(copy.existingAccountWrongPassword);
+          return;
+        }
       }
 
-      let session: StudentSession = {
+      if (authError || !authData.user) {
+        setError(authError?.message || copy.wrongPassword);
+        return;
+      }
+
+      const student = await loadStudentAfterAuth(authData.user.id);
+      if (!student) return;
+
+      const ok = await registerDevice(student.id);
+      if (!ok) {
+        await supabase.auth.signOut();
+        return;
+      }
+
+      const session: StudentSession = {
         id: student.id,
         email: student.email,
         fullName: student.full_name || "",
       };
-      try {
-        session = await withAccessToken(session);
-      } catch (tokenErr) {
-        toast({
-          title: copy.limitedQuizAccess,
-          description: tokenErr instanceof Error ? tokenErr.message : copy.tokenFailed,
-          variant: "destructive",
-        });
-      }
       writeStudentSession(session);
       onAccess(session);
     } catch (err: unknown) {
@@ -197,7 +235,28 @@ const DeviceGate = ({ onAccess }: DeviceGateProps) => {
               required
               placeholder={copy.emailPlaceholder}
               className="mt-1"
+              autoComplete="email"
             />
+          </div>
+
+          <div>
+            <Label htmlFor="student-password">{copy.password}</Label>
+            <Input
+              id="student-password"
+              type="password"
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                setBlockedStudentId(null);
+                setError("");
+              }}
+              required
+              placeholder={copy.passwordPlaceholder}
+              className="mt-1"
+              autoComplete="current-password"
+              minLength={6}
+            />
+            <p className="mt-1.5 text-xs text-muted-foreground">{copy.defaultPasswordHint}</p>
           </div>
 
           {error && (

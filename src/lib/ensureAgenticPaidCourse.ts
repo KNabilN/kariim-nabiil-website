@@ -13,13 +13,10 @@ export type EnsuredPaidCourse = {
   slug: string | null;
 };
 
-function isMissingSlugColumn(message?: string) {
-  return /column .*slug.* does not exist|Could not find the .*slug/i.test(message || "");
-}
-
 /**
  * Ensures the public Agentic course exists as an LMS paid_courses row
  * so it appears in Admin → Course Content.
+ * Resolves by slug only (never by title) to avoid duplicate course rows.
  */
 export async function ensureAgenticPaidCourse(): Promise<EnsuredPaidCourse | null> {
   const bySlug = await supabase
@@ -32,54 +29,13 @@ export async function ensureAgenticPaidCourse(): Promise<EnsuredPaidCourse | nul
     return bySlug.data;
   }
 
-  const slugMissing = isMissingSlugColumn(bySlug.error?.message);
-
-  // Match an existing course by title if slug isn't set / column missing
-  if (slugMissing) {
-    const byTitle = await supabase
-      .from("paid_courses")
-      .select("id, title, price, currency")
-      .ilike("title", "%Agentic AI Engineering%")
-      .limit(1)
-      .maybeSingle();
-
-    if (byTitle.data) {
-      return { ...byTitle.data, slug: null };
-    }
-
-    const { data: created, error: insertError } = await supabase
-      .from("paid_courses")
-      .insert({
-        title: AGENTIC_COURSE_TITLE,
-        price: AGENTIC_COURSE_PRICE,
-        currency: AGENTIC_COURSE_CURRENCY,
-        is_active: true,
-      })
-      .select("id, title, price, currency")
-      .single();
-
-    if (insertError || !created) {
-      console.warn("ensureAgenticPaidCourse insert:", insertError?.message);
-      return null;
-    }
-    return { ...created, slug: null };
+  if (bySlug.error && !/slug/i.test(bySlug.error.message || "")) {
+    console.warn("ensureAgenticPaidCourse lookup:", bySlug.error.message);
+    return null;
   }
 
-  const byTitle = await supabase
-    .from("paid_courses")
-    .select("id, title, price, currency, slug")
-    .ilike("title", "%Agentic AI Engineering%")
-    .limit(1)
-    .maybeSingle();
-
-  if (byTitle.data) {
-    if (!byTitle.data.slug) {
-      await supabase.from("paid_courses").update({ slug: AGENTIC_COURSE_SLUG }).eq("id", byTitle.data.id);
-      return { ...byTitle.data, slug: AGENTIC_COURSE_SLUG };
-    }
-    return byTitle.data;
-  }
-
+  // No slug match (or slug column missing): create once. Unique slug index
+  // prevents racing inserts from creating duplicates once the migration is applied.
   const { data: created, error: insertError } = await supabase
     .from("paid_courses")
     .insert({
@@ -93,6 +49,13 @@ export async function ensureAgenticPaidCourse(): Promise<EnsuredPaidCourse | nul
     .single();
 
   if (insertError || !created) {
+    // Likely unique-slug race: re-read by slug.
+    const retry = await supabase
+      .from("paid_courses")
+      .select("id, title, price, currency, slug")
+      .eq("slug", AGENTIC_COURSE_SLUG)
+      .maybeSingle();
+    if (retry.data) return retry.data;
     console.warn("ensureAgenticPaidCourse insert:", insertError?.message);
     return null;
   }

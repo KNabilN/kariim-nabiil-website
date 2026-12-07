@@ -80,7 +80,7 @@ const StudentDevicesPanel = ({ studentId, compact = false, onChanged, className 
     setRemovingId(null);
 
     if (isCurrent) {
-      clearStudentSession();
+      await clearStudentSession();
     } else {
       toast({ title: "Device signed out", description: `${device.device_name} was removed.` });
     }

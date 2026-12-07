@@ -171,11 +171,11 @@ export function isQuizBackendUnavailable(error: unknown): boolean {
   return (
     code === "PGRST202" ||
     message.includes("Could not find the function") ||
-    message.includes("issue_student_access_token") ||
     message.includes("get_quiz_progress") ||
     message.includes("submit_quiz_answer") ||
     message.includes("start_quiz_attempt") ||
     message.includes("timed out") ||
-    message.includes("Missing student access token")
+    message.includes("JWT") ||
+    message.includes("not authenticated")
   );
 }

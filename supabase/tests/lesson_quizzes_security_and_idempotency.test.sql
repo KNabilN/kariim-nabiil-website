@@ -1,38 +1,79 @@
--- pgTAP: ownership tokens, auth-before-cache, bound idempotency, read isolation, concurrency.
+-- pgTAP: auth.uid ownership, auth-before-cache, bound idempotency, read isolation, concurrency.
 -- Run: npx supabase test db
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
-SELECT plan(22);
+SELECT plan(20);
 
 CREATE TEMP TABLE quiz_test_ctx (
   course_id uuid,
   student_a uuid,
   student_b uuid,
-  fingerprint_a text,
-  fingerprint_b text,
-  token_a text,
-  token_b text
+  auth_a uuid,
+  auth_b uuid
 );
+
+-- Sets JWT claims so auth.uid() resolves. Does not change DB role
+-- (SECURITY DEFINER quiz RPCs run as owner and only need the claim).
+CREATE OR REPLACE FUNCTION pg_temp.as_user(p_uid uuid)
+RETURNS integer
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  IF p_uid IS NULL THEN
+    PERFORM set_config('request.jwt.claims', '', true);
+    PERFORM set_config('request.jwt.claim.sub', '', true);
+  ELSE
+    PERFORM set_config(
+      'request.jwt.claims',
+      json_build_object('sub', p_uid::text, 'role', 'authenticated')::text,
+      true
+    );
+    PERFORM set_config('request.jwt.claim.sub', p_uid::text, true);
+  END IF;
+  RETURN 1;
+END;
+$$;
 
 DO $$
 DECLARE
   v_course uuid;
   v_a uuid;
   v_b uuid;
-  v_token_a jsonb;
-  v_token_b jsonb;
+  v_auth_a uuid := gen_random_uuid();
+  v_auth_b uuid := gen_random_uuid();
 BEGIN
+  INSERT INTO auth.users (
+    instance_id, id, aud, role, email, encrypted_password,
+    email_confirmed_at, raw_app_meta_data, raw_user_meta_data,
+    created_at, updated_at, confirmation_token, email_change,
+    email_change_token_new, recovery_token
+  ) VALUES
+    (
+      '00000000-0000-0000-0000-000000000000', v_auth_a,
+      'authenticated', 'authenticated', 'quiz-student-a@example.com',
+      crypt('123456', gen_salt('bf')), now(),
+      '{"provider":"email","providers":["email"]}'::jsonb, '{}'::jsonb,
+      now(), now(), '', '', '', ''
+    ),
+    (
+      '00000000-0000-0000-0000-000000000000', v_auth_b,
+      'authenticated', 'authenticated', 'quiz-student-b@example.com',
+      crypt('123456', gen_salt('bf')), now(),
+      '{"provider":"email","providers":["email"]}'::jsonb, '{}'::jsonb,
+      now(), now(), '', '', '', ''
+    );
+
   INSERT INTO public.paid_courses (title, price, currency, is_active, slug)
   VALUES ('Quiz Test Course', 0, 'EGP', true, 'quiz-test-course-' || gen_random_uuid()::text)
   RETURNING id INTO v_course;
 
-  INSERT INTO public.course_students (email, full_name, is_active)
-  VALUES ('quiz-student-a@example.com', 'Student A', true)
+  INSERT INTO public.course_students (email, full_name, is_active, auth_user_id)
+  VALUES ('quiz-student-a@example.com', 'Student A', true, v_auth_a)
   RETURNING id INTO v_a;
 
-  INSERT INTO public.course_students (email, full_name, is_active)
-  VALUES ('quiz-student-b@example.com', 'Student B', true)
+  INSERT INTO public.course_students (email, full_name, is_active, auth_user_id)
+  VALUES ('quiz-student-b@example.com', 'Student B', true, v_auth_b)
   RETURNING id INTO v_b;
 
   INSERT INTO public.course_student_access (student_id, course_id) VALUES
@@ -43,71 +84,51 @@ BEGIN
     (v_a, 'fp-student-a', 'Test A'),
     (v_b, 'fp-student-b', 'Test B');
 
-  v_token_a := public.issue_student_access_token(v_a, 'fp-student-a', 24);
-  v_token_b := public.issue_student_access_token(v_b, 'fp-student-b', 24);
-
-  INSERT INTO quiz_test_ctx (
-    course_id, student_a, student_b, fingerprint_a, fingerprint_b, token_a, token_b
-  ) VALUES (
-    v_course, v_a, v_b, 'fp-student-a', 'fp-student-b',
-    v_token_a ->> 'accessToken',
-    v_token_b ->> 'accessToken'
-  );
+  INSERT INTO quiz_test_ctx (course_id, student_a, student_b, auth_a, auth_b)
+  VALUES (v_course, v_a, v_b, v_auth_a, v_auth_b);
 END $$;
 
-SELECT ok(
-  public.verify_course_student_device(
-    (SELECT student_a FROM quiz_test_ctx),
-    (SELECT fingerprint_a FROM quiz_test_ctx),
-    (SELECT course_id FROM quiz_test_ctx)
+SELECT is(
+  (
+    SELECT public._current_course_student(c.course_id)
+    FROM quiz_test_ctx c, pg_temp.as_user(c.auth_a)
   ),
-  'verify_course_student_device accepts registered device for student A'
+  (SELECT student_a FROM quiz_test_ctx),
+  '_current_course_student resolves student A for auth A'
 );
 
 SELECT ok(
-  NOT public.verify_course_student_device(
-    (SELECT student_a FROM quiz_test_ctx),
-    (SELECT fingerprint_b FROM quiz_test_ctx),
-    (SELECT course_id FROM quiz_test_ctx)
+  (
+    SELECT public._current_course_student(c.course_id) IS NULL
+    FROM quiz_test_ctx c, pg_temp.as_user(NULL)
   ),
-  'verify_course_student_device rejects mismatched fingerprint'
-);
-
-SELECT throws_ok(
-  format(
-    $fmt$SELECT public.get_quiz_progress(%L, %L::uuid, 'l01-ai-preview', 'lecture-1-ai-v2-website-names')$fmt$,
-    (SELECT fingerprint_a FROM quiz_test_ctx),
-    (SELECT course_id FROM quiz_test_ctx)
-  ),
-  '42501',
-  'forbidden',
-  'fingerprint string is not accepted as access token'
+  '_current_course_student is null without auth'
 );
 
 SELECT lives_ok(
   format(
     $fmt$SELECT public.submit_quiz_answer(
-      %L, %L::uuid, 'l01-ai-preview', 'lecture-1-ai-v2-website-names',
+      %L::uuid, 'l01-ai-preview', 'lecture-1-ai-v2-website-names',
       'l01-ai-preview-q01', 'a', false,
       'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid
-    )$fmt$,
-    (SELECT token_a FROM quiz_test_ctx),
-    (SELECT course_id FROM quiz_test_ctx)
+    ) FROM pg_temp.as_user(%L::uuid)$fmt$,
+    (SELECT course_id FROM quiz_test_ctx),
+    (SELECT auth_a FROM quiz_test_ctx)
   ),
-  'student A submits under own token'
+  'student A submits under own auth'
 );
 
 SELECT is(
   (
     SELECT (public.get_quiz_progress(
-      (SELECT token_b FROM quiz_test_ctx),
-      (SELECT course_id FROM quiz_test_ctx),
+      c.course_id,
       'l01-ai-preview',
       'lecture-1-ai-v2-website-names'
     ) -> 'attempt')
+    FROM quiz_test_ctx c, pg_temp.as_user(c.auth_b)
   ),
   NULL,
-  'student B token cannot see student A attempt (read isolation)'
+  'student B auth cannot see student A attempt (read isolation)'
 );
 
 SELECT throws_ok(
@@ -133,12 +154,12 @@ SELECT throws_ok(
 SELECT throws_ok(
   format(
     $fmt$SELECT public.submit_quiz_answer(
-      %L, %L::uuid, 'l01-ai-preview', 'lecture-1-ai-v2-website-names',
+      %L::uuid, 'l01-ai-preview', 'lecture-1-ai-v2-website-names',
       'l01-ai-preview-q01', 'a', false,
       'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid
-    )$fmt$,
-    (SELECT token_b FROM quiz_test_ctx),
-    (SELECT course_id FROM quiz_test_ctx)
+    ) FROM pg_temp.as_user(%L::uuid)$fmt$,
+    (SELECT course_id FROM quiz_test_ctx),
+    (SELECT auth_b FROM quiz_test_ctx)
   ),
   '42501',
   'forbidden',
@@ -148,12 +169,12 @@ SELECT throws_ok(
 SELECT lives_ok(
   format(
     $fmt$SELECT public.submit_quiz_answer(
-      %L, %L::uuid, 'l01-ai-preview', 'lecture-1-ai-v2-website-names',
+      %L::uuid, 'l01-ai-preview', 'lecture-1-ai-v2-website-names',
       'l01-ai-preview-q01', 'a', false,
       'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid
-    )$fmt$,
-    (SELECT token_a FROM quiz_test_ctx),
-    (SELECT course_id FROM quiz_test_ctx)
+    ) FROM pg_temp.as_user(%L::uuid)$fmt$,
+    (SELECT course_id FROM quiz_test_ctx),
+    (SELECT auth_a FROM quiz_test_ctx)
   ),
   'identical retry returns cached response'
 );
@@ -173,12 +194,12 @@ SELECT is(
 SELECT throws_ok(
   format(
     $fmt$SELECT public.submit_quiz_answer(
-      %L, %L::uuid, 'l01-ai-preview', 'lecture-1-ai-v2-website-names',
+      %L::uuid, 'l01-ai-preview', 'lecture-1-ai-v2-website-names',
       'l01-ai-preview-q01', 'b', true,
       'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid
-    )$fmt$,
-    (SELECT token_a FROM quiz_test_ctx),
-    (SELECT course_id FROM quiz_test_ctx)
+    ) FROM pg_temp.as_user(%L::uuid)$fmt$,
+    (SELECT course_id FROM quiz_test_ctx),
+    (SELECT auth_a FROM quiz_test_ctx)
   ),
   '22023',
   'idempotency_payload_mismatch',
@@ -188,11 +209,11 @@ SELECT throws_ok(
 SELECT lives_ok(
   format(
     $fmt$SELECT public.start_quiz_attempt(
-      %L, %L::uuid, 'l01-ai-preview', 'lecture-1-ai-v2-website-names',
+      %L::uuid, 'l01-ai-preview', 'lecture-1-ai-v2-website-names',
       'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid
-    )$fmt$,
-    (SELECT token_a FROM quiz_test_ctx),
-    (SELECT course_id FROM quiz_test_ctx)
+    ) FROM pg_temp.as_user(%L::uuid)$fmt$,
+    (SELECT course_id FROM quiz_test_ctx),
+    (SELECT auth_a FROM quiz_test_ctx)
   ),
   'operation is part of idempotency key; start can reuse uuid used by submit'
 );
@@ -200,11 +221,11 @@ SELECT lives_ok(
 SELECT lives_ok(
   format(
     $fmt$SELECT public.submit_quiz_answer(
-      %L, %L::uuid, 'l01-models', 'lecture-1-ai-v2-website-names',
+      %L::uuid, 'l01-models', 'lecture-1-ai-v2-website-names',
       'sticky-q', 'a', false, 'cccccccc-cccc-cccc-cccc-cccccccccccc'::uuid
-    )$fmt$,
-    (SELECT token_a FROM quiz_test_ctx),
-    (SELECT course_id FROM quiz_test_ctx)
+    ) FROM pg_temp.as_user(%L::uuid)$fmt$,
+    (SELECT course_id FROM quiz_test_ctx),
+    (SELECT auth_a FROM quiz_test_ctx)
   ),
   'sticky quiz first wrong'
 );
@@ -212,11 +233,11 @@ SELECT lives_ok(
 SELECT lives_ok(
   format(
     $fmt$SELECT public.submit_quiz_answer(
-      %L, %L::uuid, 'l01-models', 'lecture-1-ai-v2-website-names',
+      %L::uuid, 'l01-models', 'lecture-1-ai-v2-website-names',
       'sticky-q', 'b', true, 'dddddddd-dddd-dddd-dddd-dddddddddddd'::uuid
-    )$fmt$,
-    (SELECT token_a FROM quiz_test_ctx),
-    (SELECT course_id FROM quiz_test_ctx)
+    ) FROM pg_temp.as_user(%L::uuid)$fmt$,
+    (SELECT course_id FROM quiz_test_ctx),
+    (SELECT auth_a FROM quiz_test_ctx)
   ),
   'sticky quiz then correct'
 );
@@ -224,11 +245,11 @@ SELECT lives_ok(
 SELECT lives_ok(
   format(
     $fmt$SELECT public.submit_quiz_answer(
-      %L, %L::uuid, 'l01-models', 'lecture-1-ai-v2-website-names',
+      %L::uuid, 'l01-models', 'lecture-1-ai-v2-website-names',
       'sticky-q', 'c', false, 'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee'::uuid
-    )$fmt$,
-    (SELECT token_a FROM quiz_test_ctx),
-    (SELECT course_id FROM quiz_test_ctx)
+    ) FROM pg_temp.as_user(%L::uuid)$fmt$,
+    (SELECT course_id FROM quiz_test_ctx),
+    (SELECT auth_a FROM quiz_test_ctx)
   ),
   'sticky quiz later wrong'
 );
@@ -253,24 +274,25 @@ SELECT throws_ok(
     DO $body$
     DECLARE v_course2 uuid;
     BEGIN
+      PERFORM pg_temp.as_user(%L::uuid);
       INSERT INTO public.paid_courses (title, price, currency, is_active, slug)
       VALUES ('Other Course', 0, 'EGP', true, 'other-' || gen_random_uuid()::text)
       RETURNING id INTO v_course2;
-      PERFORM public.get_quiz_progress(%L, v_course2, 'l01-ai-preview', 'lecture-1-ai-v2-website-names');
+      PERFORM public.get_quiz_progress(v_course2, 'l01-ai-preview', 'lecture-1-ai-v2-website-names');
     END
     $body$;
     $fmt$,
-    (SELECT token_a FROM quiz_test_ctx)
+    (SELECT auth_a FROM quiz_test_ctx)
   ),
   '42501',
   'forbidden',
-  'token without course_student_access is forbidden'
+  'auth without course_student_access is forbidden'
 );
 
 SELECT throws_ok(
-  $$SET LOCAL ROLE anon; SELECT public.verify_course_student_device('00000000-0000-0000-0000-000000000001'::uuid, 'x', '00000000-0000-0000-0000-000000000001'::uuid)$$,
+  $$SET LOCAL ROLE anon; SELECT public._current_course_student('00000000-0000-0000-0000-000000000001'::uuid)$$,
   '42501',
-  'anon cannot EXECUTE verify_course_student_device'
+  'anon cannot EXECUTE _current_course_student'
 );
 
 SELECT throws_ok(
@@ -287,8 +309,9 @@ CREATE TEMP TABLE concurrent_meta (ok boolean DEFAULT false, detail text);
 DO $$
 DECLARE
   v_conninfo text;
-  v_token text := (SELECT token_a FROM quiz_test_ctx);
+  v_auth uuid := (SELECT auth_a FROM quiz_test_ctx);
   v_course uuid := (SELECT course_id FROM quiz_test_ctx);
+  v_claims text := json_build_object('sub', (SELECT auth_a::text FROM quiz_test_ctx), 'role', 'authenticated')::text;
   v_a text;
   v_b text;
   v_req uuid := 'f3333333-3333-3333-3333-333333333333';
@@ -304,15 +327,23 @@ BEGIN
   PERFORM dblink_send_query(
     'quiz_c1',
     format(
-      $q$BEGIN; SELECT (public.start_quiz_attempt(%L, %L::uuid, 'l01-llms', 'lecture-1-ai-v2-website-names', 'f1111111-1111-1111-1111-111111111111'::uuid) -> 'attempt' ->> 'attemptNo'); COMMIT;$q$,
-      v_token, v_course
+      $q$BEGIN;
+        SELECT set_config('request.jwt.claims', %L, true);
+        SELECT set_config('request.jwt.claim.sub', %L, true);
+        SELECT (public.start_quiz_attempt(%L::uuid, 'l01-llms', 'lecture-1-ai-v2-website-names', 'f1111111-1111-1111-1111-111111111111'::uuid) -> 'attempt' ->> 'attemptNo');
+        COMMIT;$q$,
+      v_claims, v_auth::text, v_course
     )
   );
   PERFORM dblink_send_query(
     'quiz_c2',
     format(
-      $q$BEGIN; SELECT (public.start_quiz_attempt(%L, %L::uuid, 'l01-llms', 'lecture-1-ai-v2-website-names', 'f2222222-2222-2222-2222-222222222222'::uuid) -> 'attempt' ->> 'attemptNo'); COMMIT;$q$,
-      v_token, v_course
+      $q$BEGIN;
+        SELECT set_config('request.jwt.claims', %L, true);
+        SELECT set_config('request.jwt.claim.sub', %L, true);
+        SELECT (public.start_quiz_attempt(%L::uuid, 'l01-llms', 'lecture-1-ai-v2-website-names', 'f2222222-2222-2222-2222-222222222222'::uuid) -> 'attempt' ->> 'attemptNo');
+        COMMIT;$q$,
+      v_claims, v_auth::text, v_course
     )
   );
 
@@ -331,15 +362,23 @@ BEGIN
   PERFORM dblink_send_query(
     'quiz_r1',
     format(
-      $q$BEGIN; SELECT public.submit_quiz_answer(%L, %L::uuid, 'l01-prompt-engineering', 'lecture-1-ai-v2-website-names', 'retry-q', 'a', false, %L::uuid); COMMIT;$q$,
-      v_token, v_course, v_req
+      $q$BEGIN;
+        SELECT set_config('request.jwt.claims', %L, true);
+        SELECT set_config('request.jwt.claim.sub', %L, true);
+        SELECT public.submit_quiz_answer(%L::uuid, 'l01-prompt-engineering', 'lecture-1-ai-v2-website-names', 'retry-q', 'a', false, %L::uuid);
+        COMMIT;$q$,
+      v_claims, v_auth::text, v_course, v_req
     )
   );
   PERFORM dblink_send_query(
     'quiz_r2',
     format(
-      $q$BEGIN; SELECT public.submit_quiz_answer(%L, %L::uuid, 'l01-prompt-engineering', 'lecture-1-ai-v2-website-names', 'retry-q', 'a', false, %L::uuid); COMMIT;$q$,
-      v_token, v_course, v_req
+      $q$BEGIN;
+        SELECT set_config('request.jwt.claims', %L, true);
+        SELECT set_config('request.jwt.claim.sub', %L, true);
+        SELECT public.submit_quiz_answer(%L::uuid, 'l01-prompt-engineering', 'lecture-1-ai-v2-website-names', 'retry-q', 'a', false, %L::uuid);
+        COMMIT;$q$,
+      v_claims, v_auth::text, v_course, v_req
     )
   );
   PERFORM dblink_get_result('quiz_r1');

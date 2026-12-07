@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { toast } from "@/hooks/use-toast";
 import { BULK_AGENTIC_EMAILS } from "@/data/bulkAgenticEmails";
 import { supabase } from "@/integrations/supabase/client";
-import { AGENTIC_COURSE_SLUG, AGENTIC_COURSE_TITLE } from "@/lib/ensureAgenticPaidCourse";
+import { AGENTIC_COURSE_SLUG } from "@/lib/ensureAgenticPaidCourse";
+import { DEFAULT_STUDENT_PASSWORD, ensureStudentLogin } from "@/lib/studentAuth";
 
 const PAYMENTS_CHANGED_EVENT = "payment-submissions-changed";
 
@@ -19,15 +20,7 @@ async function resolveAgenticCourseId(): Promise<string | null> {
     .select("id")
     .eq("slug", AGENTIC_COURSE_SLUG)
     .maybeSingle();
-  if (bySlug.data?.id) return bySlug.data.id;
-
-  const byTitle = await supabase
-    .from("paid_courses")
-    .select("id")
-    .ilike("title", `%${AGENTIC_COURSE_TITLE.split(":")[0]}%`)
-    .limit(1)
-    .maybeSingle();
-  return byTitle.data?.id || null;
+  return bySlug.data?.id || null;
 }
 
 /** One-click grant of the prepared Agentic student email list (team/admin session required). */
@@ -54,6 +47,8 @@ export default function BulkAgenticGrant() {
       let upserted = 0;
       let accessRows = 0;
       let paymentRows = 0;
+      let loginReady = 0;
+      let loginFailed = 0;
 
       for (let i = 0; i < emails.length; i += chunkSize) {
         const chunk = emails.slice(i, i + chunkSize);
@@ -82,6 +77,15 @@ export default function BulkAgenticGrant() {
           );
           if (accessError) throw new Error(accessError.message);
           accessRows += students.length;
+
+          setProgress(
+            `Setting up logins ${Math.min(i + chunk.length, emails.length)} / ${emails.length}`,
+          );
+          for (const student of students) {
+            const login = await ensureStudentLogin(student.email, student.id);
+            if (login.ok) loginReady += 1;
+            else loginFailed += 1;
+          }
 
           const { data: existingPayments, error: existingError } = await supabase
             .from("payment_submissions")
@@ -124,10 +128,16 @@ export default function BulkAgenticGrant() {
         window.dispatchEvent(new Event(PAYMENTS_CHANGED_EVENT));
       }
 
-      setProgress(`Done: ${upserted} students, ${accessRows} access, ${paymentRows} payment records`);
+      setProgress(
+        `Done: ${upserted} students, ${accessRows} access, ${paymentRows} payments, ${loginReady} logins ready` +
+          (loginFailed ? `, ${loginFailed} login setup failed` : ""),
+      );
       toast({
         title: "Agentic access granted",
-        description: `${emails.length} emails processed · ${paymentRows} new payment records.`,
+        description:
+          `${emails.length} emails processed · ${paymentRows} new payment records · default password ${DEFAULT_STUDENT_PASSWORD}` +
+          (loginFailed ? ` · ${loginFailed} login setups failed (use Reset password)` : ""),
+        variant: loginFailed ? "destructive" : "default",
       });
     } catch (error) {
       toast({

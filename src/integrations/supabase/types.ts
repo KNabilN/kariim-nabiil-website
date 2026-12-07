@@ -352,6 +352,7 @@ export type Database = {
       course_students: {
         Row: {
           added_by: string
+          auth_user_id: string | null
           created_at: string
           email: string
           full_name: string
@@ -360,6 +361,7 @@ export type Database = {
         }
         Insert: {
           added_by?: string
+          auth_user_id?: string | null
           created_at?: string
           email: string
           full_name: string
@@ -368,6 +370,7 @@ export type Database = {
         }
         Update: {
           added_by?: string
+          auth_user_id?: string | null
           created_at?: string
           email?: string
           full_name?: string
@@ -507,47 +510,6 @@ export type Database = {
             columns: ["attempt_id"]
             isOneToOne: false
             referencedRelation: "quiz_attempts"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      student_access_tokens: {
-        Row: {
-          created_at: string
-          device_fingerprint: string
-          expires_at: string
-          id: string
-          last_used_at: string | null
-          revoked_at: string | null
-          student_id: string
-          token_hash: string
-        }
-        Insert: {
-          created_at?: string
-          device_fingerprint: string
-          expires_at: string
-          id?: string
-          last_used_at?: string | null
-          revoked_at?: string | null
-          student_id: string
-          token_hash: string
-        }
-        Update: {
-          created_at?: string
-          device_fingerprint?: string
-          expires_at?: string
-          id?: string
-          last_used_at?: string | null
-          revoked_at?: string | null
-          student_id?: string
-          token_hash?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "student_access_tokens_student_id_fkey"
-            columns: ["student_id"]
-            isOneToOne: false
-            referencedRelation: "course_students"
             referencedColumns: ["id"]
           },
         ]
@@ -819,17 +781,8 @@ export type Database = {
         }
         Returns: boolean
       }
-      issue_student_access_token: {
-        Args: {
-          p_student_id: string
-          p_device_fingerprint: string
-          p_ttl_hours?: number
-        }
-        Returns: Json
-      }
       get_quiz_progress: {
         Args: {
-          p_access_token: string
           p_course_id: string
           p_quiz_id: string
           p_content_version: string
@@ -838,7 +791,6 @@ export type Database = {
       }
       start_quiz_attempt: {
         Args: {
-          p_access_token: string
           p_course_id: string
           p_quiz_id: string
           p_content_version: string
@@ -848,7 +800,6 @@ export type Database = {
       }
       submit_quiz_answer: {
         Args: {
-          p_access_token: string
           p_course_id: string
           p_quiz_id: string
           p_content_version: string

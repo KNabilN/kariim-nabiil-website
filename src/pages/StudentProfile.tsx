@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Award, Laptop, Loader2, Save, User } from "lucide-react";
-import DeviceGate from "@/components/course/DeviceGate";
+import { useEffect, useState, type FormEvent } from "react";
+import { Link, Navigate } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Award, Eye, EyeOff, KeyRound, Laptop, Loader2, Save, User } from "lucide-react";
 import StudentDevicesPanel from "@/components/course/StudentDevicesPanel";
 import CertificateActions from "@/components/course/CertificateActions";
 import { type CertificateView } from "@/components/course/CompletionCertificate";
@@ -36,10 +35,13 @@ export default function StudentProfile() {
   const [certs, setCerts] = useState<CertificateRow[]>([]);
   const [activeCert, setActiveCert] = useState<CertificateRow | null>(null);
 
-  const handleAccess = useCallback((session: StudentSession) => {
-    setStudent(session);
-    setName(session.fullName || "");
-  }, []);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [savingPassword, setSavingPassword] = useState(false);
 
   useEffect(() => {
     if (!student) return;
@@ -121,7 +123,6 @@ export default function StudentProfile() {
       return;
     }
 
-    // Keep certificate names in sync with the profile name.
     await supabase.from("course_certificates").update({ student_name: nextName }).eq("student_id", student.id);
 
     const nextSession: StudentSession = {
@@ -137,8 +138,48 @@ export default function StudentProfile() {
     setSaving(false);
   };
 
+  const changePassword = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!student) return;
+
+    if (newPassword.length < 6) {
+      toast({ title: copy.passwordTooShort, variant: "destructive" });
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      toast({ title: copy.passwordMismatch, variant: "destructive" });
+      return;
+    }
+
+    setSavingPassword(true);
+    try {
+      const { error: reauthError } = await supabase.auth.signInWithPassword({
+        email: student.email,
+        password: currentPassword,
+      });
+      if (reauthError) {
+        toast({ title: copy.wrongCurrentPassword, description: reauthError.message, variant: "destructive" });
+        return;
+      }
+
+      const { error: updateError } = await supabase.auth.updateUser({ password: newPassword });
+      if (updateError) {
+        toast({ title: copy.passwordUpdateFailed, description: updateError.message, variant: "destructive" });
+        return;
+      }
+
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      toast({ title: copy.passwordUpdated });
+    } finally {
+      setSavingPassword(false);
+    }
+  };
+
   if (!student) {
-    return <DeviceGate onAccess={handleAccess} />;
+    // Login always happens on the course page, not the profile.
+    return <Navigate to="/course/learn" replace />;
   }
 
   return (
@@ -156,8 +197,7 @@ export default function StudentProfile() {
             variant="ghost"
             size="sm"
             onClick={() => {
-              clearStudentSession();
-              setStudent(null);
+              void clearStudentSession().then(() => setStudent(null));
             }}
           >
             {copy.signOut}
@@ -194,6 +234,89 @@ export default function StudentProfile() {
             <Button type="submit" className="h-11 w-full sm:w-auto sm:min-w-[140px]" disabled={saving}>
               {saving ? <Loader2 className="me-2 h-4 w-4 animate-spin" /> : <Save className="me-2 h-4 w-4" />}
               {copy.saveName}
+            </Button>
+          </form>
+        </section>
+
+        <section className="rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
+          <h2 className="flex items-center gap-2 text-lg font-bold text-navy">
+            <KeyRound className="h-5 w-5 text-primary" />
+            {copy.changePassword}
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">{copy.changePasswordHint}</p>
+
+          <form onSubmit={(event) => void changePassword(event)} className="mt-5 space-y-3">
+            <div>
+              <Label htmlFor="current-password">{copy.currentPassword}</Label>
+              <div className="relative mt-1.5">
+                <Input
+                  id="current-password"
+                  type={showCurrentPassword ? "text" : "password"}
+                  className="h-11 pe-11"
+                  value={currentPassword}
+                  onChange={(e) => setCurrentPassword(e.target.value)}
+                  autoComplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  className="absolute end-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-muted-foreground hover:text-foreground"
+                  onClick={() => setShowCurrentPassword((v) => !v)}
+                  aria-label={showCurrentPassword ? copy.hidePassword : copy.showPassword}
+                >
+                  {showCurrentPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+            </div>
+            <div>
+              <Label htmlFor="new-password">{copy.newPassword}</Label>
+              <div className="relative mt-1.5">
+                <Input
+                  id="new-password"
+                  type={showNewPassword ? "text" : "password"}
+                  className="h-11 pe-11"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  autoComplete="new-password"
+                  minLength={6}
+                  required
+                />
+                <button
+                  type="button"
+                  className="absolute end-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-muted-foreground hover:text-foreground"
+                  onClick={() => setShowNewPassword((v) => !v)}
+                  aria-label={showNewPassword ? copy.hidePassword : copy.showPassword}
+                >
+                  {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+            </div>
+            <div>
+              <Label htmlFor="confirm-password">{copy.confirmPassword}</Label>
+              <div className="relative mt-1.5">
+                <Input
+                  id="confirm-password"
+                  type={showConfirmPassword ? "text" : "password"}
+                  className="h-11 pe-11"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  autoComplete="new-password"
+                  minLength={6}
+                  required
+                />
+                <button
+                  type="button"
+                  className="absolute end-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-muted-foreground hover:text-foreground"
+                  onClick={() => setShowConfirmPassword((v) => !v)}
+                  aria-label={showConfirmPassword ? copy.hidePassword : copy.showPassword}
+                >
+                  {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+            </div>
+            <Button type="submit" className="h-11 w-full sm:w-auto sm:min-w-[140px]" disabled={savingPassword}>
+              {savingPassword ? <Loader2 className="me-2 h-4 w-4 animate-spin" /> : <KeyRound className="me-2 h-4 w-4" />}
+              {copy.savePassword}
             </Button>
           </form>
         </section>

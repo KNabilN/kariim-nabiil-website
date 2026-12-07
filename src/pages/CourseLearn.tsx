@@ -680,8 +680,7 @@ const CourseLearn = () => {
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => {
-                  clearStudentSession();
-                  setStudent(null);
+                  void clearStudentSession().then(() => setStudent(null));
                 }}
               >
                 <LogOut className="me-2 h-4 w-4" />

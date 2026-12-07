@@ -9,9 +9,14 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import {
   LogOut, Plus, Trash2, Loader2, Upload, Users,
   CreditCard, Check, X, Eye, UserMinus, UserPlus, Search, CalendarIcon,
-  DollarSign, TrendingUp, BookOpen, Pencil, Clock,
+  DollarSign, TrendingUp, BookOpen, Pencil, Clock, KeyRound,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import {
+  DEFAULT_STUDENT_PASSWORD,
+  ensureStudentLogin,
+  resetStudentPassword,
+} from "@/lib/studentAuth";
 import {
   endOfDay,
   endOfMonth,
@@ -217,6 +222,7 @@ export function CourseStudentsSection({
   const [searchQuery, setSearchQuery] = useState("");
   const [filterCourse, setFilterCourse] = useState("");
   const [filterStatus, setFilterStatus] = useState<"all" | "active" | "inactive">("all");
+  const [resettingPasswordId, setResettingPasswordId] = useState<string | null>(null);
 
   const showForm = variant === "full" || variant === "add";
   const showList = variant === "full" || variant === "list";
@@ -264,6 +270,36 @@ export function CourseStudentsSection({
     void fetchAll();
   };
 
+  const handleResetPassword = async (studentId: string, studentEmail: string) => {
+    if (
+      !window.confirm(
+        `Reset password for ${studentEmail} to ${DEFAULT_STUDENT_PASSWORD}?`,
+      )
+    ) {
+      return;
+    }
+    setResettingPasswordId(studentId);
+    try {
+      const result = await resetStudentPassword(studentId);
+      if (result.error) {
+        toast({ title: "Password reset failed", description: result.error, variant: "destructive" });
+      } else {
+        toast({
+          title: "Password reset",
+          description: `New password: ${result.password || DEFAULT_STUDENT_PASSWORD}`,
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Password reset failed",
+        description: error instanceof Error ? error.message : "Unknown error",
+        variant: "destructive",
+      });
+    } finally {
+      setResettingPasswordId(null);
+    }
+  };
+
   const handleAdd = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedCourseId) {
@@ -286,6 +322,8 @@ export function CourseStudentsSection({
       return;
     }
 
+    let loginReady = false;
+    let loginError: string | undefined;
     if (studentData) {
       const { error: accessError } = await supabase
         .from("course_student_access")
@@ -294,6 +332,17 @@ export function CourseStudentsSection({
         toast({ title: "Student saved but access failed", description: accessError.message, variant: "destructive" });
         setAddLoading(false);
         return;
+      }
+
+      const login = await ensureStudentLogin(trimmedEmail, studentData.id);
+      loginReady = login.ok;
+      loginError = login.error;
+      if (!login.ok) {
+        toast({
+          title: "Student saved — login setup failed",
+          description: `${login.error || "Unknown error"}. Use Reset password so they can sign in with ${DEFAULT_STUDENT_PASSWORD}.`,
+          variant: "destructive",
+        });
       }
     }
 
@@ -348,14 +397,18 @@ export function CourseStudentsSection({
     setTimeout(() => setAddSuccess(false), 2500);
     nameInputRef.current?.focus();
     if (showList) void fetchAll();
-    else {
-      toast({
-        title: "Student added",
-        description: discountSkipped
-          ? `${trimmedName} can access the course. Discount code was not saved — add payment_submissions.discount_code in Supabase.`
-          : `${trimmedName} can access the course now.`,
-      });
-    }
+
+    const loginHint = loginReady
+      ? ` Default password: ${DEFAULT_STUDENT_PASSWORD}.`
+      : loginError
+        ? ` Login setup failed — use Reset password (${DEFAULT_STUDENT_PASSWORD}).`
+        : "";
+    toast({
+      title: "Student added",
+      description: discountSkipped
+        ? `${trimmedName} can access the course. Discount code was not saved — add payment_submissions.discount_code in Supabase.${loginHint}`
+        : `${trimmedName} can access the course now.${loginHint}`,
+    });
   };
 
   const getCourseNames = (studentId: string) => {
@@ -628,15 +681,30 @@ export function CourseStudentsSection({
                     </div>
                   )}
                 </div>
-                <Button variant={s.is_active ? "destructive" : "default"} size="sm" onClick={() => void toggleActive(s.id, s.is_active)}>
-                  {s.is_active ? (
-                    <>
-                      <UserMinus className="me-1 h-4 w-4" /> Deactivate
-                    </>
-                  ) : (
-                    "Activate"
-                  )}
-                </Button>
+                <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={resettingPasswordId === s.id}
+                    onClick={() => void handleResetPassword(s.id, s.email)}
+                  >
+                    {resettingPasswordId === s.id ? (
+                      <Loader2 className="me-1 h-4 w-4 animate-spin" />
+                    ) : (
+                      <KeyRound className="me-1 h-4 w-4" />
+                    )}
+                    Reset password
+                  </Button>
+                  <Button variant={s.is_active ? "destructive" : "default"} size="sm" onClick={() => void toggleActive(s.id, s.is_active)}>
+                    {s.is_active ? (
+                      <>
+                        <UserMinus className="me-1 h-4 w-4" /> Deactivate
+                      </>
+                    ) : (
+                      "Activate"
+                    )}
+                  </Button>
+                </div>
               </div>
             ))}
           </div>

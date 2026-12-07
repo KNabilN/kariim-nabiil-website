@@ -534,8 +534,21 @@ export function CourseContentEditor() {
 
   const publicPath = selectedSlug.trim() ? `/courses/${selectedSlug.trim()}` : null;
 
+  const duplicateAgenticCourses = paidCourses.filter(
+    (course) =>
+      course.slug === AGENTIC_SLUG ||
+      /agentic ai engineering/i.test(course.title || ""),
+  );
+
   return (
     <div className="space-y-6">
+      {duplicateAgenticCourses.length > 1 && (
+        <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-900 dark:text-amber-100">
+          {locale === "ar"
+            ? `فيه ${duplicateAgenticCourses.length} دورات Agentic. الطلاب ممكن يشوفوا محتوى مختلف. خلّي دورة واحدة بس بالـ slug: ${AGENTIC_SLUG}.`
+            : `${duplicateAgenticCourses.length} Agentic courses detected. Students may see different content. Keep only one course with slug "${AGENTIC_SLUG}".`}
+        </div>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="max-w-2xl text-sm text-muted-foreground">
           {locale === "ar"

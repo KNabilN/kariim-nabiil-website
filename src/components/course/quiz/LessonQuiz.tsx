@@ -216,8 +216,8 @@ export default function LessonQuiz({
 
           <div className="flex flex-wrap gap-1" aria-label={copy.optionsAria}>
             {orderedQuestions.map((q, i) => {
-              const selected = selections[q.id];
-              const state = !selected ? "pending" : selected === q.correctOptionId ? "mastered" : "needsReview";
+              // While taking: never reveal correct/incorrect — only answered vs pending.
+              const state = selections[q.id] ? "answered" : "pending";
               return (
                 <button
                   key={q.id}
@@ -225,10 +225,8 @@ export default function LessonQuiz({
                   onClick={() => setIndex(i)}
                   className="flex min-h-10 min-w-10 items-center justify-center rounded-md p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   aria-label={
-                    state === "mastered"
-                      ? copy.questionStateMastered.replace("{n}", String(i + 1))
-                      : state === "needsReview"
-                        ? copy.questionStateNeedsReview.replace("{n}", String(i + 1))
+                    state === "answered"
+                      ? copy.questionStateAnswered.replace("{n}", String(i + 1))
                       : copy.questionStatePending.replace("{n}", String(i + 1))
                   }
                 >
@@ -236,8 +234,7 @@ export default function LessonQuiz({
                     className={cn(
                       "block h-3 w-8 rounded-full",
                       i === index && "ring-2 ring-primary ring-offset-2",
-                      state === "mastered" && "bg-emerald-500",
-                      state === "needsReview" && "bg-destructive",
+                      state === "answered" && "bg-primary/70",
                       state === "pending" && "bg-border",
                     )}
                   />

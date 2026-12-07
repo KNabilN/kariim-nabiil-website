@@ -1,6 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
-import { hasUsableAccessToken, readStudentSession, writeStudentSession } from "@/lib/studentSession";
-import { withAccessToken } from "@/lib/studentAccessToken";
+import { readStudentSession } from "@/lib/studentSession";
 import {
   isQuizBackendUnavailable,
   loadLocalQuizProgress,
@@ -71,17 +70,6 @@ async function withTimeout<T>(promise: Promise<T>, ms: number, label: string): P
   }
 }
 
-async function requireAccessToken(): Promise<string> {
-  let session = readStudentSession();
-  if (!session) throw new Error("Not signed in");
-  if (!hasUsableAccessToken(session)) {
-    session = await withTimeout(withAccessToken(session), 4000, "issue_student_access_token");
-    writeStudentSession(session);
-  }
-  if (!session.accessToken) throw new Error("Missing student access token");
-  return session.accessToken;
-}
-
 export type QuizPersistResult = {
   progress: QuizProgressPayload;
   localOnly: boolean;
@@ -95,10 +83,8 @@ export async function fetchQuizProgress(params: {
 }): Promise<QuizPersistResult> {
   const studentId = currentStudentId();
   try {
-    const accessToken = await withTimeout(requireAccessToken(), 5000, "access token");
     const { data, error } = await withTimeout(
       supabase.rpc("get_quiz_progress", {
-        p_access_token: accessToken,
         p_course_id: params.courseId,
         p_quiz_id: params.quizId,
         p_content_version: params.contentVersion,
@@ -129,9 +115,7 @@ export async function submitQuizAnswer(params: {
   const studentId = currentStudentId();
   const clientRequestId = params.clientRequestId ?? newRequestId();
   try {
-    const accessToken = await requireAccessToken();
     const { data, error } = await supabase.rpc("submit_quiz_answer", {
-      p_access_token: accessToken,
       p_course_id: params.courseId,
       p_quiz_id: params.quizId,
       p_content_version: params.contentVersion,
@@ -167,9 +151,7 @@ export async function startQuizAttempt(params: {
   const studentId = currentStudentId();
   const clientRequestId = params.clientRequestId ?? newRequestId();
   try {
-    const accessToken = await requireAccessToken();
     const { data, error } = await supabase.rpc("start_quiz_attempt", {
-      p_access_token: accessToken,
       p_course_id: params.courseId,
       p_quiz_id: params.quizId,
       p_content_version: params.contentVersion,

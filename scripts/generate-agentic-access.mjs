@@ -30,8 +30,6 @@ BEGIN
   SELECT id INTO v_course_id
   FROM public.paid_courses
   WHERE slug = 'agentic-ai-engineering'
-     OR title ILIKE '%Agentic AI Engineering%'
-  ORDER BY CASE WHEN slug = 'agentic-ai-engineering' THEN 0 ELSE 1 END
   LIMIT 1;
 
   IF v_course_id IS NULL THEN
