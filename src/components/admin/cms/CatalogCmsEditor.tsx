@@ -30,6 +30,10 @@ function emptyCourse(): CatalogItem {
     level: { en: "Beginner", ar: "مبتدئ" },
     highlights: { en: [], ar: [] },
     learnings: { en: [], ar: [] },
+    includes: { en: [], ar: [] },
+    liveLabel: { en: "", ar: "" },
+    priceIntl: undefined,
+    currencyIntl: "USD",
     modules: { en: [], ar: [] },
   };
 }
@@ -68,10 +72,17 @@ export default function CatalogCmsEditor() {
     updateSelected({ [field]: { ...selected[field], [editLocale]: value } } as Partial<CatalogItem>);
   };
 
-  const updateListField = (field: "highlights" | "learnings", value: string) => {
+  const updateListField = (field: "highlights" | "learnings" | "includes", value: string) => {
     if (!selected) return;
     const lines = value.split("\n").map((line) => line.trim()).filter(Boolean);
-    updateSelected({ [field]: { ...selected[field], [editLocale]: lines } } as Partial<CatalogItem>);
+    const current = selected[field] || { en: [] as string[], ar: [] as string[] };
+    updateSelected({ [field]: { ...current, [editLocale]: lines } } as Partial<CatalogItem>);
+  };
+
+  const updateLiveLabel = (value: string) => {
+    if (!selected) return;
+    const current = selected.liveLabel || { en: "", ar: "" };
+    updateSelected({ liveLabel: { ...current, [editLocale]: value } });
   };
 
   const onUpload = async (file: File | undefined) => {
@@ -250,6 +261,63 @@ export default function CatalogCmsEditor() {
                   className="mt-1 min-h-[90px]"
                 />
               </div>
+
+              <div>
+                <Label>{editLocale === "ar" ? "المزايا (سطر لكل ميزة)" : "Includes / benefits (one per line)"}</Label>
+                <Textarea
+                  value={(selected.includes?.[editLocale] || []).join("\n")}
+                  onChange={(e) => updateListField("includes", e.target.value)}
+                  className="mt-1 min-h-[120px]"
+                  placeholder={
+                    editLocale === "ar"
+                      ? "وصول مدى الحياة\nلايف سيشن كل فترة…"
+                      : "Lifetime Access\nPeriodic live sessions…"
+                  }
+                />
+              </div>
+
+              <div>
+                <Label>{editLocale === "ar" ? "تسمية التسمع المباشر / اللايف" : "Live sessions label"}</Label>
+                <Input
+                  value={selected.liveLabel?.[editLocale] || ""}
+                  onChange={(e) => updateLiveLabel(e.target.value)}
+                  className="mt-1"
+                  placeholder={editLocale === "ar" ? "تسمع مباشر" : "Live sessions"}
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <Label>{editLocale === "ar" ? "السعر خارج مصر (USD)" : "Price outside Egypt (USD)"}</Label>
+                  <Input
+                    type="number"
+                    min={0}
+                    step={1}
+                    value={selected.priceIntl ?? ""}
+                    onChange={(e) =>
+                      updateSelected({
+                        priceIntl: e.target.value === "" ? undefined : Number(e.target.value),
+                      })
+                    }
+                    className="mt-1"
+                    placeholder="100"
+                  />
+                </div>
+                <div>
+                  <Label>{editLocale === "ar" ? "عملة السعر الدولي" : "Intl currency"}</Label>
+                  <Input
+                    value={selected.currencyIntl || "USD"}
+                    onChange={(e) => updateSelected({ currencyIntl: e.target.value || "USD" })}
+                    className="mt-1"
+                    placeholder="USD"
+                  />
+                </div>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                {editLocale === "ar"
+                  ? "سعر مصر يتعدل من لوحة LMS (Paid Courses / Course Content)."
+                  : "Egypt (EGP) price is edited in LMS (Paid Courses / Course Content)."}
+              </p>
 
               <div className="flex gap-2 pt-2">
                 {selected.href && (

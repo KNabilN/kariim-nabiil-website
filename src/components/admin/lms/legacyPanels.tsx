@@ -1,4 +1,5 @@
 ﻿import { useState, useEffect, useMemo, useRef } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -74,6 +75,7 @@ export function AdvancedCourseTab({ userId }: { userId: string }) {
 
 // ─── Paid Courses Manager ──────────────────────────────────────────
 export function PaidCoursesManager() {
+  const queryClient = useQueryClient();
   const [courses, setCourses] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [title, setTitle] = useState("");
@@ -81,6 +83,13 @@ export function PaidCoursesManager() {
   const [currency, setCurrency] = useState("EGP");
   const [saving, setSaving] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+
+  const invalidatePublicPricing = async () => {
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["public-course-curriculum"] }),
+      queryClient.invalidateQueries({ queryKey: ["cms", "catalog"] }),
+    ]);
+  };
 
   const fetchCourses = async () => {
     setLoading(true);
@@ -111,6 +120,7 @@ export function PaidCoursesManager() {
       toast({ title: editingId ? "Course updated" : "Course added" });
       resetForm();
       fetchCourses();
+      await invalidatePublicPricing();
     }
     setSaving(false);
   };
@@ -126,6 +136,7 @@ export function PaidCoursesManager() {
     const { error } = await supabase.from("paid_courses").update({ is_active: !current }).eq("id", id);
     if (error) toast({ title: "Update failed", description: error.message, variant: "destructive" });
     fetchCourses();
+    await invalidatePublicPricing();
   };
 
   if (loading) return <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 animate-spin text-primary" /></div>;
@@ -836,8 +847,14 @@ export function CoursePaymentsSection({ userId }: { userId: string }) {
     }
 
     if (status === "approved" && courseId) {
+      const normalizedEmail = email.trim().toLowerCase();
       const { data: studentData } = await supabase.from("course_students").upsert(
-        { email, full_name: fullName, is_active: true, added_by: "payment" },
+        {
+          email: normalizedEmail,
+          full_name: fullName.trim() || normalizedEmail,
+          is_active: true,
+          added_by: "payment",
+        },
         { onConflict: "email" }
       ).select("id").single();
 
@@ -846,6 +863,15 @@ export function CoursePaymentsSection({ userId }: { userId: string }) {
           { student_id: studentData.id, course_id: courseId },
           { onConflict: "student_id,course_id" }
         );
+
+        const login = await ensureStudentLogin(normalizedEmail, studentData.id);
+        if (!login.ok) {
+          toast({
+            title: "Student saved — login setup failed",
+            description: `${login.error || "Unknown error"}. Use Reset password so they can sign in with ${DEFAULT_STUDENT_PASSWORD}.`,
+            variant: "destructive",
+          });
+        }
       }
     }
     setActionLoading(null);

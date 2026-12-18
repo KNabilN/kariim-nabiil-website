@@ -15,6 +15,7 @@ import {
   Upload,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -75,6 +76,7 @@ type LessonDraft = {
 
 export function CourseContentEditor() {
   const { t, locale } = useLanguage();
+  const queryClient = useQueryClient();
   const [chapters, setChapters] = useState<Chapter[]>([]);
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [paidCourses, setPaidCourses] = useState<PaidCourse[]>([]);
@@ -300,6 +302,10 @@ export function CourseContentEditor() {
       setCourseSlug("");
       setShowNewCourse(false);
       await fetchAll(data.id);
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["public-course-curriculum"] }),
+        queryClient.invalidateQueries({ queryKey: ["cms", "catalog"] }),
+      ]);
     }
     setBusy(false);
   };
@@ -321,6 +327,10 @@ export function CourseContentEditor() {
     } else {
       toast({ title: t.admin.saved });
       await fetchAll(selectedCourseId, { silent: true });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["public-course-curriculum"] }),
+        queryClient.invalidateQueries({ queryKey: ["cms", "catalog"] }),
+      ]);
     }
     setSavingMeta(false);
   };

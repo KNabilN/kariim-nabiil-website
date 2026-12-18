@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { getSiteContent, setSiteContent, type SiteContentKey } from "@/lib/siteCms";
+import { getSiteContent, setSiteContent, siteCmsErrorMessage, type SiteContentKey } from "@/lib/siteCms";
 import { toast } from "@/hooks/use-toast";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
@@ -36,7 +36,7 @@ export function useCmsDraft<T>(key: SiteContentKey, defaults: T) {
     } catch (error) {
       toast({
         title: "Save failed",
-        description: error instanceof Error ? error.message : String(error),
+        description: siteCmsErrorMessage(error),
         variant: "destructive",
       });
     } finally {

@@ -149,7 +149,13 @@ const DeviceGate = ({ onAccess }: DeviceGateProps) => {
       if (authError) {
         const provision = await provisionStudentAuth(emailValue);
         if (provision.error) {
-          setError(provision.error);
+          if (provision.code === "not_registered") {
+            setError(copy.emailNotRegistered);
+          } else if (provision.code === "deactivated") {
+            setError(copy.accessDeactivated);
+          } else {
+            setError(provision.error);
+          }
           return;
         }
         const retry = await signInWithPassword(emailValue, passwordValue);

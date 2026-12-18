@@ -40,16 +40,35 @@ export interface CatalogCourse {
   image: string;
   highlights?: string[];
   learnings?: string[];
+  /** “This course includes” marketing bullets (Lifetime Access, community, etc.). */
+  includes?: string[];
+  /** Short live-sessions label shown in course stats (e.g. “Live sessions”). */
+  liveLabel?: string;
   modules?: CourseModule[];
 }
 
-type CourseSource = Omit<CatalogCourse, "category" | "instructor" | "language" | "level" | "title" | "description" | "highlights" | "learnings" | "modules"> & {
+type CourseSource = Omit<
+  CatalogCourse,
+  | "category"
+  | "instructor"
+  | "language"
+  | "level"
+  | "title"
+  | "description"
+  | "highlights"
+  | "learnings"
+  | "includes"
+  | "liveLabel"
+  | "modules"
+> & {
   categoryId: string;
   title: { en: string; ar: string };
   description: { en: string; ar: string };
   level: { en: string; ar: string };
   highlights?: { en: string[]; ar: string[] };
   learnings?: { en: string[]; ar: string[] };
+  includes?: { en: string[]; ar: string[] };
+  liveLabel?: { en: string; ar: string };
   modules?: { en: CourseModule[]; ar: CourseModule[] };
 };
 
@@ -123,6 +142,30 @@ const courseSources: CourseSource[] = [
         "تصميم مسارات RAG مع الاسترجاع والبحث المتجهي",
         "تنسيق مسارات العمل باستخدام CrewAI و n8n",
         "تسليم مشاريع عملية بقيود العالم الحقيقي",
+      ],
+    },
+    liveLabel: {
+      en: "Live sessions",
+      ar: "تسمع مباشر",
+    },
+    includes: {
+      en: [
+        "Lifetime Access",
+        "New content is added based on student feedback and questions",
+        "Periodic live sessions for discussion and guest speakers from the field",
+        "A community of engineers, students, and university faculty — ask and get help",
+        "Practice questions after each video for review",
+        "Written transcripts so you can use AI tools for understanding and summarizing",
+        "Discounts and gifts on any new course or offering from me",
+      ],
+      ar: [
+        "وصول مدى الحياة",
+        "بيتنزل محتوى جديد في الكورس بناءً على فيدباك الشباب وأسئلتهم",
+        "لايف سيشن كل فترة نتناقش أو نستقبل ضيوف من المجال إن شاء الله",
+        "كوميونتي فيها مهندسين وطلاب ودكاترة جامعة — اللي عنده سؤال أو محتاج مساعدة هيلاقيها",
+        "أسئلة بعد كل فيديو عشان نراجع",
+        "تفريغ صوتي كتابة للفيديو عشان تستخدم أدوات الذكاء الاصطناعي في الفهم والتلخيص",
+        "خصومات وهدايا على أي حاجة أو كورس جديد عندي",
       ],
     },
     modules: {
@@ -244,6 +287,8 @@ function localizeCourse(source: CourseSource, locale: Locale): CatalogCourse {
     image: source.image,
     highlights: source.highlights?.[locale],
     learnings: source.learnings?.[locale],
+    includes: source.includes?.[locale],
+    liveLabel: source.liveLabel?.[locale],
     modules: source.modules?.[locale],
   };
 }

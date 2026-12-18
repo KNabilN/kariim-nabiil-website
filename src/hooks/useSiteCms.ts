@@ -16,6 +16,7 @@ import {
   defaultHomeCms,
   defaultProjectsCms,
 } from "@/lib/siteCmsDefaults";
+import { fetchPaidCoursePricesBySlug } from "@/lib/paidCoursePricing";
 
 type Localized<T> = { en: T; ar: T };
 
@@ -69,12 +70,35 @@ export function useCmsCatalog(locale: Locale) {
     queryKey: ["cms", "catalog", locale],
     queryFn: async () => {
       const fallback = getCatalogCourses(locale);
-      const remote = await getSiteContent<ReturnType<typeof defaultCatalogCms>>("catalog");
-      if (!remote || !Array.isArray(remote) || remote.length === 0) return fallback;
+      const [remote, lmsPrices] = await Promise.all([
+        getSiteContent<ReturnType<typeof defaultCatalogCms>>("catalog"),
+        fetchPaidCoursePricesBySlug(),
+      ]);
+
+      const mergePrice = (courseId: string, staticCourse?: CatalogCourse) => {
+        const lms = lmsPrices.get(courseId);
+        if (lms) {
+          return { price: lms.price, currency: lms.currency || "EGP" };
+        }
+        return {
+          price: staticCourse?.price,
+          currency: staticCourse?.currency,
+        };
+      };
+
+      if (!remote || !Array.isArray(remote) || remote.length === 0) {
+        return fallback.map((course) => {
+          const priced = mergePrice(course.id, course);
+          return { ...course, ...priced };
+        });
+      }
 
       return remote.map((item): CatalogCourse => {
         const staticCourse = fallback.find((c) => c.id === item.id);
         const brand = getBrand(locale);
+        const priced = mergePrice(item.id, staticCourse);
+        const cmsPriceIntl =
+          typeof item.priceIntl === "number" && item.priceIntl > 0 ? item.priceIntl : undefined;
         return {
           id: item.id,
           categoryId: item.categoryId || staticCourse?.categoryId || "All",
@@ -85,16 +109,22 @@ export function useCmsCatalog(locale: Locale) {
           external: item.external ?? staticCourse?.external,
           free: item.free ?? staticCourse?.free,
           featured: item.featured ?? staticCourse?.featured,
-          price: staticCourse?.price,
-          currency: staticCourse?.currency,
-          priceIntl: staticCourse?.priceIntl,
-          currencyIntl: staticCourse?.currencyIntl,
+          price: priced.price,
+          currency: priced.currency,
+          priceIntl: cmsPriceIntl ?? staticCourse?.priceIntl,
+          currencyIntl: item.currencyIntl || staticCourse?.currencyIntl || "USD",
           instructor: brand.name,
           level: item.level?.[locale] || item.level?.en || staticCourse?.level || "",
           language: locale === "ar" ? "العربية" : "Arabic",
           image: item.imageUrl || staticCourse?.image || "",
           highlights: item.highlights?.[locale] || item.highlights?.en || staticCourse?.highlights,
           learnings: item.learnings?.[locale] || item.learnings?.en || staticCourse?.learnings,
+          includes: item.includes?.[locale] || item.includes?.en || staticCourse?.includes,
+          liveLabel:
+            item.liveLabel?.[locale] ||
+            item.liveLabel?.en ||
+            staticCourse?.liveLabel ||
+            undefined,
           modules: item.modules?.[locale] || item.modules?.en || staticCourse?.modules,
         };
       });

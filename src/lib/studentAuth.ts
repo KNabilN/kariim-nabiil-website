@@ -1,7 +1,10 @@
+import { FunctionsHttpError } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
 const STUDENT_AUTH_FN = "student-auth";
 export const DEFAULT_STUDENT_PASSWORD = "123456";
+
+export type StudentAuthErrorCode = "not_registered" | "deactivated";
 
 type ProvisionResponse = {
   success?: boolean;
@@ -9,13 +12,40 @@ type ProvisionResponse = {
   created?: boolean;
   defaultPassword?: string;
   error?: string;
+  code?: StudentAuthErrorCode;
 };
 
 type ResetPasswordResponse = {
   success?: boolean;
   password?: string;
   error?: string;
+  code?: StudentAuthErrorCode;
 };
+
+async function readFnError(
+  error: unknown,
+  fallback: string,
+): Promise<{ error: string; code?: StudentAuthErrorCode }> {
+  if (error instanceof FunctionsHttpError) {
+    try {
+      const body = (await error.context.json()) as {
+        error?: string;
+        code?: StudentAuthErrorCode;
+      };
+      if (body?.error) {
+        return {
+          error: String(body.error),
+          code: body.code,
+        };
+      }
+    } catch {
+      /* ignore parse errors */
+    }
+  }
+  return {
+    error: error instanceof Error ? error.message || fallback : fallback,
+  };
+}
 
 export async function provisionStudentAuth(email: string): Promise<ProvisionResponse> {
   const { data, error } = await supabase.functions.invoke(STUDENT_AUTH_FN, {
@@ -24,7 +54,7 @@ export async function provisionStudentAuth(email: string): Promise<ProvisionResp
   const payload = (data || {}) as ProvisionResponse;
   if (payload.error) return payload;
   if (error) {
-    return { error: error.message || "Could not provision student login" };
+    return readFnError(error, "Could not provision student login");
   }
   return payload;
 }
@@ -36,7 +66,7 @@ export async function resetStudentPassword(studentId: string): Promise<ResetPass
   const payload = (data || {}) as ResetPasswordResponse;
   if (payload.error) return payload;
   if (error) {
-    return { error: error.message || "Could not reset password" };
+    return readFnError(error, "Could not reset password");
   }
   return payload;
 }

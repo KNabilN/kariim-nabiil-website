@@ -13,11 +13,17 @@ type Body = {
   studentId?: string;
 };
 
+type ErrorCode = "not_registered" | "deactivated";
+
 function json(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
     headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
+}
+
+function escapeIlike(value: string): string {
+  return value.replace(/\\/g, "\\\\").replace(/%/g, "\\%").replace(/_/g, "\\_");
 }
 
 Deno.serve(async (req) => {
@@ -73,14 +79,17 @@ Deno.serve(async (req) => {
         return json({ error: studentError?.message || "Student not found" }, 404);
       }
       if (!student.is_active) {
-        return json({ error: "Student is deactivated" }, 400);
+        return json({ error: "Student is deactivated", code: "deactivated" satisfies ErrorCode }, 400);
       }
 
       let authUserId = student.auth_user_id as string | null;
       if (!authUserId) {
         const provisioned = await provisionStudent(adminClient, student.email);
         if ("error" in provisioned) {
-          return json({ error: provisioned.error }, provisioned.status);
+          return json(
+            { error: provisioned.error, code: provisioned.code },
+            provisioned.status,
+          );
         }
         authUserId = provisioned.userId;
       }
@@ -103,7 +112,7 @@ Deno.serve(async (req) => {
 
     const result = await provisionStudent(adminClient, email);
     if ("error" in result) {
-      return json({ error: result.error }, result.status);
+      return json({ error: result.error, code: result.code }, result.status);
     }
     return json({
       success: true,
@@ -134,23 +143,64 @@ async function applyDefaultPasswordIfNeverSignedIn(
 async function provisionStudent(
   adminClient: ReturnType<typeof createClient>,
   email: string,
-): Promise<{ userId: string; created: boolean } | { error: string; status: number }> {
+): Promise<
+  | { userId: string; created: boolean }
+  | { error: string; status: number; code?: ErrorCode }
+> {
   const normalized = email.trim().toLowerCase();
 
-  const { data: student, error: studentError } = await adminClient
+  // Prefer exact match (post-normalization), then case-insensitive for legacy rows.
+  let student: {
+    id: string;
+    email: string;
+    auth_user_id: string | null;
+    is_active: boolean;
+  } | null = null;
+
+  const exact = await adminClient
     .from("course_students")
     .select("id, email, auth_user_id, is_active")
     .eq("email", normalized)
     .maybeSingle();
-
-  if (studentError) {
-    return { error: studentError.message, status: 500 };
+  if (exact.error) {
+    return { error: exact.error.message, status: 500 };
   }
+  student = exact.data;
+
   if (!student) {
-    return { error: "This email is not registered. Please purchase the course first.", status: 404 };
+    const fuzzy = await adminClient
+      .from("course_students")
+      .select("id, email, auth_user_id, is_active")
+      .ilike("email", escapeIlike(normalized))
+      .limit(1)
+      .maybeSingle();
+    if (fuzzy.error) {
+      return { error: fuzzy.error.message, status: 500 };
+    }
+    student = fuzzy.data;
+    // Heal mixed-case / whitespace emails so later lookups use the exact path.
+    if (student && student.email !== normalized) {
+      await adminClient
+        .from("course_students")
+        .update({ email: normalized })
+        .eq("id", student.id);
+      student = { ...student, email: normalized };
+    }
+  }
+
+  if (!student) {
+    return {
+      error: "This email is not registered. Please purchase the course first.",
+      status: 404,
+      code: "not_registered",
+    };
   }
   if (!student.is_active) {
-    return { error: "Your access has been deactivated. Please contact support.", status: 403 };
+    return {
+      error: "Your access has been deactivated. Please contact support.",
+      status: 403,
+      code: "deactivated",
+    };
   }
 
   if (student.auth_user_id) {
@@ -211,23 +261,17 @@ async function findAuthUserByEmail(
   adminClient: ReturnType<typeof createClient>,
   email: string,
 ): Promise<{ id: string } | null> {
-  // listUsers is paginated; for exact lookup use getUserByEmail if available.
-  const anyAdmin = adminClient.auth.admin as {
-    getUserByEmail?: (email: string) => Promise<{ data: { user: { id: string } | null }; error: Error | null }>;
-    listUsers: (params?: { page?: number; perPage?: number }) => Promise<{
-      data: { users: Array<{ id: string; email?: string }> };
-      error: Error | null;
-    }>;
-  };
-
-  if (typeof anyAdmin.getUserByEmail === "function") {
-    const { data, error } = await anyAdmin.getUserByEmail(email);
-    if (!error && data.user) return { id: data.user.id };
+  const { data: rpcId, error: rpcError } = await adminClient.rpc(
+    "find_auth_user_id_by_email",
+    { p_email: email },
+  );
+  if (!rpcError && rpcId) {
+    return { id: rpcId as string };
   }
 
-  // Fallback: scan first pages (students are provisioned on first login; exact match preferred).
-  for (let page = 1; page <= 10; page++) {
-    const { data, error } = await anyAdmin.listUsers({ page, perPage: 200 });
+  // Fallback if RPC is not deployed yet: page through all auth users.
+  for (let page = 1; ; page++) {
+    const { data, error } = await adminClient.auth.admin.listUsers({ page, perPage: 200 });
     if (error) break;
     const match = data.users.find((u) => (u.email || "").toLowerCase() === email);
     if (match) return { id: match.id };

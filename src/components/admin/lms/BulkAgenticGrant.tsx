@@ -42,7 +42,7 @@ export default function BulkAgenticGrant() {
         return;
       }
 
-      const emails = [...BULK_AGENTIC_EMAILS];
+      const emails = [...new Set(BULK_AGENTIC_EMAILS.map((e) => e.trim().toLowerCase()).filter(Boolean))];
       const chunkSize = 80;
       let upserted = 0;
       let accessRows = 0;
@@ -104,7 +104,7 @@ export default function BulkAgenticGrant() {
           const paymentPayload = students
             .filter((s) => !alreadyLogged.has(s.email.trim().toLowerCase()))
             .map((s) => ({
-              email: s.email,
+              email: s.email.trim().toLowerCase(),
               full_name: s.full_name || nameFromEmail(s.email),
               phone: "-",
               payment_method: "instapay" as const,

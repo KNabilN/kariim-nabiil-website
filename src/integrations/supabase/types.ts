@@ -810,6 +810,12 @@ export type Database = {
         }
         Returns: Json
       }
+      find_auth_user_id_by_email: {
+        Args: {
+          p_email: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "admin" | "team"

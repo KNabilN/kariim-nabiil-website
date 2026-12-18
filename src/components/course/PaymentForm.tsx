@@ -40,9 +40,9 @@ const PaymentForm = () => {
       const { data: urlData } = supabase.storage.from("payment-screenshots").getPublicUrl(fileName);
 
       const { error: insertError } = await supabase.from("payment_submissions").insert({
-        full_name: fullName,
-        email,
-        phone,
+        full_name: fullName.trim(),
+        email: email.trim().toLowerCase(),
+        phone: phone.trim(),
         payment_method: paymentMethod as any,
         screenshot_url: urlData.publicUrl,
       });

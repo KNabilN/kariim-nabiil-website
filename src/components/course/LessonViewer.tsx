@@ -114,6 +114,64 @@ const LessonViewer = ({
     return () => window.cancelAnimationFrame(frame);
   }, [lessonId]);
 
+  // Toggle native fullscreen on the video shell with F (YouTube-style).
+  useEffect(() => {
+    if (!videoUrl || !getVideoEmbedUrl(videoUrl)) return;
+
+    const isTypingTarget = (target: EventTarget | null) => {
+      if (!(target instanceof HTMLElement)) return false;
+      const tag = target.tagName;
+      return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable;
+    };
+
+    const requestFs = (el: HTMLElement) => {
+      const anyEl = el as HTMLElement & {
+        webkitRequestFullscreen?: () => Promise<void> | void;
+        msRequestFullscreen?: () => Promise<void> | void;
+      };
+      if (el.requestFullscreen) return el.requestFullscreen();
+      if (anyEl.webkitRequestFullscreen) return anyEl.webkitRequestFullscreen();
+      if (anyEl.msRequestFullscreen) return anyEl.msRequestFullscreen();
+      return undefined;
+    };
+
+    const exitFs = () => {
+      const doc = document as Document & {
+        webkitExitFullscreen?: () => Promise<void> | void;
+        msExitFullscreen?: () => Promise<void> | void;
+      };
+      if (document.exitFullscreen) return document.exitFullscreen();
+      if (doc.webkitExitFullscreen) return doc.webkitExitFullscreen();
+      if (doc.msExitFullscreen) return doc.msExitFullscreen();
+      return undefined;
+    };
+
+    const fullscreenElement = () =>
+      document.fullscreenElement ||
+      (document as Document & { webkitFullscreenElement?: Element | null }).webkitFullscreenElement ||
+      null;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "f" && event.key !== "F") return;
+      if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+      if (isTypingTarget(event.target)) return;
+
+      const shell = videoSectionRef.current;
+      if (!shell) return;
+
+      event.preventDefault();
+      const active = fullscreenElement();
+      if (active === shell || (active && shell.contains(active))) {
+        void exitFs();
+      } else {
+        void requestFs(shell);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [videoUrl]);
+
   useEffect(() => {
     let isCurrent = true;
     const fetchResources = async () => {
@@ -208,7 +266,7 @@ const LessonViewer = ({
               src={embedUrl}
               title={title}
               className="h-full w-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
               allowFullScreen
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"

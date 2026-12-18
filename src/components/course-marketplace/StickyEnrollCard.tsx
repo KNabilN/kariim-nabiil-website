@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { GraduationCap } from "lucide-react";
+import { GraduationCap, Radio, FileQuestion, PlayCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { CatalogCourse } from "@/data/courses";
 import { useLanguage } from "@/i18n/LanguageProvider";
@@ -12,6 +12,10 @@ import {
 
 interface StickyEnrollCardProps {
   course: CatalogCourse;
+  lectureCount?: number;
+  quizCount?: number;
+  liveLabel?: string;
+  priceLoading?: boolean;
 }
 
 function formatPrice(price: number, currency: string, locale: string) {
@@ -26,10 +30,16 @@ function formatPrice(price: number, currency: string, locale: string) {
   }
 }
 
-export default function StickyEnrollCard({ course }: StickyEnrollCardProps) {
+export default function StickyEnrollCard({
+  course,
+  lectureCount = 0,
+  quizCount = 0,
+  liveLabel,
+  priceLoading = false,
+}: StickyEnrollCardProps) {
   const { t, locale } = useLanguage();
   const brand = getBrand(locale);
-  const showPrice = typeof course.price === "number" && course.price > 0;
+  const showPrice = !priceLoading && typeof course.price === "number" && course.price > 0;
   const showIntlPrice = typeof course.priceIntl === "number" && course.priceIntl > 0;
   const egyptPriceLabel = showPrice ? formatPrice(course.price!, course.currency || "EGP", locale) : undefined;
   const intlPriceLabel = showIntlPrice
@@ -54,24 +64,33 @@ export default function StickyEnrollCard({ course }: StickyEnrollCardProps) {
       </div>
 
       <div className="space-y-4 p-5">
-        {(showPrice || showIntlPrice) && (
+        {(showPrice || showIntlPrice || priceLoading) && (
           <div className="space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">{t.course.priceLabel}</p>
-            {showPrice && (
-              <div>
-                <p className="text-xs font-medium text-muted-foreground">{t.course.priceInEgypt}</p>
-                <p className="mt-0.5 text-3xl font-bold leading-none text-navy">
-                  {formatPrice(course.price!, course.currency || "EGP", locale)}
-                </p>
+            {priceLoading ? (
+              <div className="space-y-2" aria-busy="true">
+                <div className="h-3 w-20 animate-pulse rounded bg-muted" />
+                <div className="h-8 w-32 animate-pulse rounded bg-muted" />
               </div>
-            )}
-            {showIntlPrice && (
-              <div>
-                <p className="text-xs font-medium text-muted-foreground">{t.course.priceOutsideEgypt}</p>
-                <p className="mt-0.5 text-2xl font-bold leading-none text-navy">
-                  {formatPrice(course.priceIntl!, course.currencyIntl || "USD", locale)}
-                </p>
-              </div>
+            ) : (
+              <>
+                {showPrice && (
+                  <div>
+                    <p className="text-xs font-medium text-muted-foreground">{t.course.priceInEgypt}</p>
+                    <p className="mt-0.5 text-3xl font-bold leading-none text-navy">
+                      {formatPrice(course.price!, course.currency || "EGP", locale)}
+                    </p>
+                  </div>
+                )}
+                {showIntlPrice && (
+                  <div>
+                    <p className="text-xs font-medium text-muted-foreground">{t.course.priceOutsideEgypt}</p>
+                    <p className="mt-0.5 text-2xl font-bold leading-none text-navy">
+                      {formatPrice(course.priceIntl!, course.currencyIntl || "USD", locale)}
+                    </p>
+                  </div>
+                )}
+              </>
             )}
           </div>
         )}
@@ -86,6 +105,33 @@ export default function StickyEnrollCard({ course }: StickyEnrollCardProps) {
           <p>{course.language}</p>
           <p className="font-semibold text-navy">{brand.studentsLabel}</p>
         </div>
+
+        {(lectureCount > 0 || quizCount > 0 || liveLabel) && (
+          <ul className="space-y-2 border-t border-border pt-3 text-sm text-muted-foreground">
+            {lectureCount > 0 && (
+              <li className="flex items-center gap-2">
+                <PlayCircle className="h-4 w-4 shrink-0 text-navy" />
+                <span>
+                  {lectureCount} {lectureCount === 1 ? t.course.lecture : t.course.lectures}
+                </span>
+              </li>
+            )}
+            {quizCount > 0 && (
+              <li className="flex items-center gap-2">
+                <FileQuestion className="h-4 w-4 shrink-0 text-navy" />
+                <span>
+                  {quizCount} {quizCount === 1 ? t.course.quiz : t.course.quizzes}
+                </span>
+              </li>
+            )}
+            {liveLabel && (
+              <li className="flex items-center gap-2">
+                <Radio className="h-4 w-4 shrink-0 text-navy" />
+                <span>{liveLabel}</span>
+              </li>
+            )}
+          </ul>
+        )}
 
         <div className="space-y-2">
           <Button asChild className="w-full" size="lg">

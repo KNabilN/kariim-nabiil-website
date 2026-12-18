@@ -79,6 +79,16 @@ export function defaultCatalogCms() {
         en: course.learnings || [],
         ar: arCourse?.learnings || course.learnings || [],
       },
+      includes: {
+        en: course.includes || [],
+        ar: arCourse?.includes || course.includes || [],
+      },
+      liveLabel: {
+        en: course.liveLabel || "",
+        ar: arCourse?.liveLabel || course.liveLabel || "",
+      },
+      priceIntl: course.priceIntl,
+      currencyIntl: course.currencyIntl || "USD",
       modules: {
         en: course.modules || [],
         ar: arCourse?.modules || course.modules || [],
