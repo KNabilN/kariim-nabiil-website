@@ -8,6 +8,7 @@ import QuestionsPage from "@/pages/admin/QuestionsPage";
 import {
   AdminBrandCmsPage,
   AdminCatalogCmsPage,
+  AdminCourseGuestsCmsPage,
   AdminCourseReviewsCmsPage,
   AdminCvCmsPage,
   AdminGalleryCmsPage,
@@ -35,6 +36,7 @@ export default function Admin() {
             <Route path="cv" element={<AdminCvCmsPage />} />
             <Route path="gallery" element={<AdminGalleryCmsPage />} />
             <Route path="course-reviews" element={<AdminCourseReviewsCmsPage />} />
+            <Route path="course-guests" element={<AdminCourseGuestsCmsPage />} />
             <Route path="brand" element={<AdminBrandCmsPage />} />
             <Route path="leads" element={<LeadsPage />} />
             <Route path="feedback" element={<FeedbackPage />} />

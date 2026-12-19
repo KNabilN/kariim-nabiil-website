@@ -41,6 +41,7 @@ const navGroups = [
       { to: "/admin/cv", icon: Briefcase, labelKey: "navCv" as const },
       { to: "/admin/gallery", icon: ImageIcon, labelKey: "navGallery" as const },
       { to: "/admin/course-reviews", icon: Quote, labelKey: "navCourseReviews" as const },
+      { to: "/admin/course-guests", icon: Users, labelKey: "navCourseGuests" as const },
       { to: "/admin/brand", icon: Sparkles, labelKey: "navBrand" as const },
     ],
   },

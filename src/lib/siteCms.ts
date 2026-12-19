@@ -8,7 +8,8 @@ export type SiteContentKey =
   | "projects"
   | "cv"
   | "gallery"
-  | "course_reviews";
+  | "course_reviews"
+  | "course_guests";
 
 export async function getSiteContent<T>(key: SiteContentKey): Promise<T | null> {
   const { data, error } = await supabase.from("site_content").select("value").eq("key", key).maybeSingle();

@@ -1,6 +1,7 @@
 import { BRAND } from "@/lib/brand";
 import { getCatalogCourses } from "@/data/courses";
 import { agenticCourseReviews } from "@/data/courseReviews";
+import { defaultCourseGuests } from "@/data/courseGuests";
 import { getCv } from "@/data/cv";
 import { defaultProjects, defaultProjectsAr } from "@/data/projects";
 import { galleryItems } from "@/data/gallery";
@@ -130,5 +131,13 @@ export function defaultCourseReviewsCms() {
     name: review.name,
     quote: review.quote,
     lang: review.lang,
+  }));
+}
+
+export function defaultCourseGuestsCms() {
+  return defaultCourseGuests.map((guest) => ({
+    ...guest,
+    role: { ...guest.role },
+    companies: guest.companies.map((company) => ({ ...company })),
   }));
 }

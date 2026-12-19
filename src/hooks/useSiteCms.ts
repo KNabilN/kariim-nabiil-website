@@ -7,9 +7,11 @@ import { getProjects, type Project } from "@/data/projects";
 import { getBrand } from "@/lib/brand";
 import { getSiteContent } from "@/lib/siteCms";
 import { agenticCourseReviews, normalizeCourseReviews } from "@/data/courseReviews";
+import { defaultCourseGuests, normalizeCourseGuests } from "@/data/courseGuests";
 import {
   defaultBrandCms,
   defaultCatalogCms,
+  defaultCourseGuestsCms,
   defaultCourseReviewsCms,
   defaultCvCms,
   defaultGalleryCms,
@@ -185,6 +187,19 @@ export function useCmsGallery(locale: Locale) {
       const remoteIds = new Set(mappedRemote.map((item) => item.id));
       const missingDefaults = fallback.filter((item) => !remoteIds.has(item.id));
       return [...missingDefaults, ...mappedRemote];
+    },
+    staleTime: 60_000,
+  });
+}
+
+export function useCmsCourseGuests() {
+  return useQuery({
+    queryKey: ["cms", "course_guests"],
+    queryFn: async () => {
+      const remote = await getSiteContent<ReturnType<typeof defaultCourseGuestsCms>>("course_guests");
+      if (remote == null) return defaultCourseGuests;
+      if (!Array.isArray(remote)) return defaultCourseGuests;
+      return normalizeCourseGuests(remote);
     },
     staleTime: 60_000,
   });

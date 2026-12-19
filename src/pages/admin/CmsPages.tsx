@@ -1,5 +1,6 @@
 import BrandCmsEditor from "@/components/admin/cms/BrandCmsEditor";
 import CatalogCmsEditor from "@/components/admin/cms/CatalogCmsEditor";
+import CourseGuestsCmsEditor from "@/components/admin/cms/CourseGuestsCmsEditor";
 import CourseReviewsCmsEditor from "@/components/admin/cms/CourseReviewsCmsEditor";
 import CvCmsEditor from "@/components/admin/cms/CvCmsEditor";
 import GalleryCmsEditor from "@/components/admin/cms/GalleryCmsEditor";
@@ -32,4 +33,8 @@ export function AdminBrandCmsPage() {
 
 export function AdminCourseReviewsCmsPage() {
   return <CourseReviewsCmsEditor />;
+}
+
+export function AdminCourseGuestsCmsPage() {
+  return <CourseGuestsCmsEditor />;
 }

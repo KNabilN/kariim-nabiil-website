@@ -1,4 +1,5 @@
 import CourseCurriculum from "@/components/course-marketplace/CourseCurriculum";
+import CourseGuests from "@/components/course-marketplace/CourseGuests";
 import CourseIncludes from "@/components/course-marketplace/CourseIncludes";
 import CourseReviews from "@/components/course-marketplace/CourseReviews";
 import StickyEnrollCard from "@/components/course-marketplace/StickyEnrollCard";
@@ -121,6 +122,8 @@ export default function CourseAgentic() {
           {course.learnings && <WhatYouLearn items={course.learnings} />}
 
           {course.includes && course.includes.length > 0 && <CourseIncludes items={course.includes} />}
+
+          <CourseGuests />
 
           {modules.length > 0 && <CourseCurriculum modules={modules} />}
 
